@@ -11,23 +11,23 @@ export default function Home() {
             {/* Badge */}
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium mb-8 animate-fade-in">
               <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
               </svg>
-              Professional Resume Management
+              🔐 End-to-End Encrypted Resume Management
             </div>
 
             {/* Main Heading */}
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               Your Resumes,
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">
-                Perfectly Managed
+                Encrypted & Secure
               </span>
             </h1>
 
             {/* Subheading */}
             <p className="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-              Create, customize, and share multiple versions of your resume with secure private links.
-              Choose from 7 professional themes and export to PDF instantly.
+              Create, customize, and share multiple versions of your resume with <strong className="text-gray-900 dark:text-white">AES-256-GCM encryption</strong>.
+              Your data is encrypted client-side before it ever leaves your browser. <strong className="text-gray-900 dark:text-white">You own your data</strong> — only you hold the keys.
             </p>
 
             {/* CTA Buttons */}
@@ -47,7 +47,7 @@ export default function Home() {
 
             {/* Trust Badge */}
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              🔒 Secure authentication with GitHub • 100% Free • No credit card required
+              🔒 You Own Your Data • AES-256-GCM Encryption • 100% Free • No credit card required
             </p>
           </div>
         </div>
@@ -60,20 +60,84 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Encryption Highlight Section */}
+      <section className="py-16 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-800 dark:via-indigo-800 dark:to-purple-800">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 sm:p-12 border border-white/20">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="flex-shrink-0">
+                <div className="w-24 h-24 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
+                  <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+              </div>
+              <div className="flex-1 text-center md:text-left">
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  You Own Your Data
+                </h2>
+                <p className="text-lg text-blue-100 mb-4">
+                  Your resume data is protected with <strong className="text-white">AES-256-GCM encryption</strong> — the same standard used by banks and governments.
+                  All encryption happens in your browser before data is sent to our servers. <strong className="text-white">Only you hold the encryption keys</strong>, giving you complete control and ownership of your data.
+                </p>
+                <div className="flex flex-wrap gap-4 justify-center md:justify-start text-sm text-blue-100">
+                  <div className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span>You own your encryption keys</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span>Client-side encryption</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span>Zero-knowledge architecture</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="py-20 bg-white dark:bg-gray-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Everything You Need
+              Powerful Features
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Powerful features to help you create, manage, and share your professional resume
+              Everything you need to create, manage, and share your professional resume securely
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Feature 1 */}
+            {/* Feature 1 - Encryption (Featured) */}
+            <div className="group p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl hover:shadow-xl transition-all duration-300 border-2 border-cyan-400 dark:border-cyan-600 relative overflow-hidden">
+              <div className="absolute top-0 right-0 bg-cyan-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                PRIMARY FEATURE
+              </div>
+              <div className="w-12 h-12 bg-cyan-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                You Own Your Data
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                AES-256-GCM encryption protects your resume data. All encryption happens client-side in your browser — only you hold the keys. We never see your unencrypted data.
+              </p>
+            </div>
+
+            {/* Feature 2 */}
             <div className="group p-6 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl hover:shadow-xl transition-all duration-300 border border-blue-100 dark:border-gray-600">
               <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -84,11 +148,11 @@ export default function Home() {
                 Multiple Versions
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Create unlimited resume versions tailored for different jobs. Each gets a unique, secure private link.
+                Create unlimited encrypted resume versions tailored for different jobs. Each gets a unique, secure private link.
               </p>
             </div>
 
-            {/* Feature 2 */}
+            {/* Feature 3 */}
             <div className="group p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl hover:shadow-xl transition-all duration-300 border border-purple-100 dark:border-gray-600">
               <div className="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -103,7 +167,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Feature 3 */}
+            {/* Feature 4 */}
             <div className="group p-6 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl hover:shadow-xl transition-all duration-300 border border-green-100 dark:border-gray-600">
               <div className="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,7 +182,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Feature 4 */}
+            {/* Feature 5 */}
             <div className="group p-6 bg-gradient-to-br from-orange-50 to-red-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl hover:shadow-xl transition-all duration-300 border border-orange-100 dark:border-gray-600">
               <div className="w-12 h-12 bg-orange-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -126,25 +190,10 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                Private Shareable Links
+                Encrypted Shareable Links
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Share your resume with a secure, private URL. No login required for viewers.
-              </p>
-            </div>
-
-            {/* Feature 5 */}
-            <div className="group p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl hover:shadow-xl transition-all duration-300 border border-cyan-100 dark:border-gray-600">
-              <div className="w-12 h-12 bg-cyan-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                Secure & Private
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                GitHub OAuth authentication with end-to-end encryption. Your data stays private and secure.
+                Share your encrypted resume with a secure URL. Decryption happens in the viewer's browser.
               </p>
             </div>
 
@@ -243,10 +292,10 @@ export default function Home() {
       <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-700 dark:to-indigo-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
-            Ready to Create Your Perfect Resume?
+            Ready to Take Control of Your Resume Data?
           </h2>
           <p className="text-xl text-blue-100 mb-8">
-            Join professionals who trust our platform to manage their career documents
+            Join professionals who own their data and trust our encrypted platform to manage their career documents
           </p>
           <SignInButton variant="white" size="lg">
             <>
@@ -269,16 +318,17 @@ export default function Home() {
             <div>
               <h3 className="text-white font-semibold mb-4">Resume System</h3>
               <p className="text-sm">
-                Professional resume management made simple. Create, customize, and share your resume with confidence.
+                Encrypted resume management with AES-256-GCM protection. You own your data and encryption keys. Create, customize, and share your resume with complete control.
               </p>
             </div>
             <div>
               <h3 className="text-white font-semibold mb-4">Features</h3>
               <ul className="space-y-2 text-sm">
+                <li>🔐 End-to-End Encryption</li>
                 <li>Multiple Resume Versions</li>
                 <li>7 Professional Themes</li>
                 <li>PDF Import & Export</li>
-                <li>Private Shareable Links</li>
+                <li>Encrypted Shareable Links</li>
               </ul>
             </div>
             <div>
