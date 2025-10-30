@@ -1,6 +1,7 @@
 import { sql } from '@vercel/postgres';
 import { Resume, ResumeContent, ResumeListItem, ResumeTheme, EncryptedData, ShareLink } from '../types';
 import { v4 as uuidv4 } from 'uuid';
+import { generateShortToken, isValidAlias, sanitizeAlias } from '../utils/token-generator';
 
 export class ResumeDatabase {
   /**
@@ -395,22 +396,70 @@ export class ResumeDatabase {
    */
 
   /**
-   * Create a new share link for a resume
+   * Create a new share link for a resume with a custom alias or auto-generated token
+   * @param resumeId - The resume ID
+   * @param label - Optional label for the share link
+   * @param customAlias - Optional custom alias (if not provided, auto-generates a short token)
+   * Implements retry logic to handle the rare case of token collision
    */
   static async createShareLink(
     resumeId: string,
-    label?: string
+    label?: string,
+    customAlias?: string
   ): Promise<ShareLink> {
-    const token = uuidv4();
     const id = uuidv4();
+    const maxRetries = 5;
 
-    const result = await sql`
-      INSERT INTO share_links (id, resume_id, token, label)
-      VALUES (${id}, ${resumeId}, ${token}, ${label || null})
-      RETURNING *
-    `;
+    // If custom alias provided, validate and use it
+    if (customAlias) {
+      const sanitized = sanitizeAlias(customAlias);
 
-    return this.mapRowToShareLink(result.rows[0]);
+      if (!isValidAlias(sanitized)) {
+        throw new Error('Invalid alias. Must be 3-50 characters, lowercase letters, numbers, hyphens, and underscores only.');
+      }
+
+      try {
+        const result = await sql`
+          INSERT INTO share_links (id, resume_id, token, label)
+          VALUES (${id}, ${resumeId}, ${sanitized}, ${label || null})
+          RETURNING *
+        `;
+
+        return this.mapRowToShareLink(result.rows[0]);
+      } catch (error: any) {
+        // Check if it's a unique constraint violation (alias already exists)
+        if (error.code === '23505') {
+          throw new Error(`Alias "${sanitized}" is already taken. Please choose a different one.`);
+        }
+        throw error;
+      }
+    }
+
+    // No custom alias provided, auto-generate a short token with retry logic
+    for (let attempt = 0; attempt < maxRetries; attempt++) {
+      try {
+        const token = generateShortToken();
+
+        const result = await sql`
+          INSERT INTO share_links (id, resume_id, token, label)
+          VALUES (${id}, ${resumeId}, ${token}, ${label || null})
+          RETURNING *
+        `;
+
+        return this.mapRowToShareLink(result.rows[0]);
+      } catch (error: any) {
+        // Check if it's a unique constraint violation (token collision)
+        if (error.code === '23505' && attempt < maxRetries - 1) {
+          // Token collision detected, retry with a new token
+          console.log(`Token collision detected, retrying... (attempt ${attempt + 1}/${maxRetries})`);
+          continue;
+        }
+        // If it's not a collision error or we've exhausted retries, throw the error
+        throw error;
+      }
+    }
+
+    throw new Error('Failed to generate unique share link token after multiple attempts');
   }
 
   /**
@@ -438,6 +487,41 @@ export class ResumeDatabase {
 
     if (result.rows.length === 0) return null;
     return this.mapRowToResume(result.rows[0]);
+  }
+
+  /**
+   * Update a share link's alias/token
+   */
+  static async updateShareLink(
+    id: string,
+    newAlias: string
+  ): Promise<ShareLink> {
+    const sanitized = sanitizeAlias(newAlias);
+
+    if (!isValidAlias(sanitized)) {
+      throw new Error('Invalid alias. Must be 3-50 characters, lowercase letters, numbers, hyphens, and underscores only.');
+    }
+
+    try {
+      const result = await sql`
+        UPDATE share_links
+        SET token = ${sanitized}
+        WHERE id = ${id}
+        RETURNING *
+      `;
+
+      if (result.rows.length === 0) {
+        throw new Error('Share link not found');
+      }
+
+      return this.mapRowToShareLink(result.rows[0]);
+    } catch (error: any) {
+      // Check if it's a unique constraint violation (alias already exists)
+      if (error.code === '23505') {
+        throw new Error(`Alias "${sanitized}" is already taken. Please choose a different one.`);
+      }
+      throw error;
+    }
   }
 
   /**

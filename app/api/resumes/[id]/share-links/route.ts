@@ -47,7 +47,7 @@ export async function POST(
 
     const { id } = await params;
     const body = await request.json();
-    const { label } = body;
+    const { label, alias } = body;
     const ownerId = session.user.id;
 
     // Verify the resume exists, belongs to the user, and is shareable
@@ -63,11 +63,20 @@ export async function POST(
       );
     }
 
-    const shareLink = await ResumeDatabase.createShareLink(id, label);
+    const shareLink = await ResumeDatabase.createShareLink(id, label, alias);
 
     return NextResponse.json(shareLink);
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error creating share link:', error);
+
+    // Return specific error message if it's an alias validation error
+    if (error.message && (error.message.includes('alias') || error.message.includes('Alias'))) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 400 }
+      );
+    }
+
     return NextResponse.json(
       { error: 'Failed to create share link' },
       { status: 500 }

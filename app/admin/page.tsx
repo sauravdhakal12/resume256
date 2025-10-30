@@ -18,6 +18,10 @@ export default function AdminDashboard() {
   const [loadingShareLinks, setLoadingShareLinks] = useState<Record<string, boolean>>({});
   const [updatingResumeId, setUpdatingResumeId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [showAliasInput, setShowAliasInput] = useState<string | null>(null);
+  const [aliasValue, setAliasValue] = useState<string>('');
+  const [editingLinkId, setEditingLinkId] = useState<string | null>(null);
+  const [editAliasValue, setEditAliasValue] = useState<string>('');
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { fetchEncryptedResumes, hasKey, toggleShareable } = useEncryptedResumes();
   const { showToast } = useToast();
@@ -65,12 +69,12 @@ export default function AdminDashboard() {
     }
   };
 
-  const createShareLink = async (resumeId: string, label?: string) => {
+  const createShareLink = async (resumeId: string, label?: string, alias?: string) => {
     try {
       const response = await fetch(`/api/resumes/${resumeId}/share-links`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ label }),
+        body: JSON.stringify({ label, alias }),
       });
 
       if (response.ok) {
@@ -91,6 +95,10 @@ export default function AdminDashboard() {
             showToast('Share link created and copied to clipboard!', 'success');
           }
         }
+
+        // Reset alias input
+        setShowAliasInput(null);
+        setAliasValue('');
       } else {
         const error = await response.json();
         showToast(error.error || 'Failed to create share link', 'error');
@@ -98,6 +106,46 @@ export default function AdminDashboard() {
     } catch (error) {
       console.error('Error creating share link:', error);
       showToast('Failed to create share link', 'error');
+    }
+  };
+
+  const handleCreateShareLink = (resumeId: string) => {
+    if (showAliasInput === resumeId) {
+      // Submit with alias
+      createShareLink(resumeId, undefined, aliasValue || undefined);
+    } else {
+      // Show alias input
+      setShowAliasInput(resumeId);
+      setAliasValue('');
+    }
+  };
+
+  const updateShareLink = async (linkId: string, resumeId: string, newAlias: string) => {
+    try {
+      const response = await fetch(`/api/share-links/${linkId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ alias: newAlias }),
+      });
+
+      if (response.ok) {
+        const updatedLink = await response.json();
+        setShareLinks(prev => ({
+          ...prev,
+          [resumeId]: (prev[resumeId] || []).map(link =>
+            link.id === linkId ? updatedLink : link
+          ),
+        }));
+        setEditingLinkId(null);
+        setEditAliasValue('');
+        showToast('Alias updated successfully!', 'success');
+      } else {
+        const error = await response.json();
+        showToast(error.error || 'Failed to update alias', 'error');
+      }
+    } catch (error) {
+      console.error('Error updating share link:', error);
+      showToast('Failed to update alias', 'error');
     }
   };
 
@@ -581,16 +629,48 @@ export default function AdminDashboard() {
                   <tr key={`${resume.id}-expanded`}>
                     <td colSpan={7} className="px-6 py-4 bg-gray-50 dark:bg-gray-900">
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                             Share Links
                           </h4>
-                          <button
-                            onClick={() => createShareLink(resume.id)}
-                            className="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-md"
-                          >
-                            + New Link
-                          </button>
+                          <div className="flex items-center gap-2">
+                            {showAliasInput === resume.id && (
+                              <>
+                                <input
+                                  type="text"
+                                  value={aliasValue}
+                                  onChange={(e) => setAliasValue(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      handleCreateShareLink(resume.id);
+                                    } else if (e.key === 'Escape') {
+                                      setShowAliasInput(null);
+                                      setAliasValue('');
+                                    }
+                                  }}
+                                  placeholder="custom-alias (optional)"
+                                  className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  autoFocus
+                                />
+                                <button
+                                  onClick={() => {
+                                    setShowAliasInput(null);
+                                    setAliasValue('');
+                                  }}
+                                  className="px-2 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+                                  title="Cancel"
+                                >
+                                  ✕
+                                </button>
+                              </>
+                            )}
+                            <button
+                              onClick={() => handleCreateShareLink(resume.id)}
+                              className="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-md whitespace-nowrap"
+                            >
+                              {showAliasInput === resume.id ? 'Create' : '+ New Link'}
+                            </button>
+                          </div>
                         </div>
 
                         {loadingShareLinks[resume.id] ? (
@@ -602,38 +682,88 @@ export default function AdminDashboard() {
                                 key={link.id}
                                 className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700"
                               >
-                                <button
-                                  onClick={() => copyShareLink(link.token, resume.id)}
-                                  className="flex-1 text-left cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded p-2 -m-2 transition-colors"
-                                  title="Click to copy link"
-                                >
-                                  <div className="flex items-center gap-2">
-                                    {link.label && (
-                                      <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                        {link.label}
-                                      </span>
-                                    )}
-                                    <span className="text-xs text-gray-500 dark:text-gray-400">
-                                      Created {new Date(link.created_at).toLocaleDateString()}
-                                    </span>
-                                    {copiedToken === link.token && (
-                                      <span className="text-xs text-green-600 dark:text-green-400">
-                                        ✓ Copied
-                                      </span>
-                                    )}
+                                {editingLinkId === link.id ? (
+                                  // Edit mode
+                                  <div className="flex-1 flex items-center gap-2">
+                                    <input
+                                      type="text"
+                                      value={editAliasValue}
+                                      onChange={(e) => setEditAliasValue(e.target.value)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                          updateShareLink(link.id, resume.id, editAliasValue);
+                                        } else if (e.key === 'Escape') {
+                                          setEditingLinkId(null);
+                                          setEditAliasValue('');
+                                        }
+                                      }}
+                                      placeholder="Enter new alias"
+                                      className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                      autoFocus
+                                    />
+                                    <button
+                                      onClick={() => updateShareLink(link.id, resume.id, editAliasValue)}
+                                      className="px-2 py-1 text-xs bg-green-600 hover:bg-green-700 text-white rounded-md"
+                                    >
+                                      Save
+                                    </button>
+                                    <button
+                                      onClick={() => {
+                                        setEditingLinkId(null);
+                                        setEditAliasValue('');
+                                      }}
+                                      className="px-2 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+                                    >
+                                      Cancel
+                                    </button>
                                   </div>
-                                  <div className="text-xs text-blue-600 dark:text-blue-400 font-mono mt-1 hover:text-blue-800 dark:hover:text-blue-300">
-                                    {window.location.origin}/r/{link.token}#...
-                                  </div>
-                                </button>
-                                <div className="flex items-center gap-2 ml-2">
-                                  <button
-                                    onClick={() => deleteShareLink(link.id, resume.id)}
-                                    className="px-2 py-1 text-xs text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
-                                  >
-                                    Delete
-                                  </button>
-                                </div>
+                                ) : (
+                                  // View mode
+                                  <>
+                                    <button
+                                      onClick={() => copyShareLink(link.token, resume.id)}
+                                      className="flex-1 text-left cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded p-2 -m-2 transition-colors"
+                                      title="Click to copy link"
+                                    >
+                                      <div className="flex items-center gap-2">
+                                        {link.label && (
+                                          <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                            {link.label}
+                                          </span>
+                                        )}
+                                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                                          Created {new Date(link.created_at).toLocaleDateString()}
+                                        </span>
+                                        {copiedToken === link.token && (
+                                          <span className="text-xs text-green-600 dark:text-green-400">
+                                            ✓ Copied
+                                          </span>
+                                        )}
+                                      </div>
+                                      <div className="text-xs text-blue-600 dark:text-blue-400 font-mono mt-1 hover:text-blue-800 dark:hover:text-blue-300">
+                                        {window.location.origin}/r/{link.token}#...
+                                      </div>
+                                    </button>
+                                    <div className="flex items-center gap-2 ml-2">
+                                      <button
+                                        onClick={() => {
+                                          setEditingLinkId(link.id);
+                                          setEditAliasValue(link.token);
+                                        }}
+                                        className="px-2 py-1 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300"
+                                        title="Edit alias"
+                                      >
+                                        Edit
+                                      </button>
+                                      <button
+                                        onClick={() => deleteShareLink(link.id, resume.id)}
+                                        className="px-2 py-1 text-xs text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
+                                      >
+                                        Delete
+                                      </button>
+                                    </div>
+                                  </>
+                                )}
                               </div>
                             ))}
                           </div>
