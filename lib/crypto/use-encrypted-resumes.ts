@@ -81,7 +81,7 @@ export function useEncryptedResumes() {
   ) => {
     // For shareable resumes, we generate a new key per resume
     // For non-shareable resumes, we use the master key from IndexedDB
-    const useKey = shareable ? undefined : encryptionKey;
+    const useKey = shareable ? undefined : (encryptionKey || undefined);
 
     if (!shareable && !encryptionKey) {
       throw new Error('Encryption key not available');
@@ -219,7 +219,7 @@ export function useEncryptedResumes() {
     const resume = await fetchEncryptedResume(id);
 
     // Re-encrypt with the appropriate key
-    const useKey = makeShareable ? undefined : encryptionKey;
+    const useKey = makeShareable ? undefined : (encryptionKey || undefined);
     const { encryptedTitle, encryptedContent, key } = await encryptResume(
       resume.title,
       resume.content as ResumeContent,

@@ -130,7 +130,7 @@ export async function encryptData(
     const encryptedBuffer = await crypto.subtle.encrypt(
       {
         name: 'AES-GCM',
-        iv: iv,
+        iv: iv as BufferSource,
       },
       key,
       encodedData
@@ -138,7 +138,7 @@ export async function encryptData(
 
     return {
       ciphertext: arrayBufferToBase64(encryptedBuffer),
-      iv: arrayBufferToBase64(iv.buffer),
+      iv: arrayBufferToBase64(iv.buffer as ArrayBuffer),
     };
   } catch (error) {
     console.error('Encryption failed:', error);
@@ -172,7 +172,7 @@ export async function decryptData(
     const decryptedBuffer = await crypto.subtle.decrypt(
       {
         name: 'AES-GCM',
-        iv: iv,
+        iv: iv as BufferSource,
       },
       key,
       ciphertext

@@ -169,7 +169,7 @@ export class ResumeDatabase {
         ${newId},
         ${ownerId},
         ${original.title},
-        ${original.content},
+        ${original.content as string},
         ${original.title_iv},
         ${original.content_iv},
         true,

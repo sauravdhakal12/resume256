@@ -221,22 +221,23 @@ export default function PublicResumePage() {
 
   const renderTemplate = () => {
     const theme = resume?.theme || 'professional';
+    const content = resume.content as ResumeContent;
     switch (theme) {
       case 'modern':
-        return <ModernTemplate content={resume.content} />;
+        return <ModernTemplate content={content} />;
       case 'minimal':
-        return <MinimalTemplate content={resume.content} />;
+        return <MinimalTemplate content={content} />;
       case 'creative':
-        return <CreativeTemplate content={resume.content} />;
+        return <CreativeTemplate content={content} />;
       case 'executive':
-        return <ExecutiveTemplate content={resume.content} />;
+        return <ExecutiveTemplate content={content} />;
       case 'technical':
-        return <TechnicalTemplate content={resume.content} />;
+        return <TechnicalTemplate content={content} />;
       case 'compact':
-        return <CompactTemplate content={resume.content} />;
+        return <CompactTemplate content={content} />;
       case 'professional':
       default:
-        return <ProfessionalTemplate content={resume.content} />;
+        return <ProfessionalTemplate content={content} />;
     }
   };
 

@@ -97,7 +97,7 @@ export default function EditResumePage() {
         </div>
       ) : (
         <ResumeEditor
-          initialContent={resume.content}
+          initialContent={resume.content as ResumeContent}
           onSave={handleSave}
           onCancel={handleCancel}
         />
