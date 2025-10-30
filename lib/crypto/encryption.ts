@@ -1,0 +1,273 @@
+/**
+ * Client-side encryption utilities using Web Crypto API
+ * Implements AES-256-GCM encryption for resume data
+ *
+ * Two encryption modes:
+ * 1. Master key mode: Single key stored in IndexedDB for admin-only access
+ * 2. Per-resume key mode: Unique key per resume, shared via URL fragment for public sharing
+ */
+
+export interface EncryptedData {
+  ciphertext: string; // base64 encoded encrypted data
+  iv: string; // base64 encoded initialization vector
+}
+
+export interface EncryptionResult {
+  encryptedTitle: EncryptedData;
+  encryptedContent: EncryptedData;
+  key?: string; // base64 encoded key (only for shareable resumes)
+}
+
+export class EncryptionError extends Error {
+  constructor(message: string, public readonly cause?: unknown) {
+    super(message);
+    this.name = 'EncryptionError';
+  }
+}
+
+export class DecryptionError extends Error {
+  constructor(message: string, public readonly cause?: unknown) {
+    super(message);
+    this.name = 'DecryptionError';
+  }
+}
+
+/**
+ * Convert ArrayBuffer to base64 string
+ */
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+/**
+ * Convert base64 string to ArrayBuffer
+ */
+function base64ToArrayBuffer(base64: string): ArrayBuffer {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes.buffer;
+}
+
+/**
+ * Generate a random initialization vector (IV) for AES-GCM
+ */
+function generateIV(): Uint8Array {
+  return crypto.getRandomValues(new Uint8Array(12)); // 12 bytes for GCM
+}
+
+/**
+ * Generate a new encryption key for a resume (DEK - Data Encryption Key)
+ * This key can be shared via URL fragment for public access
+ */
+export async function generateResumeKey(): Promise<CryptoKey> {
+  return await crypto.subtle.generateKey(
+    {
+      name: 'AES-GCM',
+      length: 256,
+    },
+    true, // extractable - so we can export it for sharing
+    ['encrypt', 'decrypt']
+  );
+}
+
+/**
+ * Export a CryptoKey to base64 string (for sharing via URL)
+ */
+export async function exportKeyToBase64(key: CryptoKey): Promise<string> {
+  const exported = await crypto.subtle.exportKey('raw', key);
+  return arrayBufferToBase64(exported);
+}
+
+/**
+ * Import a CryptoKey from base64 string (from URL fragment)
+ */
+export async function importKeyFromBase64(base64Key: string): Promise<CryptoKey> {
+  const keyData = base64ToArrayBuffer(base64Key);
+  return await crypto.subtle.importKey(
+    'raw',
+    keyData,
+    {
+      name: 'AES-GCM',
+      length: 256,
+    },
+    true,
+    ['encrypt', 'decrypt']
+  );
+}
+
+/**
+ * Encrypt data using AES-256-GCM
+ */
+export async function encryptData(
+  data: string,
+  key: CryptoKey
+): Promise<EncryptedData> {
+  if (!data) {
+    throw new EncryptionError('Data to encrypt cannot be empty');
+  }
+
+  if (!key) {
+    throw new EncryptionError('Encryption key is required');
+  }
+
+  if (key.type !== 'secret' || !key.usages.includes('encrypt')) {
+    throw new EncryptionError('Invalid encryption key: must be a secret key with encrypt usage');
+  }
+
+  try {
+    const iv = generateIV();
+    const encoder = new TextEncoder();
+    const encodedData = encoder.encode(data);
+
+    const encryptedBuffer = await crypto.subtle.encrypt(
+      {
+        name: 'AES-GCM',
+        iv: iv,
+      },
+      key,
+      encodedData
+    );
+
+    return {
+      ciphertext: arrayBufferToBase64(encryptedBuffer),
+      iv: arrayBufferToBase64(iv.buffer),
+    };
+  } catch (error) {
+    console.error('Encryption failed:', error);
+    throw new EncryptionError('Failed to encrypt data', error);
+  }
+}
+
+/**
+ * Decrypt data using AES-256-GCM
+ */
+export async function decryptData(
+  encryptedData: EncryptedData,
+  key: CryptoKey
+): Promise<string> {
+  if (!encryptedData?.ciphertext || !encryptedData?.iv) {
+    throw new DecryptionError('Invalid encrypted data: ciphertext and IV are required');
+  }
+
+  if (!key) {
+    throw new DecryptionError('Decryption key is required');
+  }
+
+  if (key.type !== 'secret' || !key.usages.includes('decrypt')) {
+    throw new DecryptionError('Invalid decryption key: must be a secret key with decrypt usage');
+  }
+
+  try {
+    const ciphertext = base64ToArrayBuffer(encryptedData.ciphertext);
+    const iv = base64ToArrayBuffer(encryptedData.iv);
+
+    const decryptedBuffer = await crypto.subtle.decrypt(
+      {
+        name: 'AES-GCM',
+        iv: iv,
+      },
+      key,
+      ciphertext
+    );
+
+    const decoder = new TextDecoder();
+    return decoder.decode(decryptedBuffer);
+  } catch (error) {
+    console.error('Decryption failed:', error);
+    if (error instanceof Error && error.message.includes('operation-specific reason')) {
+      throw new DecryptionError('Failed to decrypt data. The encryption key may be incorrect or the data may be corrupted.', error);
+    }
+    throw new DecryptionError('Failed to decrypt data', error);
+  }
+}
+
+/**
+ * Encrypt resume title and content
+ * @param title - Resume title
+ * @param content - Resume content object
+ * @param key - Encryption key (optional - if not provided, generates a new key for sharing)
+ * @param shareable - If true, generates a new key and includes it in the result
+ */
+export async function encryptResume(
+  title: string,
+  content: any,
+  key?: CryptoKey,
+  shareable: boolean = false
+): Promise<EncryptionResult> {
+  // If shareable and no key provided, generate a new key
+  let encryptionKey = key;
+  let exportedKey: string | undefined;
+
+  if (shareable && !key) {
+    encryptionKey = await generateResumeKey();
+    exportedKey = await exportKeyToBase64(encryptionKey);
+  } else if (!encryptionKey) {
+    throw new EncryptionError('Encryption key is required');
+  }
+
+  const encryptedTitle = await encryptData(title, encryptionKey);
+  const encryptedContent = await encryptData(JSON.stringify(content), encryptionKey);
+
+  return {
+    encryptedTitle,
+    encryptedContent,
+    key: exportedKey,
+  };
+}
+
+/**
+ * Decrypt just the resume title (for list views)
+ */
+export async function decryptResumeTitle(
+  encryptedTitle: EncryptedData,
+  key: CryptoKey
+): Promise<string> {
+  return await decryptData(encryptedTitle, key);
+}
+
+/**
+ * Decrypt resume title and content
+ */
+export async function decryptResume(
+  encryptedTitle: EncryptedData,
+  encryptedContent: EncryptedData,
+  key: CryptoKey
+): Promise<{ title: string; content: any }> {
+  const title = await decryptData(encryptedTitle, key);
+  const contentStr = await decryptData(encryptedContent, key);
+  const content = JSON.parse(contentStr);
+
+  return { title, content };
+}
+
+/**
+ * Check if Web Crypto API is available
+ */
+export function isCryptoSupported(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.crypto &&
+    window.crypto.subtle !== undefined
+  );
+}
+
+/**
+ * Validate encrypted data structure
+ */
+export function isValidEncryptedData(data: any): data is EncryptedData {
+  return (
+    data &&
+    typeof data === 'object' &&
+    typeof data.ciphertext === 'string' &&
+    typeof data.iv === 'string'
+  );
+}
+

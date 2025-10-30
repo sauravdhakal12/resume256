@@ -1,0 +1,366 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  generateEncryptionKey,
+  storeEncryptionKey,
+  exportEncryptionKey,
+  importEncryptionKey,
+  validateEncryptionKey,
+} from '@/lib/crypto/key-manager';
+import { isCryptoSupported } from '@/lib/crypto/encryption';
+
+interface EncryptionKeySetupProps {
+  onComplete: () => void;
+  onCancel?: () => void;
+}
+
+export default function EncryptionKeySetup({
+  onComplete,
+  onCancel,
+}: EncryptionKeySetupProps) {
+  const [mode, setMode] = useState<'choice' | 'generate' | 'import'>('choice');
+  const [generatedKey, setGeneratedKey] = useState<string>('');
+  const [importKeyValue, setImportKeyValue] = useState<string>('');
+  const [confirmed, setConfirmed] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>('');
+  const [copied, setCopied] = useState(false);
+
+  // Check if Web Crypto API is supported
+  if (!isCryptoSupported()) {
+    return (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="bg-white rounded-lg shadow-xl p-8 max-w-md w-full">
+          <div className="text-center">
+            <div className="mx-auto w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
+              <svg
+                className="w-8 h-8 text-red-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              Browser Not Supported
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Your browser does not support the Web Crypto API required for encryption.
+              Please use a modern browser like Chrome, Firefox, Safari, or Edge.
+            </p>
+            {onCancel && (
+              <button
+                onClick={onCancel}
+                className="w-full bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+              >
+                Go Back
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const handleGenerateKey = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const key = await generateEncryptionKey();
+      const exportedKey = await exportEncryptionKey(key);
+      setGeneratedKey(exportedKey);
+      setMode('generate');
+    } catch (err) {
+      setError('Failed to generate encryption key. Please try again.');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConfirmGenerate = async () => {
+    if (!confirmed) {
+      setError('Please confirm that you have saved your encryption key.');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+    try {
+      const key = await importEncryptionKey(generatedKey);
+      await storeEncryptionKey(key);
+      onComplete();
+    } catch (err) {
+      setError('Failed to store encryption key. Please try again.');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleImportKey = async () => {
+    if (!importKeyValue.trim()) {
+      setError('Please enter your encryption key.');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+    try {
+      const key = await importEncryptionKey(importKeyValue.trim());
+      const isValid = await validateEncryptionKey(key);
+      
+      if (!isValid) {
+        setError('Invalid encryption key format. Please check and try again.');
+        setLoading(false);
+        return;
+      }
+
+      await storeEncryptionKey(key);
+      onComplete();
+    } catch (err) {
+      setError('Failed to import encryption key. Please check the key and try again.');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopyKey = () => {
+    navigator.clipboard.writeText(generatedKey);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  if (mode === 'choice') {
+    return (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="bg-white rounded-lg shadow-xl p-8 max-w-md w-full">
+          <div className="text-center mb-6">
+            <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+              <svg
+                className="w-8 h-8 text-blue-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              Secure Your Resumes
+            </h2>
+            <p className="text-gray-600">
+              Your resume data will be encrypted in your browser before being sent to the server.
+              You need an encryption key to access your data.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <button
+              onClick={handleGenerateKey}
+              disabled={loading}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50"
+            >
+              {loading ? 'Generating...' : 'Generate New Key'}
+            </button>
+
+            <button
+              onClick={() => setMode('import')}
+              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-4 rounded-lg transition-colors"
+            >
+              Import Existing Key
+            </button>
+
+            {onCancel && (
+              <button
+                onClick={onCancel}
+                className="w-full text-gray-600 hover:text-gray-800 font-medium py-2 transition-colors"
+              >
+                Cancel
+              </button>
+            )}
+          </div>
+
+          {error && (
+            <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-sm text-red-600">{error}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'generate') {
+    return (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="bg-white rounded-lg shadow-xl p-8 max-w-2xl w-full">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            Save Your Encryption Key
+          </h2>
+
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+            <div className="flex">
+              <svg
+                className="w-5 h-5 text-yellow-600 mr-2 flex-shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                />
+              </svg>
+              <div>
+                <p className="text-sm font-medium text-yellow-800 mb-1">
+                  Important: Save this key securely!
+                </p>
+                <p className="text-sm text-yellow-700">
+                  If you lose this key, you will not be able to access your encrypted resume data.
+                  Store it in a password manager or secure location.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Your Encryption Key
+            </label>
+            <div className="relative">
+              <textarea
+                value={generatedKey}
+                readOnly
+                rows={4}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg font-mono text-sm bg-gray-50"
+              />
+              <button
+                onClick={handleCopyKey}
+                className="absolute top-2 right-2 bg-white hover:bg-gray-100 text-gray-700 px-3 py-1 rounded border border-gray-300 text-sm transition-colors"
+              >
+                {copied ? 'Copied!' : 'Copy'}
+              </button>
+            </div>
+          </div>
+
+          <div className="mb-6">
+            <label className="flex items-center">
+              <input
+                type="checkbox"
+                checked={confirmed}
+                onChange={(e) => setConfirmed(e.target.checked)}
+                className="mr-2 h-4 w-4 text-blue-600 border-gray-300 rounded"
+              />
+              <span className="text-sm text-gray-700">
+                I have saved my encryption key in a secure location
+              </span>
+            </label>
+          </div>
+
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-sm text-red-600">{error}</p>
+            </div>
+          )}
+
+          <div className="flex space-x-3">
+            <button
+              onClick={handleConfirmGenerate}
+              disabled={loading || !confirmed}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
+            >
+              {loading ? 'Setting up...' : 'Continue'}
+            </button>
+            <button
+              onClick={() => {
+                setMode('choice');
+                setGeneratedKey('');
+                setConfirmed(false);
+                setError('');
+              }}
+              disabled={loading}
+              className="px-4 py-2 text-gray-600 hover:text-gray-800 font-medium transition-colors"
+            >
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'import') {
+    return (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="bg-white rounded-lg shadow-xl p-8 max-w-md w-full">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            Import Encryption Key
+          </h2>
+
+          <p className="text-gray-600 mb-6">
+            Enter your encryption key to access your encrypted resume data.
+          </p>
+
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Encryption Key
+            </label>
+            <textarea
+              value={importKeyValue}
+              onChange={(e) => setImportKeyValue(e.target.value)}
+              rows={4}
+              placeholder="Paste your encryption key here..."
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-sm text-red-600">{error}</p>
+            </div>
+          )}
+
+          <div className="flex space-x-3">
+            <button
+              onClick={handleImportKey}
+              disabled={loading || !importKeyValue.trim()}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
+            >
+              {loading ? 'Importing...' : 'Import Key'}
+            </button>
+            <button
+              onClick={() => {
+                setMode('choice');
+                setImportKeyValue('');
+                setError('');
+              }}
+              disabled={loading}
+              className="px-4 py-2 text-gray-600 hover:text-gray-800 font-medium transition-colors"
+            >
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+

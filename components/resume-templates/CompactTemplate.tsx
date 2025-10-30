@@ -1,0 +1,221 @@
+import { ResumeContent } from '@/lib/types';
+
+interface TemplateProps {
+  content: ResumeContent;
+}
+
+export default function CompactTemplate({ content }: TemplateProps) {
+  return (
+    <div className="max-w-4xl mx-auto bg-white p-6 shadow-lg text-sm" id="resume-content">
+      {/* Compact header */}
+      <header className="border-b-2 border-gray-900 pb-3 mb-4">
+        <div className="flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">{content.contact.name}</h1>
+          </div>
+          <div className="text-right text-xs text-gray-600 space-y-0.5">
+            {content.contact.email && (
+              <div>
+                <a href={`mailto:${content.contact.email}`} className="hover:text-gray-900">
+                  {content.contact.email}
+                </a>
+              </div>
+            )}
+            {content.contact.phone && <div>{content.contact.phone}</div>}
+            {content.contact.location && <div>{content.contact.location}</div>}
+            <div className="flex gap-2 justify-end">
+              {content.contact.linkedin && (
+                <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                  LinkedIn
+                </a>
+              )}
+              {content.contact.github && (
+                <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                  GitHub
+                </a>
+              )}
+              {content.contact.website && (
+                <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                  Website
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Two-column layout for maximum space efficiency */}
+      <div className="grid grid-cols-3 gap-4">
+        {/* Left column - Skills & Education */}
+        <div className="col-span-1 space-y-4">
+          {/* Skills */}
+          {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
+            <section>
+              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+                Skills
+              </h2>
+              <div className="space-y-2">
+                {content.skills.technical && content.skills.technical.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Technical</h3>
+                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.technical.join(', ')}</p>
+                  </div>
+                )}
+                {content.skills.languages && content.skills.languages.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Languages</h3>
+                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.languages.join(', ')}</p>
+                  </div>
+                )}
+                {content.skills.frameworks && content.skills.frameworks.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Frameworks</h3>
+                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.frameworks.join(', ')}</p>
+                  </div>
+                )}
+                {content.skills.tools && content.skills.tools.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Tools</h3>
+                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.tools.join(', ')}</p>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* Education */}
+          {content.education && content.education.length > 0 && (
+            <section>
+              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+                Education
+              </h2>
+              <div className="space-y-3">
+                {content.education.map((edu) => (
+                  <div key={edu.id}>
+                    <h3 className="font-semibold text-gray-900 text-xs leading-tight">
+                      {edu.degree}
+                      {edu.field && ` in ${edu.field}`}
+                    </h3>
+                    <p className="text-gray-700 text-xs">{edu.institution}</p>
+                    <p className="text-gray-600 text-xs">
+                      {edu.startDate} - {edu.endDate}
+                    </p>
+                    {edu.gpa && <p className="text-gray-600 text-xs">GPA: {edu.gpa}</p>}
+                    {edu.achievements && edu.achievements.length > 0 && (
+                      <ul className="mt-1 space-y-0.5 text-xs text-gray-700">
+                        {edu.achievements.map((achievement, idx) => (
+                          <li key={idx}>• {achievement}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* Right column - Summary, Experience, Projects */}
+        <div className="col-span-2 space-y-4">
+          {/* Summary */}
+          {content.summary && (
+            <section>
+              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+                Summary
+              </h2>
+              <p className="text-gray-700 leading-relaxed">{content.summary}</p>
+            </section>
+          )}
+
+          {/* Experience */}
+          {content.experience && content.experience.length > 0 && (
+            <section>
+              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+                Experience
+              </h2>
+              <div className="space-y-3">
+                {content.experience.map((exp) => (
+                  <div key={exp.id}>
+                    <div className="flex justify-between items-start mb-0.5">
+                      <div>
+                        <h3 className="font-semibold text-gray-900">{exp.position}</h3>
+                        <p className="text-gray-700 font-medium text-xs">{exp.company}</p>
+                      </div>
+                      <div className="text-right text-xs text-gray-600">
+                        <p className="whitespace-nowrap">
+                          {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
+                        </p>
+                      </div>
+                    </div>
+                    {exp.description && exp.description.length > 0 && (
+                      <ul className="space-y-0.5 text-gray-700 text-xs mt-1">
+                        {exp.description.map((item, i) => (
+                          <li key={i} className="flex">
+                            <span className="mr-1.5">•</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {exp.technologies && exp.technologies.length > 0 && (
+                      <p className="text-xs text-gray-600 mt-1">
+                        <span className="font-medium">Tech:</span> {exp.technologies.join(', ')}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Projects */}
+          {content.projects && content.projects.length > 0 && (
+            <section>
+              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+                Projects
+              </h2>
+              <div className="space-y-3">
+                {content.projects.map((project) => (
+                  <div key={project.id}>
+                    <div className="flex justify-between items-start">
+                      <h3 className="font-semibold text-gray-900">{project.name}</h3>
+                      <div className="flex gap-2 text-xs">
+                        {project.link && (
+                          <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                            Demo
+                          </a>
+                        )}
+                        {project.github && (
+                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                            Code
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-gray-700 text-xs mt-0.5">{project.description}</p>
+                    {project.highlights && project.highlights.length > 0 && (
+                      <ul className="mt-1 space-y-0.5 text-xs text-gray-700">
+                        {project.highlights.map((highlight, idx) => (
+                          <li key={idx} className="flex">
+                            <span className="mr-1.5">•</span>
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {project.technologies && project.technologies.length > 0 && (
+                      <p className="text-xs text-gray-600 mt-1">
+                        <span className="font-medium">Tech:</span> {project.technologies.join(', ')}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
