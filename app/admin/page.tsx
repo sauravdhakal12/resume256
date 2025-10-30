@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ShareLink } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
@@ -16,6 +16,9 @@ export default function AdminDashboard() {
   const [expandedResumeId, setExpandedResumeId] = useState<string | null>(null);
   const [shareLinks, setShareLinks] = useState<Record<string, ShareLink[]>>({});
   const [loadingShareLinks, setLoadingShareLinks] = useState<Record<string, boolean>>({});
+  const [updatingResumeId, setUpdatingResumeId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { fetchEncryptedResumes, hasKey, toggleShareable } = useEncryptedResumes();
   const { showToast } = useToast();
 
@@ -24,6 +27,15 @@ export default function AdminDashboard() {
       fetchResumes();
     }
   }, [includeArchived, hasKey]);
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (deleteTimeoutRef.current) {
+        clearTimeout(deleteTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const fetchResumes = async () => {
     try {
@@ -133,6 +145,7 @@ export default function AdminDashboard() {
 
   const duplicateResume = async (id: string, title: string) => {
     try {
+      setUpdatingResumeId(id);
       const response = await fetch(`/api/resumes/${id}/duplicate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -140,7 +153,9 @@ export default function AdminDashboard() {
       });
 
       if (response.ok) {
-        fetchResumes();
+        const newResume = await response.json();
+        // Add the new resume to the list
+        setResumes(prevResumes => [newResume, ...prevResumes]);
         showToast('Resume duplicated successfully', 'success');
       } else {
         showToast('Failed to duplicate resume', 'error');
@@ -148,11 +163,14 @@ export default function AdminDashboard() {
     } catch (error) {
       console.error('Error duplicating resume:', error);
       showToast('Failed to duplicate resume', 'error');
+    } finally {
+      setUpdatingResumeId(null);
     }
   };
 
   const archiveResume = async (id: string, isArchived: boolean) => {
     try {
+      setUpdatingResumeId(id);
       const response = await fetch(`/api/resumes/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -160,21 +178,61 @@ export default function AdminDashboard() {
       });
 
       if (response.ok) {
-        fetchResumes();
+        // Update the resume in the local state instead of refetching
+        setResumes(prevResumes => {
+          // If we're not showing archived and we just archived it, remove it from the list
+          if (!includeArchived && !isArchived) {
+            return prevResumes.filter(r => r.id !== id);
+          }
+          // Otherwise, update the is_archived flag
+          return prevResumes.map(r =>
+            r.id === id ? { ...r, is_archived: !isArchived } : r
+          );
+        });
+        showToast(isArchived ? 'Resume unarchived' : 'Resume archived', 'success');
       }
     } catch (error) {
       console.error('Error archiving resume:', error);
+      showToast('Failed to archive resume', 'error');
+    } finally {
+      setUpdatingResumeId(null);
+    }
+  };
+
+  const handleDeleteClick = (id: string) => {
+    // If already in confirm mode for this resume, actually delete it
+    if (confirmDeleteId === id) {
+      if (deleteTimeoutRef.current) {
+        clearTimeout(deleteTimeoutRef.current);
+      }
+      setConfirmDeleteId(null);
+      deleteResume(id);
+    } else {
+      // Enter confirm mode
+      setConfirmDeleteId(id);
+
+      // Clear any existing timeout
+      if (deleteTimeoutRef.current) {
+        clearTimeout(deleteTimeoutRef.current);
+      }
+
+      // Set timeout to revert after 3 seconds
+      deleteTimeoutRef.current = setTimeout(() => {
+        setConfirmDeleteId(null);
+      }, 3000);
     }
   };
 
   const deleteResume = async (id: string) => {
     try {
+      setUpdatingResumeId(id);
       const response = await fetch(`/api/resumes/${id}`, {
         method: 'DELETE',
       });
 
       if (response.ok) {
-        fetchResumes();
+        // Remove the resume from the local state instead of refetching
+        setResumes(prevResumes => prevResumes.filter(r => r.id !== id));
         showToast('Resume deleted successfully', 'success');
       } else {
         showToast('Failed to delete resume', 'error');
@@ -182,29 +240,49 @@ export default function AdminDashboard() {
     } catch (error) {
       console.error('Error deleting resume:', error);
       showToast('Failed to delete resume', 'error');
+    } finally {
+      setUpdatingResumeId(null);
     }
   };
 
   const updateTheme = async (id: string, theme: ResumeTheme) => {
     try {
+      // Optimistically update the UI
+      setResumes(prevResumes =>
+        prevResumes.map(r =>
+          r.id === id ? { ...r, theme } : r
+        )
+      );
+
       const response = await fetch(`/api/resumes/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ theme }),
       });
 
-      if (response.ok) {
+      if (!response.ok) {
+        // Revert on error
+        showToast('Failed to update theme', 'error');
         fetchResumes();
       }
     } catch (error) {
       console.error('Error updating theme:', error);
+      showToast('Failed to update theme', 'error');
+      fetchResumes();
     }
   };
 
   const handleToggleShareable = async (id: string, currentShareable: boolean) => {
     try {
-      setLoading(true);
+      setUpdatingResumeId(id);
       const result = await toggleShareable(id, !currentShareable);
+
+      // Update the resume in the local state instead of refetching
+      setResumes(prevResumes =>
+        prevResumes.map(r =>
+          r.id === id ? { ...r, is_shareable: !currentShareable } : r
+        )
+      );
 
       // If making shareable, automatically create the first share link
       if (!currentShareable && result.encryptionKey) {
@@ -217,13 +295,11 @@ export default function AdminDashboard() {
       } else if (currentShareable) {
         showToast('Resume is no longer shareable. All share links have been removed.', 'info');
       }
-
-      fetchResumes();
     } catch (error) {
       console.error('Error toggling shareable:', error);
       showToast('Failed to toggle shareable: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
     } finally {
-      setLoading(false);
+      setUpdatingResumeId(null);
     }
   };
 
@@ -351,7 +427,9 @@ export default function AdminDashboard() {
             <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
               {resumes.map((resume) => (
                 <React.Fragment key={resume.id}>
-                  <tr className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <tr className={`hover:bg-gray-50 dark:hover:bg-gray-700 transition-opacity ${
+                    updatingResumeId === resume.id ? 'opacity-50' : 'opacity-100'
+                  }`}>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         {resume.is_shareable && (
@@ -400,11 +478,12 @@ export default function AdminDashboard() {
                       <span className="text-xs text-gray-600 dark:text-gray-400">Shareable:</span>
                       <button
                         onClick={() => handleToggleShareable(resume.id, resume.is_shareable || false)}
+                        disabled={updatingResumeId === resume.id}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
                           resume.is_shareable
                             ? 'bg-blue-600 dark:bg-blue-500'
                             : 'bg-gray-300 dark:bg-gray-600'
-                        }`}
+                        } ${updatingResumeId === resume.id ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                         title={resume.is_shareable ? 'Make non-shareable' : 'Make shareable'}
                       >
                         <span
@@ -470,18 +549,24 @@ export default function AdminDashboard() {
 
                       {/* Delete */}
                       <button
-                        onClick={() => {
-                          if (confirm('Are you sure you want to delete this resume?')) {
-                            deleteResume(resume.id);
-                          }
-                        }}
-                        className="p-2 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 rounded transition-colors"
-                        title="Delete resume"
-                        aria-label="Delete resume"
+                        onClick={() => handleDeleteClick(resume.id)}
+                        className={`p-2 rounded transition-all ${
+                          confirmDeleteId === resume.id
+                            ? 'bg-orange-500 dark:bg-orange-600 text-white hover:bg-orange-600 dark:hover:bg-orange-700'
+                            : 'text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30'
+                        }`}
+                        title={confirmDeleteId === resume.id ? 'Click again to confirm delete' : 'Delete resume'}
+                        aria-label={confirmDeleteId === resume.id ? 'Click again to confirm delete' : 'Delete resume'}
                       >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
+                        {confirmDeleteId === resume.id ? (
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                        ) : (
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
+                        )}
                       </button>
                     </div>
                   </td>
