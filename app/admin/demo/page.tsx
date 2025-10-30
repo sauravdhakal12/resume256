@@ -41,7 +41,7 @@ export default function DemoPage() {
     setAddedCount(0);
 
     try {
-      // Add the demo template with all three theme variants
+      // Add the demo template with all theme variants
       for (let i = 0; i < themes.length; i++) {
         const theme = themes[i];
         const title = `Demo Resume - ${theme.label}`;
@@ -98,9 +98,33 @@ export default function DemoPage() {
             </svg>
             Back to Admin
           </Link>
-          <div>
-            <h1 className="text-2xl font-bold text-white mb-1">Resume Templates</h1>
-            <p className="text-white/80 text-sm">Preview the same resume in different theme variants</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-white mb-1">Resume Templates</h1>
+              <p className="text-white/80 text-sm">Preview the same resume in different theme variants</p>
+            </div>
+            <button
+              onClick={handleAddDemoResumes}
+              disabled={isAdding}
+              className="bg-white text-blue-600 hover:bg-blue-50 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed px-6 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-md hover:shadow-lg flex items-center gap-2"
+            >
+              {isAdding ? (
+                <>
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Adding {addedCount}/{themes.length}...
+                </>
+              ) : (
+                <>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  Add Demo Resumes to Database
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>

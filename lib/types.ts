@@ -92,6 +92,7 @@ export interface CreateResumeRequest {
   encryptedTitle?: EncryptedData; // For encrypted resumes
   encryptedContent?: EncryptedData; // For encrypted resumes
   parentResumeId?: string;
+  theme?: ResumeTheme;
   isEncrypted?: boolean;
   isShareable?: boolean; // Whether to use per-resume encryption key
 }

@@ -72,11 +72,12 @@ export function useEncryptedResumes() {
   /**
    * Create an encrypted resume
    * @param shareable - If true, generates a per-resume key for public sharing
+   * @param theme - The theme to use for the resume
    */
   const createEncryptedResume = async (
     title: string,
     content: ResumeContent,
-    parentResumeId?: string,
+    theme?: string,
     shareable: boolean = false
   ) => {
     // For shareable resumes, we generate a new key per resume
@@ -100,7 +101,7 @@ export function useEncryptedResumes() {
       body: JSON.stringify({
         encryptedTitle,
         encryptedContent,
-        parentResumeId,
+        theme,
         isEncrypted: true,
         isShareable: shareable,
       }),

@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
         body.encryptedTitle,
         body.encryptedContent,
         body.parentResumeId,
-        'professional',
+        body.theme || 'professional',
         body.isShareable || false
       );
       return NextResponse.json(resume, { status: 201 });

@@ -454,6 +454,10 @@ export default function AdminDashboard() {
                       <option value="professional">Professional</option>
                       <option value="modern">Modern</option>
                       <option value="minimal">Minimal</option>
+                      <option value="creative">Creative</option>
+                      <option value="executive">Executive</option>
+                      <option value="technical">Technical</option>
+                      <option value="compact">Compact</option>
                     </select>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">

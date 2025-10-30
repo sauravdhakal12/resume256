@@ -242,7 +242,7 @@ export default function PublicResumePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 transition-colors">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 transition-colors print:bg-white print:py-0">
       {/* Floating Action Buttons - Hidden when printing */}
       <div className="fixed top-6 right-6 z-50 flex flex-col gap-3 print:hidden">
         <button
@@ -295,7 +295,7 @@ export default function PublicResumePage() {
       </div>
 
       {/* Resume Content */}
-      <div className="px-4">{renderTemplate()}</div>
+      <div className="px-4 print:px-0">{renderTemplate()}</div>
     </div>
   );
 }
