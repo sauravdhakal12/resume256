@@ -2,6 +2,7 @@ import { auth, signOut } from '@/auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import AdminLayoutClient from '@/components/AdminLayoutClient';
+import AdminContent from '@/components/AdminContent';
 
 export default async function AdminLayout({
   children,
@@ -66,7 +67,9 @@ export default async function AdminLayout({
           </div>
         </nav>
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {children}
+          <AdminContent>
+            {children}
+          </AdminContent>
         </main>
       </div>
     </AdminLayoutClient>
