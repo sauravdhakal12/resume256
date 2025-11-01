@@ -1,0 +1,108 @@
+import { NextRequest, NextResponse } from 'next/server';
+import puppeteer from 'puppeteer';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+// GET /api/public/demo/pdf?theme=modern - Generate and download PDF for demo content
+export async function GET(request: NextRequest) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const theme = searchParams.get('theme') || 'professional';
+
+    // Build the URL to the demo pdf-render page
+    const host = request.headers.get('host') || 'localhost:3000';
+    const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
+    const renderUrl = `${proto}://${host}/pdf-render/demo?theme=${encodeURIComponent(theme)}`;
+
+    // Launch Puppeteer and generate PDF
+    const browser = await puppeteer.launch({
+      headless: true,
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+      ],
+    });
+
+    const page = await browser.newPage();
+
+    // Set an A4-like viewport and use screen media
+    await page.setViewport({ width: 794, height: 1200, deviceScaleFactor: 2 });
+    await page.emulateMediaType('screen');
+
+    const response = await page.goto(renderUrl, { waitUntil: 'networkidle0', timeout: 45000 });
+    if (!response || response.status() !== 200) {
+      await browser.close();
+      throw new Error(`Failed to load page: ${response?.status()}`);
+    }
+
+    await page.waitForSelector('#resume-content', { timeout: 15000 }).catch(() => {});
+
+    try {
+      await page.evaluate(async () => {
+        const style = document.createElement('style');
+        style.textContent = '*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}';
+        document.head.appendChild(style);
+        const container = document.getElementById('resume-content');
+        if (container) {
+          (container as HTMLElement).style.overflow = 'visible';
+          (container as HTMLElement).style.maxHeight = 'none';
+          (container as HTMLElement).style.height = 'auto';
+        }
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
+        if (document.fonts && document.fonts.ready) {
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore
+          await document.fonts.ready;
+        }
+      });
+    } catch {}
+
+    await new Promise((r) => setTimeout(r, 800));
+
+    const dimensions = await page.evaluate(() => {
+      const container = document.getElementById('resume-content');
+      if (!container) {
+        return { width: 794, height: 1123 };
+      }
+      const rect = container.getBoundingClientRect();
+      const computed = window.getComputedStyle(container);
+      const marginTop = parseFloat(computed.marginTop || '0');
+      const marginBottom = parseFloat(computed.marginBottom || '0');
+      const width = Math.ceil(rect.width);
+      const height = Math.ceil(Math.max(container.scrollHeight, container.offsetHeight, rect.height) + Math.max(marginTop, 0) + Math.max(marginBottom, 0));
+      return { width, height };
+    });
+
+    const pdfBuffer = await page.pdf({
+      width: `${dimensions.width}px`,
+      height: `${dimensions.height}px`,
+      printBackground: true,
+      preferCSSPageSize: false,
+      margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    });
+
+    await browser.close();
+
+    const uint8 = new Uint8Array(pdfBuffer.length);
+    uint8.set(pdfBuffer);
+    const arrayBuffer: ArrayBuffer = uint8.buffer;
+    const pdfBlob = new Blob([arrayBuffer], { type: 'application/pdf' });
+
+    return new NextResponse(pdfBlob, {
+      headers: {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': `attachment; filename="Demo Resume - ${theme}.pdf"`,
+      },
+    });
+  } catch (error) {
+    console.error('❌ Error generating demo PDF:', error);
+    return NextResponse.json(
+      { error: 'Failed to generate PDF', message: error instanceof Error ? error.message : 'Unknown error' },
+      { status: 500 }
+    );
+  }
+}

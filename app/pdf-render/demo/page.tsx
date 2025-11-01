@@ -1,0 +1,68 @@
+import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
+import ModernTemplate from '@/components/resume-templates/ModernTemplate';
+import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
+import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
+import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
+import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
+import CompactTemplate from '@/components/resume-templates/CompactTemplate';
+import { ResumeTheme } from '@/lib/types';
+import { demoResumeContent } from '@/lib/demo-resumes';
+
+interface PageProps {
+  searchParams: Promise<{ theme?: string }>;
+}
+
+export default async function PDFRenderDemoPage({ searchParams }: PageProps) {
+  const { theme: themeParam } = await searchParams;
+  const theme = (themeParam || 'professional') as ResumeTheme;
+
+  const content = demoResumeContent;
+
+  let templateComponent;
+  switch (theme) {
+    case 'modern':
+      templateComponent = <ModernTemplate content={content} />;
+      break;
+    case 'minimal':
+      templateComponent = <MinimalTemplate content={content} />;
+      break;
+    case 'creative':
+      templateComponent = <CreativeTemplate content={content} />;
+      break;
+    case 'executive':
+      templateComponent = <ExecutiveTemplate content={content} />;
+      break;
+    case 'technical':
+      templateComponent = <TechnicalTemplate content={content} />;
+      break;
+    case 'compact':
+      templateComponent = <CompactTemplate content={content} />;
+      break;
+    case 'professional':
+    default:
+      templateComponent = <ProfessionalTemplate content={content} />;
+  }
+
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta charSet="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Demo Resume</title>
+        <script src="https://cdn.tailwindcss.com" suppressHydrationWarning></script>
+        <style suppressHydrationWarning dangerouslySetInnerHTML={{
+          __html: `
+            * { box-sizing: border-box; }
+            html, body { margin: 0; padding: 0; background: white; font-family: system-ui, -apple-system, sans-serif; }
+            body { width: fit-content; height: fit-content; }
+            #resume-content { width: 210mm !important; max-width: 210mm !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
+            @media print { html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+          `
+        }} />
+      </head>
+      <body suppressHydrationWarning>
+        {templateComponent}
+      </body>
+    </html>
+  );
+}

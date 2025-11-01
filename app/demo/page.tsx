@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
@@ -11,6 +11,60 @@ import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
 import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
+
+function DemoPdfDownload({ selectedTheme }: { selectedTheme: ResumeTheme }) {
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownload = useCallback(async () => {
+    setDownloading(true);
+    try {
+      const url = `/api/public/demo/pdf?theme=${encodeURIComponent(selectedTheme)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Failed to generate PDF');
+      const blob = await res.blob();
+      const dlUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `Demo Resume - ${selectedTheme}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(dlUrl);
+    } catch (e) {
+      console.error('Error downloading demo PDF:', e);
+      alert('Failed to download PDF');
+    } finally {
+      setDownloading(false);
+    }
+  }, [selectedTheme]);
+
+  return (
+    <div className="flex gap-2">
+      <button
+        onClick={handleDownload}
+        disabled={downloading}
+        className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors disabled:opacity-60 border border-green-700"
+      >
+        {downloading ? (
+          <>
+            <svg className="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24" fill="none">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Generating PDF...
+          </>
+        ) : (
+          <>
+            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download PDF
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
 
 export default function PublicDemoPage() {
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
@@ -141,17 +195,7 @@ export default function PublicDemoPage() {
                 {themes.find(t => t.value === selectedTheme)?.description}
               </p>
             </div>
-            <div className="flex gap-2">
-              <button
-                onClick={() => window.print()}
-                className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors border border-gray-300 dark:border-gray-600"
-              >
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                Print Preview
-              </button>
-            </div>
+            <DemoPdfDownload selectedTheme={selectedTheme} />
           </div>
           <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
             {renderTemplate(selectedTheme)}
