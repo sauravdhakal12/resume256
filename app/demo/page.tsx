@@ -27,6 +27,7 @@ import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
 import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
+import TemplatePreviewGrid from '@/components/TemplatePreviewGrid';
 
 function DemoPdfDownload({ selectedTheme }: { selectedTheme: ResumeTheme }) {
   const [downloading, setDownloading] = useState(false);
@@ -191,61 +192,22 @@ export default function PublicDemoPage() {
           <div>
             <h1 className="text-3xl font-bold text-white mb-2">Resume Templates Preview</h1>
             <p className="text-white/90 text-sm">
-              Explore our 7 professional themes. Same content, different styles.
+              Explore our 23 professional themes. Same content, different styles.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Theme Selector */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center gap-2 mb-2">
-            <svg className="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-            </svg>
-            <span className="text-gray-700 dark:text-gray-300 text-sm font-semibold">Select Theme:</span>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {themes.map((theme) => (
-              <button
-                key={theme.value}
-                onClick={() => setSelectedTheme(theme.value)}
-                className={`group px-4 py-3 rounded-xl text-sm font-medium transition-all border-2 ${
-                  selectedTheme === theme.value
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-lg scale-105'
-                    : 'bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
-                }`}
-              >
-                <div className="font-semibold">{theme.label}</div>
-                <div className={`text-xs mt-0.5 ${
-                  selectedTheme === theme.value ? 'text-blue-100' : 'text-gray-500 dark:text-gray-400'
-                }`}>
-                  {theme.description}
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
+      {/* Template Grid Selector */}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+
+        <TemplatePreviewGrid
+          selectedTheme={selectedTheme}
+          onSelectTheme={setSelectedTheme}
+        />
       </div>
 
-      {/* Info Banner */}
-      <div className="max-w-7xl mx-auto px-6 py-6">
-        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4 flex items-start gap-3">
-          <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-          </svg>
-          <div className="flex-1">
-            <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-1">
-              This is a preview of our resume templates
-            </h3>
-            <p className="text-sm text-blue-800 dark:text-blue-200">
-              All themes use the same demo content to showcase different design styles. 
-              Sign in to create your own resume with your information and choose your favorite theme.
-            </p>
-          </div>
-        </div>
-      </div>
+
 
       {/* Template Preview */}
       <div className="max-w-7xl mx-auto px-6 pb-12">
@@ -286,7 +248,7 @@ export default function PublicDemoPage() {
             </svg>
           </Link>
           <p className="mt-4 text-sm text-blue-100">
-            No credit card required • 100% Free • 7 Professional Themes
+            No credit card required • 100% Free • 23 Professional Themes
           </p>
         </div>
       </div>
