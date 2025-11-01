@@ -30,18 +30,18 @@ export async function GET(
     const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
     const renderUrl = `${proto}://${host}/pdf-render/${token}${key ? `?key=${encodeURIComponent(key)}` : ''}`;
 
-    console.log('🔍 Generating PDF from:', renderUrl);
-    console.log('📋 Resume title:', resume.title);
-    console.log('🔐 Has encryption key:', !!key);
+    // SECURITY: Do not log renderUrl as it may contain encryption key in query parameter
+    // SECURITY: Do not log resume title as it may be encrypted or contain sensitive data
+    // SECURITY: Do not log key presence as it reveals encryption status
 
     // Launch Puppeteer and generate PDF
     const browser = await puppeteer.launch({
       headless: true,
       args: [
-        '--no-sandbox',
-        '--disable-setuid-sandbox',
-        '--disable-dev-shm-usage',
-        '--disable-web-security',
+        '--no-sandbox', // Required for containerized environments (Docker, Vercel)
+        '--disable-setuid-sandbox', // Required for containerized environments
+        '--disable-dev-shm-usage', // Prevents memory issues in containers
+        // SECURITY: Removed '--disable-web-security' flag (dangerous)
       ],
     });
 
@@ -53,16 +53,16 @@ export async function GET(
     // Ensure we use screen styles, not print CSS (which may force pagination)
     await page.emulateMediaType('screen');
 
-    // Log console messages from the page
-    page.on('console', (msg) => console.log('PAGE LOG:', msg.text()));
-    page.on('pageerror', (error) => console.error('PAGE ERROR:', error));
+    // SECURITY: Disabled page logging to prevent sensitive data leakage
+    // page.on('console', (msg) => console.log('PAGE LOG:', msg.text()));
+    // page.on('pageerror', (error) => console.error('PAGE ERROR:', error));
 
     const response = await page.goto(renderUrl, {
       waitUntil: 'networkidle0',
       timeout: 45000,
     });
 
-    console.log('📄 Page response status:', response?.status());
+    // SECURITY: Do not log response status as it may reveal information about encrypted content
 
     if (!response || response.status() !== 200) {
       await browser.close();
@@ -147,7 +147,7 @@ export async function GET(
 
     await browser.close();
 
-    console.log('✅ PDF generated successfully');
+    // SECURITY: Do not log PDF generation success as it may reveal timing information
 
     // Create a Blob for NextResponse body (ensure ArrayBuffer, not SharedArrayBuffer)
     const uint8 = new Uint8Array(pdfBuffer.length);

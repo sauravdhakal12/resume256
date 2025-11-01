@@ -57,6 +57,30 @@ function base64ToArrayBuffer(base64: string): ArrayBuffer {
 }
 
 /**
+ * Validate encrypted data structure
+ */
+export function isValidEncryptedData(data: unknown): data is EncryptedData {
+  if (!data || typeof data !== 'object') {
+    return false;
+  }
+
+  const encrypted = data as Partial<EncryptedData>;
+
+  // Check required fields exist and are strings
+  if (typeof encrypted.ciphertext !== 'string' || typeof encrypted.iv !== 'string') {
+    return false;
+  }
+
+  // Check base64 format (basic validation)
+  const base64Regex = /^[A-Za-z0-9+/]*={0,2}$/;
+  if (!base64Regex.test(encrypted.ciphertext) || !base64Regex.test(encrypted.iv)) {
+    return false;
+  }
+
+  return true;
+}
+
+/**
  * Generate a random initialization vector (IV) for AES-GCM
  */
 function generateIV(): Uint8Array {
@@ -141,7 +165,7 @@ export async function encryptData(
       iv: arrayBufferToBase64(iv.buffer as ArrayBuffer),
     };
   } catch (error) {
-    console.error('Encryption failed:', error);
+    // Do not log error details as they may contain sensitive plaintext data
     throw new EncryptionError('Failed to encrypt data', error);
   }
 }
@@ -153,8 +177,9 @@ export async function decryptData(
   encryptedData: EncryptedData,
   key: CryptoKey
 ): Promise<string> {
-  if (!encryptedData?.ciphertext || !encryptedData?.iv) {
-    throw new DecryptionError('Invalid encrypted data: ciphertext and IV are required');
+  // Validate encrypted data structure
+  if (!isValidEncryptedData(encryptedData)) {
+    throw new DecryptionError('Invalid encrypted data structure');
   }
 
   if (!key) {
@@ -169,6 +194,11 @@ export async function decryptData(
     const ciphertext = base64ToArrayBuffer(encryptedData.ciphertext);
     const iv = base64ToArrayBuffer(encryptedData.iv);
 
+    // Validate IV length (must be 12 bytes for AES-GCM)
+    if (iv.byteLength !== 12) {
+      throw new DecryptionError(`Invalid IV length: expected 12 bytes, got ${iv.byteLength} bytes`);
+    }
+
     const decryptedBuffer = await crypto.subtle.decrypt(
       {
         name: 'AES-GCM',
@@ -181,7 +211,7 @@ export async function decryptData(
     const decoder = new TextDecoder();
     return decoder.decode(decryptedBuffer);
   } catch (error) {
-    console.error('Decryption failed:', error);
+    // Do not log error details as they may contain sensitive decrypted data or key information
     if (error instanceof Error && error.message.includes('operation-specific reason')) {
       throw new DecryptionError('Failed to decrypt data. The encryption key may be incorrect or the data may be corrupted.', error);
     }
@@ -256,18 +286,6 @@ export function isCryptoSupported(): boolean {
     typeof window !== 'undefined' &&
     window.crypto &&
     window.crypto.subtle !== undefined
-  );
-}
-
-/**
- * Validate encrypted data structure
- */
-export function isValidEncryptedData(data: any): data is EncryptedData {
-  return (
-    data &&
-    typeof data === 'object' &&
-    typeof data.ciphertext === 'string' &&
-    typeof data.iv === 'string'
   );
 }
 

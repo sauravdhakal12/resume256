@@ -12,7 +12,8 @@ export async function POST(request: NextRequest) {
       console.log('❌ Unauthorized access attempt');
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    console.log('✅ User authenticated:', session.user.email);
+    // SECURITY: Do not log user email or other PII
+    console.log('✅ User authenticated');
 
     // Get the uploaded file
     const formData = await request.formData();
@@ -45,11 +46,8 @@ export async function POST(request: NextRequest) {
     // Parse the PDF
     console.log('🔍 Parsing PDF...');
     const { content, rawText } = await parseResumePDF(buffer);
+    // SECURITY: Do not log user data (name, content details)
     console.log('✅ PDF parsed successfully');
-    console.log('📊 Extracted text length:', rawText.length);
-    console.log('📋 Contact name:', content.contact.name);
-    console.log('💼 Experience entries:', content.experience.length);
-    console.log('🎓 Education entries:', content.education.length);
 
     return NextResponse.json({
       success: true,

@@ -7,12 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:reset": "node scripts/reset-database.js"
+    "db:reset": "node scripts/reset-database.js",
+    "audit:security": "bash scripts/run-security-audit.sh"
   },
   "dependencies": {
     "@auth/core": "^0.41.1",
     "@react-pdf/renderer": "^4.3.1",
     "@vercel/postgres": "^0.10.0",
+    "lucide-react": "^0.552.0",
     "nanoid": "^5.1.6",
     "next": "16.0.0",
     "next-auth": "^5.0.0-beta.30",

@@ -51,7 +51,7 @@ export async function generateEncryptionKey(): Promise<CryptoKey> {
 
     return key;
   } catch (error) {
-    console.error('Key generation failed:', error);
+    // SECURITY: Do not log key generation errors as they may contain sensitive information
     throw new Error('Failed to generate encryption key');
   }
 }
@@ -76,7 +76,7 @@ export async function storeEncryptionKey(key: CryptoKey): Promise<void> {
       transaction.oncomplete = () => db.close();
     });
   } catch (error) {
-    console.error('Key storage failed:', error);
+    // SECURITY: Do not log key storage errors
     throw new Error('Failed to store encryption key');
   }
 }
@@ -122,7 +122,7 @@ export async function getEncryptionKey(): Promise<CryptoKey | null> {
       transaction.oncomplete = () => db.close();
     });
   } catch (error) {
-    console.error('Key retrieval failed:', error);
+    // SECURITY: Do not log key retrieval errors
     return null;
   }
 }
@@ -156,7 +156,7 @@ export async function exportEncryptionKey(key: CryptoKey): Promise<string> {
     }
     return btoa(binary);
   } catch (error) {
-    console.error('Key export failed:', error);
+    // SECURITY: Do not log key export errors as they may contain key material
     throw new KeyManagementError('Failed to export encryption key', error);
   }
 }
@@ -203,7 +203,7 @@ export async function importEncryptionKey(base64Key: string): Promise<CryptoKey>
 
     return key;
   } catch (error) {
-    console.error('Key import failed:', error);
+    // SECURITY: Do not log key import errors as they may contain key material
     if (error instanceof KeyManagementError) {
       throw error;
     }
@@ -228,7 +228,7 @@ export async function deleteEncryptionKey(): Promise<void> {
       transaction.oncomplete = () => db.close();
     });
   } catch (error) {
-    console.error('Key deletion failed:', error);
+    // SECURITY: Do not log key deletion errors
     throw new Error('Failed to delete encryption key');
   }
 }
@@ -299,7 +299,7 @@ export async function storeResumeKey(resumeId: string, key: CryptoKey): Promise<
       transaction.oncomplete = () => db.close();
     });
   } catch (error) {
-    console.error('Resume key storage failed:', error);
+    // SECURITY: Do not log resume key storage errors
     throw new Error('Failed to store resume encryption key');
   }
 }
@@ -345,7 +345,7 @@ export async function getResumeKey(resumeId: string): Promise<CryptoKey | null> 
       transaction.oncomplete = () => db.close();
     });
   } catch (error) {
-    console.error('Resume key retrieval failed:', error);
+    // SECURITY: Do not log resume key retrieval errors
     return null;
   }
 }
@@ -375,7 +375,7 @@ export async function deleteResumeKey(resumeId: string): Promise<void> {
       transaction.oncomplete = () => db.close();
     });
   } catch (error) {
-    console.error('Resume key deletion failed:', error);
+    // SECURITY: Do not log resume key deletion errors
     throw new Error('Failed to delete resume encryption key');
   }
 }

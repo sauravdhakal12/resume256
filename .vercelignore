@@ -1,0 +1,21 @@
+# Security documentation - keep in repo but don't deploy
+security/
+
+# Audit reports - internal use only
+audits/
+
+# Development documentation
+docs/
+
+# Test files
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+
+# Coverage reports
+coverage/
+
+# Local environment files (already in .gitignore but adding here for safety)
+.env*.local
+

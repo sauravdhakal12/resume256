@@ -30,7 +30,17 @@ export default function PreviewRenderPage() {
   useEffect(() => {
     // Listen for messages from parent window
     const handleMessage = (event: MessageEvent) => {
-      // In production, validate event.origin
+      // SECURITY: Validate origin to prevent malicious sites from sending data
+      const allowedOrigins = [
+        window.location.origin, // Same origin (most common case)
+        process.env.NEXT_PUBLIC_APP_URL, // Production URL if different
+      ].filter(Boolean); // Remove undefined values
+
+      if (!allowedOrigins.includes(event.origin)) {
+        console.warn('Rejected postMessage from unauthorized origin:', event.origin);
+        return;
+      }
+
       if (event.data.type === 'SET_RESUME') {
         setResumeData(event.data.payload.content);
         setTheme(event.data.payload.theme || 'professional');
@@ -39,8 +49,11 @@ export default function PreviewRenderPage() {
 
     window.addEventListener('message', handleMessage);
 
-    // Notify parent that iframe is ready
-    window.parent.postMessage({ type: 'PREVIEW_READY' }, '*');
+    // Notify parent that iframe is ready (only if we have a parent)
+    if (window.parent !== window) {
+      // SECURITY: Send to same origin only, not wildcard
+      window.parent.postMessage({ type: 'PREVIEW_READY' }, window.location.origin);
+    }
 
     return () => {
       window.removeEventListener('message', handleMessage);
