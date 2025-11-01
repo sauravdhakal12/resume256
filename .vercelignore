@@ -1,8 +1,8 @@
-# Security documentation - keep in repo but don't deploy
-security/
+# Security documentation - keep in repo but don't deploy (root level only)
+/security/
 
 # Audit reports - internal use only
-audits/
+/audits/
 
 # Development documentation
 docs/
