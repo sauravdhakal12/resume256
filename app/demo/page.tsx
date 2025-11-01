@@ -220,29 +220,7 @@ export default function PublicDemoPage() {
         </div>
       </div>
 
-      {/* CTA Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-700 dark:to-indigo-800 py-12">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            Ready to Create Your Own Resume?
-          </h2>
-          <p className="text-xl text-blue-100 mb-8">
-            Sign in with GitHub and start building your professional resume in minutes
-          </p>
-          <Link
-            href="/admin"
-            className="inline-flex items-center px-8 py-4 text-lg font-semibold text-blue-600 bg-white rounded-xl hover:bg-gray-50 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-          >
-            Get Started Free
-            <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </Link>
-          <p className="mt-4 text-sm text-blue-100">
-            No credit card required • 100% Free • 23 Professional Themes
-          </p>
-        </div>
-      </div>
+
     </div>
   );
 }
