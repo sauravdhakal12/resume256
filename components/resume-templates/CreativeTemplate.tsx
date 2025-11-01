@@ -6,14 +6,14 @@ interface TemplateProps {
 
 export default function CreativeTemplate({ content }: TemplateProps) {
   return (
-    <div className="max-w-4xl mx-auto bg-white p-8 shadow-xl" id="resume-content">
+    <div className="max-w-4xl mx-auto bg-white p-8 shadow-xl" id="resume-content" style={{ isolation: 'isolate' }}>
       {/* Header with creative design */}
       <header
         className="relative bg-gradient-to-r from-purple-700 via-pink-600 to-orange-600 text-white p-8 rounded-2xl mb-8 overflow-hidden"
         style={{ backgroundImage: 'linear-gradient(to right, #7e22ce, #db2777, #ea580c)' }}
       >
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-24 -mb-24"></div>
+        <div className="absolute -top-32 -right-32 w-64 h-64 bg-white opacity-10 rounded-full"></div>
+        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-white opacity-10 rounded-full"></div>
         <div className="relative z-10">
           <h1 className="text-5xl font-extrabold mb-4 tracking-tight">{content.contact.name}</h1>
           <div className="flex flex-wrap gap-4 text-sm">
@@ -47,7 +47,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
       {content.summary && (
         <section
           className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-purple-500"
-style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
         >
           <h2 className="text-2xl font-bold text-purple-700 mb-3">About Me</h2>
           <p className="text-gray-800 leading-relaxed text-lg">{content.summary}</p>
@@ -58,7 +58,7 @@ style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', f
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
         <section
           className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-pink-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
         >
           <h2 className="text-2xl font-bold text-pink-700 mb-4">Skills & Expertise</h2>
           <div className="space-y-4">
@@ -134,7 +134,7 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
       {content.experience && content.experience.length > 0 && (
         <section
           className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-orange-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
         >
           <h2 className="text-2xl font-bold text-orange-700 mb-4">Experience</h2>
           <div className="space-y-6">
@@ -181,7 +181,7 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
       {content.projects && content.projects.length > 0 && (
         <section
           className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-pink-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
         >
           <h2 className="text-2xl font-bold text-pink-700 mb-4">Projects</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -189,7 +189,7 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
               <div
                 key={project.id}
                 className="bg-white p-4 rounded-xl border border-neutral-300"
-style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)', filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.12))' }}
+style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)', filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.12))', isolation: 'isolate' }}
               >
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{project.name}</h3>
                 <p className="text-gray-800 text-sm mb-3">{project.description}</p>
@@ -228,7 +228,7 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
       {content.education && content.education.length > 0 && (
         <section
           className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-orange-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
         >
           <h2 className="text-2xl font-bold text-orange-700 mb-4">Education</h2>
           <div className="space-y-4">

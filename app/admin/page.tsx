@@ -506,6 +506,22 @@ export default function AdminDashboard() {
                       <option value="executive">Executive</option>
                       <option value="technical">Technical</option>
                       <option value="compact">Compact</option>
+                      <option value="cyberpunk">Cyberpunk</option>
+                      <option value="anime">Anime</option>
+                      <option value="retro">Retro</option>
+                      <option value="neon">Neon</option>
+                      <option value="corporate">Corporate</option>
+                      <option value="consulting">Consulting</option>
+                      <option value="academic">Academic</option>
+                      <option value="startup">Startup</option>
+                      <option value="classicats">ClassicATS&apos;s Resume</option>
+                      <option value="sidebarpro">SidebarPro Resume</option>
+                      <option value="amazonlp">Leadership Focused</option>
+                      <option value="googleswe">FAANG SWE</option>
+                      <option value="atsoptimized">ATS Optimized</option>
+                      <option value="hybridats">Hybrid ATS</option>
+                      <option value="metrics">Metrics Focused</option>
+                      <option value="simpleats">Simple ATS</option>
                     </select>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">

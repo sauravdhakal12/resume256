@@ -1,0 +1,213 @@
+import { ResumeContent } from '@/lib/types';
+
+interface TemplateProps {
+  content: ResumeContent;
+}
+
+export default function AcademicTemplate({ content }: TemplateProps) {
+  return (
+    <div className="max-w-4xl mx-auto bg-white p-12 shadow-2xl" id="resume-content">
+      {/* Academic Header - Traditional and Formal */}
+      <header className="text-center border-b-2 border-slate-800 pb-6 mb-8">
+        <h1 className="text-[2.5rem] font-bold text-slate-900 mb-3 tracking-tight leading-tight" style={{ fontFamily: 'serif' }}>
+          {content.contact.name}
+        </h1>
+        
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-slate-700" style={{ fontFamily: 'serif' }}>
+          {content.contact.email && (
+            <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900">
+              {content.contact.email}
+            </a>
+          )}
+          {content.contact.phone && <span>•</span>}
+          {content.contact.phone && <span>{content.contact.phone}</span>}
+          {content.contact.location && <span>•</span>}
+          {content.contact.location && <span>{content.contact.location}</span>}
+        </div>
+        
+        <div className="flex justify-center gap-4 mt-3 text-sm" style={{ fontFamily: 'serif' }}>
+          {content.contact.linkedin && (
+            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
+              LinkedIn
+            </a>
+          )}
+          {content.contact.github && (
+            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
+              GitHub
+            </a>
+          )}
+          {content.contact.website && (
+            <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
+              Website
+            </a>
+          )}
+        </div>
+      </header>
+
+      {/* Research Interests / Summary */}
+      {content.summary && (
+        <section className="mb-8">
+          <h2 className="text-lg font-bold text-slate-900 mb-3 text-center uppercase tracking-wider" style={{ fontFamily: 'serif' }}>
+            Research Interests
+          </h2>
+          <p className="text-slate-800 leading-relaxed text-justify" style={{ fontFamily: 'serif' }}>{content.summary}</p>
+        </section>
+      )}
+
+      {/* Education - Primary section for academic CVs */}
+      {content.education && content.education.length > 0 && (
+        <section className="mb-8">
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+            Education
+          </h2>
+          <div className="space-y-5">
+            {content.education.map((edu) => (
+              <div key={edu.id}>
+                <div className="flex justify-between items-start mb-1">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>
+                      {edu.degree}{edu.field && ` in ${edu.field}`}
+                    </h3>
+                    <p className="text-slate-800 italic" style={{ fontFamily: 'serif' }}>{edu.institution}</p>
+                  </div>
+                  <div className="text-right text-sm text-slate-700 ml-4" style={{ fontFamily: 'serif' }}>
+                    <p className="whitespace-nowrap">
+                      {edu.startDate} – {edu.endDate}
+                    </p>
+                    {edu.location && <p className="mt-0.5 italic">{edu.location}</p>}
+                  </div>
+                </div>
+                {edu.gpa && <p className="text-slate-700 text-sm" style={{ fontFamily: 'serif' }}>GPA: {edu.gpa}</p>}
+                {edu.achievements && edu.achievements.length > 0 && (
+                  <ul className="mt-2 space-y-1 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif', listStyleType: 'disc' }}>
+                    {edu.achievements.map((achievement, idx) => (
+                      <li key={idx}>{achievement}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Professional Experience / Academic Positions */}
+      {content.experience && content.experience.length > 0 && (
+        <section className="mb-8">
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+            Academic & Professional Experience
+          </h2>
+          <div className="space-y-5">
+            {content.experience.map((exp) => (
+              <div key={exp.id}>
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>{exp.position}</h3>
+                    <p className="text-slate-800 italic" style={{ fontFamily: 'serif' }}>{exp.company}</p>
+                  </div>
+                  <div className="text-right text-sm text-slate-700 ml-4" style={{ fontFamily: 'serif' }}>
+                    <p className="whitespace-nowrap">
+                      {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
+                    </p>
+                    {exp.location && <p className="mt-0.5 italic">{exp.location}</p>}
+                  </div>
+                </div>
+                {exp.description && exp.description.length > 0 && (
+                  <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif', listStyleType: 'disc' }}>
+                    {exp.description.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                {exp.technologies && exp.technologies.length > 0 && (
+                  <p className="text-xs text-slate-600 mt-2 italic" style={{ fontFamily: 'serif' }}>
+                    <span className="font-semibold">Technologies:</span> {exp.technologies.join(', ')}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Research Projects / Publications */}
+      {content.projects && content.projects.length > 0 && (
+        <section className="mb-8">
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+            Research Projects
+          </h2>
+          <div className="space-y-5">
+            {content.projects.map((project) => (
+              <div key={project.id}>
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>{project.name}</h3>
+                  <div className="flex gap-3 text-xs ml-4" style={{ fontFamily: 'serif' }}>
+                    {project.link && (
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 underline">
+                        View
+                      </a>
+                    )}
+                    {project.github && (
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 underline">
+                        Repository
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p className="text-slate-700 text-sm mb-2 leading-relaxed text-justify" style={{ fontFamily: 'serif' }}>{project.description}</p>
+                {project.highlights && project.highlights.length > 0 && (
+                  <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif', listStyleType: 'disc' }}>
+                    {project.highlights.map((highlight, idx) => (
+                      <li key={idx}>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+                {project.technologies && project.technologies.length > 0 && (
+                  <p className="text-xs text-slate-600 mt-2 italic" style={{ fontFamily: 'serif' }}>
+                    <span className="font-semibold">Methods & Tools:</span> {project.technologies.join(', ')}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Technical Skills */}
+      {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
+        <section>
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+            Technical Skills
+          </h2>
+          <div className="space-y-3" style={{ fontFamily: 'serif' }}>
+            {content.skills.technical && content.skills.technical.length > 0 && (
+              <div>
+                <span className="font-bold text-slate-900 text-sm">Technical Expertise: </span>
+                <span className="text-slate-700 text-sm">{content.skills.technical.join(', ')}</span>
+              </div>
+            )}
+            {content.skills.languages && content.skills.languages.length > 0 && (
+              <div>
+                <span className="font-bold text-slate-900 text-sm">Programming Languages: </span>
+                <span className="text-slate-700 text-sm">{content.skills.languages.join(', ')}</span>
+              </div>
+            )}
+            {content.skills.frameworks && content.skills.frameworks.length > 0 && (
+              <div>
+                <span className="font-bold text-slate-900 text-sm">Frameworks & Libraries: </span>
+                <span className="text-slate-700 text-sm">{content.skills.frameworks.join(', ')}</span>
+              </div>
+            )}
+            {content.skills.tools && content.skills.tools.length > 0 && (
+              <div>
+                <span className="font-bold text-slate-900 text-sm">Tools & Platforms: </span>
+                <span className="text-slate-700 text-sm">{content.skills.tools.join(', ')}</span>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+

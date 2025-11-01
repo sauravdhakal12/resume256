@@ -6,26 +6,26 @@ interface TemplateProps {
 
 export default function ProfessionalTemplate({ content }: TemplateProps) {
   return (
-    <div className="max-w-4xl mx-auto bg-white p-8 shadow-lg" id="resume-content">
+    <div className="max-w-4xl mx-auto bg-white p-10 shadow-xl" id="resume-content">
       {/* Header */}
-      <header className="border-b-2 border-gray-800 pb-4 mb-6">
-        <h1 className="text-4xl font-bold text-gray-900 mb-2">
+      <header className="border-b-[3px] border-slate-800 pb-5 mb-8">
+        <h1 className="text-[2.75rem] font-bold text-slate-900 mb-3 tracking-tight leading-tight">
           {content.contact.name}
         </h1>
-        <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+        <div className="flex flex-wrap gap-5 text-sm text-slate-600">
           {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:text-gray-900">
+            <a href={`mailto:${content.contact.email}`} className="hover:text-teal-700 transition-colors font-medium">
               {content.contact.email}
             </a>
           )}
-          {content.contact.phone && <span>{content.contact.phone}</span>}
-          {content.contact.location && <span>{content.contact.location}</span>}
+          {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
+          {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
           {content.contact.linkedin && (
             <a
               href={content.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gray-900"
+              className="hover:text-teal-700 transition-colors font-medium"
             >
               LinkedIn
             </a>
@@ -35,7 +35,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               href={content.contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gray-900"
+              className="hover:text-teal-700 transition-colors font-medium"
             >
               GitHub
             </a>
@@ -45,7 +45,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               href={content.contact.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gray-900"
+              className="hover:text-teal-700 transition-colors font-medium"
             >
               Website
             </a>
@@ -55,43 +55,45 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
 
       {/* Summary */}
       {content.summary && (
-        <section className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
+            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
             Professional Summary
           </h2>
-          <p className="text-gray-700 leading-relaxed">{content.summary}</p>
+          <p className="text-slate-700 leading-relaxed text-[15px]">{content.summary}</p>
         </section>
       )}
 
       {/* Skills */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
-        <section className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
+            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
             Skills
           </h2>
-          <div className="space-y-2">
+          <div className="space-y-3">
             {content.skills.technical && content.skills.technical.length > 0 && (
-              <div>
-                <span className="font-semibold text-gray-800">Technical: </span>
-                <span className="text-gray-700">{content.skills.technical.join(', ')}</span>
+              <div className="flex">
+                <span className="font-bold text-slate-800 min-w-[110px]">Technical:</span>
+                <span className="text-slate-700 leading-relaxed">{content.skills.technical.join(' • ')}</span>
               </div>
             )}
             {content.skills.languages && content.skills.languages.length > 0 && (
-              <div>
-                <span className="font-semibold text-gray-800">Languages: </span>
-                <span className="text-gray-700">{content.skills.languages.join(', ')}</span>
+              <div className="flex">
+                <span className="font-bold text-slate-800 min-w-[110px]">Languages:</span>
+                <span className="text-slate-700 leading-relaxed">{content.skills.languages.join(' • ')}</span>
               </div>
             )}
             {content.skills.frameworks && content.skills.frameworks.length > 0 && (
-              <div>
-                <span className="font-semibold text-gray-800">Frameworks: </span>
-                <span className="text-gray-700">{content.skills.frameworks.join(', ')}</span>
+              <div className="flex">
+                <span className="font-bold text-slate-800 min-w-[110px]">Frameworks:</span>
+                <span className="text-slate-700 leading-relaxed">{content.skills.frameworks.join(' • ')}</span>
               </div>
             )}
             {content.skills.tools && content.skills.tools.length > 0 && (
-              <div>
-                <span className="font-semibold text-gray-800">Tools: </span>
-                <span className="text-gray-700">{content.skills.tools.join(', ')}</span>
+              <div className="flex">
+                <span className="font-bold text-slate-800 min-w-[110px]">Tools:</span>
+                <span className="text-slate-700 leading-relaxed">{content.skills.tools.join(' • ')}</span>
               </div>
             )}
           </div>
@@ -100,36 +102,41 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
 
       {/* Experience */}
       {content.experience && content.experience.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
+            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
             Work Experience
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-6">
             {content.experience.map((exp) => (
-              <div key={exp.id}>
-                <div className="flex justify-between items-start mb-1">
+              <div key={exp.id} className="relative pl-4 border-l-2 border-slate-200">
+                <div className="flex justify-between items-start mb-2">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-lg font-bold text-slate-900 leading-tight">
                       {exp.position}
                     </h3>
-                    <p className="text-gray-700 font-medium">{exp.company}</p>
+                    <p className="text-teal-700 font-semibold mt-1">{exp.company}</p>
                   </div>
-                  <div className="text-right text-sm text-gray-600">
-                    <p>{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</p>
-                    {exp.location && <p>{exp.location}</p>}
+                  <div className="text-right text-sm text-slate-600 ml-4">
+                    <p className="font-medium whitespace-nowrap">{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</p>
+                    {exp.location && <p className="mt-0.5">{exp.location}</p>}
                   </div>
                 </div>
                 {exp.description && exp.description.length > 0 && (
-                  <ul className="list-disc list-inside space-y-1 text-gray-700 ml-2">
+                  <ul className="space-y-1.5 text-slate-700 leading-relaxed mt-3">
                     {exp.description.map((item, idx) => (
-                      item && <li key={idx}>{item}</li>
+                      item && (
+                        <li key={idx} className="flex">
+                          <span className="text-teal-600 mr-2 mt-1.5 flex-shrink-0">•</span>
+                          <span>{item}</span>
+                        </li>
+                      )
                     ))}
                   </ul>
                 )}
                 {exp.technologies && exp.technologies.length > 0 && (
-                  <p className="text-sm text-gray-600 mt-2">
-                    <span className="font-semibold">Technologies: </span>
-                    {exp.technologies.join(', ')}
+                  <p className="text-sm text-slate-600 mt-3">
+                    <span className="font-bold">Technologies:</span> {exp.technologies.join(' • ')}
                   </p>
                 )}
               </div>
@@ -140,28 +147,29 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
 
       {/* Education */}
       {content.education && content.education.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
+            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
             Education
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-4">
             {content.education.map((edu) => (
-              <div key={edu.id}>
+              <div key={edu.id} className="relative pl-4 border-l-2 border-slate-200">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-lg font-bold text-slate-900 leading-tight">
                       {edu.degree}
                       {edu.field && ` in ${edu.field}`}
                     </h3>
-                    <p className="text-gray-700">{edu.institution}</p>
+                    <p className="text-slate-700 font-medium mt-1">{edu.institution}</p>
                   </div>
-                  <div className="text-right text-sm text-gray-600">
-                    <p>{edu.startDate} - {edu.endDate}</p>
-                    {edu.location && <p>{edu.location}</p>}
+                  <div className="text-right text-sm text-slate-600 ml-4">
+                    <p className="font-medium whitespace-nowrap">{edu.startDate} - {edu.endDate}</p>
+                    {edu.location && <p className="mt-0.5">{edu.location}</p>}
                   </div>
                 </div>
                 {edu.gpa && (
-                  <p className="text-sm text-gray-600 mt-1">GPA: {edu.gpa}</p>
+                  <p className="text-sm text-slate-600 mt-2 font-medium">GPA: {edu.gpa}</p>
                 )}
               </div>
             ))}
@@ -171,23 +179,24 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
 
       {/* Projects */}
       {content.projects && content.projects.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
+            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
             Projects
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-5">
             {content.projects.map((project) => (
-              <div key={project.id}>
-                <h3 className="text-lg font-semibold text-gray-900">
+              <div key={project.id} className="relative pl-4 border-l-2 border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900 leading-tight">
                   {project.name}
                   {project.link && (
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-blue-600 hover:text-blue-800 ml-2"
+                      className="text-sm text-teal-700 hover:text-teal-800 ml-3 font-medium transition-colors"
                     >
-                      [Link]
+                      [View]
                     </a>
                   )}
                   {project.github && (
@@ -195,17 +204,16 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-blue-600 hover:text-blue-800 ml-2"
+                      className="text-sm text-teal-700 hover:text-teal-800 ml-2 font-medium transition-colors"
                     >
-                      [GitHub]
+                      [Code]
                     </a>
                   )}
                 </h3>
-                <p className="text-gray-700">{project.description}</p>
+                <p className="text-slate-700 leading-relaxed mt-2">{project.description}</p>
                 {project.technologies && project.technologies.length > 0 && (
-                  <p className="text-sm text-gray-600 mt-1">
-                    <span className="font-semibold">Technologies: </span>
-                    {project.technologies.join(', ')}
+                  <p className="text-sm text-slate-600 mt-2">
+                    <span className="font-bold">Technologies:</span> {project.technologies.join(' • ')}
                   </p>
                 )}
               </div>

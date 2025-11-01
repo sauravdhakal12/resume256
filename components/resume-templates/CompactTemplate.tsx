@@ -6,36 +6,36 @@ interface TemplateProps {
 
 export default function CompactTemplate({ content }: TemplateProps) {
   return (
-    <div className="max-w-4xl mx-auto bg-white p-6 shadow-lg text-sm" id="resume-content">
+    <div className="max-w-4xl mx-auto bg-white p-7 shadow-xl text-sm" id="resume-content">
       {/* Compact header */}
-      <header className="border-b-2 border-gray-900 pb-3 mb-4">
+      <header className="border-b-[3px] border-slate-900 pb-4 mb-5">
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">{content.contact.name}</h1>
+            <h1 className="text-[2rem] font-bold text-slate-900 tracking-tight leading-tight">{content.contact.name}</h1>
           </div>
-          <div className="text-right text-xs text-gray-600 space-y-0.5">
+          <div className="text-right text-xs text-slate-600 space-y-1 leading-relaxed">
             {content.contact.email && (
               <div>
-                <a href={`mailto:${content.contact.email}`} className="hover:text-gray-900">
+                <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900 transition-colors font-medium">
                   {content.contact.email}
                 </a>
               </div>
             )}
-            {content.contact.phone && <div>{content.contact.phone}</div>}
-            {content.contact.location && <div>{content.contact.location}</div>}
-            <div className="flex gap-2 justify-end">
+            {content.contact.phone && <div className="font-medium">{content.contact.phone}</div>}
+            {content.contact.location && <div className="font-medium">{content.contact.location}</div>}
+            <div className="flex gap-2.5 justify-end mt-1.5">
               {content.contact.linkedin && (
-                <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
                   LinkedIn
                 </a>
               )}
               {content.contact.github && (
-                <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
                   GitHub
                 </a>
               )}
               {content.contact.website && (
-                <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
                   Website
                 </a>
               )}
@@ -45,38 +45,38 @@ export default function CompactTemplate({ content }: TemplateProps) {
       </header>
 
       {/* Two-column layout for maximum space efficiency */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-5">
         {/* Left column - Skills & Education */}
-        <div className="col-span-1 space-y-4">
+        <div className="col-span-1 space-y-5">
           {/* Skills */}
           {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
             <section>
-              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+              <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wider border-b-2 border-slate-300 pb-1.5">
                 Skills
               </h2>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {content.skills.technical && content.skills.technical.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Technical</h3>
-                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.technical.join(', ')}</p>
+                    <h3 className="font-bold text-slate-900 text-xs mb-1.5">Technical</h3>
+                    <p className="text-slate-700 text-xs leading-relaxed">{content.skills.technical.join(', ')}</p>
                   </div>
                 )}
                 {content.skills.languages && content.skills.languages.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Languages</h3>
-                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.languages.join(', ')}</p>
+                    <h3 className="font-bold text-slate-900 text-xs mb-1.5">Languages</h3>
+                    <p className="text-slate-700 text-xs leading-relaxed">{content.skills.languages.join(', ')}</p>
                   </div>
                 )}
                 {content.skills.frameworks && content.skills.frameworks.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Frameworks</h3>
-                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.frameworks.join(', ')}</p>
+                    <h3 className="font-bold text-slate-900 text-xs mb-1.5">Frameworks</h3>
+                    <p className="text-slate-700 text-xs leading-relaxed">{content.skills.frameworks.join(', ')}</p>
                   </div>
                 )}
                 {content.skills.tools && content.skills.tools.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-xs mb-1">Tools</h3>
-                    <p className="text-gray-700 text-xs leading-relaxed">{content.skills.tools.join(', ')}</p>
+                    <h3 className="font-bold text-slate-900 text-xs mb-1.5">Tools</h3>
+                    <p className="text-slate-700 text-xs leading-relaxed">{content.skills.tools.join(', ')}</p>
                   </div>
                 )}
               </div>
@@ -86,23 +86,23 @@ export default function CompactTemplate({ content }: TemplateProps) {
           {/* Education */}
           {content.education && content.education.length > 0 && (
             <section>
-              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+              <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wider border-b-2 border-slate-300 pb-1.5">
                 Education
               </h2>
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {content.education.map((edu) => (
                   <div key={edu.id}>
-                    <h3 className="font-semibold text-gray-900 text-xs leading-tight">
+                    <h3 className="font-bold text-slate-900 text-xs leading-tight">
                       {edu.degree}
                       {edu.field && ` in ${edu.field}`}
                     </h3>
-                    <p className="text-gray-700 text-xs">{edu.institution}</p>
-                    <p className="text-gray-600 text-xs">
+                    <p className="text-slate-700 text-xs font-semibold mt-0.5">{edu.institution}</p>
+                    <p className="text-slate-600 text-xs font-medium mt-0.5">
                       {edu.startDate} - {edu.endDate}
                     </p>
-                    {edu.gpa && <p className="text-gray-600 text-xs">GPA: {edu.gpa}</p>}
+                    {edu.gpa && <p className="text-slate-600 text-xs font-medium mt-0.5">GPA: {edu.gpa}</p>}
                     {edu.achievements && edu.achievements.length > 0 && (
-                      <ul className="mt-1 space-y-0.5 text-xs text-gray-700">
+                      <ul className="mt-1.5 space-y-1 text-xs text-slate-700 leading-relaxed">
                         {edu.achievements.map((achievement, idx) => (
                           <li key={idx}>• {achievement}</li>
                         ))}
@@ -116,50 +116,50 @@ export default function CompactTemplate({ content }: TemplateProps) {
         </div>
 
         {/* Right column - Summary, Experience, Projects */}
-        <div className="col-span-2 space-y-4">
+        <div className="col-span-2 space-y-5">
           {/* Summary */}
           {content.summary && (
             <section>
-              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+              <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wider border-b-2 border-slate-300 pb-1.5">
                 Summary
               </h2>
-              <p className="text-gray-700 leading-relaxed">{content.summary}</p>
+              <p className="text-slate-700 leading-relaxed">{content.summary}</p>
             </section>
           )}
 
           {/* Experience */}
           {content.experience && content.experience.length > 0 && (
             <section>
-              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+              <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wider border-b-2 border-slate-300 pb-1.5">
                 Experience
               </h2>
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {content.experience.map((exp) => (
                   <div key={exp.id}>
-                    <div className="flex justify-between items-start mb-0.5">
+                    <div className="flex justify-between items-start mb-1">
                       <div>
-                        <h3 className="font-semibold text-gray-900">{exp.position}</h3>
-                        <p className="text-gray-700 font-medium text-xs">{exp.company}</p>
+                        <h3 className="font-bold text-slate-900">{exp.position}</h3>
+                        <p className="text-slate-700 font-semibold text-xs mt-0.5">{exp.company}</p>
                       </div>
-                      <div className="text-right text-xs text-gray-600">
-                        <p className="whitespace-nowrap">
+                      <div className="text-right text-xs text-slate-600 ml-3">
+                        <p className="whitespace-nowrap font-semibold">
                           {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                         </p>
                       </div>
                     </div>
                     {exp.description && exp.description.length > 0 && (
-                      <ul className="space-y-0.5 text-gray-700 text-xs mt-1">
+                      <ul className="space-y-1 text-slate-700 text-xs mt-1.5 leading-relaxed">
                         {exp.description.map((item, i) => (
                           <li key={i} className="flex">
-                            <span className="mr-1.5">•</span>
+                            <span className="mr-2 text-slate-500">•</span>
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     )}
                     {exp.technologies && exp.technologies.length > 0 && (
-                      <p className="text-xs text-gray-600 mt-1">
-                        <span className="font-medium">Tech:</span> {exp.technologies.join(', ')}
+                      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        <span className="font-bold">Tech:</span> {exp.technologies.join(', ')}
                       </p>
                     )}
                   </div>
@@ -171,41 +171,41 @@ export default function CompactTemplate({ content }: TemplateProps) {
           {/* Projects */}
           {content.projects && content.projects.length > 0 && (
             <section>
-              <h2 className="text-base font-bold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+              <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wider border-b-2 border-slate-300 pb-1.5">
                 Projects
               </h2>
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {content.projects.map((project) => (
                   <div key={project.id}>
                     <div className="flex justify-between items-start">
-                      <h3 className="font-semibold text-gray-900">{project.name}</h3>
-                      <div className="flex gap-2 text-xs">
+                      <h3 className="font-bold text-slate-900">{project.name}</h3>
+                      <div className="flex gap-2.5 text-xs ml-3">
                         {project.link && (
-                          <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                          <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
                             Demo
                           </a>
                         )}
                         {project.github && (
-                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
                             Code
                           </a>
                         )}
                       </div>
                     </div>
-                    <p className="text-gray-700 text-xs mt-0.5">{project.description}</p>
+                    <p className="text-slate-700 text-xs mt-1 leading-relaxed">{project.description}</p>
                     {project.highlights && project.highlights.length > 0 && (
-                      <ul className="mt-1 space-y-0.5 text-xs text-gray-700">
+                      <ul className="mt-1.5 space-y-1 text-xs text-slate-700 leading-relaxed">
                         {project.highlights.map((highlight, idx) => (
                           <li key={idx} className="flex">
-                            <span className="mr-1.5">•</span>
+                            <span className="mr-2 text-slate-500">•</span>
                             <span>{highlight}</span>
                           </li>
                         ))}
                       </ul>
                     )}
                     {project.technologies && project.technologies.length > 0 && (
-                      <p className="text-xs text-gray-600 mt-1">
-                        <span className="font-medium">Tech:</span> {project.technologies.join(', ')}
+                      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        <span className="font-bold">Tech:</span> {project.technologies.join(', ')}
                       </p>
                     )}
                   </div>

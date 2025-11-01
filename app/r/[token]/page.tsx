@@ -10,6 +10,22 @@ import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
 import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
+import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
+import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
+import RetroTemplate from '@/components/resume-templates/RetroTemplate';
+import NeonTemplate from '@/components/resume-templates/NeonTemplate';
+import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
+import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
+import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
+import StartupTemplate from '@/components/resume-templates/StartupTemplate';
+import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
+import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
+import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
+import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
+import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
+import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
+import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
+import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { decryptResume, importKeyFromBase64 } from '@/lib/crypto/encryption';
 
@@ -235,6 +251,38 @@ export default function PublicResumePage() {
         return <TechnicalTemplate content={content} />;
       case 'compact':
         return <CompactTemplate content={content} />;
+      case 'cyberpunk':
+        return <CyberpunkTemplate content={content} />;
+      case 'anime':
+        return <AnimeTemplate content={content} />;
+      case 'retro':
+        return <RetroTemplate content={content} />;
+      case 'neon':
+        return <NeonTemplate content={content} />;
+      case 'corporate':
+        return <CorporateTemplate content={content} />;
+      case 'consulting':
+        return <ConsultingTemplate content={content} />;
+      case 'academic':
+        return <AcademicTemplate content={content} />;
+      case 'startup':
+        return <StartupTemplate content={content} />;
+      case 'classicats':
+        return <ClassicATSTemplate content={content} />;
+      case 'sidebarpro':
+        return <SidebarProTemplate content={content} />;
+      case 'amazonlp':
+        return <LeadershipFocusedTemplate content={content} />;
+      case 'googleswe':
+        return <FAANGSWETemplate content={content} />;
+      case 'atsoptimized':
+        return <ATSOptimizedTemplate content={content} />;
+      case 'hybridats':
+        return <HybridATSTemplate content={content} />;
+      case 'metrics':
+        return <MetricsTemplate content={content} />;
+      case 'simpleats':
+        return <SimpleATSTemplate content={content} />;
       case 'professional':
       default:
         return <ProfessionalTemplate content={content} />;

@@ -9,6 +9,22 @@ import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
 import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
+import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
+import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
+import RetroTemplate from '@/components/resume-templates/RetroTemplate';
+import NeonTemplate from '@/components/resume-templates/NeonTemplate';
+import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
+import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
+import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
+import StartupTemplate from '@/components/resume-templates/StartupTemplate';
+import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
+import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
+import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
+import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
+import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
+import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
+import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
+import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 
 const templates = {
   professional: ProfessionalTemplate,
@@ -18,6 +34,22 @@ const templates = {
   executive: ExecutiveTemplate,
   technical: TechnicalTemplate,
   compact: CompactTemplate,
+  cyberpunk: CyberpunkTemplate,
+  anime: AnimeTemplate,
+  retro: RetroTemplate,
+  neon: NeonTemplate,
+  corporate: CorporateTemplate,
+  consulting: ConsultingTemplate,
+  academic: AcademicTemplate,
+  startup: StartupTemplate,
+  classicats: ClassicATSTemplate,
+  sidebarpro: SidebarProTemplate,
+  amazonlp: LeadershipFocusedTemplate,
+  googleswe: FAANGSWETemplate,
+  atsoptimized: ATSOptimizedTemplate,
+  hybridats: HybridATSTemplate,
+  metrics: MetricsTemplate,
+  simpleats: SimpleATSTemplate,
 };
 
 const PAGE_WIDTH_PX = 794; // ~210mm at 96dpi

@@ -5,6 +5,22 @@ import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
 import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
+import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
+import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
+import RetroTemplate from '@/components/resume-templates/RetroTemplate';
+import NeonTemplate from '@/components/resume-templates/NeonTemplate';
+import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
+import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
+import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
+import StartupTemplate from '@/components/resume-templates/StartupTemplate';
+import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
+import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
+import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
+import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
+import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
+import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
+import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
+import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 
@@ -37,6 +53,54 @@ export default async function PDFRenderDemoPage({ searchParams }: PageProps) {
       break;
     case 'compact':
       templateComponent = <CompactTemplate content={content} />;
+      break;
+    case 'cyberpunk':
+      templateComponent = <CyberpunkTemplate content={content} />;
+      break;
+    case 'anime':
+      templateComponent = <AnimeTemplate content={content} />;
+      break;
+    case 'retro':
+      templateComponent = <RetroTemplate content={content} />;
+      break;
+    case 'neon':
+      templateComponent = <NeonTemplate content={content} />;
+      break;
+    case 'corporate':
+      templateComponent = <CorporateTemplate content={content} />;
+      break;
+    case 'consulting':
+      templateComponent = <ConsultingTemplate content={content} />;
+      break;
+    case 'academic':
+      templateComponent = <AcademicTemplate content={content} />;
+      break;
+    case 'startup':
+      templateComponent = <StartupTemplate content={content} />;
+      break;
+    case 'classicats':
+      templateComponent = <ClassicATSTemplate content={content} />;
+      break;
+    case 'sidebarpro':
+      templateComponent = <SidebarProTemplate content={content} />;
+      break;
+    case 'amazonlp':
+      templateComponent = <LeadershipFocusedTemplate content={content} />;
+      break;
+    case 'googleswe':
+      templateComponent = <FAANGSWETemplate content={content} />;
+      break;
+    case 'atsoptimized':
+      templateComponent = <ATSOptimizedTemplate content={content} />;
+      break;
+    case 'hybridats':
+      templateComponent = <HybridATSTemplate content={content} />;
+      break;
+    case 'metrics':
+      templateComponent = <MetricsTemplate content={content} />;
+      break;
+    case 'simpleats':
+      templateComponent = <SimpleATSTemplate content={content} />;
       break;
     case 'professional':
     default:

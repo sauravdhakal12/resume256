@@ -138,7 +138,7 @@ export interface ShareLink {
 }
 
 // Theme types
-export type ResumeTheme = 'professional' | 'modern' | 'minimal' | 'creative' | 'executive' | 'technical' | 'compact';
+export type ResumeTheme = 'professional' | 'modern' | 'minimal' | 'creative' | 'executive' | 'technical' | 'compact' | 'cyberpunk' | 'anime' | 'retro' | 'neon' | 'corporate' | 'consulting' | 'academic' | 'startup' | 'classicats' | 'sidebarpro' | 'amazonlp' | 'googleswe' | 'atsoptimized' | 'hybridats' | 'metrics' | 'simpleats';
 
 export interface ThemeConfig {
   name: string;

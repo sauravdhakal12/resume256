@@ -6,27 +6,27 @@ interface TemplateProps {
 
 export default function MinimalTemplate({ content }: TemplateProps) {
   return (
-    <div className="max-w-3xl mx-auto bg-white p-12 shadow-lg" id="resume-content">
+    <div className="max-w-3xl mx-auto bg-white p-14 shadow-xl" id="resume-content">
       {/* Header */}
-      <header className="mb-8 text-center">
-        <h1 className="text-5xl font-light text-gray-900 mb-4 tracking-tight">
+      <header className="mb-10 text-center">
+        <h1 className="text-[3.25rem] font-light text-slate-900 mb-5 tracking-tight leading-none">
           {content.contact.name}
         </h1>
-        <div className="flex justify-center flex-wrap gap-3 text-sm text-gray-600">
-          {content.contact.email && <span>{content.contact.email}</span>}
-          {content.contact.phone && <span>•</span>}
-          {content.contact.phone && <span>{content.contact.phone}</span>}
-          {content.contact.location && <span>•</span>}
-          {content.contact.location && <span>{content.contact.location}</span>}
+        <div className="flex justify-center flex-wrap gap-4 text-sm text-slate-600">
+          {content.contact.email && <span className="font-medium">{content.contact.email}</span>}
+          {content.contact.phone && <span className="text-slate-400">•</span>}
+          {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
+          {content.contact.location && <span className="text-slate-400">•</span>}
+          {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
         </div>
         {(content.contact.linkedin || content.contact.github || content.contact.website) && (
-          <div className="flex justify-center flex-wrap gap-4 text-sm text-gray-500 mt-2">
+          <div className="flex justify-center flex-wrap gap-5 text-sm text-slate-500 mt-3">
             {content.contact.linkedin && (
               <a
                 href={content.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gray-900"
+                className="hover:text-slate-900 transition-colors font-medium"
               >
                 LinkedIn
               </a>
@@ -36,7 +36,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                 href={content.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gray-900"
+                className="hover:text-slate-900 transition-colors font-medium"
               >
                 GitHub
               </a>
@@ -46,7 +46,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                 href={content.contact.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gray-900"
+                className="hover:text-slate-900 transition-colors font-medium"
               >
                 Website
               </a>
@@ -57,8 +57,8 @@ export default function MinimalTemplate({ content }: TemplateProps) {
 
       {/* Summary */}
       {content.summary && (
-        <section className="mb-8 pb-6 border-b border-gray-200">
-          <p className="text-gray-700 leading-relaxed text-center italic">
+        <section className="mb-10 pb-8 border-b border-slate-200">
+          <p className="text-slate-700 leading-relaxed text-center text-[15px] max-w-2xl mx-auto">
             {content.summary}
           </p>
         </section>
@@ -66,26 +66,26 @@ export default function MinimalTemplate({ content }: TemplateProps) {
 
       {/* Experience */}
       {content.experience && content.experience.length > 0 && (
-        <section className="mb-8 pb-6 border-b border-gray-200">
-          <h2 className="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-widest">
+        <section className="mb-10 pb-8 border-b border-slate-200">
+          <h2 className="text-xs font-bold text-slate-900 mb-6 uppercase tracking-[0.2em] text-center">
             Experience
           </h2>
-          <div className="space-y-6">
+          <div className="space-y-8">
             {content.experience.map((exp) => (
               <div key={exp.id}>
                 <div className="flex justify-between items-baseline mb-2">
-                  <h3 className="text-lg font-medium text-gray-900">{exp.position}</h3>
-                  <span className="text-sm text-gray-500">
+                  <h3 className="text-lg font-semibold text-slate-900">{exp.position}</h3>
+                  <span className="text-sm text-slate-500 font-medium whitespace-nowrap ml-4">
                     {exp.startDate} — {exp.current ? 'Present' : exp.endDate}
                   </span>
                 </div>
-                <p className="text-gray-600 mb-2">{exp.company}</p>
+                <p className="text-slate-600 font-medium mb-3">{exp.company}</p>
                 {exp.description && exp.description.length > 0 && (
-                  <ul className="space-y-1 text-gray-700 text-sm">
+                  <ul className="space-y-2 text-slate-700 text-sm leading-relaxed">
                     {exp.description.map((item, idx) => (
                       item && (
                         <li key={idx} className="flex">
-                          <span className="mr-2">—</span>
+                          <span className="mr-3 text-slate-400">—</span>
                           <span>{item}</span>
                         </li>
                       )
@@ -100,23 +100,23 @@ export default function MinimalTemplate({ content }: TemplateProps) {
 
       {/* Education */}
       {content.education && content.education.length > 0 && (
-        <section className="mb-8 pb-6 border-b border-gray-200">
-          <h2 className="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-widest">
+        <section className="mb-10 pb-8 border-b border-slate-200">
+          <h2 className="text-xs font-bold text-slate-900 mb-6 uppercase tracking-[0.2em] text-center">
             Education
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-5">
             {content.education.map((edu) => (
               <div key={edu.id}>
                 <div className="flex justify-between items-baseline">
-                  <h3 className="text-lg font-medium text-gray-900">
+                  <h3 className="text-lg font-semibold text-slate-900">
                     {edu.degree}
                     {edu.field && ` in ${edu.field}`}
                   </h3>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-slate-500 font-medium whitespace-nowrap ml-4">
                     {edu.startDate} — {edu.endDate}
                   </span>
                 </div>
-                <p className="text-gray-600">{edu.institution}</p>
+                <p className="text-slate-600 font-medium mt-1">{edu.institution}</p>
               </div>
             ))}
           </div>
@@ -125,32 +125,32 @@ export default function MinimalTemplate({ content }: TemplateProps) {
 
       {/* Skills */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
-        <section className="mb-8 pb-6 border-b border-gray-200">
-          <h2 className="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-widest">
+        <section className="mb-10 pb-8 border-b border-slate-200">
+          <h2 className="text-xs font-bold text-slate-900 mb-6 uppercase tracking-[0.2em] text-center">
             Skills
           </h2>
-          <div className="space-y-2 text-sm">
+          <div className="space-y-3 text-sm">
             {content.skills.technical && content.skills.technical.length > 0 && (
-              <p className="text-gray-700">
-                <span className="font-medium">Technical:</span>{' '}
+              <p className="text-slate-700 leading-relaxed">
+                <span className="font-semibold text-slate-900">Technical:</span>{' '}
                 {content.skills.technical.join(' • ')}
               </p>
             )}
             {content.skills.languages && content.skills.languages.length > 0 && (
-              <p className="text-gray-700">
-                <span className="font-medium">Languages:</span>{' '}
+              <p className="text-slate-700 leading-relaxed">
+                <span className="font-semibold text-slate-900">Languages:</span>{' '}
                 {content.skills.languages.join(' • ')}
               </p>
             )}
             {content.skills.frameworks && content.skills.frameworks.length > 0 && (
-              <p className="text-gray-700">
-                <span className="font-medium">Frameworks:</span>{' '}
+              <p className="text-slate-700 leading-relaxed">
+                <span className="font-semibold text-slate-900">Frameworks:</span>{' '}
                 {content.skills.frameworks.join(' • ')}
               </p>
             )}
             {content.skills.tools && content.skills.tools.length > 0 && (
-              <p className="text-gray-700">
-                <span className="font-medium">Tools:</span>{' '}
+              <p className="text-slate-700 leading-relaxed">
+                <span className="font-semibold text-slate-900">Tools:</span>{' '}
                 {content.skills.tools.join(' • ')}
               </p>
             )}
@@ -160,25 +160,25 @@ export default function MinimalTemplate({ content }: TemplateProps) {
 
       {/* Projects */}
       {content.projects && content.projects.length > 0 && (
-        <section className="mb-8">
-          <h2 className="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-widest">
+        <section className="mb-10">
+          <h2 className="text-xs font-bold text-slate-900 mb-6 uppercase tracking-[0.2em] text-center">
             Projects
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-6">
             {content.projects.map((project) => (
               <div key={project.id}>
-                <h3 className="text-lg font-medium text-gray-900 mb-1">
+                <h3 className="text-lg font-semibold text-slate-900 mb-2">
                   {project.name}
                   {(project.link || project.github) && (
-                    <span className="text-sm font-normal text-gray-500 ml-2">
+                    <span className="text-sm font-normal text-slate-500 ml-3">
                       {project.link && (
                         <a
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-gray-900"
+                          className="hover:text-slate-900 transition-colors"
                         >
-                          [Link]
+                          [View]
                         </a>
                       )}
                       {project.github && (
@@ -186,7 +186,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-gray-900 ml-2"
+                          className="hover:text-slate-900 ml-2 transition-colors"
                         >
                           [Code]
                         </a>
@@ -194,9 +194,9 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                     </span>
                   )}
                 </h3>
-                <p className="text-gray-700 text-sm mb-1">{project.description}</p>
+                <p className="text-slate-700 text-sm mb-2 leading-relaxed">{project.description}</p>
                 {project.technologies && project.technologies.length > 0 && (
-                  <p className="text-gray-500 text-xs">
+                  <p className="text-slate-500 text-xs">
                     {project.technologies.join(' • ')}
                   </p>
                 )}

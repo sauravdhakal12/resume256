@@ -191,6 +191,22 @@ const saveCurrent = useCallback(async () => {
     { value: 'executive', label: 'Executive' },
     { value: 'technical', label: 'Technical' },
     { value: 'compact', label: 'Compact' },
+    { value: 'cyberpunk', label: 'Cyberpunk' },
+    { value: 'anime', label: 'Anime' },
+    { value: 'retro', label: 'Retro' },
+    { value: 'neon', label: 'Neon' },
+    { value: 'corporate', label: 'Corporate' },
+    { value: 'consulting', label: 'Consulting' },
+    { value: 'academic', label: 'Academic' },
+    { value: 'startup', label: 'Startup' },
+    { value: 'classicats', label: "ClassicATS's Resume" },
+    { value: 'sidebarpro', label: 'SidebarPro Resume' },
+    { value: 'amazonlp', label: 'Leadership Focused' },
+    { value: 'googleswe', label: 'FAANG SWE' },
+    { value: 'atsoptimized', label: 'ATS Optimized' },
+    { value: 'hybridats', label: 'Hybrid ATS' },
+    { value: 'metrics', label: 'Metrics Focused' },
+    { value: 'simpleats', label: 'Simple ATS' },
   ];
 
   return (

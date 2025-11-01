@@ -9,6 +9,22 @@ import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
 import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
+import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
+import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
+import RetroTemplate from '@/components/resume-templates/RetroTemplate';
+import NeonTemplate from '@/components/resume-templates/NeonTemplate';
+import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
+import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
+import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
+import StartupTemplate from '@/components/resume-templates/StartupTemplate';
+import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
+import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
+import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
+import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
+import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
+import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
+import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
+import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
 
@@ -77,6 +93,22 @@ export default function PublicDemoPage() {
     { value: 'executive', label: 'Executive', description: 'Elegant sidebar layout' },
     { value: 'technical', label: 'Technical', description: 'Terminal-style for developers' },
     { value: 'compact', label: 'Compact', description: 'Space-efficient' },
+    { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic tech aesthetic' },
+    { value: 'anime', label: 'Anime', description: 'Anime/manga inspired' },
+    { value: 'retro', label: 'Retro', description: 'Vintage 70s/80s style' },
+    { value: 'neon', label: 'Neon', description: 'Bold neon colors' },
+    { value: 'corporate', label: 'Corporate', description: 'Fortune 500 style' },
+    { value: 'consulting', label: 'Consulting', description: 'McKinsey/BCG style' },
+    { value: 'academic', label: 'Academic', description: 'Scholarly design' },
+    { value: 'startup', label: 'Startup', description: 'Modern startup-friendly' },
+    { value: 'classicats', label: "ClassicATS's Resume", description: 'ATS-optimized, r/EngineeringResumes favorite' },
+    { value: 'sidebarpro', label: 'SidebarPro Resume', description: 'Two-column minimalist design' },
+    { value: 'amazonlp', label: 'Leadership Focused', description: 'Leadership principles & metrics focused' },
+    { value: 'googleswe', label: 'FAANG SWE', description: 'Clean, accomplishment-focused' },
+    { value: 'atsoptimized', label: 'ATS Optimized', description: 'Maximum ATS compatibility' },
+    { value: 'hybridats', label: 'Hybrid ATS', description: 'ATS-friendly + visually appealing' },
+    { value: 'metrics', label: 'Metrics Focused', description: 'Emphasizes numbers & impact' },
+    { value: 'simpleats', label: 'Simple ATS', description: 'Ultra-simple, highest parse rate' },
   ];
 
   const renderTemplate = (theme: ResumeTheme) => {
@@ -93,6 +125,38 @@ export default function PublicDemoPage() {
         return <TechnicalTemplate content={demoResumeContent} />;
       case 'compact':
         return <CompactTemplate content={demoResumeContent} />;
+      case 'cyberpunk':
+        return <CyberpunkTemplate content={demoResumeContent} />;
+      case 'anime':
+        return <AnimeTemplate content={demoResumeContent} />;
+      case 'retro':
+        return <RetroTemplate content={demoResumeContent} />;
+      case 'neon':
+        return <NeonTemplate content={demoResumeContent} />;
+      case 'corporate':
+        return <CorporateTemplate content={demoResumeContent} />;
+      case 'consulting':
+        return <ConsultingTemplate content={demoResumeContent} />;
+      case 'academic':
+        return <AcademicTemplate content={demoResumeContent} />;
+      case 'startup':
+        return <StartupTemplate content={demoResumeContent} />;
+      case 'classicats':
+        return <ClassicATSTemplate content={demoResumeContent} />;
+      case 'sidebarpro':
+        return <SidebarProTemplate content={demoResumeContent} />;
+      case 'amazonlp':
+        return <LeadershipFocusedTemplate content={demoResumeContent} />;
+      case 'googleswe':
+        return <FAANGSWETemplate content={demoResumeContent} />;
+      case 'atsoptimized':
+        return <ATSOptimizedTemplate content={demoResumeContent} />;
+      case 'hybridats':
+        return <HybridATSTemplate content={demoResumeContent} />;
+      case 'metrics':
+        return <MetricsTemplate content={demoResumeContent} />;
+      case 'simpleats':
+        return <SimpleATSTemplate content={demoResumeContent} />;
       case 'professional':
       default:
         return <ProfessionalTemplate content={demoResumeContent} />;
