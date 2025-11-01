@@ -8,12 +8,16 @@ interface ResumeEditorProps {
   initialContent?: ResumeContent;
   onSave: (content: ResumeContent) => void;
   onCancel: () => void;
+  onChange?: (content: ResumeContent) => void;
+  hideActions?: boolean;
 }
 
 export default function ResumeEditor({
   initialContent,
   onSave,
   onCancel,
+  onChange,
+  hideActions = false,
 }: ResumeEditorProps) {
   const [content, setContent] = useState<ResumeContent>(
     initialContent || {
@@ -40,15 +44,25 @@ export default function ResumeEditor({
     }
   );
 
+  const inputClass =
+    'border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400';
+  const textAreaClass = inputClass + ' w-full';
+
+  const updateContent = (newContent: ResumeContent) => {
+    setContent(newContent);
+    onChange?.(newContent);
+  };
+
   const updateContact = (field: string, value: string) => {
-    setContent({
+    const newContent = {
       ...content,
       contact: { ...content.contact, [field]: value },
-    });
+    };
+    updateContent(newContent);
   };
 
   const addExperience = () => {
-    setContent({
+    const newContent = {
       ...content,
       experience: [
         ...content.experience,
@@ -64,24 +78,27 @@ export default function ResumeEditor({
           technologies: [],
         },
       ],
-    });
+    };
+    updateContent(newContent);
   };
 
-  const updateExperience = (index: number, field: string, value: any) => {
+const updateExperience = <K extends keyof Experience>(index: number, field: K, value: Experience[K]) => {
     const updated = [...content.experience];
     updated[index] = { ...updated[index], [field]: value };
-    setContent({ ...content, experience: updated });
+    const newContent = { ...content, experience: updated };
+    updateContent(newContent);
   };
 
   const removeExperience = (index: number) => {
-    setContent({
+    const newContent = {
       ...content,
       experience: content.experience.filter((_, i) => i !== index),
-    });
+    };
+    updateContent(newContent);
   };
 
   const addEducation = () => {
-    setContent({
+    const newContent = {
       ...content,
       education: [
         ...content.education,
@@ -97,24 +114,27 @@ export default function ResumeEditor({
           achievements: [],
         },
       ],
-    });
+    };
+    updateContent(newContent);
   };
 
-  const updateEducation = (index: number, field: string, value: any) => {
+const updateEducation = <K extends keyof Education>(index: number, field: K, value: Education[K]) => {
     const updated = [...content.education];
     updated[index] = { ...updated[index], [field]: value };
-    setContent({ ...content, education: updated });
+    const newContent = { ...content, education: updated };
+    updateContent(newContent);
   };
 
   const removeEducation = (index: number) => {
-    setContent({
+    const newContent = {
       ...content,
       education: content.education.filter((_, i) => i !== index),
-    });
+    };
+    updateContent(newContent);
   };
 
   const addProject = () => {
-    setContent({
+    const newContent = {
       ...content,
       projects: [
         ...content.projects,
@@ -128,30 +148,34 @@ export default function ResumeEditor({
           highlights: [],
         },
       ],
-    });
+    };
+    updateContent(newContent);
   };
 
-  const updateProject = (index: number, field: string, value: any) => {
+const updateProject = <K extends keyof Project>(index: number, field: K, value: Project[K]) => {
     const updated = [...content.projects];
     updated[index] = { ...updated[index], [field]: value };
-    setContent({ ...content, projects: updated });
+    const newContent = { ...content, projects: updated };
+    updateContent(newContent);
   };
 
   const removeProject = (index: number) => {
-    setContent({
+    const newContent = {
       ...content,
       projects: content.projects.filter((_, i) => i !== index),
-    });
+    };
+    updateContent(newContent);
   };
 
   const updateSkills = (category: string, value: string) => {
-    setContent({
+    const newContent = {
       ...content,
       skills: {
         ...content.skills,
         [category]: value.split(',').map((s) => s.trim()).filter(Boolean),
       },
-    });
+    };
+    updateContent(newContent);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -170,7 +194,7 @@ export default function ResumeEditor({
             placeholder="Full Name *"
             value={content.contact.name}
             onChange={(e) => updateContact('name', e.target.value)}
-            className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className={inputClass}
             required
           />
           <input
@@ -178,7 +202,7 @@ export default function ResumeEditor({
             placeholder="Email *"
             value={content.contact.email}
             onChange={(e) => updateContact('email', e.target.value)}
-            className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className={inputClass}
             required
           />
           <input
@@ -186,35 +210,35 @@ export default function ResumeEditor({
             placeholder="Phone"
             value={content.contact.phone}
             onChange={(e) => updateContact('phone', e.target.value)}
-            className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className={inputClass}
           />
           <input
             type="text"
             placeholder="Location"
             value={content.contact.location}
             onChange={(e) => updateContact('location', e.target.value)}
-            className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className={inputClass}
           />
           <input
             type="url"
             placeholder="LinkedIn URL"
             value={content.contact.linkedin}
             onChange={(e) => updateContact('linkedin', e.target.value)}
-            className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className={inputClass}
           />
           <input
             type="url"
             placeholder="GitHub URL"
             value={content.contact.github}
             onChange={(e) => updateContact('github', e.target.value)}
-            className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className={inputClass}
           />
           <input
             type="url"
             placeholder="Website URL"
             value={content.contact.website}
             onChange={(e) => updateContact('website', e.target.value)}
-            className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 md:col-span-2"
+            className={`${inputClass} md:col-span-2`}
           />
         </div>
       </section>
@@ -225,8 +249,8 @@ export default function ResumeEditor({
         <textarea
           placeholder="Write a brief professional summary..."
           value={content.summary}
-          onChange={(e) => setContent({ ...content, summary: e.target.value })}
-          className="w-full border border-gray-300 dark:border-gray-600 rounded px-3 py-2 h-32 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+          onChange={(e) => updateContent({ ...content, summary: e.target.value })}
+          className={`${textAreaClass} h-32`}
           rows={4}
         />
       </section>
@@ -240,28 +264,28 @@ export default function ResumeEditor({
             placeholder="Technical Skills (comma-separated)"
             value={content.skills.technical?.join(', ') || ''}
             onChange={(e) => updateSkills('technical', e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className={inputClass}
           />
           <input
             type="text"
             placeholder="Programming Languages (comma-separated)"
             value={content.skills.languages?.join(', ') || ''}
             onChange={(e) => updateSkills('languages', e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className={inputClass}
           />
           <input
             type="text"
             placeholder="Frameworks (comma-separated)"
             value={content.skills.frameworks?.join(', ') || ''}
             onChange={(e) => updateSkills('frameworks', e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className={inputClass}
           />
           <input
             type="text"
             placeholder="Tools (comma-separated)"
             value={content.skills.tools?.join(', ') || ''}
             onChange={(e) => updateSkills('tools', e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className={inputClass}
           />
         </div>
       </section>
@@ -286,7 +310,7 @@ export default function ResumeEditor({
                 placeholder="Company *"
                 value={exp.company}
                 onChange={(e) => updateExperience(index, 'company', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 required
               />
               <input
@@ -294,7 +318,7 @@ export default function ResumeEditor({
                 placeholder="Position *"
                 value={exp.position}
                 onChange={(e) => updateExperience(index, 'position', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 required
               />
               <input
@@ -302,21 +326,21 @@ export default function ResumeEditor({
                 placeholder="Location"
                 value={exp.location}
                 onChange={(e) => updateExperience(index, 'location', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
               <input
                 type="text"
                 placeholder="Start Date (e.g., Jan 2020)"
                 value={exp.startDate}
                 onChange={(e) => updateExperience(index, 'startDate', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
               <input
                 type="text"
                 placeholder="End Date (e.g., Dec 2022)"
                 value={exp.endDate}
                 onChange={(e) => updateExperience(index, 'endDate', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 disabled={exp.current}
               />
               <label className="flex items-center space-x-2">
@@ -335,7 +359,7 @@ export default function ResumeEditor({
               onChange={(e) =>
                 updateExperience(index, 'description', e.target.value.split('\n'))
               }
-              className="w-full border rounded px-3 py-2 mb-3"
+              className={`${textAreaClass} mb-3`}
               rows={4}
             />
             <input
@@ -349,7 +373,7 @@ export default function ResumeEditor({
                   e.target.value.split(',').map((s) => s.trim()).filter(Boolean)
                 )
               }
-              className="w-full border rounded px-3 py-2 mb-3"
+              className={`${inputClass} mb-3`}
             />
             <button
               type="button"
@@ -382,7 +406,7 @@ export default function ResumeEditor({
                 placeholder="Institution *"
                 value={edu.institution}
                 onChange={(e) => updateEducation(index, 'institution', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 required
               />
               <input
@@ -390,7 +414,7 @@ export default function ResumeEditor({
                 placeholder="Degree *"
                 value={edu.degree}
                 onChange={(e) => updateEducation(index, 'degree', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 required
               />
               <input
@@ -398,28 +422,28 @@ export default function ResumeEditor({
                 placeholder="Field of Study"
                 value={edu.field}
                 onChange={(e) => updateEducation(index, 'field', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
               <input
                 type="text"
                 placeholder="Location"
                 value={edu.location}
                 onChange={(e) => updateEducation(index, 'location', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
               <input
                 type="text"
                 placeholder="Start Date"
                 value={edu.startDate}
                 onChange={(e) => updateEducation(index, 'startDate', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
               <input
                 type="text"
                 placeholder="End Date"
                 value={edu.endDate}
                 onChange={(e) => updateEducation(index, 'endDate', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
             </div>
             <button
@@ -453,14 +477,14 @@ export default function ResumeEditor({
                 placeholder="Project Name *"
                 value={project.name}
                 onChange={(e) => updateProject(index, 'name', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 required
               />
               <textarea
                 placeholder="Project Description"
                 value={project.description}
                 onChange={(e) => updateProject(index, 'description', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={textAreaClass}
                 rows={3}
               />
               <input
@@ -474,21 +498,21 @@ export default function ResumeEditor({
                     e.target.value.split(',').map((s) => s.trim()).filter(Boolean)
                   )
                 }
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
               <input
                 type="url"
                 placeholder="Project Link"
                 value={project.link}
                 onChange={(e) => updateProject(index, 'link', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
               <input
                 type="url"
                 placeholder="GitHub Link"
                 value={project.github}
                 onChange={(e) => updateProject(index, 'github', e.target.value)}
-                className="border rounded px-3 py-2"
+                className={inputClass}
               />
             </div>
             <button
@@ -503,22 +527,23 @@ export default function ResumeEditor({
       </section>
 
       {/* Action Buttons */}
-      <div className="flex justify-end space-x-4">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-6 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
-        >
-          Cancel
-        </button>
-        <button
-          type="submit"
-          className="px-6 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-md hover:bg-blue-700 dark:hover:bg-blue-600"
-        >
-          Save Resume
-        </button>
-      </div>
+      {!hideActions && (
+        <div className="flex justify-end space-x-4">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="px-6 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="px-6 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-md hover:bg-blue-700 dark:hover:bg-blue-600"
+          >
+            Save Resume
+          </button>
+        </div>
+      )}
     </form>
   );
 }
-
