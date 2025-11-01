@@ -306,9 +306,9 @@ const saveCurrent = useCallback(async () => {
       </div>
 
       {/* Split-screen layout */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden">
         {/* LEFT: Editor Form */}
-        <div className={`w-full md:w-5/12 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+        <div className={`w-full md:col-span-5 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
           <ResumeEditor
             initialContent={resume.content as ResumeContent}
             onSave={handleSave}
@@ -319,7 +319,7 @@ const saveCurrent = useCallback(async () => {
         </div>
 
         {/* RIGHT: Live Preview */}
-        <div className={`hidden md:block md:w-7/12 border-l border-gray-200 dark:border-gray-700 overflow-hidden ${activeTab === 'preview' ? 'block' : ''}`}>
+        <div className={`hidden md:block md:col-span-7 border-l border-gray-200 dark:border-gray-700 overflow-hidden ${activeTab === 'preview' ? 'block' : ''}`}>
           {previewContent && (
             <LiveResumePreview
               content={previewContent}

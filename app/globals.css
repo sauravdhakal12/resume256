@@ -154,3 +154,53 @@ body {
 .animate-fade-in {
   animation: fade-in 0.6s ease-out;
 }
+
+/* Themed scrollbar styles */
+:root {
+  /* Light mode scrollbar colors (aligned with Tailwind blue palette) */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #93C5FD; /* blue-300 */
+  --scrollbar-thumb-hover: #60A5FA; /* blue-400 */
+  --scrollbar-thumb-active: #3B82F6; /* blue-500 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark mode scrollbar colors */
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: #2563EB; /* blue-600 */
+    --scrollbar-thumb-hover: #3B82F6; /* blue-500 */
+    --scrollbar-thumb-active: #60A5FA; /* blue-400 */
+  }
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid transparent; /* creates padding */
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
