@@ -34,21 +34,15 @@ interface TemplateInfo {
 }
 
 const templates: TemplateInfo[] = [
+  // Professional/Traditional templates first
   { value: 'professional', label: 'Professional', description: 'Classic and timeless' },
   { value: 'modern', label: 'Modern', description: 'Contemporary design' },
   { value: 'minimal', label: 'Minimal', description: 'Clean and simple' },
-  { value: 'creative', label: 'Creative', description: 'Bold and colorful' },
   { value: 'executive', label: 'Executive', description: 'Elegant sidebar layout' },
-  { value: 'technical', label: 'Technical', description: 'Terminal-style for developers' },
-  { value: 'compact', label: 'Compact', description: 'Space-efficient' },
-  { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic tech aesthetic' },
-  { value: 'anime', label: 'Anime', description: 'Anime/manga inspired' },
-  { value: 'retro', label: 'Retro', description: 'Vintage 70s/80s style' },
-  { value: 'neon', label: 'Neon', description: 'Bold neon colors' },
   { value: 'corporate', label: 'Corporate', description: 'Fortune 500 style' },
   { value: 'consulting', label: 'Consulting', description: 'McKinsey/BCG style' },
   { value: 'academic', label: 'Academic', description: 'Scholarly design' },
-  { value: 'startup', label: 'Startup', description: 'Modern startup-friendly' },
+  { value: 'compact', label: 'Compact', description: 'Space-efficient' },
   { value: 'classicats', label: "ClassicATS's Resume", description: 'ATS-optimized favorite' },
   { value: 'sidebarpro', label: 'SidebarPro Resume', description: 'Two-column minimalist' },
   { value: 'amazonlp', label: 'Leadership Focused', description: 'Leadership principles focused' },
@@ -57,6 +51,14 @@ const templates: TemplateInfo[] = [
   { value: 'hybridats', label: 'Hybrid ATS', description: 'ATS-friendly + visual' },
   { value: 'metrics', label: 'Metrics Focused', description: 'Emphasizes numbers & impact' },
   { value: 'simpleats', label: 'Simple ATS', description: 'Ultra-simple, highest parse rate' },
+  // Colorful/Creative templates last
+  { value: 'creative', label: 'Creative', description: 'Bold and colorful' },
+  { value: 'startup', label: 'Startup', description: 'Modern startup-friendly' },
+  { value: 'technical', label: 'Technical', description: 'Terminal-style for developers' },
+  { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic tech aesthetic' },
+  { value: 'anime', label: 'Anime', description: 'Anime/manga inspired' },
+  { value: 'retro', label: 'Retro', description: 'Vintage 70s/80s style' },
+  { value: 'neon', label: 'Neon', description: 'Bold neon colors' },
 ];
 
 interface TemplatePreviewThumbnailProps {
