@@ -80,6 +80,20 @@ export default function EditResumePage() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="mb-6">
+        <div className="mb-2">
+          <button
+            type="button"
+            onClick={() => router.push('/admin')}
+            className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
+            aria-label="Go back"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Back
+          </button>
+        </div>
+
         <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Edit Resume</h2>
         <input
           type="text"
