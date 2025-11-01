@@ -107,7 +107,7 @@ export default function Home() {
               Your Data, Your Control
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              See how our zero-knowledge encryption keeps your resume secure at every step
+              Your resume is encrypted with <span className="font-semibold text-gray-900 dark:text-white">AES-256-GCM</span> directly in your browser before it ever reaches our servers. This means we never see your unencrypted data—not in transit, not in storage, not ever. You hold the only keys, giving you complete privacy and control over your professional information.
             </p>
           </div>
 
@@ -495,7 +495,7 @@ export default function Home() {
             <div>
               <h3 className="text-white font-semibold mb-4">Features</h3>
               <ul className="space-y-2 text-sm">
-                <li>🔐 End-to-End Encryption</li>
+                <li>End-to-End Encryption</li>
                 <li>Multiple Resume Versions</li>
                 <li>Professional Themes</li>
                 <li>PDF Import & Export</li>
