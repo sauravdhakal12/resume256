@@ -6,9 +6,16 @@ interface TemplateProps {
 
 export default function ModernTemplate({ content }: TemplateProps) {
   return (
-    <div className="max-w-4xl mx-auto bg-gradient-to-br from-blue-50 to-indigo-50 p-8 shadow-lg" id="resume-content">
+    <div
+      className="max-w-4xl mx-auto bg-gradient-to-br from-blue-50 to-indigo-50 p-8 shadow-lg"
+      id="resume-content"
+      style={{ backgroundImage: 'linear-gradient(to bottom right, #eff6ff, #eef2ff)' }}
+    >
       {/* Header */}
-      <header className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 rounded-lg mb-6">
+      <header
+        className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 rounded-lg mb-6"
+        style={{ backgroundImage: 'linear-gradient(to right, #2563eb, #4f46e5)' }}
+      >
         <h1 className="text-4xl font-bold mb-3">{content.contact.name}</h1>
         <div className="flex flex-wrap gap-3 text-sm">
           {content.contact.email && (

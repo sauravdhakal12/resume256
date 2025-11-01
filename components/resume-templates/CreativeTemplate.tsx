@@ -8,7 +8,10 @@ export default function CreativeTemplate({ content }: TemplateProps) {
   return (
     <div className="max-w-4xl mx-auto bg-white p-8 shadow-xl" id="resume-content">
       {/* Header with creative design */}
-      <header className="relative bg-gradient-to-r from-purple-700 via-pink-600 to-orange-600 text-white p-8 rounded-2xl mb-8 overflow-hidden">
+      <header
+        className="relative bg-gradient-to-r from-purple-700 via-pink-600 to-orange-600 text-white p-8 rounded-2xl mb-8 overflow-hidden"
+        style={{ backgroundImage: 'linear-gradient(to right, #7e22ce, #db2777, #ea580c)' }}
+      >
         <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-24 -mb-24"></div>
         <div className="relative z-10">
@@ -42,7 +45,10 @@ export default function CreativeTemplate({ content }: TemplateProps) {
 
       {/* Summary */}
       {content.summary && (
-        <section className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-purple-500">
+        <section
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-purple-500"
+style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+        >
           <h2 className="text-2xl font-bold text-purple-700 mb-3">About Me</h2>
           <p className="text-gray-800 leading-relaxed text-lg">{content.summary}</p>
         </section>
@@ -50,17 +56,21 @@ export default function CreativeTemplate({ content }: TemplateProps) {
 
       {/* Skills with creative pill design */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
-        <section className="bg-white p-6 rounded-2xl shadow-md mb-6">
+        <section
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-pink-500"
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+        >
           <h2 className="text-2xl font-bold text-pink-700 mb-4">Skills & Expertise</h2>
           <div className="space-y-4">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <div>
                 <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Technical</h3>
                 <div className="flex flex-wrap gap-2">
-                  {content.skills.technical.map((skill, idx) => (
+{content.skills.technical.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-purple-100 text-purple-900 border border-purple-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-purple-100 text-purple-900 border border-purple-300 px-4 py-2 rounded-full text-sm font-medium"
+style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.06))' }}
                     >
                       {skill}
                     </span>
@@ -72,10 +82,11 @@ export default function CreativeTemplate({ content }: TemplateProps) {
               <div>
                 <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Languages</h3>
                 <div className="flex flex-wrap gap-2">
-                  {content.skills.languages.map((skill, idx) => (
+{content.skills.languages.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-pink-100 text-pink-900 border border-pink-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-pink-100 text-pink-900 border border-pink-300 px-4 py-2 rounded-full text-sm font-medium"
+                      style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
                     >
                       {skill}
                     </span>
@@ -87,10 +98,11 @@ export default function CreativeTemplate({ content }: TemplateProps) {
               <div>
                 <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Frameworks</h3>
                 <div className="flex flex-wrap gap-2">
-                  {content.skills.frameworks.map((skill, idx) => (
+{content.skills.frameworks.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-amber-100 text-amber-900 border border-amber-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-amber-100 text-amber-900 border border-amber-300 px-4 py-2 rounded-full text-sm font-medium"
+                      style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
                     >
                       {skill}
                     </span>
@@ -102,10 +114,11 @@ export default function CreativeTemplate({ content }: TemplateProps) {
               <div>
                 <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Tools</h3>
                 <div className="flex flex-wrap gap-2">
-                  {content.skills.tools.map((skill, idx) => (
+{content.skills.tools.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-blue-100 text-blue-900 border border-blue-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-blue-100 text-blue-900 border border-blue-300 px-4 py-2 rounded-full text-sm font-medium"
+                      style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
                     >
                       {skill}
                     </span>
@@ -119,7 +132,10 @@ export default function CreativeTemplate({ content }: TemplateProps) {
 
       {/* Experience */}
       {content.experience && content.experience.length > 0 && (
-        <section className="bg-white p-6 rounded-2xl shadow-md mb-6">
+        <section
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-orange-500"
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+        >
           <h2 className="text-2xl font-bold text-orange-700 mb-4">Experience</h2>
           <div className="space-y-6">
             {content.experience.map((exp, idx) => (
@@ -144,8 +160,12 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                 )}
                 {exp.technologies && exp.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-2">
-                    {exp.technologies.map((tech, i) => (
-                      <span key={i} className="bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs font-medium">
+{exp.technologies.map((tech, i) => (
+                      <span
+                        key={i}
+                        className="bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs font-medium"
+                        style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                      >
                         {tech}
                       </span>
                     ))}
@@ -159,17 +179,28 @@ export default function CreativeTemplate({ content }: TemplateProps) {
 
       {/* Projects */}
       {content.projects && content.projects.length > 0 && (
-        <section className="bg-white p-6 rounded-2xl shadow-md mb-6">
+        <section
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-pink-500"
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+        >
           <h2 className="text-2xl font-bold text-pink-700 mb-4">Projects</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {content.projects.map((project) => (
-              <div key={project.id} className="bg-white p-4 rounded-xl border border-neutral-300">
+{content.projects.map((project) => (
+              <div
+                key={project.id}
+                className="bg-white p-4 rounded-xl border border-neutral-300"
+style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)', filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.12))' }}
+              >
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{project.name}</h3>
                 <p className="text-gray-800 text-sm mb-3">{project.description}</p>
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-1 mb-2">
-                    {project.technologies.map((tech, idx) => (
-                      <span key={idx} className="bg-white text-purple-700 px-2 py-1 rounded text-xs font-medium">
+{project.technologies.map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className="bg-white text-purple-700 px-2 py-1 rounded text-xs font-medium"
+                        style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                      >
                         {tech}
                       </span>
                     ))}
@@ -195,7 +226,10 @@ export default function CreativeTemplate({ content }: TemplateProps) {
 
       {/* Education */}
       {content.education && content.education.length > 0 && (
-        <section className="bg-white p-6 rounded-2xl shadow-md">
+        <section
+          className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-orange-500"
+          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box' }}
+        >
           <h2 className="text-2xl font-bold text-orange-700 mb-4">Education</h2>
           <div className="space-y-4">
             {content.education.map((edu) => (

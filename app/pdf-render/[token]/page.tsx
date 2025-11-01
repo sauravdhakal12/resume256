@@ -117,6 +117,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
               max-width: 210mm !important;
               margin: 0 !important;
               box-shadow: none !important;
+              overflow: visible !important;
             }
 
             /* Print-specific styles */

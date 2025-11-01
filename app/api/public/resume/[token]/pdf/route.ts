@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
 import puppeteer from 'puppeteer';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
 // GET /api/public/resume/[token]/pdf - Generate and download PDF (public access)
 export async function GET(
   request: NextRequest,
@@ -22,9 +26,9 @@ export async function GET(
     }
 
     // Build the URL to the pdf-render page
-    // For local development, always use localhost:3000
     const host = request.headers.get('host') || 'localhost:3000';
-    const renderUrl = `http://${host}/pdf-render/${token}${key ? `?key=${encodeURIComponent(key)}` : ''}`;
+    const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
+    const renderUrl = `${proto}://${host}/pdf-render/${token}${key ? `?key=${encodeURIComponent(key)}` : ''}`;
 
     console.log('🔍 Generating PDF from:', renderUrl);
     console.log('📋 Resume title:', resume.title);
@@ -43,6 +47,9 @@ export async function GET(
 
     const page = await browser.newPage();
 
+    // Use a fixed viewport roughly equal to A4 width at 96dpi
+    await page.setViewport({ width: 794, height: 1200, deviceScaleFactor: 2 });
+
     // Ensure we use screen styles, not print CSS (which may force pagination)
     await page.emulateMediaType('screen');
 
@@ -52,7 +59,7 @@ export async function GET(
 
     const response = await page.goto(renderUrl, {
       waitUntil: 'networkidle0',
-      timeout: 30000,
+      timeout: 45000,
     });
 
     console.log('📄 Page response status:', response?.status());
@@ -62,20 +69,69 @@ export async function GET(
       throw new Error(`Failed to load page: ${response?.status()}`);
     }
 
-    // Wait for the resume container to be present and fonts/styles to load
-    await page.waitForSelector('#resume-content', { timeout: 10000 }).catch(() => {});
-    await new Promise(resolve => setTimeout(resolve, 500));
+    // Wait for the resume container to be present
+    await page.waitForSelector('#resume-content', { timeout: 15000 }).catch(() => {});
 
-    // Get the exact dimensions of the resume content (single long page)
+    // Wait for fonts to be ready and any Tailwind CDN runtime to finish
+    try {
+      await page.evaluate(async () => {
+        // Disable animations/transitions and force background printing
+        const style = document.createElement('style');
+        style.textContent = '*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}';
+        document.head.appendChild(style);
+
+        const container = document.getElementById('resume-content');
+        if (container) {
+          (container as HTMLElement).style.overflow = 'visible';
+          (container as HTMLElement).style.maxHeight = 'none';
+          (container as HTMLElement).style.height = 'auto';
+        }
+
+        // Wait for fonts if supported
+        // Some environments may not support document.fonts
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
+        if (document.fonts && document.fonts.ready) {
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore
+          await document.fonts.ready;
+        }
+      });
+    } catch {}
+
+    // Give layout a moment to settle
+    await new Promise((r) => setTimeout(r, 800));
+
+    // Ensure Tailwind CDN has applied gradient utilities (for Modern theme)
+    try {
+      await page.waitForFunction(() => {
+        const candidates = Array.from(document.querySelectorAll('.bg-gradient-to-r, .bg-gradient-to-br')) as HTMLElement[];
+        if (!candidates.length) return true; // no gradients present
+        return candidates.some(el => {
+          const bg = window.getComputedStyle(el).backgroundImage;
+          return !!bg && bg !== 'none';
+        });
+      }, { timeout: 15000 });
+    } catch {}
+
+    // Measure precise content size
     const dimensions = await page.evaluate(() => {
       const container = document.getElementById('resume-content');
       if (!container) {
-        return { width: 794, height: 1123 }; // fallback to A4 dimensions
+        return { width: 794, height: 1123 };
       }
-      return {
-        width: container.scrollWidth,
-        height: container.scrollHeight,
-      };
+      const rect = container.getBoundingClientRect();
+      const computed = window.getComputedStyle(container);
+      const marginTop = parseFloat(computed.marginTop || '0');
+      const marginBottom = parseFloat(computed.marginBottom || '0');
+      const width = Math.ceil(rect.width);
+      // Include potential margins from children that overflow the container box
+      const height = Math.ceil(Math.max(
+        container.scrollHeight,
+        container.offsetHeight,
+        rect.height
+      ) + Math.max(marginTop, 0) + Math.max(marginBottom, 0));
+      return { width, height };
     });
 
     console.log('📐 Content dimensions (pixels):', dimensions);
