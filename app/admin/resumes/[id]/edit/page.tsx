@@ -23,6 +23,7 @@ export default function EditResumePage() {
   const [encryptionKeyBase64, setEncryptionKeyBase64] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
   const [dirty, setDirty] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const initialContentRef = useRef<string>('');
   const { fetchEncryptedResume, updateEncryptedResume, hasKey } = useEncryptedResumes();
   const fetchEncryptedResumeRef = useRef(fetchEncryptedResume);
@@ -140,6 +141,32 @@ const saveCurrent = useCallback(async () => {
     router.push('/admin');
   };
 
+  const handleDownload = useCallback(async () => {
+    if (!resume?.private_token) return;
+    setDownloading(true);
+    try {
+      const url = `/api/public/resume/${resume.private_token}/pdf${
+        encryptionKeyBase64 ? `?key=${encodeURIComponent(encryptionKeyBase64)}` : ''
+      }`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Failed to generate PDF');
+      const blob = await res.blob();
+      const dlUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `${title || 'resume'}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(dlUrl);
+    } catch (e) {
+      console.error('Error downloading PDF:', e);
+      showToastRef.current('Failed to download PDF', 'error');
+    } finally {
+      setDownloading(false);
+    }
+  }, [resume?.private_token, encryptionKeyBase64, title]);
+
   if (loading) {
     return (
       <div className="p-6">
@@ -228,6 +255,30 @@ const saveCurrent = useCallback(async () => {
             >
               Cancel
             </button>
+            {resume?.private_token && (
+              <button
+                onClick={handleDownload}
+                disabled={downloading}
+                className="px-3 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 disabled:opacity-60 flex items-center gap-2"
+              >
+                {downloading ? (
+                  <>
+                    <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    PDF...
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    PDF
+                  </>
+                )}
+              </button>
+            )}
             <button
               onClick={saveCurrent}
               disabled={saving || !previewContent}
@@ -256,8 +307,19 @@ const saveCurrent = useCallback(async () => {
 
       {/* Split-screen layout */}
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT: Live Preview */}
-        <div className={`hidden md:block md:w-1/2 border-r border-gray-200 dark:border-gray-700 overflow-hidden ${activeTab === 'preview' ? 'block' : ''}`}>
+        {/* LEFT: Editor Form */}
+        <div className={`w-full md:w-5/12 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+          <ResumeEditor
+            initialContent={resume.content as ResumeContent}
+            onSave={handleSave}
+            onCancel={handleCancel}
+            onChange={handleContentChange}
+            hideActions
+          />
+        </div>
+
+        {/* RIGHT: Live Preview */}
+        <div className={`hidden md:block md:w-7/12 border-l border-gray-200 dark:border-gray-700 overflow-hidden ${activeTab === 'preview' ? 'block' : ''}`}>
           {previewContent && (
             <LiveResumePreview
               content={previewContent}
@@ -267,17 +329,6 @@ const saveCurrent = useCallback(async () => {
               resumeTitle={title}
             />
           )}
-        </div>
-
-        {/* RIGHT: Editor Form */}
-        <div className={`w-full md:w-1/2 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
-          <ResumeEditor
-            initialContent={resume.content as ResumeContent}
-            onSave={handleSave}
-            onCancel={handleCancel}
-            onChange={handleContentChange}
-            hideActions
-          />
         </div>
       </div>
     </div>

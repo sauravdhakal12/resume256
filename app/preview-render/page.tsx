@@ -20,14 +20,17 @@ const templates = {
   compact: CompactTemplate,
 };
 
+const PAGE_WIDTH_PX = 794; // ~210mm at 96dpi
+
 export default function PreviewRenderPage() {
   const [resumeData, setResumeData] = useState<ResumeContent | null>(null);
   const [theme, setTheme] = useState<string>('professional');
+  const [scale, setScale] = useState(1);
 
   useEffect(() => {
     // Listen for messages from parent window
     const handleMessage = (event: MessageEvent) => {
-      // In production, you should validate event.origin for security
+      // In production, validate event.origin
       if (event.data.type === 'SET_RESUME') {
         setResumeData(event.data.payload.content);
         setTheme(event.data.payload.theme || 'professional');
@@ -44,9 +47,21 @@ export default function PreviewRenderPage() {
     };
   }, []);
 
+  useEffect(() => {
+    const recompute = () => {
+      // Use iframe viewport width to compute scale exactly; no extra padding
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      const target = Math.min(1, w / PAGE_WIDTH_PX);
+      setScale(Number.isFinite(target) && target > 0 ? target : 1);
+    };
+    recompute();
+    window.addEventListener('resize', recompute);
+    return () => window.removeEventListener('resize', recompute);
+  }, []);
+
   if (!resumeData) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <div className="flex items-center justify-center min-h-screen bg-transparent" style={{ background: 'transparent' }}>
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
           <p className="text-gray-600">Loading preview...</p>
@@ -58,9 +73,23 @@ export default function PreviewRenderPage() {
   const TemplateComponent = templates[theme as keyof typeof templates] || ProfessionalTemplate;
 
   return (
-    <div className="min-h-screen bg-gray-100 py-8">
-      <div className="mx-auto" style={{ width: '210mm' }}>
-        <TemplateComponent content={resumeData} />
+    <div className="min-h-screen bg-transparent" style={{ background: 'transparent' }}>
+      <style jsx global>{`
+        html, body, #__next { background: transparent !important; margin: 0; height: 100%; }
+      `}</style>
+      <div className="w-full flex justify-center">
+        {/* Outer wrapper uses the scaled width so layout matches the visual size (prevents clipping) */}
+        <div style={{ width: PAGE_WIDTH_PX * scale }}>
+          <div
+            style={{
+              width: PAGE_WIDTH_PX,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+            }}
+          >
+            <TemplateComponent content={resumeData} />
+          </div>
+        </div>
       </div>
     </div>
   );
