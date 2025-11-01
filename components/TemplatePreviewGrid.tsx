@@ -131,7 +131,7 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
       }`}
     >
       {/* Template Preview - Fixed size container */}
-      <div className="relative bg-white overflow-hidden shadow-inner" style={{ width: '320px', height: '320px', minWidth: '320px', minHeight: '320px' }}>
+      <div className="relative bg-white overflow-hidden shadow-inner" style={{ width: '260px', height: '260px', minWidth: '260px', minHeight: '260px' }}>
         <div className="absolute inset-0 overflow-hidden">
           {/* Zoom container - scales content to fill width consistently */}
           <div
@@ -139,7 +139,7 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
             style={{
               width: '800px',
               marginLeft: '-400px',
-              transform: 'scale(0.40)',
+              transform: 'scale(0.325)',
               transformOrigin: 'top center'
             }}
           >
@@ -192,7 +192,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme }: Te
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
-      const scrollAmount = 340; // Scroll by ~1 item width (320px + gap)
+      const scrollAmount = 280; // Scroll by ~1 item width (260px + gap)
       const newScrollLeft = scrollContainerRef.current.scrollLeft + (direction === 'right' ? scrollAmount : -scrollAmount);
       scrollContainerRef.current.scrollTo({
         left: newScrollLeft,
@@ -221,7 +221,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme }: Te
         style={{ scrollbarWidth: 'thin' }}
       >
         {templates.map((template) => (
-          <div key={template.value} className="flex-shrink-0 snap-start" style={{ width: '320px', minWidth: '320px' }}>
+          <div key={template.value} className="flex-shrink-0 snap-start" style={{ width: '260px', minWidth: '260px' }}>
             <TemplatePreviewThumbnail
               theme={template.value}
               label={template.label}
