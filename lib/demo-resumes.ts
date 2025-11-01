@@ -1,7 +1,6 @@
 import { ResumeContent } from './types';
-import { v4 as uuidv4 } from 'uuid';
 
-// Single demo template content to showcase all theme variants
+// Single demo template content to showcase all theme variants (use stable IDs to avoid SSR/CSR mismatches)
 export const demoResumeContent: ResumeContent = {
   contact: {
     name: 'Alex Johnson',
@@ -21,7 +20,7 @@ export const demoResumeContent: ResumeContent = {
   },
   experience: [
     {
-      id: uuidv4(),
+      id: 'exp-1',
       company: 'TechCorp Inc.',
       position: 'Senior Software Engineer',
       location: 'San Francisco, CA',
@@ -36,7 +35,7 @@ export const demoResumeContent: ResumeContent = {
       technologies: ['React', 'Node.js', 'PostgreSQL', 'Redis', 'AWS', 'Docker']
     },
     {
-      id: uuidv4(),
+      id: 'exp-2',
       company: 'StartupXYZ',
       position: 'Full Stack Developer',
       location: 'Remote',
@@ -52,7 +51,7 @@ export const demoResumeContent: ResumeContent = {
       technologies: ['React', 'Express', 'MongoDB', 'Jest', 'AWS']
     },
     {
-      id: uuidv4(),
+      id: 'exp-3',
       company: 'Digital Agency Co.',
       position: 'Junior Developer',
       location: 'New York, NY',
@@ -69,7 +68,7 @@ export const demoResumeContent: ResumeContent = {
   ],
   education: [
     {
-      id: uuidv4(),
+      id: 'edu-1',
       institution: 'University of California, Berkeley',
       degree: 'Bachelor of Science',
       field: 'Computer Science',
@@ -86,7 +85,7 @@ export const demoResumeContent: ResumeContent = {
   ],
   projects: [
     {
-      id: uuidv4(),
+      id: 'proj-1',
       name: 'DevTools Dashboard',
       description: 'Open-source developer productivity dashboard with real-time metrics and integrations',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
@@ -99,7 +98,7 @@ export const demoResumeContent: ResumeContent = {
       ]
     },
     {
-      id: uuidv4(),
+      id: 'proj-2',
       name: 'API Performance Monitor',
       description: 'Lightweight monitoring tool for tracking API response times and error rates',
       technologies: ['Node.js', 'Express', 'PostgreSQL', 'Chart.js'],
