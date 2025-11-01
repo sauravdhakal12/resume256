@@ -6,21 +6,21 @@ interface TemplateProps {
 
 export default function CreativeTemplate({ content }: TemplateProps) {
   return (
-    <div className="max-w-4xl mx-auto bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 p-8 shadow-xl" id="resume-content">
+    <div className="max-w-4xl mx-auto bg-white p-8 shadow-xl" id="resume-content">
       {/* Header with creative design */}
-      <header className="relative bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white p-8 rounded-2xl mb-8 overflow-hidden">
+      <header className="relative bg-gradient-to-r from-purple-700 via-pink-600 to-orange-600 text-white p-8 rounded-2xl mb-8 overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-24 -mb-24"></div>
         <div className="relative z-10">
           <h1 className="text-5xl font-extrabold mb-4 tracking-tight">{content.contact.name}</h1>
           <div className="flex flex-wrap gap-4 text-sm">
             {content.contact.email && (
-              <a href={`mailto:${content.contact.email}`} className="hover:underline flex items-center gap-1">
-                ✉️ {content.contact.email}
+              <a href={`mailto:${content.contact.email}`} className="hover:underline">
+                {content.contact.email}
               </a>
             )}
-            {content.contact.phone && <span className="flex items-center gap-1">📞 {content.contact.phone}</span>}
-            {content.contact.location && <span className="flex items-center gap-1">🌍 {content.contact.location}</span>}
+            {content.contact.phone && <span>{content.contact.phone}</span>}
+            {content.contact.location && <span>{content.contact.location}</span>}
             {content.contact.linkedin && (
               <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 LinkedIn
@@ -43,15 +43,15 @@ export default function CreativeTemplate({ content }: TemplateProps) {
       {/* Summary */}
       {content.summary && (
         <section className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-purple-500">
-          <h2 className="text-2xl font-bold text-purple-600 mb-3">✨ About Me</h2>
-          <p className="text-gray-700 leading-relaxed text-lg">{content.summary}</p>
+          <h2 className="text-2xl font-bold text-purple-700 mb-3">About Me</h2>
+          <p className="text-gray-800 leading-relaxed text-lg">{content.summary}</p>
         </section>
       )}
 
       {/* Skills with creative pill design */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
         <section className="bg-white p-6 rounded-2xl shadow-md mb-6">
-          <h2 className="text-2xl font-bold text-pink-600 mb-4">🎨 Skills & Expertise</h2>
+          <h2 className="text-2xl font-bold text-pink-700 mb-4">Skills & Expertise</h2>
           <div className="space-y-4">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <div>
@@ -60,7 +60,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                   {content.skills.technical.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-purple-100 text-purple-900 border border-purple-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
                     >
                       {skill}
                     </span>
@@ -75,7 +75,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                   {content.skills.languages.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-gradient-to-r from-pink-500 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-pink-100 text-pink-900 border border-pink-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
                     >
                       {skill}
                     </span>
@@ -90,7 +90,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                   {content.skills.frameworks.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-gradient-to-r from-orange-500 to-yellow-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-amber-100 text-amber-900 border border-amber-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
                     >
                       {skill}
                     </span>
@@ -105,7 +105,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                   {content.skills.tools.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-gradient-to-r from-purple-600 to-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                      className="bg-blue-100 text-blue-900 border border-blue-300 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
                     >
                       {skill}
                     </span>
@@ -120,11 +120,11 @@ export default function CreativeTemplate({ content }: TemplateProps) {
       {/* Experience */}
       {content.experience && content.experience.length > 0 && (
         <section className="bg-white p-6 rounded-2xl shadow-md mb-6">
-          <h2 className="text-2xl font-bold text-orange-600 mb-4">💼 Experience</h2>
+          <h2 className="text-2xl font-bold text-orange-700 mb-4">Experience</h2>
           <div className="space-y-6">
             {content.experience.map((exp, idx) => (
-              <div key={exp.id} className="relative pl-6 border-l-4 border-gradient-to-b from-purple-500 to-pink-500">
-                <div className="absolute -left-2 top-0 w-4 h-4 bg-purple-500 rounded-full"></div>
+              <div key={exp.id} className="relative pl-6 border-l-4 border-purple-600">
+                <div className="absolute -left-2 top-0 w-4 h-4 bg-purple-600 rounded-full"></div>
                 <div className="mb-2">
                   <h3 className="text-xl font-bold text-gray-900">{exp.position}</h3>
                   <p className="text-lg text-purple-600 font-semibold">{exp.company}</p>
@@ -136,7 +136,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                   </div>
                 </div>
                 {exp.description && exp.description.length > 0 && (
-                  <ul className="list-disc list-inside space-y-1 text-gray-700 mb-2">
+                  <ul className="list-disc list-inside space-y-1 text-gray-800 mb-2">
                     {exp.description.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
@@ -160,12 +160,12 @@ export default function CreativeTemplate({ content }: TemplateProps) {
       {/* Projects */}
       {content.projects && content.projects.length > 0 && (
         <section className="bg-white p-6 rounded-2xl shadow-md mb-6">
-          <h2 className="text-2xl font-bold text-pink-600 mb-4">🚀 Projects</h2>
+          <h2 className="text-2xl font-bold text-pink-700 mb-4">Projects</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {content.projects.map((project) => (
-              <div key={project.id} className="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-xl border-2 border-purple-200">
+              <div key={project.id} className="bg-white p-4 rounded-xl border border-neutral-300">
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{project.name}</h3>
-                <p className="text-gray-700 text-sm mb-3">{project.description}</p>
+                <p className="text-gray-800 text-sm mb-3">{project.description}</p>
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-1 mb-2">
                     {project.technologies.map((tech, idx) => (
@@ -178,12 +178,12 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                 <div className="flex gap-3 text-sm">
                   {project.link && (
                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline font-medium">
-                      🔗 Live
+                      Live
                     </a>
                   )}
                   {project.github && (
                     <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline font-medium">
-                      💻 Code
+                      Code
                     </a>
                   )}
                 </div>
@@ -196,7 +196,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
       {/* Education */}
       {content.education && content.education.length > 0 && (
         <section className="bg-white p-6 rounded-2xl shadow-md">
-          <h2 className="text-2xl font-bold text-orange-600 mb-4">🎓 Education</h2>
+          <h2 className="text-2xl font-bold text-orange-700 mb-4">Education</h2>
           <div className="space-y-4">
             {content.education.map((edu) => (
               <div key={edu.id} className="border-l-4 border-orange-500 pl-4">
@@ -211,7 +211,7 @@ export default function CreativeTemplate({ content }: TemplateProps) {
                   {edu.gpa && <span>• GPA: {edu.gpa}</span>}
                 </div>
                 {edu.achievements && edu.achievements.length > 0 && (
-                  <ul className="list-disc list-inside text-sm text-gray-700 mt-2">
+                  <ul className="list-disc list-inside text-sm text-gray-800 mt-2">
                     {edu.achievements.map((achievement, idx) => (
                       <li key={idx}>{achievement}</li>
                     ))}
