@@ -167,9 +167,9 @@ export default function PublicDemoPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-700 dark:to-indigo-800 px-6 py-6 border-b border-blue-700 shadow-lg">
+      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-700 dark:to-indigo-800 px-6 py-4 border-b border-blue-700 shadow-lg">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-4">
+          <div className="mb-3">
             <Link
               href="/"
               className="inline-flex items-center text-sm text-white/80 hover:text-white transition-colors"
@@ -179,18 +179,9 @@ export default function PublicDemoPage() {
               </svg>
               Back to Home
             </Link>
-            <Link
-              href="/admin"
-              className="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-600 bg-white rounded-lg hover:bg-gray-50 transition-colors shadow-md"
-            >
-              Sign In to Create Your Own
-              <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </Link>
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Resume Templates Preview</h1>
+            <h1 className="text-2xl font-bold text-white mb-1">Resume Templates Preview</h1>
             <p className="text-white/90 text-sm">
               Explore our 23 professional themes. Same content, different styles.
             </p>
