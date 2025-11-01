@@ -87,10 +87,10 @@ function TemplatePreview({ theme }: { theme: ResumeTheme }) {
   );
 
   return (
-    <div className="relative bg-white rounded-2xl shadow-2xl ring-1 ring-gray-200 dark:ring-gray-700 overflow-hidden max-w-full">
-      {/* Scaled preview canvas */}
-      <div className="w-full max-w-[450px] h-[300px] sm:max-w-[500px] sm:h-[330px] overflow-hidden bg-gray-100 dark:bg-gray-800">
-        <div className="origin-top-left scale-[0.577] sm:scale-[0.641] overflow-hidden">
+    <div className="relative overflow-hidden max-w-full">
+      {/* Scaled preview canvas - increased height to show more of the template */}
+      <div className="w-full max-w-[450px] h-[580px] sm:max-w-[500px] sm:h-[640px] overflow-hidden">
+        <div className="origin-top-left scale-[0.577] sm:scale-[0.641]">
           {common}
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function HeroTemplatesShowcase() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % themes.length);
-    }, 3500); // Change every 3.5 seconds
+    }, 1000); // Change every 1 second
 
     return () => clearInterval(interval);
   }, []);

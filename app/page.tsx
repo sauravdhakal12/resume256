@@ -93,46 +93,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white dark:bg-gray-800/50 border-y border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center group">
-              <div className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 mb-2 group-hover:scale-110 transition-transform">
-                256-bit
-              </div>
-              <div className="text-sm sm:text-base text-gray-600 dark:text-gray-300 font-medium">
-                AES-GCM Encryption
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 mb-2 group-hover:scale-110 transition-transform">
-                Multiple
-              </div>
-              <div className="text-sm sm:text-base text-gray-600 dark:text-gray-300 font-medium">
-                Professional Themes
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600 dark:from-green-400 dark:to-emerald-400 mb-2 group-hover:scale-110 transition-transform">
-                100%
-              </div>
-              <div className="text-sm sm:text-base text-gray-600 dark:text-gray-300 font-medium">
-                Client-Side Encrypted
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600 dark:from-orange-400 dark:to-red-400 mb-2 group-hover:scale-110 transition-transform">
-                ∞
-              </div>
-              <div className="text-sm sm:text-base text-gray-600 dark:text-gray-300 font-medium">
-                Resume Versions
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Security Visualization Section */}
       <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -361,79 +321,6 @@ export default function Home() {
               <p className="text-gray-600 dark:text-gray-300">
                 Upload your existing PDF resume and automatically extract the data to get started quickly.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              How It Works
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Get started in minutes with our simple three-step process
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            {/* Step 1 */}
-            <div className="relative">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6 mx-auto">
-                  1
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3 text-center">
-                  Sign In
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-center">
-                  Authenticate securely with your GitHub account. No password to remember.
-                </p>
-              </div>
-              {/* Arrow */}
-              <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                <svg className="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </div>
-            </div>
-
-            {/* Step 2 */}
-            <div className="relative">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6 mx-auto">
-                  2
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3 text-center">
-                  Create Resume
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-center">
-                  Import from PDF or create from scratch. Choose your favorite theme.
-                </p>
-              </div>
-              {/* Arrow */}
-              <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                <svg className="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </div>
-            </div>
-
-            {/* Step 3 */}
-            <div className="relative">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6 mx-auto">
-                  3
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3 text-center">
-                  Share & Export
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-center">
-                  Get your private link and share it. Download as PDF anytime.
-                </p>
-              </div>
             </div>
           </div>
         </div>
