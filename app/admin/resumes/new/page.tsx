@@ -14,7 +14,6 @@ export default function NewResumePage() {
   const [saving, setSaving] = useState(false);
   const [importedContent, setImportedContent] = useState<ResumeContent | null>(null);
   const [showImportNotice, setShowImportNotice] = useState(false);
-  const [isShareable, setIsShareable] = useState(false);
   const { createEncryptedResume, hasKey } = useEncryptedResumes();
   const { showToast } = useToast();
 
@@ -49,24 +48,15 @@ export default function NewResumePage() {
       return;
     }
 
-    if (!isShareable && !hasKey) {
+    if (!hasKey) {
       showToast('Encryption key not found. Please refresh the page.', 'error');
       return;
     }
 
     setSaving(true);
     try {
-      const result = await createEncryptedResume(title, content, undefined, isShareable);
-
-      // If shareable, copy the share URL with the encryption key
-      if (isShareable && result.encryptionKey) {
-        const shareUrl = `${window.location.origin}/r/${result.private_token}#${result.encryptionKey}`;
-        await navigator.clipboard.writeText(shareUrl);
-        showToast('Resume created! Share URL copied to clipboard.', 'success');
-      } else {
-        showToast('Resume created successfully!', 'success');
-      }
-
+      await createEncryptedResume(title, content, undefined, false);
+      showToast('Resume created successfully!', 'success');
       router.push('/admin');
     } catch (error) {
       console.error('Error creating resume:', error);
@@ -119,27 +109,9 @@ export default function NewResumePage() {
           placeholder="Resume Title (e.g., Software Engineer - Tech Company)"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 mb-4"
+          className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
           required
         />
-
-        <div className="flex items-start gap-3 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-          <input
-            type="checkbox"
-            id="shareable"
-            checked={isShareable}
-            onChange={(e) => setIsShareable(e.target.checked)}
-            className="mt-1 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
-          />
-          <label htmlFor="shareable" className="flex-1 text-sm">
-            <span className="font-medium text-gray-900 dark:text-gray-100">🔗 Make this resume shareable</span>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">
-              Generate a unique encryption key for this resume that can be shared via URL.
-              Anyone with the link will be able to view the resume.
-              The encryption key will be included in the URL fragment (never sent to the server).
-            </p>
-          </label>
-        </div>
       </div>
 
       {saving ? (

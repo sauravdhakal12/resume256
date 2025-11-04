@@ -142,30 +142,47 @@ const saveCurrent = useCallback(async () => {
   };
 
   const handleDownload = useCallback(async () => {
-    if (!resume?.private_token) return;
+    if (!resume?.private_token || downloading) return;
+
     setDownloading(true);
     try {
       const url = `/api/public/resume/${resume.private_token}/pdf${
         encryptionKeyBase64 ? `?key=${encodeURIComponent(encryptionKeyBase64)}` : ''
       }`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('Failed to generate PDF');
-      const blob = await res.blob();
-      const dlUrl = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = dlUrl;
-      a.download = `${title || 'resume'}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(dlUrl);
+
+      // Create a temporary link and trigger download
+      const link = document.createElement('a');
+      link.href = url;
+
+      // Sanitize filename for Chrome compatibility
+      const sanitizeFilename = (name: string) => {
+        return name
+          .replace(/[<>:"/\\|?*\x00-\x1f]/g, '') // Remove invalid characters
+          .replace(/\s+/g, '_') // Replace spaces with underscores
+          .substring(0, 200); // Limit length
+      };
+
+      const filename = sanitizeFilename(title || 'resume');
+      link.download = `${filename}.pdf`;
+
+      // Chrome requires the link to be in the document
+      link.style.display = 'none';
+      document.body.appendChild(link);
+
+      // Trigger download
+      link.click();
+
+      // Clean up and reset loading state after a delay
+      setTimeout(() => {
+        document.body.removeChild(link);
+        setDownloading(false);
+      }, 2000); // Keep loading state for 2 seconds to show feedback
     } catch (e) {
       console.error('Error downloading PDF:', e);
       showToastRef.current('Failed to download PDF', 'error');
-    } finally {
       setDownloading(false);
     }
-  }, [resume?.private_token, encryptionKeyBase64, title]);
+  }, [resume?.private_token, encryptionKeyBase64, title, downloading]);
 
   if (loading) {
     return (
@@ -211,6 +228,58 @@ const saveCurrent = useCallback(async () => {
 
   return (
     <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+      {/* Floating Download Button */}
+      {resume?.private_token && (
+        <div className="fixed top-20 right-6 z-50">
+          <button
+            onClick={handleDownload}
+            disabled={downloading}
+            className="group relative bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+            aria-label={downloading ? "Generating PDF..." : "Download PDF"}
+          >
+            {downloading ? (
+              <svg
+                className="w-5 h-5 animate-spin"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                />
+              </svg>
+            )}
+            {/* Tooltip */}
+            <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 dark:bg-gray-700 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+              {downloading ? "Generating PDF..." : "Download PDF"}
+            </span>
+          </button>
+        </div>
+      )}
+
       {/* Header */}
       <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 md:px-6 py-3 sticky top-0 z-10">
         <div className="flex items-center justify-between gap-3">
@@ -265,36 +334,6 @@ const saveCurrent = useCallback(async () => {
                 Preview
               </button>
             </div>
-            <button
-              onClick={handleCancel}
-              className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
-            >
-              Cancel
-            </button>
-            {resume?.private_token && (
-              <button
-                onClick={handleDownload}
-                disabled={downloading}
-                className="px-3 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 disabled:opacity-60 flex items-center gap-2"
-              >
-                {downloading ? (
-                  <>
-                    <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    PDF...
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    PDF
-                  </>
-                )}
-              </button>
-            )}
             <button
               onClick={saveCurrent}
               disabled={saving || !previewContent}

@@ -40,6 +40,7 @@ export default function PublicResumePage() {
   const isPreview = searchParams.get('preview') === 'true';
   const [urlKey, setUrlKey] = useState<string | null>(null);
   const [urlKeyReady, setUrlKeyReady] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     // Get encryption key from URL fragment (for shareable resumes)
@@ -186,27 +187,49 @@ export default function PublicResumePage() {
     }
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   const handleDownloadPDF = async () => {
+    if (downloading) return; // Prevent multiple clicks
+
+    setDownloading(true);
     try {
-      const response = await fetch(`/api/public/resume/${params.token}/pdf`);
-      if (response.ok) {
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${resume?.title || 'resume'}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
+      // Build URL with encryption key if available
+      let pdfUrl = `/api/public/resume/${params.token}/pdf`;
+      if (urlKey) {
+        pdfUrl += `?key=${encodeURIComponent(urlKey)}`;
       }
+
+      // For Chrome compatibility, use a direct link approach
+      // Create a temporary link and trigger download
+      const link = document.createElement('a');
+      link.href = pdfUrl;
+
+      // Sanitize filename for Chrome compatibility
+      const sanitizeFilename = (name: string) => {
+        return name
+          .replace(/[<>:"/\\|?*\x00-\x1f]/g, '') // Remove invalid characters
+          .replace(/\s+/g, '_') // Replace spaces with underscores
+          .substring(0, 200); // Limit length
+      };
+
+      const filename = sanitizeFilename(resume?.title || 'resume');
+      link.download = `${filename}.pdf`;
+
+      // Chrome requires the link to be in the document
+      link.style.display = 'none';
+      document.body.appendChild(link);
+
+      // Trigger download
+      link.click();
+
+      // Clean up and reset loading state after a delay
+      setTimeout(() => {
+        document.body.removeChild(link);
+        setDownloading(false);
+      }, 2000); // Keep loading state for 2 seconds to show feedback
     } catch (err) {
       console.error('Error downloading PDF:', err);
       alert('Failed to download PDF');
+      setDownloading(false);
     }
   };
 
@@ -294,50 +317,49 @@ export default function PublicResumePage() {
       {/* Floating Action Buttons - Hidden when printing */}
       <div className="fixed top-6 right-6 z-50 flex flex-col gap-3 print:hidden">
         <button
-          onClick={handlePrint}
-          className="group relative bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-200 dark:border-gray-700"
-          aria-label="Print resume"
-        >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
-            />
-          </svg>
-          {/* Tooltip */}
-          <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 dark:bg-gray-700 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-            Print Resume
-          </span>
-        </button>
-
-        <button
           onClick={handleDownloadPDF}
-          className="group relative bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200"
-          aria-label="Download PDF"
+          disabled={downloading}
+          className="group relative bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+          aria-label={downloading ? "Generating PDF..." : "Download PDF"}
         >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-            />
-          </svg>
+          {downloading ? (
+            <svg
+              className="w-5 h-5 animate-spin"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              />
+            </svg>
+          ) : (
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              />
+            </svg>
+          )}
           {/* Tooltip */}
           <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 dark:bg-gray-700 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-            Download PDF
+            {downloading ? "Generating PDF..." : "Download PDF"}
           </span>
         </button>
       </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
@@ -9,6 +9,22 @@ import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
 import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
+import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
+import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
+import RetroTemplate from '@/components/resume-templates/RetroTemplate';
+import NeonTemplate from '@/components/resume-templates/NeonTemplate';
+import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
+import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
+import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
+import StartupTemplate from '@/components/resume-templates/StartupTemplate';
+import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
+import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
+import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
+import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
+import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
+import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
+import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
+import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useToast } from '@/components/ToastContainer';
 import Link from 'next/link';
@@ -20,6 +36,7 @@ export default function DemoPage() {
   const [addedCount, setAddedCount] = useState(0);
   const { createEncryptedResume, hasKey } = useEncryptedResumes();
   const { showToast } = useToast();
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const themes: { value: ResumeTheme; label: string }[] = [
     { value: 'professional', label: 'Professional' },
@@ -80,6 +97,17 @@ export default function DemoPage() {
     }
   };
 
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 300;
+      const newScrollLeft = scrollContainerRef.current.scrollLeft + (direction === 'left' ? -scrollAmount : scrollAmount);
+      scrollContainerRef.current.scrollTo({
+        left: newScrollLeft,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   const renderTemplate = (theme: ResumeTheme) => {
     switch (theme) {
       case 'modern':
@@ -94,6 +122,38 @@ export default function DemoPage() {
         return <TechnicalTemplate content={demoResumeContent} />;
       case 'compact':
         return <CompactTemplate content={demoResumeContent} />;
+      case 'cyberpunk':
+        return <CyberpunkTemplate content={demoResumeContent} />;
+      case 'anime':
+        return <AnimeTemplate content={demoResumeContent} />;
+      case 'retro':
+        return <RetroTemplate content={demoResumeContent} />;
+      case 'neon':
+        return <NeonTemplate content={demoResumeContent} />;
+      case 'corporate':
+        return <CorporateTemplate content={demoResumeContent} />;
+      case 'consulting':
+        return <ConsultingTemplate content={demoResumeContent} />;
+      case 'academic':
+        return <AcademicTemplate content={demoResumeContent} />;
+      case 'startup':
+        return <StartupTemplate content={demoResumeContent} />;
+      case 'classicats':
+        return <ClassicATSTemplate content={demoResumeContent} />;
+      case 'sidebarpro':
+        return <SidebarProTemplate content={demoResumeContent} />;
+      case 'amazonlp':
+        return <LeadershipFocusedTemplate content={demoResumeContent} />;
+      case 'googleswe':
+        return <FAANGSWETemplate content={demoResumeContent} />;
+      case 'atsoptimized':
+        return <ATSOptimizedTemplate content={demoResumeContent} />;
+      case 'hybridats':
+        return <HybridATSTemplate content={demoResumeContent} />;
+      case 'metrics':
+        return <MetricsTemplate content={demoResumeContent} />;
+      case 'simpleats':
+        return <SimpleATSTemplate content={demoResumeContent} />;
       case 'professional':
       default:
         return <ProfessionalTemplate content={demoResumeContent} />;
@@ -145,24 +205,56 @@ export default function DemoPage() {
         </div>
       </div>
 
-      {/* Theme Selector */}
+      {/* Theme Selector with Carousel */}
       <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center gap-3">
-            <span className="text-gray-700 dark:text-gray-300 text-sm font-medium">Select Theme:</span>
-            {themes.map((theme) => (
-              <button
-                key={theme.value}
-                onClick={() => setSelectedTheme(theme.value)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all border ${
-                  selectedTheme === theme.value
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-600'
-                }`}
-              >
-                {theme.label}
-              </button>
-            ))}
+            <span className="text-gray-700 dark:text-gray-300 text-sm font-medium whitespace-nowrap">Select Theme:</span>
+
+            {/* Left scroll button */}
+            <button
+              onClick={() => scroll('left')}
+              className="flex-shrink-0 p-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+              aria-label="Scroll left"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            {/* Scrollable theme buttons container */}
+            <div
+              ref={scrollContainerRef}
+              className="flex-1 overflow-x-auto scrollbar-hide"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              <div className="flex gap-3">
+                {themes.map((theme) => (
+                  <button
+                    key={theme.value}
+                    onClick={() => setSelectedTheme(theme.value)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all border whitespace-nowrap flex-shrink-0 ${
+                      selectedTheme === theme.value
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                        : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    }`}
+                  >
+                    {theme.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Right scroll button */}
+            <button
+              onClick={() => scroll('right')}
+              className="flex-shrink-0 p-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+              aria-label="Scroll right"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>

@@ -16,7 +16,13 @@ export async function GET(
     const { searchParams } = new URL(request.url);
     const key = searchParams.get('key');
 
-    const resume = await ResumeDatabase.getResumeByToken(token);
+    // Try to get resume by private token first, then by share link token
+    let resume = await ResumeDatabase.getResumeByToken(token);
+
+    if (!resume) {
+      // Try to get by share link token
+      resume = await ResumeDatabase.getResumeByShareToken(token);
+    }
 
     if (!resume || resume.is_archived) {
       return NextResponse.json(

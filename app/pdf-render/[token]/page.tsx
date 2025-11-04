@@ -35,7 +35,13 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
   const { token } = await params;
   const { key, pdf } = await searchParams;
 
-  const resume = await ResumeDatabase.getResumeByToken(token);
+  // Try to get resume by private token first, then by share link token
+  let resume = await ResumeDatabase.getResumeByToken(token);
+
+  if (!resume) {
+    // Try to get by share link token
+    resume = await ResumeDatabase.getResumeByShareToken(token);
+  }
 
   if (!resume || resume.is_archived) {
     notFound();
