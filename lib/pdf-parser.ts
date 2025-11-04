@@ -1,4 +1,4 @@
-import { ResumeContent } from './types';
+import { ResumeContent, Experience, Education, Project } from './types';
 import { v4 as uuidv4 } from 'uuid';
 import PDFParser from 'pdf2json';
 
@@ -27,15 +27,32 @@ export async function parseResumePDF(buffer: Buffer): Promise<ParsedResume> {
 /**
  * Extract text from PDF buffer using pdf2json
  */
+interface PDFErrorData {
+  parserError: string;
+}
+
+interface PDFText {
+  R: Array<{ T: string }>;
+}
+
+interface PDFPage {
+  Texts?: PDFText[];
+}
+
+interface PDFData {
+  Pages?: PDFPage[];
+}
+
 async function extractTextFromPDF(buffer: Buffer): Promise<string> {
   return new Promise((resolve, reject) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const pdfParser = new (PDFParser as any)(null, 1);
 
-    pdfParser.on('pdfParser_dataError', (errData: any) => {
+    pdfParser.on('pdfParser_dataError', (errData: PDFErrorData) => {
       reject(new Error(errData.parserError));
     });
 
-    pdfParser.on('pdfParser_dataReady', (pdfData: any) => {
+    pdfParser.on('pdfParser_dataReady', (pdfData: PDFData) => {
       try {
         // Extract text from all pages
         let text = '';
@@ -239,6 +256,7 @@ function extractExperience(text: string, lines: string[]): ResumeContent['experi
     
     if (line.includes('experience') || line.includes('employment') || line.includes('work history')) {
       // Found experience section
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       let currentJob: any = null;
       
       for (let j = i + 1; j < lines.length; j++) {
@@ -332,6 +350,7 @@ function extractEducation(text: string, lines: string[]): ResumeContent['educati
     
     if (line.includes('education')) {
       // Found education section
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       let currentEdu: any = null;
       
       for (let j = i + 1; j < lines.length; j++) {
@@ -401,6 +420,7 @@ function extractProjects(text: string, lines: string[]): ResumeContent['projects
     
     if (line.includes('project')) {
       // Found projects section
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       let currentProject: any = null;
       
       for (let j = i + 1; j < lines.length; j++) {

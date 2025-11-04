@@ -228,7 +228,7 @@ export async function decryptData(
  */
 export async function encryptResume(
   title: string,
-  content: any,
+  content: unknown,
   key?: CryptoKey,
   shareable: boolean = false
 ): Promise<EncryptionResult> {
@@ -270,7 +270,7 @@ export async function decryptResume(
   encryptedTitle: EncryptedData,
   encryptedContent: EncryptedData,
   key: CryptoKey
-): Promise<{ title: string; content: any }> {
+): Promise<{ title: string; content: unknown }> {
   const title = await decryptData(encryptedTitle, key);
   const contentStr = await decryptData(encryptedContent, key);
   const content = JSON.parse(contentStr);

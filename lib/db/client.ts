@@ -76,7 +76,7 @@ export class ResumeDatabase {
     }
   ): Promise<Resume | null> {
     const fields: string[] = [];
-    const values: any[] = [];
+    const values: (string | boolean | ResumeTheme)[] = [];
     let paramIndex = 1;
 
     if (updates.title !== undefined) {
@@ -201,6 +201,7 @@ export class ResumeDatabase {
   /**
    * Helper: Map database row to Resume object
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private static mapRowToResume(row: any): Resume {
     // For encrypted resumes, content is a base64 string, not JSON
     const content = row.is_encrypted
@@ -229,6 +230,7 @@ export class ResumeDatabase {
   /**
    * Helper: Map database row to ResumeListItem object
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private static mapRowToResumeListItem(row: any): ResumeListItem {
     return {
       id: row.id,
@@ -340,7 +342,7 @@ export class ResumeDatabase {
     }
   ): Promise<Resume | null> {
     const fields: string[] = [];
-    const values: any[] = [];
+    const values: (string | boolean | ResumeTheme)[] = [];
     let paramIndex = 1;
 
     if (updates.encryptedTitle !== undefined) {
@@ -426,9 +428,9 @@ export class ResumeDatabase {
         `;
 
         return this.mapRowToShareLink(result.rows[0]);
-      } catch (error: any) {
+      } catch (error: unknown) {
         // Check if it's a unique constraint violation (alias already exists)
-        if (error.code === '23505') {
+        if (error && typeof error === 'object' && 'code' in error && error.code === '23505') {
           throw new Error(`Alias "${sanitized}" is already taken. Please choose a different one.`);
         }
         throw error;
@@ -447,9 +449,9 @@ export class ResumeDatabase {
         `;
 
         return this.mapRowToShareLink(result.rows[0]);
-      } catch (error: any) {
+      } catch (error: unknown) {
         // Check if it's a unique constraint violation (token collision)
-        if (error.code === '23505' && attempt < maxRetries - 1) {
+        if (error && typeof error === 'object' && 'code' in error && error.code === '23505' && attempt < maxRetries - 1) {
           // Token collision detected, retry with a new token
           console.log(`Token collision detected, retrying... (attempt ${attempt + 1}/${maxRetries})`);
           continue;
@@ -490,11 +492,12 @@ export class ResumeDatabase {
   }
 
   /**
-   * Update a share link's alias/token
+   * Update a share link's alias/token (with owner verification)
    */
   static async updateShareLink(
     id: string,
-    newAlias: string
+    newAlias: string,
+    ownerId: string
   ): Promise<ShareLink> {
     const sanitized = sanitizeAlias(newAlias);
 
@@ -503,10 +506,14 @@ export class ResumeDatabase {
     }
 
     try {
+      // Update only if the share link belongs to a resume owned by the user
       const result = await sql`
         UPDATE share_links
         SET token = ${sanitized}
         WHERE id = ${id}
+        AND resume_id IN (
+          SELECT id FROM resumes WHERE owner_id = ${ownerId}
+        )
         RETURNING *
       `;
 
@@ -515,9 +522,9 @@ export class ResumeDatabase {
       }
 
       return this.mapRowToShareLink(result.rows[0]);
-    } catch (error: any) {
+    } catch (error: unknown) {
       // Check if it's a unique constraint violation (alias already exists)
-      if (error.code === '23505') {
+      if (error && typeof error === 'object' && 'code' in error && error.code === '23505') {
         throw new Error(`Alias "${sanitized}" is already taken. Please choose a different one.`);
       }
       throw error;
@@ -525,11 +532,16 @@ export class ResumeDatabase {
   }
 
   /**
-   * Delete a share link
+   * Delete a share link (with owner verification)
    */
-  static async deleteShareLink(id: string): Promise<boolean> {
+  static async deleteShareLink(id: string, ownerId: string): Promise<boolean> {
+    // Delete only if the share link belongs to a resume owned by the user
     const result = await sql`
-      DELETE FROM share_links WHERE id = ${id}
+      DELETE FROM share_links
+      WHERE id = ${id}
+      AND resume_id IN (
+        SELECT id FROM resumes WHERE owner_id = ${ownerId}
+      )
     `;
 
     return result.rowCount !== null && result.rowCount > 0;
@@ -538,6 +550,7 @@ export class ResumeDatabase {
   /**
    * Map database row to ShareLink object
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private static mapRowToShareLink(row: any): ShareLink {
     return {
       id: row.id,

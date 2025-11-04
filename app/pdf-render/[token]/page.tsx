@@ -71,7 +71,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       };
       
       const decrypted = await decryptResume(encryptedTitle, encryptedContent, cryptoKey);
-      content = decrypted.content;
+      content = decrypted.content as ResumeContent;
     } catch (error) {
       console.error('Error decrypting resume:', error);
       return <div>Failed to decrypt resume</div>;

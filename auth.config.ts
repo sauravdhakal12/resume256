@@ -56,7 +56,10 @@ export const authConfig = {
       // This ID is used to isolate resumes per user (not PII)
       if (account && profile) {
         // GitHub provides a unique numeric user ID
-        token.userId = String((profile as any).id);
+        const githubProfile = profile as { id?: number | string };
+        if (githubProfile.id) {
+          token.userId = String(githubProfile.id);
+        }
       }
       return token;
     },

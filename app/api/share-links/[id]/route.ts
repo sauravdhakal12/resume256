@@ -2,20 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { ResumeDatabase } from '@/lib/db/client';
 
-// PATCH /api/share-links/[id] - Update a share link's alias
+// PATCH /api/share-links/[id] - Update a share link's alias (with owner verification)
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await auth();
-    if (!session?.user) {
+    if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const { id } = await params;
     const body = await request.json();
     const { alias } = body;
+    const ownerId = session.user.id;
 
     if (!alias) {
       return NextResponse.json(
@@ -24,14 +25,14 @@ export async function PATCH(
       );
     }
 
-    const updatedLink = await ResumeDatabase.updateShareLink(id, alias);
+    const updatedLink = await ResumeDatabase.updateShareLink(id, alias, ownerId);
 
     return NextResponse.json(updatedLink);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error updating share link:', error);
 
     // Return specific error message if it's an alias validation error
-    if (error.message && (error.message.includes('alias') || error.message.includes('Alias'))) {
+    if (error instanceof Error && error.message && (error.message.includes('alias') || error.message.includes('Alias'))) {
       return NextResponse.json(
         { error: error.message },
         { status: 400 }
@@ -45,19 +46,20 @@ export async function PATCH(
   }
 }
 
-// DELETE /api/share-links/[id] - Delete a share link
+// DELETE /api/share-links/[id] - Delete a share link (with owner verification)
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await auth();
-    if (!session?.user) {
+    if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const { id } = await params;
-    const success = await ResumeDatabase.deleteShareLink(id);
+    const ownerId = session.user.id;
+    const success = await ResumeDatabase.deleteShareLink(id, ownerId);
 
     if (!success) {
       return NextResponse.json(

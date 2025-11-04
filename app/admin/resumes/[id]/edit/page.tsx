@@ -48,7 +48,7 @@ export default function EditResumePage() {
 const fetchResume = useCallback(async () => {
     try {
       const data = await fetchEncryptedResumeRef.current(params.id as string);
-      setResume(data);
+      setResume(data as Resume);
       setTitle(data.title);
       setTheme((data.theme as ResumeTheme) || 'professional');
       setPreviewContent(data.content as ResumeContent);
