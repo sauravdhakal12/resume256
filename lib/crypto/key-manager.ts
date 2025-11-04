@@ -380,3 +380,125 @@ export async function deleteResumeKey(resumeId: string): Promise<void> {
   }
 }
 
+/**
+ * Export all keys (master key + all per-resume keys) as a JSON string
+ * This allows backing up and restoring all encryption keys
+ */
+export async function exportAllKeys(): Promise<string> {
+  try {
+    const db = await openDatabase();
+    const transaction = db.transaction([STORE_NAME], 'readonly');
+    const store = transaction.objectStore(STORE_NAME);
+
+    return new Promise((resolve, reject) => {
+      const request = store.getAllKeys();
+
+      request.onsuccess = async () => {
+        const allKeys = request.result;
+        const exportData: { [key: string]: string } = {};
+
+        try {
+          // Export each key
+          for (const keyId of allKeys) {
+            const getRequest = store.get(keyId);
+            await new Promise<void>((resolveGet, rejectGet) => {
+              getRequest.onsuccess = async () => {
+                const rawKey = getRequest.result;
+                if (rawKey) {
+                  // Convert raw key to base64
+                  const keyArray = new Uint8Array(rawKey);
+                  let binary = '';
+                  for (let i = 0; i < keyArray.byteLength; i++) {
+                    binary += String.fromCharCode(keyArray[i]);
+                  }
+                  exportData[keyId as string] = btoa(binary);
+                }
+                resolveGet();
+              };
+              getRequest.onerror = () => rejectGet(getRequest.error);
+            });
+          }
+
+          resolve(JSON.stringify(exportData));
+        } catch (error) {
+          reject(error);
+        }
+      };
+
+      request.onerror = () => reject(request.error);
+      transaction.oncomplete = () => db.close();
+    });
+  } catch (error) {
+    throw new KeyManagementError('Failed to export all keys', error);
+  }
+}
+
+/**
+ * Import all keys (master key + all per-resume keys) from a JSON string
+ * This restores all encryption keys from a backup
+ */
+export async function importAllKeys(jsonData: string): Promise<void> {
+  try {
+    const importData = JSON.parse(jsonData);
+
+    if (typeof importData !== 'object' || importData === null) {
+      throw new KeyManagementError('Invalid import data format');
+    }
+
+    const db = await openDatabase();
+    const transaction = db.transaction([STORE_NAME], 'readwrite');
+    const store = transaction.objectStore(STORE_NAME);
+
+    const promises: Promise<void>[] = [];
+
+    for (const [keyId, base64Key] of Object.entries(importData)) {
+      if (typeof base64Key !== 'string') {
+        continue;
+      }
+
+      // Validate base64 format
+      const base64Regex = /^[A-Za-z0-9+/]+=*$/;
+      if (!base64Regex.test(base64Key.trim())) {
+        throw new KeyManagementError(`Invalid key format for ${keyId}: must be valid base64`);
+      }
+
+      // Decode base64 to ArrayBuffer
+      const binary = atob(base64Key.trim());
+
+      // Validate key length (256 bits = 32 bytes)
+      if (binary.length !== 32) {
+        throw new KeyManagementError(`Invalid key length for ${keyId}: expected 32 bytes, got ${binary.length} bytes`);
+      }
+
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      // Store the raw key in IndexedDB
+      promises.push(
+        new Promise((resolve, reject) => {
+          const request = store.put(bytes.buffer, keyId);
+          request.onsuccess = () => resolve();
+          request.onerror = () => reject(request.error);
+        })
+      );
+    }
+
+    await Promise.all(promises);
+
+    return new Promise((resolve, reject) => {
+      transaction.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      transaction.onerror = () => reject(transaction.error);
+    });
+  } catch (error) {
+    if (error instanceof KeyManagementError) {
+      throw error;
+    }
+    throw new KeyManagementError('Failed to import all keys', error);
+  }
+}
+

@@ -7,6 +7,8 @@ import {
   exportEncryptionKey,
   importEncryptionKey,
   validateEncryptionKey,
+  exportAllKeys,
+  importAllKeys,
 } from '@/lib/crypto/key-manager';
 import { isCryptoSupported } from '@/lib/crypto/encryption';
 
@@ -92,8 +94,10 @@ export default function EncryptionKeySetup({
     setError('');
     try {
       const key = await generateEncryptionKey();
-      const exportedKey = await exportEncryptionKey(key);
-      setGeneratedKey(exportedKey);
+      await storeEncryptionKey(key);
+      // Export all keys (currently just the master key, but this ensures consistency)
+      const exportedKeys = await exportAllKeys();
+      setGeneratedKey(exportedKeys);
       setMode('generate');
     } catch (err) {
       setError('Failed to generate encryption key. Please try again.');
@@ -109,18 +113,8 @@ export default function EncryptionKeySetup({
       return;
     }
 
-    setLoading(true);
-    setError('');
-    try {
-      const key = await importEncryptionKey(generatedKey);
-      await storeEncryptionKey(key);
-      onComplete();
-    } catch (err) {
-      setError('Failed to store encryption key. Please try again.');
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
+    // Key is already stored in handleGenerateKey, just complete
+    onComplete();
   };
 
   const handleImportKey = async () => {
@@ -132,17 +126,26 @@ export default function EncryptionKeySetup({
     setLoading(true);
     setError('');
     try {
-      const key = await importEncryptionKey(importKeyValue.trim());
-      const isValid = await validateEncryptionKey(key);
-      
-      if (!isValid) {
-        setError('Invalid encryption key format. Please check and try again.');
-        setLoading(false);
+      // Try to import as all keys (new format with per-resume keys)
+      try {
+        await importAllKeys(importKeyValue.trim());
+        onComplete();
         return;
-      }
+      } catch (allKeysError) {
+        // If that fails, try importing as a single master key (legacy format)
+        console.log('Attempting legacy single key import...');
+        const key = await importEncryptionKey(importKeyValue.trim());
+        const isValid = await validateEncryptionKey(key);
 
-      await storeEncryptionKey(key);
-      onComplete();
+        if (!isValid) {
+          setError('Invalid encryption key format. Please check and try again.');
+          setLoading(false);
+          return;
+        }
+
+        await storeEncryptionKey(key);
+        onComplete();
+      }
     } catch (err) {
       setError('Failed to import encryption key. Please check the key and try again.');
       console.error(err);

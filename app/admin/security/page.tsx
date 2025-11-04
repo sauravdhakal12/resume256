@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { exportEncryptionKey, deleteEncryptionKey } from '@/lib/crypto/key-manager';
+import { exportEncryptionKey, deleteEncryptionKey, exportAllKeys } from '@/lib/crypto/key-manager';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
@@ -24,13 +24,14 @@ export default function SecuritySettingsPage() {
     }
 
     try {
-      const key = await exportEncryptionKey(encryptionKey);
-      setExportedKey(key);
+      // Export all keys (master + per-resume keys for shareable resumes)
+      const allKeys = await exportAllKeys();
+      setExportedKey(allKeys);
       setShowKey(true);
-      showToast('Encryption key exported successfully', 'success');
+      showToast('All encryption keys exported successfully', 'success');
     } catch (error) {
-      console.error('Failed to export key:', error);
-      showToast('Failed to export encryption key', 'error');
+      console.error('Failed to export keys:', error);
+      showToast('Failed to export encryption keys', 'error');
     }
   };
 
@@ -121,11 +122,11 @@ export default function SecuritySettingsPage() {
       {/* Export Key */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-6">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
-          Export Encryption Key
+          Export Encryption Keys
         </h2>
         <p className="text-gray-600 dark:text-gray-400 mb-4">
-          Export your encryption key to back it up or use it on another device.
-          Store it securely in a password manager.
+          Export all your encryption keys (master key + keys for shareable resumes) to back them up or use them on another device.
+          Store them securely in a password manager.
         </p>
 
         {!showKey ? (
@@ -133,7 +134,7 @@ export default function SecuritySettingsPage() {
             onClick={handleExportKey}
             className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors"
           >
-            Export Key
+            Export Keys
           </button>
         ) : (
           <div>
