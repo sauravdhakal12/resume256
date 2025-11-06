@@ -89,8 +89,8 @@ function TemplatePreview({ theme }: { theme: ResumeTheme }) {
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
-      <div className="w-full max-w-[450px] h-[580px] sm:max-w-[500px] sm:h-[640px] overflow-hidden">
-        <div className="origin-top-left scale-[0.577] sm:scale-[0.641]">
+      <div className="w-full max-w-[360px] h-[464px] sm:max-w-[400px] sm:h-[512px] overflow-hidden">
+        <div className="origin-top-left scale-[0.462] sm:scale-[0.513]">
           {common}
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function HeroTemplatesShowcase() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % themes.length);
-    }, 1000); // Change every 1 second
+    }, 3000); // Change every 3 seconds
 
     return () => clearInterval(interval);
   }, []);
@@ -116,22 +116,6 @@ export default function HeroTemplatesShowcase() {
     <div className="relative">
       {/* Only render ONE template at a time */}
       <TemplatePreview theme={currentTheme.value} />
-
-      {/* Template indicator dots */}
-      <div className="flex justify-center gap-2 mt-4">
-        {themes.map((t, idx) => (
-          <button
-            key={t.value}
-            onClick={() => setCurrentIndex(idx)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              idx === currentIndex
-                ? "bg-blue-600 dark:bg-blue-400 w-8"
-                : "bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500"
-            }`}
-            aria-label={`View ${t.label} template`}
-          />
-        ))}
-      </div>
     </div>
   );
 }

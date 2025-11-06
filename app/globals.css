@@ -139,6 +139,10 @@ body {
   animation-delay: 4s;
 }
 
+.animation-delay-6000 {
+  animation-delay: 6s;
+}
+
 /* Fade in animation */
 @keyframes fade-in {
   from {
@@ -306,4 +310,25 @@ body {
 
 ::-webkit-scrollbar-thumb:active {
   background-color: var(--scrollbar-thumb-active);
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob,
+  .animate-pulse,
+  .animate-pulse-glow,
+  .animate-gradient,
+  .animate-fade-in,
+  .animate-float,
+  .animate-slide-up,
+  .animate-scale-in,
+  .animate-shimmer {
+    animation: none;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

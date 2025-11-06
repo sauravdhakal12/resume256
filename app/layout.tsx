@@ -13,12 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Resume Management System - Create, Manage & Share Professional Resumes",
+  title: "Resume256 - Create, Manage & Share Professional Resumes",
   description: "Create and manage multiple versions of your resume with secure private links. Choose from 7 professional themes, export to PDF, and share instantly. Free forever.",
   keywords: ["resume", "CV", "resume builder", "resume management", "PDF export", "professional resume", "resume templates"],
-  authors: [{ name: "Resume System" }],
+  authors: [{ name: "Resume256" }],
   openGraph: {
-    title: "Resume Management System",
+    title: "Resume256",
     description: "Create, manage, and share multiple versions of your resume with private links",
     type: "website",
   },
