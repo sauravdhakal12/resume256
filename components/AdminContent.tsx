@@ -1,22 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import EncryptionKeySetup from './EncryptionKeySetup';
 
 export default function AdminContent({ children }: { children: React.ReactNode }) {
   const { hasKey, isLoading, refreshKeyStatus } = useEncryption();
-  const [showSetup, setShowSetup] = useState(false);
 
-  useEffect(() => {
-    if (!isLoading && !hasKey) {
-      setShowSetup(true);
-    }
-  }, [isLoading, hasKey]);
+  // Derive showSetup from hasKey and isLoading - no separate state needed
+  const showSetup = !isLoading && !hasKey;
 
   const handleSetupComplete = async () => {
     await refreshKeyStatus();
-    setShowSetup(false);
   };
 
   if (isLoading) {

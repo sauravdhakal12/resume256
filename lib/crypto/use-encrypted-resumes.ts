@@ -4,10 +4,10 @@ import { useState, useEffect } from 'react';
 import { useEncryption } from './encryption-context';
 import { encryptResume, decryptResume, decryptResumeTitle, EncryptedData, importKeyFromBase64 } from './encryption';
 import { ResumeContent, ResumeListItem, Resume } from '../types';
-import { storeResumeKey, getResumeKey } from './key-manager';
+import { storeResumeKeySecurely, getResumeKeySecurely } from './secure-key-storage';
 
 export function useEncryptedResumes() {
-  const { encryptionKey, hasKey } = useEncryption();
+  const { encryptionKey, hasKey, userPassword } = useEncryption();
 
   /**
    * Fetch all encrypted resumes and decrypt their titles for display
@@ -30,9 +30,9 @@ export function useEncryptedResumes() {
         try {
           let keyToUse = encryptionKey;
 
-          // Shareable resumes use per-resume keys stored in IndexedDB
-          if (resume.is_shareable) {
-            const resumeKey = await getResumeKey(resume.id);
+          // Shareable resumes use per-resume keys stored in IndexedDB (encrypted)
+          if (resume.is_shareable && userPassword) {
+            const resumeKey = await getResumeKeySecurely(resume.id, userPassword);
             if (resumeKey) {
               keyToUse = resumeKey;
             } else {
@@ -113,11 +113,11 @@ export function useEncryptedResumes() {
 
     const resume = await response.json();
 
-    // For shareable resumes, store the key in IndexedDB
-    if (shareable && key) {
+    // For shareable resumes, store the key in IndexedDB (encrypted with user password)
+    if (shareable && key && userPassword) {
       try {
         const cryptoKey = await importKeyFromBase64(key);
-        await storeResumeKey(resume.id, cryptoKey);
+        await storeResumeKeySecurely(resume.id, cryptoKey, userPassword);
       } catch (error) {
         console.error('Failed to store resume key:', error);
         // Don't fail the creation, just log the error
@@ -145,8 +145,8 @@ export function useEncryptedResumes() {
 
     // Determine which key to use
     let keyToUse = encryptionKey;
-    if (encryptedResume.is_shareable) {
-      const resumeKey = await getResumeKey(id);
+    if (encryptedResume.is_shareable && userPassword) {
+      const resumeKey = await getResumeKeySecurely(id, userPassword);
       if (resumeKey) {
         keyToUse = resumeKey;
       } else {
@@ -246,10 +246,10 @@ export function useEncryptedResumes() {
     const updatedResume = await response.json();
 
     // If making shareable, store the new key
-    if (makeShareable && key) {
+    if (makeShareable && key && userPassword) {
       try {
         const cryptoKey = await importKeyFromBase64(key);
-        await storeResumeKey(id, cryptoKey);
+        await storeResumeKeySecurely(id, cryptoKey, userPassword);
       } catch (error) {
         console.error('Failed to store resume key:', error);
       }

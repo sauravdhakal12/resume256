@@ -8,7 +8,7 @@ import { Resume, ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
-import { getResumeKey } from '@/lib/crypto/key-manager';
+import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { useToast } from '@/components/ToastContainer';
 
 export default function EditResumePage() {
@@ -28,7 +28,7 @@ export default function EditResumePage() {
   const { fetchEncryptedResume, updateEncryptedResume, hasKey } = useEncryptedResumes();
   const fetchEncryptedResumeRef = useRef(fetchEncryptedResume);
   useEffect(() => { fetchEncryptedResumeRef.current = fetchEncryptedResume; }, [fetchEncryptedResume]);
-  const { encryptionKey } = useEncryption();
+  const { encryptionKey, userPassword } = useEncryption();
   const { showToast } = useToast();
   const showToastRef = useRef(showToast);
   const routerRef = useRef(router);
@@ -58,9 +58,9 @@ const fetchResume = useCallback(async () => {
       if (data.is_encrypted) {
         let keyToExport: CryptoKey | null = null;
 
-        if (data.is_shareable) {
+        if (data.is_shareable && userPassword) {
           // For shareable resumes, get the per-resume key
-          keyToExport = await getResumeKey(params.id as string);
+          keyToExport = await getResumeKeySecurely(params.id as string, userPassword);
         } else {
           // For non-shareable resumes, use the master key
           keyToExport = encryptionKey;

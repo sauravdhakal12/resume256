@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { exportEncryptionKey, deleteEncryptionKey, exportAllKeys } from '@/lib/crypto/key-manager';
+import { exportEncryptionKey } from '@/lib/crypto/encryption';
+import { deleteMasterKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
@@ -24,14 +25,17 @@ export default function SecuritySettingsPage() {
     }
 
     try {
-      // Export all keys (master + per-resume keys for shareable resumes)
-      const allKeys = await exportAllKeys();
-      setExportedKey(allKeys);
+      // Export the master key for backup
+      const keyBase64 = await exportEncryptionKey(encryptionKey);
+      const exportData = {
+        'master-encryption-key': keyBase64
+      };
+      setExportedKey(JSON.stringify(exportData));
       setShowKey(true);
-      showToast('All encryption keys exported successfully', 'success');
+      showToast('Encryption key exported successfully', 'success');
     } catch (error) {
-      console.error('Failed to export keys:', error);
-      showToast('Failed to export encryption keys', 'error');
+      console.error('Failed to export key:', error);
+      showToast('Failed to export encryption key', 'error');
     }
   };
 
@@ -49,7 +53,7 @@ export default function SecuritySettingsPage() {
     }
 
     try {
-      await deleteEncryptionKey();
+      await deleteMasterKeySecurely();
       await refreshKeyStatus();
       showToast('Encryption key deleted successfully', 'success');
       router.push('/admin');

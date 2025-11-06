@@ -4,7 +4,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ShareLink } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
-import { getResumeKey } from '@/lib/crypto/key-manager';
+import { useEncryption } from '@/lib/crypto/encryption-context';
+import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { useToast } from '@/components/ToastContainer';
 
@@ -24,6 +25,7 @@ export default function AdminDashboard() {
   const [editAliasValue, setEditAliasValue] = useState<string>('');
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { fetchEncryptedResumes, hasKey, toggleShareable } = useEncryptedResumes();
+  const { userPassword } = useEncryption();
   const { showToast } = useToast();
 
   useEffect(() => {
@@ -86,8 +88,8 @@ export default function AdminDashboard() {
 
         // Copy the share URL to clipboard
         const resume = resumes.find(r => r.id === resumeId);
-        if (resume) {
-          const cryptoKey = await getResumeKey(resumeId);
+        if (resume && userPassword) {
+          const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
           if (cryptoKey) {
             const key = await exportKeyToBase64(cryptoKey);
             const shareUrl = `${window.location.origin}/r/${newLink.token}#${key}`;
@@ -171,8 +173,13 @@ export default function AdminDashboard() {
   };
 
   const copyShareLink = async (token: string, resumeId: string) => {
+    if (!userPassword) {
+      showToast('User password not available', 'error');
+      return;
+    }
+
     try {
-      const cryptoKey = await getResumeKey(resumeId);
+      const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
       if (cryptoKey) {
         const key = await exportKeyToBase64(cryptoKey);
         const shareUrl = `${window.location.origin}/r/${token}#${key}`;
@@ -364,10 +371,10 @@ export default function AdminDashboard() {
   };
 
   const handlePreview = async (resume: ResumeListItem) => {
-    if (resume.is_shareable) {
+    if (resume.is_shareable && userPassword) {
       // For shareable resumes, include the encryption key in the URL
       try {
-        const cryptoKey = await getResumeKey(resume.id);
+        const cryptoKey = await getResumeKeySecurely(resume.id, userPassword);
         if (cryptoKey) {
           const key = await exportKeyToBase64(cryptoKey);
           const previewUrl = `${window.location.origin}/r/${resume.private_token}#${key}`;

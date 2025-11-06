@@ -1,16 +1,19 @@
 'use client';
 
 import { useState } from 'react';
+import { useSession } from 'next-auth/react';
+import { useEncryption } from '@/lib/crypto/encryption-context';
 import {
   generateEncryptionKey,
-  storeEncryptionKey,
   exportEncryptionKey,
   importEncryptionKey,
   validateEncryptionKey,
-  exportAllKeys,
-  importAllKeys,
-} from '@/lib/crypto/key-manager';
-import { isCryptoSupported } from '@/lib/crypto/encryption';
+  isCryptoSupported,
+} from '@/lib/crypto/encryption';
+import {
+  storeMasterKeySecurely,
+  deriveUserPassword,
+} from '@/lib/crypto/secure-key-storage';
 
 interface EncryptionKeySetupProps {
   onComplete: () => void;
@@ -23,6 +26,8 @@ export default function EncryptionKeySetup({
   onCancel,
   inline = false,
 }: EncryptionKeySetupProps) {
+  const { data: session } = useSession();
+  const { refreshKeyStatus } = useEncryption();
   const [mode, setMode] = useState<'choice' | 'generate' | 'import'>('choice');
   const [generatedKey, setGeneratedKey] = useState<string>('');
   const [importKeyValue, setImportKeyValue] = useState<string>('');
@@ -90,14 +95,30 @@ export default function EncryptionKeySetup({
   }
 
   const handleGenerateKey = async () => {
+    if (!session?.user?.id) {
+      setError('User session not available. Please sign in again.');
+      return;
+    }
+
     setLoading(true);
     setError('');
     try {
+      // Generate new encryption key
       const key = await generateEncryptionKey();
-      await storeEncryptionKey(key);
-      // Export all keys (currently just the master key, but this ensures consistency)
-      const exportedKeys = await exportAllKeys();
-      setGeneratedKey(exportedKeys);
+
+      // Derive password from GitHub user ID + device UUID
+      const password = await deriveUserPassword(session.user.id);
+
+      // Store key securely (encrypted with password)
+      await storeMasterKeySecurely(key, password);
+
+      // Export the key for backup (unencrypted format for user to save)
+      const exportedKey = await exportEncryptionKey(key);
+      // Format as JSON for consistency with exportAllKeys format
+      const exportData = {
+        'master-encryption-key': exportedKey
+      };
+      setGeneratedKey(JSON.stringify(exportData));
       setMode('generate');
     } catch (err) {
       setError('Failed to generate encryption key. Please try again.');
@@ -113,6 +134,9 @@ export default function EncryptionKeySetup({
       return;
     }
 
+    // Refresh the encryption context to load the newly stored key
+    await refreshKeyStatus();
+
     // Key is already stored in handleGenerateKey, just complete
     onComplete();
   };
@@ -123,16 +147,42 @@ export default function EncryptionKeySetup({
       return;
     }
 
+    if (!session?.user?.id) {
+      setError('User session not available. Please sign in again.');
+      return;
+    }
+
     setLoading(true);
     setError('');
     try {
-      // Try to import as all keys (new format with per-resume keys)
+      // Derive password from GitHub user ID + device UUID
+      const password = await deriveUserPassword(session.user.id);
+
+      // Try to parse as JSON (new format with per-resume keys)
       try {
-        await importAllKeys(importKeyValue.trim());
+        const parsed = JSON.parse(importKeyValue.trim());
+
+        // Import master key
+        if (parsed['master-encryption-key']) {
+          const key = await importEncryptionKey(parsed['master-encryption-key']);
+          const isValid = await validateEncryptionKey(key);
+
+          if (!isValid) {
+            setError('Invalid encryption key format. Please check and try again.');
+            setLoading(false);
+            return;
+          }
+
+          // Store key securely (encrypted with password)
+          await storeMasterKeySecurely(key, password);
+        }
+
+        // Refresh the encryption context to load the newly stored key
+        await refreshKeyStatus();
         onComplete();
         return;
-      } catch (allKeysError) {
-        // If that fails, try importing as a single master key (legacy format)
+      } catch (jsonError) {
+        // If that fails, try importing as a single master key (legacy format - plain base64)
         console.log('Attempting legacy single key import...');
         const key = await importEncryptionKey(importKeyValue.trim());
         const isValid = await validateEncryptionKey(key);
@@ -143,7 +193,11 @@ export default function EncryptionKeySetup({
           return;
         }
 
-        await storeEncryptionKey(key);
+        // Store key securely (encrypted with password)
+        await storeMasterKeySecurely(key, password);
+
+        // Refresh the encryption context to load the newly stored key
+        await refreshKeyStatus();
         onComplete();
       }
     } catch (err) {

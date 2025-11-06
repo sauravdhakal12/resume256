@@ -1,3 +1,6 @@
+'use client';
+
+import { SessionProvider } from 'next-auth/react';
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
 
 export default function PublicResumeLayout({
@@ -5,6 +8,10 @@ export default function PublicResumeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <EncryptionProvider>{children}</EncryptionProvider>;
+  return (
+    <SessionProvider>
+      <EncryptionProvider>{children}</EncryptionProvider>
+    </SessionProvider>
+  );
 }
 

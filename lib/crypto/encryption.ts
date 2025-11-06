@@ -289,3 +289,40 @@ export function isCryptoSupported(): boolean {
   );
 }
 
+/**
+ * Validate that a key can encrypt and decrypt test data
+ */
+export async function validateEncryptionKey(key: CryptoKey): Promise<boolean> {
+  try {
+    const testData = 'test-encryption-validation';
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoder = new TextEncoder();
+
+    // Encrypt test data
+    const encrypted = await crypto.subtle.encrypt(
+      { name: 'AES-GCM', iv },
+      key,
+      encoder.encode(testData)
+    );
+
+    // Decrypt test data
+    const decrypted = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv },
+      key,
+      encrypted
+    );
+
+    const decoder = new TextDecoder();
+    const decryptedText = decoder.decode(decrypted);
+
+    return decryptedText === testData;
+  } catch (error) {
+    return false;
+  }
+}
+
+// Aliases for backward compatibility with key-manager.ts
+export const generateEncryptionKey = generateResumeKey;
+export const exportEncryptionKey = exportKeyToBase64;
+export const importEncryptionKey = importKeyFromBase64;
+
