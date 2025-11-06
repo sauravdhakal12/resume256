@@ -56,28 +56,52 @@ function DemoPdfDownload({ selectedTheme }: { selectedTheme: ResumeTheme }) {
   }, [selectedTheme]);
 
   return (
-    <div className="flex gap-2">
+    <div className="fixed top-32 right-6 z-50">
       <button
         onClick={handleDownload}
         disabled={downloading}
-        className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors disabled:opacity-60 border border-green-700"
+        className="group relative bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+        aria-label={downloading ? "Generating PDF..." : "Download PDF"}
       >
         {downloading ? (
-          <>
-            <svg className="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24" fill="none">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            Generating PDF...
-          </>
+          <svg
+            className="w-5 h-5 animate-spin"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            />
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            />
+          </svg>
         ) : (
-          <>
-            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download PDF
-          </>
+          <svg
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+            />
+          </svg>
         )}
+        {/* Tooltip */}
+        <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+          {downloading ? "Generating PDF..." : "Download PDF"}
+        </span>
       </button>
     </div>
   );
@@ -165,62 +189,68 @@ export default function PublicDemoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-700 dark:to-indigo-800 px-6 py-4 border-b border-blue-700 shadow-lg">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-3">
+      <div className="relative bg-gradient-to-r from-blue-600 via-blue-700 to-sky-600 px-6 py-6 border-b border-blue-800/50 shadow-xl overflow-hidden">
+        {/* Decorative background pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          }} />
+        </div>
+
+        <div className="max-w-7xl mx-auto relative">
+          <div className="mb-4">
             <Link
               href="/"
-              className="inline-flex items-center text-sm text-white/80 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-white/90 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-200 backdrop-blur-sm border border-white/20 hover:border-white/30"
             >
-              <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
               Back to Home
             </Link>
           </div>
-          <div>
-            <h1 className="text-2xl font-bold text-white mb-1">Resume Templates Preview</h1>
-            <p className="text-white/90 text-sm">
-              Explore our 23 professional themes. Same content, different styles.
-            </p>
+          <div className="flex items-end justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-white mb-2 tracking-tight">Resume Templates Preview</h1>
+              <p className="text-blue-100 text-sm flex items-center gap-2">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+                Choose from 23 professional templates • Click to preview • Download as PDF
+              </p>
+            </div>
+            <div className="hidden md:flex items-center gap-2 text-white/80 text-sm">
+              <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
+                <span className="font-semibold text-white">23</span> Templates
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Template Grid Selector */}
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      {/* Floating Download Button */}
+      <DemoPdfDownload selectedTheme={selectedTheme} />
 
-        <TemplatePreviewGrid
-          selectedTheme={selectedTheme}
-          onSelectTheme={setSelectedTheme}
-        />
-      </div>
+      {/* Main Content - Vertical Layout */}
+      <div className="flex h-[calc(100vh-120px)]">
+        {/* Left Sidebar - Vertical Template Scroller */}
+        <div className="w-96 flex-shrink-0 border-r border-gray-200 bg-white/50 backdrop-blur-sm">
+          <TemplatePreviewGrid
+            selectedTheme={selectedTheme}
+            onSelectTheme={setSelectedTheme}
+            vertical={true}
+          />
+        </div>
 
-
-
-      {/* Template Preview */}
-      <div className="max-w-7xl mx-auto px-6 pb-12">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-gray-200 dark:border-gray-700">
-          <div className="mb-6 flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                {themes.find(t => t.value === selectedTheme)?.label} Theme
-              </h2>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                {themes.find(t => t.value === selectedTheme)?.description}
-              </p>
-            </div>
-            <DemoPdfDownload selectedTheme={selectedTheme} />
-          </div>
-          <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
+        {/* Right Side - Template Preview */}
+        <div className="flex-1 overflow-auto bg-gray-100">
+          <div className="flex items-center justify-center min-h-full p-8">
             {renderTemplate(selectedTheme)}
           </div>
         </div>
       </div>
-
-
     </div>
   );
 }

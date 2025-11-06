@@ -126,14 +126,14 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
   return (
     <button
       onClick={onClick}
-      className={`group relative flex flex-col rounded-xl overflow-hidden transition-all duration-300 w-full text-left ${
+      className={`group relative flex flex-col rounded-lg overflow-hidden transition-all duration-200 w-full text-left ${
         isSelected
-          ? 'ring-4 ring-blue-500 shadow-2xl scale-[1.02]'
-          : 'ring-2 ring-gray-200 dark:ring-gray-700 hover:ring-blue-400 hover:shadow-xl hover:scale-[1.01]'
+          ? 'ring-3 ring-blue-500 shadow-xl'
+          : 'ring-1 ring-gray-200 hover:ring-blue-400 hover:shadow-lg'
       }`}
     >
-      {/* Template Preview - Fixed size container */}
-      <div className="relative bg-white overflow-hidden shadow-inner" style={{ width: '260px', height: '260px', minWidth: '260px', minHeight: '260px' }}>
+      {/* Template Preview - A4 aspect ratio but shorter */}
+      <div className="relative bg-white overflow-hidden" style={{ width: '100%', paddingBottom: '100%' }}>
         <div className="absolute inset-0 overflow-hidden">
           {/* Zoom container - scales content to fill width consistently */}
           <div
@@ -141,7 +141,7 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
             style={{
               width: '800px',
               marginLeft: '-400px',
-              transform: 'scale(0.325)',
+              transform: 'scale(0.43)',
               transformOrigin: 'top center'
             }}
           >
@@ -151,22 +151,22 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
         {/* Gradient overlay for depth */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/5 pointer-events-none" />
         {/* Hover/Selected overlay */}
-        <div className={`absolute inset-0 bg-blue-600/5 transition-opacity duration-300 ${
+        <div className={`absolute inset-0 bg-blue-600/5 transition-opacity duration-200 ${
           isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
         }`} />
       </div>
 
-      {/* Template Info - Fixed width */}
-      <div className={`p-4 text-left transition-all duration-300 ${
+      {/* Template Info */}
+      <div className={`px-3 py-2.5 text-left transition-all duration-200 ${
         isSelected
           ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white'
-          : 'bg-white dark:bg-gray-800'
-      }`} style={{ width: '320px', minWidth: '320px' }}>
-        <div className={`font-bold text-sm mb-1 truncate ${
-          isSelected ? 'text-white' : 'text-gray-900 dark:text-gray-100'
+          : 'bg-white border-t border-gray-100'
+      }`}>
+        <div className={`font-semibold text-sm mb-0.5 truncate ${
+          isSelected ? 'text-white' : 'text-gray-900'
         }`}>{label}</div>
-        <div className={`text-xs leading-relaxed line-clamp-2 ${
-          isSelected ? 'text-blue-50' : 'text-gray-600 dark:text-gray-400'
+        <div className={`text-xs line-clamp-1 ${
+          isSelected ? 'text-blue-50' : 'text-gray-500'
         }`}>
           {description}
         </div>
@@ -174,8 +174,8 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
 
       {/* Selected Indicator */}
       {isSelected && (
-        <div className="absolute top-3 right-3 bg-blue-600 text-white rounded-full p-2 shadow-xl ring-4 ring-white/50 animate-in fade-in zoom-in duration-300">
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+        <div className="absolute top-2 right-2 bg-blue-600 text-white rounded-full p-1.5 shadow-lg ring-2 ring-white/50">
+          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
         </div>
@@ -187,31 +187,65 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
 interface TemplatePreviewGridProps {
   selectedTheme: ResumeTheme;
   onSelectTheme: (theme: ResumeTheme) => void;
+  vertical?: boolean;
 }
 
-export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme }: TemplatePreviewGridProps) {
+export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vertical = false }: TemplatePreviewGridProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  const scroll = (direction: 'left' | 'right') => {
+  const scroll = (direction: 'left' | 'right' | 'up' | 'down') => {
     if (scrollContainerRef.current) {
-      const scrollAmount = 280; // Scroll by ~1 item width (260px + gap)
-      const newScrollLeft = scrollContainerRef.current.scrollLeft + (direction === 'right' ? scrollAmount : -scrollAmount);
-      scrollContainerRef.current.scrollTo({
-        left: newScrollLeft,
-        behavior: 'smooth'
-      });
+      const scrollAmount = 280; // Scroll by ~1 item width/height (260px + gap)
+      if (vertical) {
+        const newScrollTop = scrollContainerRef.current.scrollTop + (direction === 'down' ? scrollAmount : -scrollAmount);
+        scrollContainerRef.current.scrollTo({
+          top: newScrollTop,
+          behavior: 'smooth'
+        });
+      } else {
+        const newScrollLeft = scrollContainerRef.current.scrollLeft + (direction === 'right' ? scrollAmount : -scrollAmount);
+        scrollContainerRef.current.scrollTo({
+          left: newScrollLeft,
+          behavior: 'smooth'
+        });
+      }
     }
   };
+
+  if (vertical) {
+    return (
+      <div className="h-full relative flex flex-col">
+        {/* Vertical scrollable column */}
+        <div
+          ref={scrollContainerRef}
+          className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-transparent hover:scrollbar-thumb-blue-500"
+          style={{ scrollbarWidth: 'thin' }}
+        >
+          {templates.map((template) => (
+            <div key={template.value} className="flex-shrink-0">
+              <TemplatePreviewThumbnail
+                theme={template.value}
+                label={template.label}
+                description={template.description}
+                isSelected={selectedTheme === template.value}
+                onClick={() => onSelectTheme(template.value)}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full relative group">
       {/* Left Arrow */}
       <button
         onClick={() => scroll('left')}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white dark:bg-gray-800 shadow-lg rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-100 border border-gray-200"
         aria-label="Scroll left"
       >
-        <svg className="w-6 h-6 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
         </svg>
       </button>
@@ -219,7 +253,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme }: Te
       {/* Horizontal scrollable single row */}
       <div
         ref={scrollContainerRef}
-        className="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-gray-100 dark:scrollbar-track-gray-800 hover:scrollbar-thumb-gray-500 dark:hover:scrollbar-thumb-gray-500 px-8"
+        className="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-gray-100 hover:scrollbar-thumb-blue-500 px-8"
         style={{ scrollbarWidth: 'thin' }}
       >
         {templates.map((template) => (
@@ -238,10 +272,10 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme }: Te
       {/* Right Arrow */}
       <button
         onClick={() => scroll('right')}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white dark:bg-gray-800 shadow-lg rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-100 border border-gray-200"
         aria-label="Scroll right"
       >
-        <svg className="w-6 h-6 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
         </svg>
       </button>
