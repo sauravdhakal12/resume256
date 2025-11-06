@@ -1,0 +1,74 @@
+import { Ratelimit } from '@upstash/ratelimit';
+import { Redis } from '@upstash/redis';
+
+// Initialize Redis client
+const redis = new Redis({
+  url: process.env.UPSTASH_REDIS_REST_URL!,
+  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+});
+
+/**
+ * Rate limiting configurations based on security audit recommendations
+ *
+ * Limits:
+ * - Resume CRUD: 30 requests per minute per user
+ * - PDF Generation: 5 requests per minute per IP (expensive operation)
+ * - Public API: 100 requests per hour per IP
+ * - Share Link Creation: 10 per hour per user
+ *
+ * Analytics:
+ * - Enabled only for PDF generation (to monitor abuse patterns)
+ * - Disabled for other endpoints to reduce Redis storage costs
+ */
+
+// Resume CRUD rate limiter: 30 requests per minute
+// Analytics disabled to reduce Redis storage costs
+export const resumeRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(30, '1 m'),
+  analytics: false,
+  prefix: 'ratelimit:resume',
+});
+
+// PDF generation rate limiter: 5 requests per minute (expensive!)
+// Analytics enabled to monitor abuse patterns
+export const pdfRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(5, '1 m'),
+  analytics: true,
+  prefix: 'ratelimit:pdf',
+});
+
+// Public API rate limiter: 100 requests per hour
+// Analytics disabled to reduce Redis storage costs
+export const publicApiRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(100, '1 h'),
+  analytics: false,
+  prefix: 'ratelimit:public',
+});
+
+// Share link creation rate limiter: 10 per hour
+// Analytics disabled to reduce Redis storage costs
+export const shareLinkRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(10, '1 h'),
+  analytics: false,
+  prefix: 'ratelimit:sharelink',
+});
+
+/**
+ * Helper function to get client identifier (IP address or user ID)
+ */
+export function getClientIdentifier(request: Request, userId?: string): string {
+  // Prefer user ID for authenticated requests
+  if (userId) {
+    return `user:${userId}`;
+  }
+
+  // Fall back to IP address
+  const forwarded = request.headers.get('x-forwarded-for');
+  const ip = forwarded ? forwarded.split(',')[0].trim() : 'unknown';
+  return `ip:${ip}`;
+}
+

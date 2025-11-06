@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { ResumeDatabase } from '@/lib/db/client';
+import {
+  MAX_ENCRYPTED_TITLE_SIZE,
+  MAX_ENCRYPTED_CONTENT_SIZE,
+} from '@/lib/validation/constants';
+import { resumeRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 // POST /api/resumes/[id]/toggle-shareable - Toggle shareable flag and re-encrypt (with owner verification)
 export async function POST(
@@ -11,6 +16,29 @@ export async function POST(
 
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  // RATE LIMITING: 30 requests per minute per user
+  const identifier = getClientIdentifier(request, session.user.id);
+  const rateLimitResult = await resumeRateLimit.limit(identifier);
+
+  if (!rateLimitResult.success) {
+    return NextResponse.json(
+      {
+        error: 'Too many requests',
+        message: 'Rate limit exceeded. Please try again later.',
+        retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
+      },
+      {
+        status: 429,
+        headers: {
+          'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+          'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+          'X-RateLimit-Reset': new Date(rateLimitResult.reset).toISOString(),
+          'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
+        },
+      }
+    );
   }
 
   try {
@@ -35,6 +63,30 @@ export async function POST(
       );
     }
 
+    // SECURITY: Validate encrypted data sizes to prevent DoS and storage exhaustion
+    const titleSize = encryptedTitle.ciphertext?.length || 0;
+    const contentSize = encryptedContent.ciphertext?.length || 0;
+
+    if (titleSize > MAX_ENCRYPTED_TITLE_SIZE) {
+      return NextResponse.json(
+        {
+          error: 'Encrypted title too large',
+          details: `Maximum size is ${MAX_ENCRYPTED_TITLE_SIZE} bytes (${Math.round(MAX_ENCRYPTED_TITLE_SIZE / 1024)}KB)`
+        },
+        { status: 413 } // 413 Payload Too Large
+      );
+    }
+
+    if (contentSize > MAX_ENCRYPTED_CONTENT_SIZE) {
+      return NextResponse.json(
+        {
+          error: 'Encrypted content too large',
+          details: `Maximum size is ${MAX_ENCRYPTED_CONTENT_SIZE} bytes (${Math.round(MAX_ENCRYPTED_CONTENT_SIZE / 1024)}KB)`
+        },
+        { status: 413 } // 413 Payload Too Large
+      );
+    }
+
     const resume = await ResumeDatabase.updateEncryptedResume(id, ownerId, {
       encryptedTitle,
       encryptedContent,
@@ -47,7 +99,11 @@ export async function POST(
 
     return NextResponse.json(resume);
   } catch (error) {
-    console.error('Error toggling shareable:', error);
+    // SECURITY: Log only non-sensitive metadata, not full error object
+    console.error('Error toggling shareable', {
+      errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+      timestamp: new Date().toISOString(),
+    });
     return NextResponse.json(
       { error: 'Failed to toggle shareable' },
       { status: 500 }

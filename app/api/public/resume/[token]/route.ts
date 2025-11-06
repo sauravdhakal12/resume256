@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
 import { auth } from '@/auth';
+import { publicApiRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 // GET /api/public/resume/[token] - Get resume by private token (public access)
 export async function GET(
@@ -8,6 +9,29 @@ export async function GET(
   { params }: { params: Promise<{ token: string }> }
 ) {
   try {
+    // RATE LIMITING: 100 requests per hour per IP
+    const identifier = getClientIdentifier(request);
+    const rateLimitResult = await publicApiRateLimit.limit(identifier);
+
+    if (!rateLimitResult.success) {
+      return NextResponse.json(
+        {
+          error: 'Too many requests',
+          message: 'Rate limit exceeded. Please try again later.',
+          retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
+        },
+        {
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+            'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+            'X-RateLimit-Reset': new Date(rateLimitResult.reset).toISOString(),
+            'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
+          },
+        }
+      );
+    }
+
     const { token } = await params;
     const { searchParams } = new URL(request.url);
     const isPreview = searchParams.get('preview') === 'true';
@@ -74,7 +98,11 @@ export async function GET(
 
     return NextResponse.json(resume);
   } catch (error) {
-    console.error('Error fetching resume:', error);
+    // SECURITY: Log only non-sensitive metadata, not full error object
+    console.error('Error fetching resume', {
+      errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+      timestamp: new Date().toISOString(),
+    });
     return NextResponse.json(
       { error: 'Failed to fetch resume' },
       { status: 500 }

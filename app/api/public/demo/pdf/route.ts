@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import puppeteer from 'puppeteer';
+import { pdfRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,29 @@ export const maxDuration = 60;
 // GET /api/public/demo/pdf?theme=modern - Generate and download PDF for demo content
 export async function GET(request: NextRequest) {
   try {
+    // RATE LIMITING: 5 requests per minute per IP (PDF generation is expensive!)
+    const identifier = getClientIdentifier(request);
+    const rateLimitResult = await pdfRateLimit.limit(identifier);
+
+    if (!rateLimitResult.success) {
+      return NextResponse.json(
+        {
+          error: 'Too many requests',
+          message: 'PDF generation is rate limited to 5 requests per minute. Please try again later.',
+          retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
+        },
+        {
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+            'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+            'X-RateLimit-Reset': new Date(rateLimitResult.reset).toISOString(),
+            'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
+          },
+        }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const theme = searchParams.get('theme') || 'professional';
 
@@ -99,7 +123,11 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error('❌ Error generating demo PDF:', error);
+    // SECURITY: Log only non-sensitive metadata, not full error object
+    console.error('Error generating demo PDF', {
+      errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+      timestamp: new Date().toISOString(),
+    });
     return NextResponse.json(
       { error: 'Failed to generate PDF', message: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }

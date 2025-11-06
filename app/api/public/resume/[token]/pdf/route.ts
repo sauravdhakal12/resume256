@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
 import puppeteer from 'puppeteer';
+import { pdfRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -12,6 +13,29 @@ export async function GET(
   { params }: { params: Promise<{ token: string }> }
 ) {
   try {
+    // RATE LIMITING: 5 requests per minute per IP (PDF generation is expensive!)
+    const identifier = getClientIdentifier(request);
+    const rateLimitResult = await pdfRateLimit.limit(identifier);
+
+    if (!rateLimitResult.success) {
+      return NextResponse.json(
+        {
+          error: 'Too many requests',
+          message: 'PDF generation is rate limited to 5 requests per minute. Please try again later.',
+          retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
+        },
+        {
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+            'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+            'X-RateLimit-Reset': new Date(rateLimitResult.reset).toISOString(),
+            'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
+          },
+        }
+      );
+    }
+
     const { token } = await params;
     const { searchParams } = new URL(request.url);
     const key = searchParams.get('key');
@@ -140,7 +164,8 @@ export async function GET(
       return { width, height };
     });
 
-    console.log('📐 Content dimensions (pixels):', dimensions);
+    // SECURITY: Do not log dimensions as they may reveal content structure
+    // console.log('📐 Content dimensions (pixels):', dimensions);
 
     // Generate PDF with exact content dimensions (single page)
     const pdfBuffer = await page.pdf({
@@ -169,8 +194,11 @@ export async function GET(
       },
     });
   } catch (error) {
-    console.error('❌ Error generating PDF:', error);
-    console.error('Error stack:', error instanceof Error ? error.stack : 'No stack trace');
+    // SECURITY: Log only non-sensitive metadata, not full error object or stack trace
+    console.error('Error generating PDF', {
+      errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+      timestamp: new Date().toISOString(),
+    });
     return NextResponse.json(
       {
         error: 'Failed to generate PDF',
