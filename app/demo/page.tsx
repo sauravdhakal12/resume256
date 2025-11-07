@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
@@ -105,6 +106,8 @@ function DemoPdfDownload({ selectedTheme }: { selectedTheme: ResumeTheme }) {
 }
 
 export default function PublicDemoPage() {
+  const searchParams = useSearchParams();
+  const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('amber');
 
@@ -188,13 +191,13 @@ export default function PublicDemoPage() {
         <div className="max-w-7xl mx-auto relative">
           <div className="mb-4">
             <Link
-              href="/"
+              href={fromDashboard ? "/dashboard" : "/"}
               className="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-white/90 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-200 backdrop-blur-sm border border-white/20 hover:border-white/30"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
-              Back to Home
+              {fromDashboard ? "Back to Dashboard" : "Back to Home"}
             </Link>
           </div>
           <div className="flex items-end justify-between">
