@@ -10,14 +10,14 @@ export function useEncryptedResumes() {
   const { encryptionKey, hasKey, userPassword } = useEncryption();
 
   /**
-   * Fetch all encrypted resumes and decrypt their titles for display
+   * Fetch all resumes and decrypt their titles for display
    */
   const fetchEncryptedResumes = async (includeArchived = false): Promise<ResumeListItem[]> => {
     if (!encryptionKey) {
       throw new Error('Encryption key not available');
     }
 
-    const response = await fetch(`/api/resumes?encrypted=true&includeArchived=${includeArchived}`);
+    const response = await fetch(`/api/resumes?includeArchived=${includeArchived}`);
     if (!response.ok) {
       throw new Error('Failed to fetch resumes');
     }
@@ -40,7 +40,6 @@ export function useEncryptedResumes() {
               return {
                 ...resume,
                 title: '[Key Not Found]',
-                is_encrypted: true,
               } as ResumeListItem;
             }
           }
@@ -102,7 +101,6 @@ export function useEncryptedResumes() {
         encryptedTitle,
         encryptedContent,
         theme,
-        isEncrypted: true,
         isShareable: shareable,
       }),
     });
@@ -136,7 +134,7 @@ export function useEncryptedResumes() {
       throw new Error('Encryption key not available');
     }
 
-    const response = await fetch(`/api/resumes/${id}?encrypted=true`);
+    const response = await fetch(`/api/resumes/${id}`);
     if (!response.ok) {
       throw new Error('Failed to fetch resume');
     }
@@ -192,7 +190,6 @@ export function useEncryptedResumes() {
       body: JSON.stringify({
         encryptedTitle,
         encryptedContent,
-        isEncrypted: true,
         ...otherUpdates,
       }),
     });

@@ -5,8 +5,6 @@ import { UpdateResumeRequest } from '@/lib/types';
 import {
   MAX_ENCRYPTED_TITLE_SIZE,
   MAX_ENCRYPTED_CONTENT_SIZE,
-  MAX_UNENCRYPTED_TITLE_SIZE,
-  MAX_UNENCRYPTED_CONTENT_SIZE,
 } from '@/lib/validation/constants';
 import { resumeRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
@@ -46,23 +44,13 @@ export async function GET(
 
   try {
     const { id } = await params;
-    const { searchParams } = new URL(request.url);
-    const encrypted = searchParams.get('encrypted') === 'true';
     const ownerId = session.user.id;
 
-    if (encrypted) {
-      const resume = await ResumeDatabase.getEncryptedResumeById(id, ownerId);
-      if (!resume) {
-        return NextResponse.json({ error: 'Resume not found' }, { status: 404 });
-      }
-      return NextResponse.json(resume);
-    } else {
-      const resume = await ResumeDatabase.getResumeById(id, ownerId);
-      if (!resume) {
-        return NextResponse.json({ error: 'Resume not found' }, { status: 404 });
-      }
-      return NextResponse.json(resume);
+    const resume = await ResumeDatabase.getResumeById(id, ownerId);
+    if (!resume) {
+      return NextResponse.json({ error: 'Resume not found' }, { status: 404 });
     }
+    return NextResponse.json(resume);
   } catch (error) {
     // SECURITY: Log only non-sensitive metadata, not full error object
     console.error('Error fetching resume', {
@@ -115,80 +103,39 @@ export async function PATCH(
     const body: UpdateResumeRequest = await request.json();
     const ownerId = session.user.id;
 
-    // Handle encrypted resume update
-    if (body.isEncrypted && (body.encryptedTitle || body.encryptedContent)) {
-      // SECURITY: Validate encrypted data sizes to prevent DoS and storage exhaustion
-      if (body.encryptedTitle) {
-        const titleSize = body.encryptedTitle.ciphertext?.length || 0;
-        if (titleSize > MAX_ENCRYPTED_TITLE_SIZE) {
-          return NextResponse.json(
-            {
-              error: 'Encrypted title too large',
-              details: `Maximum size is ${MAX_ENCRYPTED_TITLE_SIZE} bytes (${Math.round(MAX_ENCRYPTED_TITLE_SIZE / 1024)}KB)`
-            },
-            { status: 413 } // 413 Payload Too Large
-          );
-        }
-      }
-
-      if (body.encryptedContent) {
-        const contentSize = body.encryptedContent.ciphertext?.length || 0;
-        if (contentSize > MAX_ENCRYPTED_CONTENT_SIZE) {
-          return NextResponse.json(
-            {
-              error: 'Encrypted content too large',
-              details: `Maximum size is ${MAX_ENCRYPTED_CONTENT_SIZE} bytes (${Math.round(MAX_ENCRYPTED_CONTENT_SIZE / 1024)}KB)`
-            },
-            { status: 413 } // 413 Payload Too Large
-          );
-        }
-      }
-
-      const resume = await ResumeDatabase.updateEncryptedResume(id, ownerId, {
-        encryptedTitle: body.encryptedTitle,
-        encryptedContent: body.encryptedContent,
-        isArchived: body.isArchived,
-        isPublic: body.isPublic,
-        theme: body.theme,
-      });
-
-      if (!resume) {
-        return NextResponse.json({ error: 'Resume not found' }, { status: 404 });
-      }
-
-      return NextResponse.json(resume);
-    }
-
-    // Handle unencrypted resume update (legacy)
-    // SECURITY: Validate unencrypted data sizes
-    if (body.title && body.title.length > MAX_UNENCRYPTED_TITLE_SIZE) {
-      return NextResponse.json(
-        {
-          error: 'Title too long',
-          details: `Maximum length is ${MAX_UNENCRYPTED_TITLE_SIZE} characters`
-        },
-        { status: 413 }
-      );
-    }
-
-    if (body.content) {
-      const contentSize = JSON.stringify(body.content).length;
-      if (contentSize > MAX_UNENCRYPTED_CONTENT_SIZE) {
+    // SECURITY: Validate encrypted data sizes to prevent DoS and storage exhaustion
+    if (body.encryptedTitle) {
+      const titleSize = body.encryptedTitle.ciphertext?.length || 0;
+      if (titleSize > MAX_ENCRYPTED_TITLE_SIZE) {
         return NextResponse.json(
           {
-            error: 'Content too large',
-            details: `Maximum size is ${Math.round(MAX_UNENCRYPTED_CONTENT_SIZE / 1024)}KB`
+            error: 'Encrypted title too large',
+            details: `Maximum size is ${MAX_ENCRYPTED_TITLE_SIZE} bytes (${Math.round(MAX_ENCRYPTED_TITLE_SIZE / 1024)}KB)`
           },
-          { status: 413 }
+          { status: 413 } // 413 Payload Too Large
+        );
+      }
+    }
+
+    if (body.encryptedContent) {
+      const contentSize = body.encryptedContent.ciphertext?.length || 0;
+      if (contentSize > MAX_ENCRYPTED_CONTENT_SIZE) {
+        return NextResponse.json(
+          {
+            error: 'Encrypted content too large',
+            details: `Maximum size is ${MAX_ENCRYPTED_CONTENT_SIZE} bytes (${Math.round(MAX_ENCRYPTED_CONTENT_SIZE / 1024)}KB)`
+          },
+          { status: 413 } // 413 Payload Too Large
         );
       }
     }
 
     const resume = await ResumeDatabase.updateResume(id, ownerId, {
-      title: body.title,
-      content: body.content,
+      encryptedTitle: body.encryptedTitle,
+      encryptedContent: body.encryptedContent,
       isArchived: body.isArchived,
       isPublic: body.isPublic,
+      isShareable: body.isShareable,
       theme: body.theme,
     });
 

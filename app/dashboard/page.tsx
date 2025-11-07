@@ -204,7 +204,6 @@ export default function AdminDashboard() {
       const response = await fetch(`/api/resumes/${id}/duplicate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ encrypted: true }),
       });
 
       if (response.ok) {

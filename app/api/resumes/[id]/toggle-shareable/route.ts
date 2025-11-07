@@ -87,7 +87,7 @@ export async function POST(
       );
     }
 
-    const resume = await ResumeDatabase.updateEncryptedResume(id, ownerId, {
+    const resume = await ResumeDatabase.updateResume(id, ownerId, {
       encryptedTitle,
       encryptedContent,
       isShareable,

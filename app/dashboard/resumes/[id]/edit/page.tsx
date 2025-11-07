@@ -55,21 +55,19 @@ const fetchResume = useCallback(async () => {
       initialContentRef.current = JSON.stringify(data.content);
 
       // Get the encryption key for PDF generation
-      if (data.is_encrypted) {
-        let keyToExport: CryptoKey | null = null;
+      let keyToExport: CryptoKey | null = null;
 
-        if (data.is_shareable && userPassword) {
-          // For shareable resumes, get the per-resume key
-          keyToExport = await getResumeKeySecurely(params.id as string, userPassword);
-        } else {
-          // For non-shareable resumes, use the master key
-          keyToExport = encryptionKey;
-        }
+      if (data.is_shareable && userPassword) {
+        // For shareable resumes, get the per-resume key
+        keyToExport = await getResumeKeySecurely(params.id as string, userPassword);
+      } else {
+        // For non-shareable resumes, use the master key
+        keyToExport = encryptionKey;
+      }
 
-        if (keyToExport) {
-          const keyBase64 = await exportKeyToBase64(keyToExport);
-          setEncryptionKeyBase64(keyBase64);
-        }
+      if (keyToExport) {
+        const keyBase64 = await exportKeyToBase64(keyToExport);
+        setEncryptionKeyBase64(keyBase64);
       }
     } catch (error) {
       console.error('Error fetching resume:', error);

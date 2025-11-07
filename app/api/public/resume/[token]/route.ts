@@ -51,30 +51,27 @@ export async function GET(
       );
     }
 
-    // Encrypted resumes can be viewed publicly only if they are shareable
-    if (resume.is_encrypted) {
-      // Shareable encrypted resumes can be viewed by anyone (key is in URL fragment)
-      if (resume.is_shareable) {
-        // Allow public access for shareable encrypted resumes
-        return NextResponse.json(resume);
-      }
+    // All resumes are encrypted. Shareable resumes can be viewed publicly (key is in URL fragment)
+    if (resume.is_shareable) {
+      // Allow public access for shareable encrypted resumes
+      return NextResponse.json(resume);
+    }
 
-      // Non-shareable encrypted resumes can only be viewed in preview mode when authenticated
-      if (!isPreview) {
-        return NextResponse.json(
-          { error: 'This resume is encrypted and cannot be viewed publicly' },
-          { status: 403 }
-        );
-      }
+    // Non-shareable encrypted resumes can only be viewed in preview mode when authenticated
+    if (!isPreview) {
+      return NextResponse.json(
+        { error: 'This resume is encrypted and cannot be viewed publicly' },
+        { status: 403 }
+      );
+    }
 
-      // Verify user is authenticated for preview
-      const session = await auth();
-      if (!session?.user) {
-        return NextResponse.json(
-          { error: 'Unauthorized' },
-          { status: 401 }
-        );
-      }
+    // Verify user is authenticated for preview
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
     }
 
     // If not public, check if user is authenticated (for preview)
