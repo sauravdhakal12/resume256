@@ -163,7 +163,8 @@ export class ResumeDatabase {
     encryptedContent: EncryptedData,
     parentResumeId?: string,
     theme: ResumeTheme = 'professional',
-    isShareable: boolean = false
+    isShareable: boolean = false,
+    colorScheme?: string
   ): Promise<Resume> {
     const privateToken = uuidv4();
     const id = uuidv4();
@@ -171,12 +172,12 @@ export class ResumeDatabase {
     const result = await sql`
       INSERT INTO resumes (
         id, owner_id, title, content, title_iv, content_iv,
-        is_shareable, private_token, parent_resume_id, theme
+        is_shareable, private_token, parent_resume_id, theme, color_scheme
       )
       VALUES (
         ${id}, ${ownerId}, ${encryptedTitle.ciphertext}, ${encryptedContent.ciphertext},
         ${encryptedTitle.iv}, ${encryptedContent.iv},
-        ${isShareable}, ${privateToken}, ${parentResumeId || null}, ${theme}
+        ${isShareable}, ${privateToken}, ${parentResumeId || null}, ${theme}, ${colorScheme || null}
       )
       RETURNING *
     `;
@@ -197,6 +198,7 @@ export class ResumeDatabase {
       isPublic?: boolean;
       isShareable?: boolean;
       theme?: ResumeTheme;
+      colorScheme?: string;
     }
   ): Promise<Resume | null> {
     const fields: string[] = [];
@@ -235,6 +237,11 @@ export class ResumeDatabase {
     if (updates.theme !== undefined) {
       fields.push(`theme = $${paramIndex++}`);
       values.push(updates.theme);
+    }
+
+    if (updates.colorScheme !== undefined) {
+      fields.push(`color_scheme = $${paramIndex++}`);
+      values.push(updates.colorScheme || null);
     }
 
     if (fields.length === 0) {

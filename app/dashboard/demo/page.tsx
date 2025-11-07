@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { demoResumeContent } from '@/lib/demo-resumes';
+import ColorSchemePicker from '@/components/ColorSchemePicker';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
 import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
@@ -28,6 +29,7 @@ import { ResumeTheme } from '@/lib/types';
 
 export default function DemoPage() {
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
+  const [colorScheme, setColorScheme] = useState<string>('amber');
   const [isAdding, setIsAdding] = useState(false);
   const [addedCount, setAddedCount] = useState(0);
   const { createEncryptedResume, hasKey } = useEncryptedResumes();
@@ -109,7 +111,7 @@ export default function DemoPage() {
       case 'creative':
         return <CreativeTemplate content={demoResumeContent} />;
       case 'executive':
-        return <ExecutiveTemplate content={demoResumeContent} />;
+        return <ExecutiveTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'technical':
         return <TechnicalTemplate content={demoResumeContent} />;
       case 'compact':
@@ -245,6 +247,15 @@ export default function DemoPage() {
 
       {/* Template Preview */}
       <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Color Scheme Picker */}
+        <div className="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+          <ColorSchemePicker
+            templateTheme={selectedTheme}
+            selectedScheme={colorScheme}
+            onSchemeChange={setColorScheme}
+          />
+        </div>
+
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
           {renderTemplate(selectedTheme)}
         </div>

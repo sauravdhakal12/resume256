@@ -49,6 +49,7 @@ const PAGE_WIDTH_PX = 794; // ~210mm at 96dpi
 export default function PreviewRenderPage() {
   const [resumeData, setResumeData] = useState<ResumeContent | null>(null);
   const [theme, setTheme] = useState<string>('professional');
+  const [colorScheme, setColorScheme] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
@@ -68,6 +69,7 @@ export default function PreviewRenderPage() {
       if (event.data.type === 'SET_RESUME') {
         setResumeData(event.data.payload.content);
         setTheme(event.data.payload.theme || 'professional');
+        setColorScheme(event.data.payload.colorScheme || null);
       }
     };
 
@@ -124,7 +126,7 @@ export default function PreviewRenderPage() {
               transformOrigin: 'top left',
             }}
           >
-            <TemplateComponent content={resumeData} />
+            <TemplateComponent content={resumeData} colorScheme={colorScheme} />
           </div>
         </div>
       </div>

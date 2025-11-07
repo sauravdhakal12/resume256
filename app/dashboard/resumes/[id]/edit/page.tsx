@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import ResumeEditor from '@/components/ResumeEditor';
 import LiveResumePreview from '@/components/LiveResumePreview';
+import ColorSchemePicker from '@/components/ColorSchemePicker';
 import { Resume, ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
@@ -17,6 +18,7 @@ export default function EditResumePage() {
   const [resume, setResume] = useState<Resume | null>(null);
   const [title, setTitle] = useState('');
   const [theme, setTheme] = useState<ResumeTheme>('professional');
+  const [colorScheme, setColorScheme] = useState<string>('amber');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [previewContent, setPreviewContent] = useState<ResumeContent | null>(null);
@@ -51,6 +53,7 @@ const fetchResume = useCallback(async () => {
       setResume(data as Resume);
       setTitle(data.title);
       setTheme((data.theme as ResumeTheme) || 'professional');
+      setColorScheme((data as Resume).color_scheme || 'amber');
       setPreviewContent(data.content as ResumeContent);
       initialContentRef.current = JSON.stringify(data.content);
 
@@ -106,7 +109,7 @@ const handleSave = useCallback(async (content: ResumeContent) => {
 
     setSaving(true);
     try {
-      await updateEncryptedResume(params.id as string, title, content, { theme });
+      await updateEncryptedResume(params.id as string, title, content, { theme, colorScheme });
       showToast('Resume updated successfully!', 'success');
       setDirty(false);
       initialContentRef.current = JSON.stringify(content);
@@ -116,7 +119,7 @@ const handleSave = useCallback(async (content: ResumeContent) => {
     } finally {
       setSaving(false);
     }
-  }, [title, hasKey, params.id, updateEncryptedResume, showToast, theme]);
+  }, [title, hasKey, params.id, updateEncryptedResume, showToast, theme, colorScheme]);
 
 const saveCurrent = useCallback(async () => {
     if (!previewContent) return;
@@ -358,6 +361,15 @@ const saveCurrent = useCallback(async () => {
       <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden">
         {/* LEFT: Editor Form */}
         <div className={`w-full md:col-span-5 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+          {/* Color Scheme Picker */}
+          <div className="mb-6">
+            <ColorSchemePicker
+              templateTheme={theme}
+              selectedScheme={colorScheme}
+              onSchemeChange={setColorScheme}
+            />
+          </div>
+
           <ResumeEditor
             initialContent={resume.content as ResumeContent}
             onSave={handleSave}
@@ -373,6 +385,7 @@ const saveCurrent = useCallback(async () => {
             <LiveResumePreview
               content={previewContent}
               theme={theme}
+              colorScheme={colorScheme}
               resumeToken={resume?.private_token}
               encryptionKey={encryptionKeyBase64}
               resumeTitle={title}

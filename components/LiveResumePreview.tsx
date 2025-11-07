@@ -6,6 +6,7 @@ import { ResumeContent, ResumeTheme } from '@/lib/types';
 interface LiveResumePreviewProps {
   content: ResumeContent;
   theme: ResumeTheme;
+  colorScheme?: string | null;
   resumeToken?: string;
   encryptionKey?: string;
   resumeTitle?: string;
@@ -14,6 +15,7 @@ interface LiveResumePreviewProps {
 export default function LiveResumePreview({
   content,
   theme,
+  colorScheme,
   // Moved PDF control out of preview; keep props for compatibility
   resumeToken: _resumeToken,
   encryptionKey: _encryptionKey,
@@ -22,7 +24,7 @@ export default function LiveResumePreview({
   const [isReady, setIsReady] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  // Send resume data to iframe whenever content or theme changes
+  // Send resume data to iframe whenever content, theme, or colorScheme changes
   useEffect(() => {
     if (!iframeRef.current || !content || !isReady) return;
 
@@ -31,11 +33,12 @@ export default function LiveResumePreview({
       payload: {
         content,
         theme,
+        colorScheme,
       },
     };
 
     iframeRef.current.contentWindow?.postMessage(message, '*');
-  }, [content, theme, isReady]);
+  }, [content, theme, colorScheme, isReady]);
 
   // Listen for iframe ready message
   useEffect(() => {

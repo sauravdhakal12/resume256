@@ -2,6 +2,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { demoResumeContent } from '@/lib/demo-resumes';
+import ColorSchemePicker from '@/components/ColorSchemePicker';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
 import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
@@ -105,6 +106,7 @@ function DemoPdfDownload({ selectedTheme }: { selectedTheme: ResumeTheme }) {
 
 export default function PublicDemoPage() {
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
+  const [colorScheme, setColorScheme] = useState<string>('amber');
 
   const themes: { value: ResumeTheme; label: string; description: string }[] = [
     { value: 'professional', label: 'Professional', description: 'Classic and timeless' },
@@ -131,44 +133,44 @@ export default function PublicDemoPage() {
   const renderTemplate = (theme: ResumeTheme) => {
     switch (theme) {
       case 'modern':
-        return <ModernTemplate content={demoResumeContent} />;
+        return <ModernTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'minimal':
-        return <MinimalTemplate content={demoResumeContent} />;
+        return <MinimalTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'creative':
-        return <CreativeTemplate content={demoResumeContent} />;
+        return <CreativeTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'executive':
-        return <ExecutiveTemplate content={demoResumeContent} />;
+        return <ExecutiveTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'technical':
-        return <TechnicalTemplate content={demoResumeContent} />;
+        return <TechnicalTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'compact':
-        return <CompactTemplate content={demoResumeContent} />;
+        return <CompactTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'cyberpunk':
-        return <CyberpunkTemplate content={demoResumeContent} />;
+        return <CyberpunkTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'corporate':
-        return <CorporateTemplate content={demoResumeContent} />;
+        return <CorporateTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'consulting':
-        return <ConsultingTemplate content={demoResumeContent} />;
+        return <ConsultingTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'academic':
-        return <AcademicTemplate content={demoResumeContent} />;
+        return <AcademicTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'classicats':
-        return <ClassicATSTemplate content={demoResumeContent} />;
+        return <ClassicATSTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'sidebarpro':
-        return <SidebarProTemplate content={demoResumeContent} />;
+        return <SidebarProTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'amazonlp':
-        return <LeadershipFocusedTemplate content={demoResumeContent} />;
+        return <LeadershipFocusedTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'googleswe':
-        return <FAANGSWETemplate content={demoResumeContent} />;
+        return <FAANGSWETemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'atsoptimized':
-        return <ATSOptimizedTemplate content={demoResumeContent} />;
+        return <ATSOptimizedTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'hybridats':
-        return <HybridATSTemplate content={demoResumeContent} />;
+        return <HybridATSTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'metrics':
-        return <MetricsTemplate content={demoResumeContent} />;
+        return <MetricsTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'simpleats':
-        return <SimpleATSTemplate content={demoResumeContent} />;
+        return <SimpleATSTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'professional':
       default:
-        return <ProfessionalTemplate content={demoResumeContent} />;
+        return <ProfessionalTemplate content={demoResumeContent} colorScheme={colorScheme} />;
     }
   };
 
@@ -230,8 +232,20 @@ export default function PublicDemoPage() {
 
         {/* Right Side - Template Preview */}
         <div className="flex-1 overflow-auto bg-gray-100">
-          <div className="flex items-center justify-center min-h-full p-8">
-            {renderTemplate(selectedTheme)}
+          <div className="p-8">
+            {/* Color Scheme Picker */}
+            <div className="mb-6 max-w-4xl mx-auto">
+              <ColorSchemePicker
+                templateTheme={selectedTheme}
+                selectedScheme={colorScheme}
+                onSchemeChange={setColorScheme}
+              />
+            </div>
+
+            {/* Template Preview */}
+            <div className="flex items-center justify-center">
+              {renderTemplate(selectedTheme)}
+            </div>
           </div>
         </div>
       </div>

@@ -19,6 +19,7 @@ export interface Resume {
   private_token: string;
   parent_resume_id: string | null;
   theme: ResumeTheme;
+  color_scheme: string | null; // Color scheme ID for templates that support customization
   is_shareable: boolean; // Whether resume uses per-resume key for sharing
   view_count: number; // Number of times the resume has been viewed
 }
@@ -91,6 +92,7 @@ export interface CreateResumeRequest {
   encryptedContent: EncryptedData;
   parentResumeId?: string;
   theme?: ResumeTheme;
+  colorScheme?: string;
   isShareable?: boolean; // Whether to use per-resume encryption key
 }
 
@@ -101,6 +103,7 @@ export interface UpdateResumeRequest {
   isPublic?: boolean;
   isShareable?: boolean;
   theme?: ResumeTheme;
+  colorScheme?: string;
 }
 
 export interface ResumeListItem {
@@ -115,6 +118,7 @@ export interface ResumeListItem {
   private_token: string;
   parent_resume_id: string | null;
   theme: ResumeTheme;
+  color_scheme: string | null; // Color scheme ID for templates that support customization
   is_shareable: boolean; // Whether resume uses per-resume encryption key
   view_count: number; // Number of times the resume has been viewed
 }

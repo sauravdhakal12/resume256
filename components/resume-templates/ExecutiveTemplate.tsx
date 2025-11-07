@@ -1,29 +1,54 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string | null;
 }
 
-export default function ExecutiveTemplate({ content }: TemplateProps) {
+export default function ExecutiveTemplate({ content, colorScheme }: TemplateProps) {
+  // Get the color scheme (defaults to amber if not specified)
+  const colors = getColorScheme('executive', colorScheme);
   return (
     <div className="max-w-4xl mx-auto bg-white shadow-2xl" id="resume-content">
       {/* Elegant header with sidebar layout */}
       <div className="flex">
         {/* Left sidebar - Contact & Skills */}
-        <aside className="w-1/3 bg-gradient-to-b from-slate-800 to-slate-900 text-white p-9">
+        <aside
+          className="w-1/3 text-white p-9"
+          style={{
+            background: `linear-gradient(to bottom, ${colors.sidebarBgFrom}, ${colors.sidebarBgTo})`
+          }}
+        >
           <div className="mb-10">
             <h1 className="text-[1.75rem] font-bold mb-3 leading-tight tracking-tight">{content.contact.name}</h1>
-            <div className="h-1.5 w-20 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full mb-6"></div>
+            <div
+              className="h-1.5 w-20 rounded-full mb-6"
+              style={{
+                background: `linear-gradient(to right, ${colors.primary}, ${colors.primaryDark})`
+              }}
+            ></div>
           </div>
 
           {/* Contact */}
           <section className="mb-10">
-            <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-amber-400 mb-4">Contact</h2>
+            <h2
+              className="text-xs font-bold uppercase tracking-[0.15em] mb-4"
+              style={{ color: colors.sectionHeaderText }}
+            >
+              Contact
+            </h2>
             <div className="space-y-3 text-sm leading-relaxed">
               {content.contact.email && (
                 <div>
-                  <a href={`mailto:${content.contact.email}`} className="hover:text-amber-300 transition-colors break-words font-medium">
+                  <a
+                    href={`mailto:${content.contact.email}`}
+                    className="transition-colors break-words font-medium"
+                    style={{ color: 'inherit' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
+                    onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                  >
                     {content.contact.email}
                   </a>
                 </div>
@@ -32,21 +57,45 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
               {content.contact.location && <div className="font-medium">{content.contact.location}</div>}
               {content.contact.linkedin && (
                 <div>
-                  <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors font-medium">
+                  <a
+                    href={content.contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors font-medium"
+                    style={{ color: 'inherit' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
+                    onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                  >
                     {formatUrlForDisplay(content.contact.linkedin)}
                   </a>
                 </div>
               )}
               {content.contact.github && (
                 <div>
-                  <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors font-medium">
+                  <a
+                    href={content.contact.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors font-medium"
+                    style={{ color: 'inherit' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
+                    onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                  >
                     {formatUrlForDisplay(content.contact.github)}
                   </a>
                 </div>
               )}
               {content.contact.website && (
                 <div>
-                  <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors font-medium">
+                  <a
+                    href={content.contact.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors font-medium"
+                    style={{ color: 'inherit' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
+                    onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                  >
                     {formatUrlForDisplay(content.contact.website)}
                   </a>
                 </div>
@@ -57,15 +106,25 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
           {/* Skills */}
           {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
             <section className="mb-10">
-              <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-amber-400 mb-4">Expertise</h2>
+              <h2
+                className="text-xs font-bold uppercase tracking-[0.15em] mb-4"
+                style={{ color: colors.sectionHeaderText }}
+              >
+                Expertise
+              </h2>
               <div className="space-y-5 text-sm">
                 {content.skills.technical && content.skills.technical.length > 0 && (
                   <div>
-                    <h3 className="font-bold mb-3 text-amber-300 text-xs uppercase tracking-wider">Technical</h3>
+                    <h3
+                      className="font-bold mb-3 text-xs uppercase tracking-wider"
+                      style={{ color: colors.primaryLighter }}
+                    >
+                      Technical
+                    </h3>
                     <div className="space-y-2">
                       {content.skills.technical.map((skill, idx) => (
                         <div key={idx} className="text-slate-200 leading-relaxed flex items-start">
-                          <span className="text-amber-500 mr-2 mt-0.5">▸</span>
+                          <span className="mr-2 mt-0.5" style={{ color: colors.bulletColor }}>▸</span>
                           <span>{skill}</span>
                         </div>
                       ))}
@@ -74,11 +133,16 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                 )}
                 {content.skills.languages && content.skills.languages.length > 0 && (
                   <div>
-                    <h3 className="font-bold mb-3 text-amber-300 text-xs uppercase tracking-wider">Languages</h3>
+                    <h3
+                      className="font-bold mb-3 text-xs uppercase tracking-wider"
+                      style={{ color: colors.primaryLighter }}
+                    >
+                      Languages
+                    </h3>
                     <div className="space-y-2">
                       {content.skills.languages.map((skill, idx) => (
                         <div key={idx} className="text-slate-200 leading-relaxed flex items-start">
-                          <span className="text-amber-500 mr-2 mt-0.5">▸</span>
+                          <span className="mr-2 mt-0.5" style={{ color: colors.bulletColor }}>▸</span>
                           <span>{skill}</span>
                         </div>
                       ))}
@@ -87,11 +151,16 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                 )}
                 {content.skills.frameworks && content.skills.frameworks.length > 0 && (
                   <div>
-                    <h3 className="font-bold mb-3 text-amber-300 text-xs uppercase tracking-wider">Frameworks</h3>
+                    <h3
+                      className="font-bold mb-3 text-xs uppercase tracking-wider"
+                      style={{ color: colors.primaryLighter }}
+                    >
+                      Frameworks
+                    </h3>
                     <div className="space-y-2">
                       {content.skills.frameworks.map((skill, idx) => (
                         <div key={idx} className="text-slate-200 leading-relaxed flex items-start">
-                          <span className="text-amber-500 mr-2 mt-0.5">▸</span>
+                          <span className="mr-2 mt-0.5" style={{ color: colors.bulletColor }}>▸</span>
                           <span>{skill}</span>
                         </div>
                       ))}
@@ -100,11 +169,16 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                 )}
                 {content.skills.tools && content.skills.tools.length > 0 && (
                   <div>
-                    <h3 className="font-bold mb-3 text-amber-300 text-xs uppercase tracking-wider">Tools</h3>
+                    <h3
+                      className="font-bold mb-3 text-xs uppercase tracking-wider"
+                      style={{ color: colors.primaryLighter }}
+                    >
+                      Tools
+                    </h3>
                     <div className="space-y-2">
                       {content.skills.tools.map((skill, idx) => (
                         <div key={idx} className="text-slate-200 leading-relaxed flex items-start">
-                          <span className="text-amber-500 mr-2 mt-0.5">▸</span>
+                          <span className="mr-2 mt-0.5" style={{ color: colors.bulletColor }}>▸</span>
                           <span>{skill}</span>
                         </div>
                       ))}
@@ -121,7 +195,10 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
           {/* Summary */}
           {content.summary && (
             <section className="mb-9">
-              <h2 className="text-xl font-bold text-slate-900 mb-4 pb-2 border-b-[3px] border-amber-500">
+              <h2
+                className="text-xl font-bold text-slate-900 mb-4 pb-2 border-b-[3px]"
+                style={{ borderColor: colors.borderColor }}
+              >
                 Executive Summary
               </h2>
               <p className="text-slate-700 leading-relaxed text-[15px]">{content.summary}</p>
@@ -131,7 +208,10 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
           {/* Experience */}
           {content.experience && content.experience.length > 0 && (
             <section className="mb-9">
-              <h2 className="text-xl font-bold text-slate-900 mb-5 pb-2 border-b-[3px] border-amber-500">
+              <h2
+                className="text-xl font-bold text-slate-900 mb-5 pb-2 border-b-[3px]"
+                style={{ borderColor: colors.borderColor }}
+              >
                 Professional Experience
               </h2>
               <div className="space-y-7">
@@ -140,7 +220,7 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                     <div className="mb-3">
                       <h3 className="text-lg font-bold text-slate-900 leading-tight">{exp.position}</h3>
                       <div className="flex justify-between items-baseline mt-1">
-                        <p className="text-amber-700 font-bold">{exp.company}</p>
+                        <p className="font-bold" style={{ color: colors.accentText }}>{exp.company}</p>
                         <p className="text-sm text-slate-600 font-semibold whitespace-nowrap ml-4">
                           {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                         </p>
@@ -151,7 +231,7 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                       <ul className="space-y-2 text-slate-700 leading-relaxed">
                         {exp.description.map((item, i) => (
                           <li key={i} className="flex">
-                            <span className="text-amber-600 mr-2 mt-0.5 flex-shrink-0">▸</span>
+                            <span className="mr-2 mt-0.5 flex-shrink-0" style={{ color: colors.primaryDark }}>▸</span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -160,7 +240,15 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                     {exp.technologies && exp.technologies.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-2">
                         {exp.technologies.map((tech, idx) => (
-                          <span key={idx} className="bg-amber-100 text-amber-900 px-3 py-1 rounded-md text-xs font-semibold border border-amber-200">
+                          <span
+                            key={idx}
+                            className="px-3 py-1 rounded-md text-xs font-semibold border"
+                            style={{
+                              backgroundColor: colors.badgeBg,
+                              color: colors.badgeText,
+                              borderColor: colors.badgeBorder
+                            }}
+                          >
                             {tech}
                           </span>
                         ))}
@@ -175,7 +263,10 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
           {/* Projects */}
           {content.projects && content.projects.length > 0 && (
             <section className="mb-9">
-              <h2 className="text-xl font-bold text-slate-900 mb-5 pb-2 border-b-[3px] border-amber-500">
+              <h2
+                className="text-xl font-bold text-slate-900 mb-5 pb-2 border-b-[3px]"
+                style={{ borderColor: colors.borderColor }}
+              >
                 Key Projects
               </h2>
               <div className="space-y-6">
@@ -187,7 +278,7 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                       <ul className="space-y-2 text-sm text-slate-700 mb-3 leading-relaxed">
                         {project.highlights.map((highlight, idx) => (
                           <li key={idx} className="flex">
-                            <span className="text-amber-600 mr-2 mt-0.5 flex-shrink-0">▸</span>
+                            <span className="mr-2 mt-0.5 flex-shrink-0" style={{ color: colors.primaryDark }}>▸</span>
                             <span>{highlight}</span>
                           </li>
                         ))}
@@ -204,12 +295,28 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                     )}
                     <div className="flex gap-4 text-sm">
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-amber-700 hover:text-amber-800 font-bold transition-colors">
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold transition-colors"
+                          style={{ color: colors.accentText }}
+                          onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                          onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                        >
                           View Project →
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-amber-700 hover:text-amber-800 font-bold transition-colors">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold transition-colors"
+                          style={{ color: colors.accentText }}
+                          onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                          onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                        >
                           Source Code →
                         </a>
                       )}
@@ -223,7 +330,10 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
           {/* Education */}
           {content.education && content.education.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900 mb-5 pb-2 border-b-[3px] border-amber-500">
+              <h2
+                className="text-xl font-bold text-slate-900 mb-5 pb-2 border-b-[3px]"
+                style={{ borderColor: colors.borderColor }}
+              >
                 Education
               </h2>
               <div className="space-y-5">
@@ -234,7 +344,7 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                       {edu.field && ` in ${edu.field}`}
                     </h3>
                     <div className="flex justify-between items-baseline mt-1">
-                      <p className="text-amber-700 font-bold">{edu.institution}</p>
+                      <p className="font-bold" style={{ color: colors.accentText }}>{edu.institution}</p>
                       <p className="text-sm text-slate-600 font-semibold whitespace-nowrap ml-4">{edu.startDate} - {edu.endDate}</p>
                     </div>
                     {edu.location && <p className="text-sm text-slate-600 mt-0.5">{edu.location}</p>}
@@ -243,7 +353,7 @@ export default function ExecutiveTemplate({ content }: TemplateProps) {
                       <ul className="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed">
                         {edu.achievements.map((achievement, idx) => (
                           <li key={idx} className="flex">
-                            <span className="text-amber-600 mr-2 mt-0.5 flex-shrink-0">▸</span>
+                            <span className="mr-2 mt-0.5 flex-shrink-0" style={{ color: colors.primaryDark }}>▸</span>
                             <span>{achievement}</span>
                           </li>
                         ))}

@@ -137,6 +137,7 @@ export async function PATCH(
       isPublic: body.isPublic,
       isShareable: body.isShareable,
       theme: body.theme,
+      colorScheme: body.colorScheme,
     });
 
     if (!resume) {

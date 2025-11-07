@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ResumeEditor from '@/components/ResumeEditor';
 import LiveResumePreview from '@/components/LiveResumePreview';
+import ColorSchemePicker from '@/components/ColorSchemePicker';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useToast } from '@/components/ToastContainer';
@@ -13,6 +14,7 @@ export default function NewResumePage() {
   const searchParams = useSearchParams();
   const [title, setTitle] = useState('');
   const [theme, setTheme] = useState<ResumeTheme>('professional');
+  const [colorScheme, setColorScheme] = useState<string>('amber');
   const [saving, setSaving] = useState(false);
   const [importedContent, setImportedContent] = useState<ResumeContent | null>(null);
   const [showImportNotice, setShowImportNotice] = useState(false);
@@ -64,7 +66,7 @@ export default function NewResumePage() {
 
     setSaving(true);
     try {
-      await createEncryptedResume(title, content, theme, false);
+      await createEncryptedResume(title, content, theme, false, colorScheme);
       showToast('Resume created successfully!', 'success');
       router.push('/dashboard');
     } catch (error) {
@@ -235,6 +237,15 @@ export default function NewResumePage() {
       <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden">
         {/* LEFT: Editor Form */}
         <div className={`w-full md:col-span-5 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+          {/* Color Scheme Picker */}
+          <div className="mb-6">
+            <ColorSchemePicker
+              templateTheme={theme}
+              selectedScheme={colorScheme}
+              onSchemeChange={setColorScheme}
+            />
+          </div>
+
           <ResumeEditor
             onSave={handleSave}
             onCancel={handleCancel}
@@ -250,6 +261,7 @@ export default function NewResumePage() {
             <LiveResumePreview
               content={previewContent}
               theme={theme}
+              colorScheme={colorScheme}
               resumeTitle={title}
             />
           ) : (
