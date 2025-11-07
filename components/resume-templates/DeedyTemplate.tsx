@@ -1,8 +1,10 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string | null;
 }
 
 /**
@@ -21,14 +23,16 @@ interface TemplateProps {
  * 
  * Best For: Experienced professionals, creative tech roles, visually appealing resumes
  */
-export default function SidebarProTemplate({ content }: TemplateProps) {
+export default function SidebarProTemplate({ content, colorScheme }: TemplateProps) {
+  const colors = getColorScheme('sidebarpro', colorScheme);
+
   return (
     <div
       className="max-w-4xl mx-auto bg-white p-0"
       id="resume-content"
     >
       {/* Header */}
-      <header className="bg-slate-800 text-white p-8">
+      <header className="text-white p-8" style={{ background: `linear-gradient(135deg, ${colors.sidebarBgFrom} 0%, ${colors.sidebarBgTo} 100%)` }}>
         <h1 className="text-[2.5rem] font-light tracking-wide mb-1">
           {content.contact.name.split(' ')[0]} <span className="font-bold">{content.contact.name.split(' ').slice(1).join(' ')}</span>
         </h1>
@@ -55,10 +59,10 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
       {/* Two-column layout */}
       <div className="flex">
         {/* Left Sidebar - 35% */}
-        <aside className="w-[35%] bg-slate-50 p-6 border-r-2 border-slate-200">
+        <aside className="w-[35%] p-6 border-r-2" style={{ backgroundColor: colors.badgeBg, borderColor: colors.badgeBorder }}>
           {/* Education */}
           <section className="mb-6">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 mb-3 pb-1 border-b border-slate-300">
+            <h2 className="text-sm font-bold uppercase tracking-wider mb-3 pb-1 border-b" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
               Education
             </h2>
             <div className="space-y-4">
@@ -80,7 +84,7 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
 
           {/* Skills */}
           <section className="mb-6">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 mb-3 pb-1 border-b border-slate-300">
+            <h2 className="text-sm font-bold uppercase tracking-wider mb-3 pb-1 border-b" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
               Skills
             </h2>
             <div className="space-y-3">
@@ -114,7 +118,7 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
           {/* Summary */}
           {content.summary && (
             <section className="mb-6">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 mb-3 pb-1 border-b border-slate-300">
+              <h2 className="text-sm font-bold uppercase tracking-wider mb-3 pb-1 border-b" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
                 About
               </h2>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -128,7 +132,7 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
         <main className="w-[65%] p-6">
           {/* Experience */}
           <section className="mb-6">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 mb-4 pb-1 border-b border-slate-300">
+            <h2 className="text-sm font-bold uppercase tracking-wider mb-4 pb-1 border-b" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
               Experience
             </h2>
             <div className="space-y-5">
@@ -146,7 +150,7 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
                   <ul className="list-none space-y-1 mt-2">
                     {exp.description.map((item, idx) => (
                       <li key={idx} className="text-sm text-slate-700 relative pl-4">
-                        <span className="absolute left-0 text-slate-400">▸</span>
+                        <span className="absolute left-0" style={{ color: colors.bulletColor }}>▸</span>
                         {item}
                       </li>
                     ))}
@@ -164,7 +168,7 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
           {/* Projects */}
           {content.projects && content.projects.length > 0 && (
             <section className="mb-6">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 mb-4 pb-1 border-b border-slate-300">
+              <h2 className="text-sm font-bold uppercase tracking-wider mb-4 pb-1 border-b" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
                 Projects
               </h2>
               <div className="space-y-4">
@@ -173,14 +177,14 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
                     <div className="flex justify-between items-start mb-1">
                       <h3 className="font-bold text-slate-900">{project.name}</h3>
                       {(project.link || project.github) && (
-                        <div className="text-xs text-slate-500 flex gap-2">
+                        <div className="text-xs flex gap-2">
                           {project.link && (
-                            <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-slate-700">
+                            <a href={project.link} target="_blank" rel="noopener noreferrer" style={{ color: colors.accentText }} onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover} onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}>
                               Demo
                             </a>
                           )}
                           {project.github && (
-                            <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-700">
+                            <a href={project.github} target="_blank" rel="noopener noreferrer" style={{ color: colors.accentText }} onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover} onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}>
                               Code
                             </a>
                           )}
@@ -192,7 +196,7 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
                       <ul className="list-none space-y-1">
                         {project.highlights.map((highlight, idx) => (
                           <li key={idx} className="text-sm text-slate-700 relative pl-4">
-                            <span className="absolute left-0 text-slate-400">▸</span>
+                            <span className="absolute left-0" style={{ color: colors.bulletColor }}>▸</span>
                             {highlight}
                           </li>
                         ))}

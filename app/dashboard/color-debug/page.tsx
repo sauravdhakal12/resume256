@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState, useMemo } from 'react';
 import { validateAllColorSchemes, type ContrastCheck } from '@/lib/resume-colors';
 
-const SUPPORTED_TEMPLATES = ['executive', 'professional', 'modern', 'consulting'] as const;
+const SUPPORTED_TEMPLATES = ['executive', 'professional', 'modern', 'consulting', 'sidebarpro'] as const;
 type SupportedTemplate = typeof SUPPORTED_TEMPLATES[number];
 
 export default function ColorDebugPage() {

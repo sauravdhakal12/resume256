@@ -116,7 +116,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       templateComponent = <ClassicATSTemplate content={content} />;
       break;
     case 'sidebarpro':
-      templateComponent = <SidebarProTemplate content={content} />;
+      templateComponent = <SidebarProTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'amazonlp':
       templateComponent = <LeadershipFocusedTemplate content={content} />;

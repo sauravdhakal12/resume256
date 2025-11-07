@@ -31,6 +31,13 @@ import { forest as consultingForest } from './consulting/forest';
 import { burgundy } from './consulting/burgundy';
 import { steel } from './consulting/steel';
 
+// SidebarPro template schemes
+import { slate as sidebarproSlate } from './sidebarpro/slate';
+import { indigo } from './sidebarpro/indigo';
+import { emerald as sidebarproEmerald } from './sidebarpro/emerald';
+import { crimson } from './sidebarpro/crimson';
+import { violet as sidebarproViolet } from './sidebarpro/violet';
+
 /**
  * Professional template color schemes
  */
@@ -73,6 +80,17 @@ export const CONSULTING_COLOR_SCHEMES: ColorScheme[] = [
   consultingForest,
   burgundy,
   steel,
+];
+
+/**
+ * SidebarPro template color schemes
+ */
+export const SIDEBARPRO_COLOR_SCHEMES: ColorScheme[] = [
+  sidebarproSlate,
+  indigo,
+  sidebarproEmerald,
+  crimson,
+  sidebarproViolet,
 ];
 
 // Re-export types
