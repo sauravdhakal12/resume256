@@ -286,7 +286,7 @@ export default function PublicResumePage() {
       case 'minimal':
         return <MinimalTemplate content={content} />;
       case 'creative':
-        return <CreativeTemplate content={content} />;
+        return <CreativeTemplate content={content} colorScheme={colorScheme} />;
       case 'executive':
         return <ExecutiveTemplate content={content} colorScheme={colorScheme} />;
       case 'technical':

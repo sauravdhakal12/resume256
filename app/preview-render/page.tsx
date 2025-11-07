@@ -126,7 +126,7 @@ export default function PreviewRenderPage() {
               transformOrigin: 'top left',
             }}
           >
-            <TemplateComponent content={resumeData} colorScheme={colorScheme} />
+            <TemplateComponent content={resumeData} colorScheme={colorScheme || undefined} />
           </div>
         </div>
       </div>

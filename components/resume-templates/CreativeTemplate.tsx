@@ -1,17 +1,24 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string | null;
 }
 
-export default function CreativeTemplate({ content }: TemplateProps) {
+export default function CreativeTemplate({ content, colorScheme }: TemplateProps) {
+  // Get the color scheme (defaults to vibrant if not specified)
+  const colors = getColorScheme('creative', colorScheme);
   return (
     <div className="max-w-4xl mx-auto bg-white p-8 shadow-xl" id="resume-content" style={{ isolation: 'isolate' }}>
       {/* Header with creative design */}
       <header
-        className="relative bg-gradient-to-r from-purple-700 via-pink-600 to-orange-600 text-white p-8 rounded-2xl mb-8 overflow-hidden"
-        style={{ backgroundImage: 'linear-gradient(to right, #7e22ce, #db2777, #ea580c)' }}
+        className="relative text-white p-8 rounded-2xl mb-8 overflow-hidden"
+        style={{
+          backgroundImage: `linear-gradient(to right, ${colors.headerGradientStart}, ${colors.headerGradientMid}, ${colors.headerGradientEnd})`,
+          WebkitPrintColorAdjust: 'exact'
+        }}
       >
         <div className="absolute -top-32 -right-32 w-64 h-64 bg-white opacity-10 rounded-full"></div>
         <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-white opacity-10 rounded-full"></div>
@@ -47,10 +54,17 @@ export default function CreativeTemplate({ content }: TemplateProps) {
       {/* Summary */}
       {content.summary && (
         <section
-          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-purple-500"
-style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4"
+          style={{
+            borderColor: colors.accent1,
+            boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)',
+            filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))',
+            WebkitPrintColorAdjust: 'exact',
+            backgroundClip: 'padding-box',
+            isolation: 'isolate'
+          }}
         >
-          <h2 className="text-2xl font-bold text-purple-700 mb-3">About Me</h2>
+          <h2 className="text-2xl font-bold mb-3" style={{ color: colors.accent1Dark }}>About Me</h2>
           <p className="text-gray-800 leading-relaxed text-lg">{content.summary}</p>
         </section>
       )}
@@ -58,10 +72,17 @@ style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', f
       {/* Skills with creative pill design */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
         <section
-          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-pink-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4"
+          style={{
+            borderColor: colors.accent2,
+            boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)',
+            filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))',
+            WebkitPrintColorAdjust: 'exact',
+            backgroundClip: 'padding-box',
+            isolation: 'isolate'
+          }}
         >
-          <h2 className="text-2xl font-bold text-pink-700 mb-4">Skills & Expertise</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: colors.accent2Dark }}>Skills & Expertise</h2>
           <div className="space-y-4">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <div>
@@ -70,8 +91,17 @@ style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', f
 {content.skills.technical.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-purple-100 text-purple-900 border border-purple-300 px-4 py-2 rounded-full text-sm font-medium"
-style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.06))' }}
+                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      style={{
+                        backgroundColor: colors.skillBadge1Bg,
+                        color: colors.skillBadge1Text,
+                        borderColor: colors.skillBadge1Border,
+                        borderWidth: '1px',
+                        borderStyle: 'solid',
+                        boxShadow: '0 1px 2px rgba(0,0,0,0.06)',
+                        filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.06))',
+                        WebkitPrintColorAdjust: 'exact'
+                      }}
                     >
                       {skill}
                     </span>
@@ -86,8 +116,16 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
 {content.skills.languages.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-pink-100 text-pink-900 border border-pink-300 px-4 py-2 rounded-full text-sm font-medium"
-                      style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      style={{
+                        backgroundColor: colors.skillBadge2Bg,
+                        color: colors.skillBadge2Text,
+                        borderColor: colors.skillBadge2Border,
+                        borderWidth: '1px',
+                        borderStyle: 'solid',
+                        boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                        WebkitPrintColorAdjust: 'exact'
+                      }}
                     >
                       {skill}
                     </span>
@@ -102,8 +140,16 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
 {content.skills.frameworks.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-amber-100 text-amber-900 border border-amber-300 px-4 py-2 rounded-full text-sm font-medium"
-                      style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      style={{
+                        backgroundColor: colors.skillBadge3Bg,
+                        color: colors.skillBadge3Text,
+                        borderColor: colors.skillBadge3Border,
+                        borderWidth: '1px',
+                        borderStyle: 'solid',
+                        boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                        WebkitPrintColorAdjust: 'exact'
+                      }}
                     >
                       {skill}
                     </span>
@@ -118,8 +164,16 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
 {content.skills.tools.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-blue-100 text-blue-900 border border-blue-300 px-4 py-2 rounded-full text-sm font-medium"
-                      style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      style={{
+                        backgroundColor: colors.skillBadge4Bg,
+                        color: colors.skillBadge4Text,
+                        borderColor: colors.skillBadge4Border,
+                        borderWidth: '1px',
+                        borderStyle: 'solid',
+                        boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                        WebkitPrintColorAdjust: 'exact'
+                      }}
                     >
                       {skill}
                     </span>
@@ -134,17 +188,24 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
       {/* Experience */}
       {content.experience && content.experience.length > 0 && (
         <section
-          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-orange-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4"
+          style={{
+            borderColor: colors.accent3,
+            boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)',
+            filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))',
+            WebkitPrintColorAdjust: 'exact',
+            backgroundClip: 'padding-box',
+            isolation: 'isolate'
+          }}
         >
-          <h2 className="text-2xl font-bold text-orange-700 mb-4">Experience</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: colors.accent3Dark }}>Experience</h2>
           <div className="space-y-6">
             {content.experience.map((exp, idx) => (
-              <div key={exp.id} className="relative pl-6 border-l-4 border-purple-600">
-                <div className="absolute -left-2 top-0 w-4 h-4 bg-purple-600 rounded-full"></div>
+              <div key={exp.id} className="relative pl-6 border-l-4" style={{ borderColor: colors.primary }}>
+                <div className="absolute -left-2 top-0 w-4 h-4 rounded-full" style={{ backgroundColor: colors.primary }}></div>
                 <div className="mb-2">
                   <h3 className="text-xl font-bold text-gray-900">{exp.position}</h3>
-                  <p className="text-lg text-purple-600 font-semibold">{exp.company}</p>
+                  <p className="text-lg font-semibold" style={{ color: colors.primary }}>{exp.company}</p>
                   <div className="flex flex-wrap gap-2 text-sm text-gray-600 mt-1">
                     <span className="font-medium">
                       {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
@@ -164,8 +225,13 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
 {exp.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs font-medium"
-                        style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                        className="px-2 py-1 rounded text-xs font-medium"
+                        style={{
+                          backgroundColor: colors.badgeBg,
+                          color: colors.badgeText,
+                          boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                          WebkitPrintColorAdjust: 'exact'
+                        }}
                       >
                         {tech}
                       </span>
@@ -181,10 +247,17 @@ style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)', filter: 'drop-shadow(0 1px 1px
       {/* Projects */}
       {content.projects && content.projects.length > 0 && (
         <section
-          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4 border-pink-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
+          className="bg-white p-6 rounded-2xl shadow-md mb-6 border-l-4"
+          style={{
+            borderColor: colors.accent4,
+            boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)',
+            filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))',
+            WebkitPrintColorAdjust: 'exact',
+            backgroundClip: 'padding-box',
+            isolation: 'isolate'
+          }}
         >
-          <h2 className="text-2xl font-bold text-pink-700 mb-4">Projects</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: colors.accent4Dark }}>Projects</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 {content.projects.map((project) => (
               <div
@@ -199,8 +272,12 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
 {project.technologies.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="bg-white text-purple-700 px-2 py-1 rounded text-xs font-medium"
-                        style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                        className="bg-white px-2 py-1 rounded text-xs font-medium"
+                        style={{
+                          color: colors.accentText,
+                          boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                          WebkitPrintColorAdjust: 'exact'
+                        }}
                       >
                         {tech}
                       </span>
@@ -209,12 +286,24 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
                 )}
                 <div className="flex gap-3 text-sm">
                   {project.link && (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline font-medium">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline font-medium"
+                      style={{ color: colors.primary }}
+                    >
                       Live
                     </a>
                   )}
                   {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline font-medium">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline font-medium"
+                      style={{ color: colors.primary }}
+                    >
                       Code
                     </a>
                   )}
@@ -228,18 +317,25 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
       {/* Education */}
       {content.education && content.education.length > 0 && (
         <section
-          className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-orange-500"
-          style={{ boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))', WebkitPrintColorAdjust: 'exact', backgroundClip: 'padding-box', isolation: 'isolate' }}
+          className="bg-white p-6 rounded-2xl shadow-md border-l-4"
+          style={{
+            borderColor: colors.accent3,
+            boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)',
+            filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.08))',
+            WebkitPrintColorAdjust: 'exact',
+            backgroundClip: 'padding-box',
+            isolation: 'isolate'
+          }}
         >
-          <h2 className="text-2xl font-bold text-orange-700 mb-4">Education</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: colors.accent3Dark }}>Education</h2>
           <div className="space-y-4">
             {content.education.map((edu) => (
-              <div key={edu.id} className="border-l-4 border-orange-500 pl-4">
+              <div key={edu.id} className="border-l-4 pl-4" style={{ borderColor: colors.accent3 }}>
                 <h3 className="text-lg font-bold text-gray-900">
                   {edu.degree}
                   {edu.field && ` in ${edu.field}`}
                 </h3>
-                <p className="text-orange-600 font-semibold">{edu.institution}</p>
+                <p className="font-semibold" style={{ color: colors.accent3 }}>{edu.institution}</p>
                 <div className="flex flex-wrap gap-2 text-sm text-gray-600 mt-1">
                   <span>{edu.startDate} - {edu.endDate}</span>
                   {edu.location && <span>• {edu.location}</span>}

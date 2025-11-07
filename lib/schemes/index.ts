@@ -38,6 +38,13 @@ import { emerald as sidebarproEmerald } from './sidebarpro/emerald';
 import { crimson } from './sidebarpro/crimson';
 import { violet as sidebarproViolet } from './sidebarpro/violet';
 
+// Creative template schemes
+import { vibrant } from './creative/vibrant';
+import { ocean as creativeOcean } from './creative/ocean';
+import { sunset as creativeSunset } from './creative/sunset';
+import { forest as creativeForest } from './creative/forest';
+import { berry } from './creative/berry';
+
 /**
  * Professional template color schemes
  */
@@ -91,6 +98,17 @@ export const SIDEBARPRO_COLOR_SCHEMES: ColorScheme[] = [
   sidebarproEmerald,
   crimson,
   sidebarproViolet,
+];
+
+/**
+ * Creative template color schemes
+ */
+export const CREATIVE_COLOR_SCHEMES: ColorScheme[] = [
+  vibrant,
+  creativeOcean,
+  creativeSunset,
+  creativeForest,
+  berry,
 ];
 
 // Re-export types

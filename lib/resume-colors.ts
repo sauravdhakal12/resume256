@@ -6,7 +6,8 @@ import {
   EXECUTIVE_COLOR_SCHEMES,
   MODERN_COLOR_SCHEMES,
   CONSULTING_COLOR_SCHEMES,
-  SIDEBARPRO_COLOR_SCHEMES
+  SIDEBARPRO_COLOR_SCHEMES,
+  CREATIVE_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -73,9 +74,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: [],
   },
   creative: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'vibrant',
+    availableSchemes: CREATIVE_COLOR_SCHEMES,
   },
   technical: {
     supportsCustomColors: false,
