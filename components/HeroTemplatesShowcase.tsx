@@ -6,9 +6,7 @@ import ModernTemplate from "@/components/resume-templates/ModernTemplate";
 import MinimalTemplate from "@/components/resume-templates/MinimalTemplate";
 import CreativeTemplate from "@/components/resume-templates/CreativeTemplate";
 import ExecutiveTemplate from "@/components/resume-templates/ExecutiveTemplate";
-import TechnicalTemplate from "@/components/resume-templates/TechnicalTemplate";
 import CompactTemplate from "@/components/resume-templates/CompactTemplate";
-import CyberpunkTemplate from "@/components/resume-templates/CyberpunkTemplate";
 import CorporateTemplate from "@/components/resume-templates/CorporateTemplate";
 import ConsultingTemplate from "@/components/resume-templates/ConsultingTemplate";
 import AcademicTemplate from "@/components/resume-templates/AcademicTemplate";
@@ -23,26 +21,25 @@ import SimpleATSTemplate from "@/components/resume-templates/SimpleATSTemplate";
 import { demoResumeContent } from "@/lib/demo-resumes";
 import { ResumeTheme } from "@/lib/types";
 
+// Best templates for hero showcase - ordered by relevance and professionalism
 const themes: { value: ResumeTheme; label: string }[] = [
+    { value: "executive", label: "Executive" },
   { value: "professional", label: "Professional" },
-  { value: "modern", label: "Modern" },
+  { value: "classicats", label: "ClassicATS's Resume" },
+  { value: "sidebarpro", label: "SidebarPro Resume" },
+  { value: "atsoptimized", label: "ATS Optimized" },
   { value: "minimal", label: "Minimal" },
-  { value: "creative", label: "Creative" },
-  { value: "executive", label: "Executive" },
-  { value: "technical", label: "Technical" },
-  { value: "compact", label: "Compact" },
-  { value: "cyberpunk", label: "Cyberpunk" },
   { value: "corporate", label: "Corporate" },
   { value: "consulting", label: "Consulting" },
   { value: "academic", label: "Academic" },
-  { value: "classicats", label: "ClassicATS's Resume" },
-  { value: "sidebarpro", label: "SidebarPro Resume" },
-  { value: "amazonlp", label: "Leadership Focused" },
   { value: "googleswe", label: "FAANG SWE" },
-  { value: "atsoptimized", label: "ATS Optimized" },
+  { value: "amazonlp", label: "Leadership Focused" },
   { value: "hybridats", label: "Hybrid ATS" },
-  { value: "metrics", label: "Metrics Focused" },
   { value: "simpleats", label: "Simple ATS" },
+  { value: "metrics", label: "Metrics Focused" },
+  { value: "compact", label: "Compact" },
+  { value: "creative", label: "Creative" },
+  { value: "modern", label: "Modern" },
 ];
 
 function TemplatePreview({ theme }: { theme: ResumeTheme }) {
@@ -58,7 +55,6 @@ function TemplatePreview({ theme }: { theme: ResumeTheme }) {
         {theme === "executive" && <ExecutiveTemplate content={demoResumeContent} />}
         {theme === "technical" && <TechnicalTemplate content={demoResumeContent} />}
         {theme === "compact" && <CompactTemplate content={demoResumeContent} />}
-        {theme === "cyberpunk" && <CyberpunkTemplate content={demoResumeContent} />}
         {theme === "corporate" && <CorporateTemplate content={demoResumeContent} />}
         {theme === "consulting" && <ConsultingTemplate content={demoResumeContent} />}
         {theme === "academic" && <AcademicTemplate content={demoResumeContent} />}
