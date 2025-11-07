@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
 
-const SUPPORTED_TEMPLATES = ['executive', 'professional', 'modern'] as const;
+const SUPPORTED_TEMPLATES = ['executive', 'professional', 'modern', 'consulting'] as const;
 
 export default function ColorDebugLink() {
   // Calculate total issues across all templates

@@ -24,6 +24,13 @@ import { sunset } from './modern/sunset';
 import { forest } from './modern/forest';
 import { purple } from './modern/purple';
 
+// Consulting template schemes
+import { charcoal } from './consulting/charcoal';
+import { navy } from './consulting/navy';
+import { forest as consultingForest } from './consulting/forest';
+import { burgundy } from './consulting/burgundy';
+import { steel } from './consulting/steel';
+
 /**
  * Professional template color schemes
  */
@@ -55,6 +62,17 @@ export const MODERN_COLOR_SCHEMES: ColorScheme[] = [
   sunset,
   forest,
   purple,
+];
+
+/**
+ * Consulting template color schemes
+ */
+export const CONSULTING_COLOR_SCHEMES: ColorScheme[] = [
+  charcoal,
+  navy,
+  consultingForest,
+  burgundy,
+  steel,
 ];
 
 // Re-export types

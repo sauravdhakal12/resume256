@@ -4,7 +4,8 @@ import {
   ColorScheme,
   PROFESSIONAL_COLOR_SCHEMES,
   EXECUTIVE_COLOR_SCHEMES,
-  MODERN_COLOR_SCHEMES
+  MODERN_COLOR_SCHEMES,
+  CONSULTING_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -96,9 +97,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: [],
   },
   consulting: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'charcoal',
+    availableSchemes: CONSULTING_COLOR_SCHEMES,
   },
   academic: {
     supportsCustomColors: false,
