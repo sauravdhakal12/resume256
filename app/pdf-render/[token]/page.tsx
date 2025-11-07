@@ -78,6 +78,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
 
   // Render the appropriate template
   const theme = (resume.theme || 'professional') as ResumeTheme;
+  const colorScheme = resume.color_scheme || undefined;
   let templateComponent;
 
   switch (theme) {
@@ -91,7 +92,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       templateComponent = <CreativeTemplate content={content} />;
       break;
     case 'executive':
-      templateComponent = <ExecutiveTemplate content={content} />;
+      templateComponent = <ExecutiveTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'technical':
       templateComponent = <TechnicalTemplate content={content} />;
@@ -137,7 +138,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       break;
     case 'professional':
     default:
-      templateComponent = <ProfessionalTemplate content={content} />;
+      templateComponent = <ProfessionalTemplate content={content} colorScheme={colorScheme} />;
   }
 
   return (

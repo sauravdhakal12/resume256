@@ -279,6 +279,7 @@ export default function PublicResumePage() {
   const renderTemplate = () => {
     const theme = resume?.theme || 'professional';
     const content = resume.content as ResumeContent;
+    const colorScheme = resume?.color_scheme || undefined;
     switch (theme) {
       case 'modern':
         return <ModernTemplate content={content} />;
@@ -287,7 +288,7 @@ export default function PublicResumePage() {
       case 'creative':
         return <CreativeTemplate content={content} />;
       case 'executive':
-        return <ExecutiveTemplate content={content} />;
+        return <ExecutiveTemplate content={content} colorScheme={colorScheme} />;
       case 'technical':
         return <TechnicalTemplate content={content} />;
       case 'compact':
@@ -318,7 +319,7 @@ export default function PublicResumePage() {
         return <SimpleATSTemplate content={content} />;
       case 'professional':
       default:
-        return <ProfessionalTemplate content={content} />;
+        return <ProfessionalTemplate content={content} colorScheme={colorScheme} />;
     }
   };
 

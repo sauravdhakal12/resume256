@@ -73,6 +73,107 @@ export interface TemplateColorConfig {
 }
 
 /**
+ * Professional template color schemes
+ */
+const PROFESSIONAL_COLOR_SCHEMES: ColorScheme[] = [
+  {
+    id: 'teal',
+    name: 'Teal',
+    description: 'Clean and professional (default)',
+    sidebarBgFrom: '#0f766e', // teal-700 (not used in Professional but required by interface)
+    sidebarBgTo: '#115e59', // teal-800 (not used in Professional but required by interface)
+    primary: '#0f766e', // teal-700 (accent bars, bullets) - WCAG AA: 5.47:1 on white
+    primaryDark: '#0f766e', // teal-700 (company names, links)
+    primaryLight: '#14b8a6', // teal-500
+    primaryLighter: '#5eead4', // teal-300
+    accentText: '#0f766e', // teal-700 (links)
+    accentTextHover: '#115e59', // teal-800 (link hover)
+    badgeBg: '#ccfbf1', // teal-100 (not used in Professional)
+    badgeText: '#134e4a', // teal-900 (not used in Professional)
+    badgeBorder: '#99f6e4', // teal-200 (not used in Professional)
+    sectionHeaderText: '#0d9488', // teal-600 (not used in Professional)
+    bulletColor: '#0f766e', // teal-700 - WCAG AA: 5.47:1 on white
+    borderColor: '#1e293b', // slate-800 (header border)
+  },
+  {
+    id: 'navy',
+    name: 'Navy',
+    description: 'Classic corporate blue',
+    sidebarBgFrom: '#1e3a8a', // blue-900
+    sidebarBgTo: '#1e40af', // blue-800
+    primary: '#2563eb', // blue-600
+    primaryDark: '#1d4ed8', // blue-700
+    primaryLight: '#3b82f6', // blue-500
+    primaryLighter: '#93c5fd', // blue-300
+    accentText: '#1d4ed8', // blue-700
+    accentTextHover: '#1e3a8a', // blue-900
+    badgeBg: '#dbeafe', // blue-100
+    badgeText: '#1e3a8a', // blue-900
+    badgeBorder: '#bfdbfe', // blue-200
+    sectionHeaderText: '#2563eb', // blue-600
+    bulletColor: '#2563eb', // blue-600
+    borderColor: '#1e293b', // slate-800
+  },
+  {
+    id: 'emerald',
+    name: 'Emerald',
+    description: 'Fresh and modern',
+    sidebarBgFrom: '#065f46', // emerald-800
+    sidebarBgTo: '#064e3b', // emerald-900
+    primary: '#047857', // emerald-700 (accent bars, bullets) - WCAG AA: 5.50:1 on white
+    primaryDark: '#047857', // emerald-700
+    primaryLight: '#10b981', // emerald-500
+    primaryLighter: '#6ee7b7', // emerald-300
+    accentText: '#047857', // emerald-700 (links)
+    accentTextHover: '#065f46', // emerald-800 (link hover)
+    badgeBg: '#d1fae5', // emerald-100
+    badgeText: '#064e3b', // emerald-900
+    badgeBorder: '#a7f3d0', // emerald-200
+    sectionHeaderText: '#059669', // emerald-600 (not used in Professional)
+    bulletColor: '#047857', // emerald-700 - WCAG AA: 5.50:1 on white
+    borderColor: '#1e293b', // slate-800
+  },
+  {
+    id: 'ruby',
+    name: 'Ruby',
+    description: 'Bold and confident',
+    sidebarBgFrom: '#881337', // rose-900
+    sidebarBgTo: '#9f1239', // rose-800
+    primary: '#e11d48', // rose-600
+    primaryDark: '#be123c', // rose-700
+    primaryLight: '#f43f5e', // rose-500
+    primaryLighter: '#fecdd3', // rose-200
+    accentText: '#be123c', // rose-700
+    accentTextHover: '#881337', // rose-900
+    badgeBg: '#ffe4e6', // rose-100
+    badgeText: '#881337', // rose-900
+    badgeBorder: '#fecdd3', // rose-200
+    sectionHeaderText: '#e11d48', // rose-600
+    bulletColor: '#e11d48', // rose-600
+    borderColor: '#1e293b', // slate-800
+  },
+  {
+    id: 'slate',
+    name: 'Slate',
+    description: 'Sophisticated minimalist',
+    sidebarBgFrom: '#1e293b', // slate-800
+    sidebarBgTo: '#0f172a', // slate-900
+    primary: '#64748b', // slate-500
+    primaryDark: '#475569', // slate-600
+    primaryLight: '#94a3b8', // slate-400
+    primaryLighter: '#cbd5e1', // slate-300
+    accentText: '#475569', // slate-600
+    accentTextHover: '#334155', // slate-700
+    badgeBg: '#f1f5f9', // slate-100
+    badgeText: '#0f172a', // slate-900
+    badgeBorder: '#e2e8f0', // slate-200
+    sectionHeaderText: '#64748b', // slate-500
+    bulletColor: '#64748b', // slate-500
+    borderColor: '#1e293b', // slate-800
+  },
+];
+
+/**
  * Executive template color schemes
  */
 const EXECUTIVE_COLOR_SCHEMES: ColorScheme[] = [
@@ -202,11 +303,10 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     defaultScheme: 'amber',
     availableSchemes: EXECUTIVE_COLOR_SCHEMES,
   },
-  // All other templates don't support color customization yet
   professional: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'teal',
+    availableSchemes: PROFESSIONAL_COLOR_SCHEMES,
   },
   modern: {
     supportsCustomColors: false,
@@ -342,11 +442,15 @@ export function getAvailableColorSchemes(templateTheme: ResumeTheme): ColorSchem
  * Validates color contrast ratios for a color scheme
  * Checks all critical text/background combinations against WCAG standards
  * @param scheme - The color scheme to validate
+ * @param templateTheme - The template theme (to determine which checks are relevant)
  * @returns Validation result with contrast checks and warnings
  */
-export function validateColorScheme(scheme: ColorScheme): ColorSchemeValidation {
+export function validateColorScheme(scheme: ColorScheme, templateTheme: ResumeTheme = 'executive'): ColorSchemeValidation {
   const checks: ContrastCheck[] = [];
   const warnings: string[] = [];
+
+  // Determine if template uses sidebar
+  const hasSidebar = templateTheme === 'executive';
 
   // Helper function to create a contrast check
   const checkContrast = (
@@ -378,34 +482,80 @@ export function validateColorScheme(scheme: ColorScheme): ColorSchemeValidation 
     return check;
   };
 
-  // Check sidebar text on sidebar background
-  checks.push(
-    checkContrast(
-      'Sidebar Section Headers',
-      scheme.sectionHeaderText,
-      scheme.sidebarBgFrom
-    )
-  );
+  // Sidebar-specific checks (only for templates with sidebars)
+  if (hasSidebar) {
+    // Check sidebar text on sidebar background
+    checks.push(
+      checkContrast(
+        'Sidebar Section Headers',
+        scheme.sectionHeaderText,
+        scheme.sidebarBgFrom
+      )
+    );
 
-  // Check white text on sidebar (common for contact info)
-  checks.push(
-    checkContrast(
-      'White Text on Sidebar',
-      '#ffffff',
-      scheme.sidebarBgFrom
-    )
-  );
+    // Check white text on sidebar (common for contact info)
+    checks.push(
+      checkContrast(
+        'White Text on Sidebar',
+        '#ffffff',
+        scheme.sidebarBgFrom
+      )
+    );
 
-  // Check badge text on badge background
-  checks.push(
-    checkContrast(
-      'Badge Text',
-      scheme.badgeText,
-      scheme.badgeBg
-    )
-  );
+    // Check bullet color on sidebar
+    checks.push(
+      checkContrast(
+        'Bullets on Sidebar',
+        scheme.bulletColor,
+        scheme.sidebarBgFrom
+      )
+    );
 
-  // Check accent text on white background
+    // Check sidebar gradient end color (sidebarBgTo)
+    checks.push(
+      checkContrast(
+        'White Text on Sidebar (Gradient End)',
+        '#ffffff',
+        scheme.sidebarBgTo
+      )
+    );
+
+    checks.push(
+      checkContrast(
+        'Section Headers on Sidebar (Gradient End)',
+        scheme.sectionHeaderText,
+        scheme.sidebarBgTo
+      )
+    );
+
+    // Check primaryLighter on sidebar backgrounds (actual usage in template)
+    checks.push(
+      checkContrast(
+        'Primary Lighter on Sidebar',
+        scheme.primaryLighter,
+        scheme.sidebarBgFrom
+      )
+    );
+
+    checks.push(
+      checkContrast(
+        'Primary Lighter on Sidebar (Gradient End)',
+        scheme.primaryLighter,
+        scheme.sidebarBgTo
+      )
+    );
+
+    // Check badge text on badge background (used in Executive template)
+    checks.push(
+      checkContrast(
+        'Badge Text',
+        scheme.badgeText,
+        scheme.badgeBg
+      )
+    );
+  }
+
+  // Common checks for all templates (text on white background)
   checks.push(
     checkContrast(
       'Accent Text on White',
@@ -415,43 +565,16 @@ export function validateColorScheme(scheme: ColorScheme): ColorSchemeValidation 
   );
 
   // Check primary color visibility on white (for borders/bullets)
+  // Note: For Professional template, bullets use primary color on white
   checks.push(
     checkContrast(
-      'Primary Color on White',
+      'Primary Color on White (Bullets/Accents)',
       scheme.primary,
       '#ffffff'
     )
   );
 
-  // Check bullet color on sidebar
-  checks.push(
-    checkContrast(
-      'Bullets on Sidebar',
-      scheme.bulletColor,
-      scheme.sidebarBgFrom
-    )
-  );
-
-  // Check sidebar gradient end color (sidebarBgTo)
-  checks.push(
-    checkContrast(
-      'White Text on Sidebar (Gradient End)',
-      '#ffffff',
-      scheme.sidebarBgTo
-    )
-  );
-
-  checks.push(
-    checkContrast(
-      'Section Headers on Sidebar (Gradient End)',
-      scheme.sectionHeaderText,
-      scheme.sidebarBgTo
-    )
-  );
-
   // Check primary color variations on white
-  // Note: primaryLight and primaryLighter are only used on dark sidebar backgrounds,
-  // not on white, so we don't validate them on white
   checks.push(
     checkContrast(
       'Primary Dark on White',
@@ -468,26 +591,6 @@ export function validateColorScheme(scheme: ColorScheme): ColorSchemeValidation 
       '#ffffff'
     )
   );
-
-  // Check primaryLighter on sidebar backgrounds (actual usage in template)
-  checks.push(
-    checkContrast(
-      'Primary Lighter on Sidebar',
-      scheme.primaryLighter,
-      scheme.sidebarBgFrom
-    )
-  );
-
-  checks.push(
-    checkContrast(
-      'Primary Lighter on Sidebar (Gradient End)',
-      scheme.primaryLighter,
-      scheme.sidebarBgTo
-    )
-  );
-
-  // Note: Badge borders are decorative and don't need to meet text contrast requirements
-  // We don't validate badge border contrast
 
   // Check general border color
   checks.push(
@@ -514,5 +617,5 @@ export function validateColorScheme(scheme: ColorScheme): ColorSchemeValidation 
  */
 export function validateAllColorSchemes(templateTheme: ResumeTheme): ColorSchemeValidation[] {
   const schemes = getAvailableColorSchemes(templateTheme);
-  return schemes.map(validateColorScheme);
+  return schemes.map(scheme => validateColorScheme(scheme, templateTheme));
 }

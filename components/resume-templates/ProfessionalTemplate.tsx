@@ -1,21 +1,31 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string;
 }
 
-export default function ProfessionalTemplate({ content }: TemplateProps) {
+export default function ProfessionalTemplate({ content, colorScheme }: TemplateProps) {
+  // Get the color scheme (defaults to teal if not specified)
+  const colors = getColorScheme('professional', colorScheme);
   return (
     <div className="max-w-4xl mx-auto bg-white p-10 shadow-xl" id="resume-content">
       {/* Header */}
-      <header className="border-b-[3px] border-slate-800 pb-5 mb-8">
+      <header className="border-b-[3px] pb-5 mb-8" style={{ borderColor: colors.borderColor }}>
         <h1 className="text-[2.75rem] font-bold text-slate-900 mb-3 tracking-tight leading-tight">
           {content.contact.name}
         </h1>
         <div className="flex flex-wrap gap-5 text-sm text-slate-600">
           {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:text-teal-700 transition-colors font-medium">
+            <a
+              href={`mailto:${content.contact.email}`}
+              className="transition-colors font-medium"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {content.contact.email}
             </a>
           )}
@@ -26,7 +36,10 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               href={content.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-teal-700 transition-colors font-medium"
+              className="transition-colors font-medium"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
             >
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
@@ -36,7 +49,10 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               href={content.contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-teal-700 transition-colors font-medium"
+              className="transition-colors font-medium"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
             >
               {formatUrlForDisplay(content.contact.github)}
             </a>
@@ -46,7 +62,10 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               href={content.contact.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-teal-700 transition-colors font-medium"
+              className="transition-colors font-medium"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
             >
               {formatUrlForDisplay(content.contact.website)}
             </a>
@@ -58,7 +77,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
       {content.summary && (
         <section className="mb-8">
           <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
-            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
+            <span className="inline-block w-1.5 h-5 mr-3" style={{ backgroundColor: colors.primary }}></span>
             Professional Summary
           </h2>
           <p className="text-slate-700 leading-relaxed text-[15px]">{content.summary}</p>
@@ -69,7 +88,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
         <section className="mb-8">
           <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
-            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
+            <span className="inline-block w-1.5 h-5 mr-3" style={{ backgroundColor: colors.primary }}></span>
             Skills
           </h2>
           <div className="space-y-3">
@@ -105,7 +124,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
       {content.experience && content.experience.length > 0 && (
         <section className="mb-8">
           <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
-            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
+            <span className="inline-block w-1.5 h-5 mr-3" style={{ backgroundColor: colors.primary }}></span>
             Work Experience
           </h2>
           <div className="space-y-6">
@@ -116,7 +135,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
                     <h3 className="text-lg font-bold text-slate-900 leading-tight">
                       {exp.position}
                     </h3>
-                    <p className="text-teal-700 font-semibold mt-1">{exp.company}</p>
+                    <p className="font-semibold mt-1" style={{ color: colors.accentText }}>{exp.company}</p>
                   </div>
                   <div className="text-right text-sm text-slate-600 ml-4">
                     <p className="font-medium whitespace-nowrap">{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</p>
@@ -128,7 +147,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
                     {exp.description.map((item, idx) => (
                       item && (
                         <li key={idx} className="flex">
-                          <span className="text-teal-600 mr-2 mt-1.5 flex-shrink-0">•</span>
+                          <span className="mr-2 mt-1.5 flex-shrink-0" style={{ color: colors.bulletColor }}>•</span>
                           <span>{item}</span>
                         </li>
                       )
@@ -150,7 +169,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
       {content.education && content.education.length > 0 && (
         <section className="mb-8">
           <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
-            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
+            <span className="inline-block w-1.5 h-5 mr-3" style={{ backgroundColor: colors.primary }}></span>
             Education
           </h2>
           <div className="space-y-4">
@@ -182,7 +201,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
       {content.projects && content.projects.length > 0 && (
         <section className="mb-8">
           <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
-            <span className="inline-block w-1.5 h-5 bg-teal-600 mr-3"></span>
+            <span className="inline-block w-1.5 h-5 mr-3" style={{ backgroundColor: colors.primary }}></span>
             Projects
           </h2>
           <div className="space-y-5">
@@ -195,7 +214,10 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-teal-700 hover:text-teal-800 ml-3 font-medium transition-colors"
+                      className="text-sm ml-3 font-medium transition-colors"
+                      style={{ color: colors.accentText }}
+                      onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                      onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
                     >
                       [View]
                     </a>
@@ -205,7 +227,10 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-teal-700 hover:text-teal-800 ml-2 font-medium transition-colors"
+                      className="text-sm ml-2 font-medium transition-colors"
+                      style={{ color: colors.accentText }}
+                      onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                      onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
                     >
                       [Code]
                     </a>

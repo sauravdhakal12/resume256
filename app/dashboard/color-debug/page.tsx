@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { validateAllColorSchemes, type ContrastCheck } from '@/lib/resume-colors';
 
 export default function ColorDebugPage() {
-  const templateTheme = 'executive';
+  const [templateTheme, setTemplateTheme] = useState<'executive' | 'professional'>('executive');
   const validations = validateAllColorSchemes(templateTheme);
   const [copySuccess, setCopySuccess] = useState(false);
 
@@ -90,8 +90,7 @@ All schemes meet minimum accessibility requirements.`;
               Color Contrast Debug Tool
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              Template: <span className="font-semibold text-gray-900 dark:text-gray-100 uppercase">{templateTheme}</span> •
-              {' '}{validations.length} color scheme{validations.length !== 1 ? 's' : ''} •
+              {validations.length} color scheme{validations.length !== 1 ? 's' : ''} •
               {' '}{failedCount > 0 ? (
                 <span className="text-yellow-600 dark:text-yellow-400">{failedCount} with issues</span>
               ) : (
@@ -120,6 +119,35 @@ All schemes meet minimum accessibility requirements.`;
                 Copy Debug Info
               </>
             )}
+          </button>
+        </div>
+      </div>
+
+      {/* Template Selector */}
+      <div className="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+        <label className="block text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">
+          Select Template to Test
+        </label>
+        <div className="flex gap-3">
+          <button
+            onClick={() => setTemplateTheme('executive')}
+            className={`flex-1 px-4 py-3 rounded-lg font-medium transition-all ${
+              templateTheme === 'executive'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+            }`}
+          >
+            Executive Template
+          </button>
+          <button
+            onClick={() => setTemplateTheme('professional')}
+            className={`flex-1 px-4 py-3 rounded-lg font-medium transition-all ${
+              templateTheme === 'professional'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+            }`}
+          >
+            Professional Template
           </button>
         </div>
       </div>
