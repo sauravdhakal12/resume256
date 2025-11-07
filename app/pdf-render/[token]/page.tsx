@@ -8,13 +8,9 @@ import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
 import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
-import RetroTemplate from '@/components/resume-templates/RetroTemplate';
-import NeonTemplate from '@/components/resume-templates/NeonTemplate';
 import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
 import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
 import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import StartupTemplate from '@/components/resume-templates/StartupTemplate';
 import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
 import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
 import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
@@ -106,15 +102,6 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
     case 'cyberpunk':
       templateComponent = <CyberpunkTemplate content={content} />;
       break;
-    case 'anime':
-      templateComponent = <AnimeTemplate content={content} />;
-      break;
-    case 'retro':
-      templateComponent = <RetroTemplate content={content} />;
-      break;
-    case 'neon':
-      templateComponent = <NeonTemplate content={content} />;
-      break;
     case 'corporate':
       templateComponent = <CorporateTemplate content={content} />;
       break;
@@ -123,9 +110,6 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       break;
     case 'academic':
       templateComponent = <AcademicTemplate content={content} />;
-      break;
-    case 'startup':
-      templateComponent = <StartupTemplate content={content} />;
       break;
     case 'classicats':
       templateComponent = <ClassicATSTemplate content={content} />;

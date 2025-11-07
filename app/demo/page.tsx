@@ -10,13 +10,9 @@ import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
 import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
-import RetroTemplate from '@/components/resume-templates/RetroTemplate';
-import NeonTemplate from '@/components/resume-templates/NeonTemplate';
 import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
 import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
 import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import StartupTemplate from '@/components/resume-templates/StartupTemplate';
 import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
 import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
 import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
@@ -119,13 +115,9 @@ export default function PublicDemoPage() {
     { value: 'technical', label: 'Technical', description: 'Terminal-style for developers' },
     { value: 'compact', label: 'Compact', description: 'Space-efficient' },
     { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic tech aesthetic' },
-    { value: 'anime', label: 'Anime', description: 'Anime/manga inspired' },
-    { value: 'retro', label: 'Retro', description: 'Vintage 70s/80s style' },
-    { value: 'neon', label: 'Neon', description: 'Bold neon colors' },
     { value: 'corporate', label: 'Corporate', description: 'Fortune 500 style' },
     { value: 'consulting', label: 'Consulting', description: 'McKinsey/BCG style' },
     { value: 'academic', label: 'Academic', description: 'Scholarly design' },
-    { value: 'startup', label: 'Startup', description: 'Modern startup-friendly' },
     { value: 'classicats', label: "ClassicATS's Resume", description: 'ATS-optimized, r/EngineeringResumes favorite' },
     { value: 'sidebarpro', label: 'SidebarPro Resume', description: 'Two-column minimalist design' },
     { value: 'amazonlp', label: 'Leadership Focused', description: 'Leadership principles & metrics focused' },
@@ -152,20 +144,12 @@ export default function PublicDemoPage() {
         return <CompactTemplate content={demoResumeContent} />;
       case 'cyberpunk':
         return <CyberpunkTemplate content={demoResumeContent} />;
-      case 'anime':
-        return <AnimeTemplate content={demoResumeContent} />;
-      case 'retro':
-        return <RetroTemplate content={demoResumeContent} />;
-      case 'neon':
-        return <NeonTemplate content={demoResumeContent} />;
       case 'corporate':
         return <CorporateTemplate content={demoResumeContent} />;
       case 'consulting':
         return <ConsultingTemplate content={demoResumeContent} />;
       case 'academic':
         return <AcademicTemplate content={demoResumeContent} />;
-      case 'startup':
-        return <StartupTemplate content={demoResumeContent} />;
       case 'classicats':
         return <ClassicATSTemplate content={demoResumeContent} />;
       case 'sidebarpro':

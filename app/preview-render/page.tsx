@@ -10,13 +10,9 @@ import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
 import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
-import RetroTemplate from '@/components/resume-templates/RetroTemplate';
-import NeonTemplate from '@/components/resume-templates/NeonTemplate';
 import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
 import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
 import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import StartupTemplate from '@/components/resume-templates/StartupTemplate';
 import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
 import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
 import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
@@ -35,13 +31,9 @@ const templates = {
   technical: TechnicalTemplate,
   compact: CompactTemplate,
   cyberpunk: CyberpunkTemplate,
-  anime: AnimeTemplate,
-  retro: RetroTemplate,
-  neon: NeonTemplate,
   corporate: CorporateTemplate,
   consulting: ConsultingTemplate,
   academic: AcademicTemplate,
-  startup: StartupTemplate,
   classicats: ClassicATSTemplate,
   sidebarpro: SidebarProTemplate,
   amazonlp: LeadershipFocusedTemplate,

@@ -11,13 +11,9 @@ import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
 import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
-import RetroTemplate from '@/components/resume-templates/RetroTemplate';
-import NeonTemplate from '@/components/resume-templates/NeonTemplate';
 import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
 import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
 import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import StartupTemplate from '@/components/resume-templates/StartupTemplate';
 import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
 import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
 import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
@@ -53,12 +49,8 @@ const templates: TemplateInfo[] = [
   { value: 'simpleats', label: 'Simple ATS', description: 'Ultra-simple, highest parse rate' },
   // Colorful/Creative templates last
   { value: 'creative', label: 'Creative', description: 'Bold and colorful' },
-  { value: 'startup', label: 'Startup', description: 'Modern startup-friendly' },
-  { value: 'technical', label: 'Technical', description: 'Terminal-style for developers' },
-  { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic tech aesthetic' },
-  { value: 'anime', label: 'Anime', description: 'Anime/manga inspired' },
-  { value: 'retro', label: 'Retro', description: 'Vintage 70s/80s style' },
-  { value: 'neon', label: 'Neon', description: 'Bold neon colors' },
+  { value: 'technical', label: 'Technical', description: 'Terminal-style (for fun, not job applications)' },
+  { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic aesthetic (for fun, not job applications)' },
 ];
 
 interface TemplatePreviewThumbnailProps {
@@ -88,20 +80,12 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
         return <CompactTemplate content={demoResumeContent} />;
       case 'cyberpunk':
         return <CyberpunkTemplate content={demoResumeContent} />;
-      case 'anime':
-        return <AnimeTemplate content={demoResumeContent} />;
-      case 'retro':
-        return <RetroTemplate content={demoResumeContent} />;
-      case 'neon':
-        return <NeonTemplate content={demoResumeContent} />;
       case 'corporate':
         return <CorporateTemplate content={demoResumeContent} />;
       case 'consulting':
         return <ConsultingTemplate content={demoResumeContent} />;
       case 'academic':
         return <AcademicTemplate content={demoResumeContent} />;
-      case 'startup':
-        return <StartupTemplate content={demoResumeContent} />;
       case 'classicats':
         return <ClassicATSTemplate content={demoResumeContent} />;
       case 'sidebarpro':

@@ -9,13 +9,9 @@ import ExecutiveTemplate from "@/components/resume-templates/ExecutiveTemplate";
 import TechnicalTemplate from "@/components/resume-templates/TechnicalTemplate";
 import CompactTemplate from "@/components/resume-templates/CompactTemplate";
 import CyberpunkTemplate from "@/components/resume-templates/CyberpunkTemplate";
-import AnimeTemplate from "@/components/resume-templates/AnimeTemplate";
-import RetroTemplate from "@/components/resume-templates/RetroTemplate";
-import NeonTemplate from "@/components/resume-templates/NeonTemplate";
 import CorporateTemplate from "@/components/resume-templates/CorporateTemplate";
 import ConsultingTemplate from "@/components/resume-templates/ConsultingTemplate";
 import AcademicTemplate from "@/components/resume-templates/AcademicTemplate";
-import StartupTemplate from "@/components/resume-templates/StartupTemplate";
 import ClassicATSTemplate from "@/components/resume-templates/ClassicATSTemplate";
 import SidebarProTemplate from "@/components/resume-templates/SidebarProTemplate";
 import LeadershipFocusedTemplate from "@/components/resume-templates/LeadershipFocusedTemplate";
@@ -36,13 +32,9 @@ const themes: { value: ResumeTheme; label: string }[] = [
   { value: "technical", label: "Technical" },
   { value: "compact", label: "Compact" },
   { value: "cyberpunk", label: "Cyberpunk" },
-  { value: "anime", label: "Anime" },
-  { value: "retro", label: "Retro" },
-  { value: "neon", label: "Neon" },
   { value: "corporate", label: "Corporate" },
   { value: "consulting", label: "Consulting" },
   { value: "academic", label: "Academic" },
-  { value: "startup", label: "Startup" },
   { value: "classicats", label: "ClassicATS's Resume" },
   { value: "sidebarpro", label: "SidebarPro Resume" },
   { value: "amazonlp", label: "Leadership Focused" },
@@ -67,13 +59,9 @@ function TemplatePreview({ theme }: { theme: ResumeTheme }) {
         {theme === "technical" && <TechnicalTemplate content={demoResumeContent} />}
         {theme === "compact" && <CompactTemplate content={demoResumeContent} />}
         {theme === "cyberpunk" && <CyberpunkTemplate content={demoResumeContent} />}
-        {theme === "anime" && <AnimeTemplate content={demoResumeContent} />}
-        {theme === "retro" && <RetroTemplate content={demoResumeContent} />}
-        {theme === "neon" && <NeonTemplate content={demoResumeContent} />}
         {theme === "corporate" && <CorporateTemplate content={demoResumeContent} />}
         {theme === "consulting" && <ConsultingTemplate content={demoResumeContent} />}
         {theme === "academic" && <AcademicTemplate content={demoResumeContent} />}
-        {theme === "startup" && <StartupTemplate content={demoResumeContent} />}
         {theme === "classicats" && <ClassicATSTemplate content={demoResumeContent} />}
         {theme === "sidebarpro" && <SidebarProTemplate content={demoResumeContent} />}
         {theme === "amazonlp" && <LeadershipFocusedTemplate content={demoResumeContent} />}

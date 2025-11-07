@@ -11,13 +11,9 @@ import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
 import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
 import CompactTemplate from '@/components/resume-templates/CompactTemplate';
 import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import AnimeTemplate from '@/components/resume-templates/AnimeTemplate';
-import RetroTemplate from '@/components/resume-templates/RetroTemplate';
-import NeonTemplate from '@/components/resume-templates/NeonTemplate';
 import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
 import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
 import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import StartupTemplate from '@/components/resume-templates/StartupTemplate';
 import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
 import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
 import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
@@ -298,20 +294,12 @@ export default function PublicResumePage() {
         return <CompactTemplate content={content} />;
       case 'cyberpunk':
         return <CyberpunkTemplate content={content} />;
-      case 'anime':
-        return <AnimeTemplate content={content} />;
-      case 'retro':
-        return <RetroTemplate content={content} />;
-      case 'neon':
-        return <NeonTemplate content={content} />;
       case 'corporate':
         return <CorporateTemplate content={content} />;
       case 'consulting':
         return <ConsultingTemplate content={content} />;
       case 'academic':
         return <AcademicTemplate content={content} />;
-      case 'startup':
-        return <StartupTemplate content={content} />;
       case 'classicats':
         return <ClassicATSTemplate content={content} />;
       case 'sidebarpro':
