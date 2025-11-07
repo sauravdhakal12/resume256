@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -23,17 +24,17 @@ export default function ConsultingTemplate({ content }: TemplateProps) {
           {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
           {content.contact.linkedin && (
             <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
-              LinkedIn
+              {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
             <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
-              GitHub
+              {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
           {content.contact.website && (
             <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
-              Website
+              {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
         </div>

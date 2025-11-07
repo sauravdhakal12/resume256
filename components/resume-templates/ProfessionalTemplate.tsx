@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -27,7 +28,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               rel="noopener noreferrer"
               className="hover:text-teal-700 transition-colors font-medium"
             >
-              LinkedIn
+              {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
@@ -37,7 +38,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               rel="noopener noreferrer"
               className="hover:text-teal-700 transition-colors font-medium"
             >
-              GitHub
+              {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
           {content.contact.website && (
@@ -47,7 +48,7 @@ export default function ProfessionalTemplate({ content }: TemplateProps) {
               rel="noopener noreferrer"
               className="hover:text-teal-700 transition-colors font-medium"
             >
-              Website
+              {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
         </div>

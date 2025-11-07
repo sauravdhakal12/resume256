@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -36,9 +37,9 @@ export default function SimpleATSTemplate({ content }: TemplateProps) {
           {content.contact.email && <div>{content.contact.email}</div>}
           {content.contact.phone && <div>{content.contact.phone}</div>}
           {content.contact.location && <div>{content.contact.location}</div>}
-          {content.contact.linkedin && <div>{content.contact.linkedin}</div>}
-          {content.contact.github && <div>{content.contact.github}</div>}
-          {content.contact.website && <div>{content.contact.website}</div>}
+          {content.contact.linkedin && <div>{formatUrlForDisplay(content.contact.linkedin)}</div>}
+          {content.contact.github && <div>{formatUrlForDisplay(content.contact.github)}</div>}
+          {content.contact.website && <div>{formatUrlForDisplay(content.contact.website)}</div>}
         </div>
       </header>
 

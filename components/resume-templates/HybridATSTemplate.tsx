@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -47,13 +48,13 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
           {content.contact.location && content.contact.linkedin && <span className="text-slate-400">•</span>}
           {content.contact.linkedin && (
             <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors">
-              LinkedIn
+              {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.linkedin && content.contact.github && <span className="text-slate-400">•</span>}
           {content.contact.github && (
             <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors">
-              GitHub
+              {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
         </div>

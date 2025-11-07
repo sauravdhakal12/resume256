@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -35,17 +36,17 @@ export default function RetroTemplate({ content }: TemplateProps) {
           <div className="flex justify-center gap-4 mt-4">
             {content.contact.linkedin && (
               <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="bg-amber-800 px-5 py-2 border-2 border-amber-200 font-bold text-sm hover:bg-amber-700 transition-colors">
-                LinkedIn
+                {formatUrlForDisplay(content.contact.linkedin)}
               </a>
             )}
             {content.contact.github && (
               <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="bg-amber-800 px-5 py-2 border-2 border-amber-200 font-bold text-sm hover:bg-amber-700 transition-colors">
-                GitHub
+                {formatUrlForDisplay(content.contact.github)}
               </a>
             )}
             {content.contact.website && (
               <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="bg-amber-800 px-5 py-2 border-2 border-amber-200 font-bold text-sm hover:bg-amber-700 transition-colors">
-                Website
+                {formatUrlForDisplay(content.contact.website)}
               </a>
             )}
           </div>

@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -32,7 +33,7 @@ export default function ModernTemplate({ content }: TemplateProps) {
               rel="noopener noreferrer"
               className="hover:text-cyan-100 transition-colors font-medium"
             >
-              LinkedIn
+              {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
@@ -42,7 +43,7 @@ export default function ModernTemplate({ content }: TemplateProps) {
               rel="noopener noreferrer"
               className="hover:text-cyan-100 transition-colors font-medium"
             >
-              GitHub
+              {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
         </div>

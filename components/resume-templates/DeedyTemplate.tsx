@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -40,12 +41,12 @@ export default function SidebarProTemplate({ content }: TemplateProps) {
           {content.contact.phone && <span>{content.contact.phone}</span>}
           {content.contact.linkedin && (
             <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
-              LinkedIn
+              {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
             <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
-              GitHub
+              {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
         </div>

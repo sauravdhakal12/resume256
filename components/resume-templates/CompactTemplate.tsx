@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -26,17 +27,17 @@ export default function CompactTemplate({ content }: TemplateProps) {
             <div className="flex gap-2.5 justify-end mt-1.5">
               {content.contact.linkedin && (
                 <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
-                  LinkedIn
+                  {formatUrlForDisplay(content.contact.linkedin)}
                 </a>
               )}
               {content.contact.github && (
                 <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
-                  GitHub
+                  {formatUrlForDisplay(content.contact.github)}
                 </a>
               )}
               {content.contact.website && (
                 <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
-                  Website
+                  {formatUrlForDisplay(content.contact.website)}
                 </a>
               )}
             </div>

@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -38,19 +39,19 @@ export default function NeonTemplate({ content }: TemplateProps) {
             {content.contact.linkedin && (
               <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="bg-pink-500 text-black px-6 py-3 font-black text-sm hover:bg-pink-400 transition-colors"
                 style={{ boxShadow: '0 0 20px rgba(236, 72, 153, 0.8)', filter: 'drop-shadow(0 0 15px rgba(236, 72, 153, 0.6))', WebkitPrintColorAdjust: 'exact' }}>
-                LINKEDIN
+                {formatUrlForDisplay(content.contact.linkedin).toUpperCase()}
               </a>
             )}
             {content.contact.github && (
               <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="bg-cyan-500 text-black px-6 py-3 font-black text-sm hover:bg-cyan-400 transition-colors"
                 style={{ boxShadow: '0 0 20px rgba(34, 211, 238, 0.8)', filter: 'drop-shadow(0 0 15px rgba(34, 211, 238, 0.6))', WebkitPrintColorAdjust: 'exact' }}>
-                GITHUB
+                {formatUrlForDisplay(content.contact.github).toUpperCase()}
               </a>
             )}
             {content.contact.website && (
               <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="bg-purple-500 text-black px-6 py-3 font-black text-sm hover:bg-purple-400 transition-colors"
                 style={{ boxShadow: '0 0 20px rgba(168, 85, 247, 0.8)', filter: 'drop-shadow(0 0 15px rgba(168, 85, 247, 0.6))', WebkitPrintColorAdjust: 'exact' }}>
-                WEBSITE
+                {formatUrlForDisplay(content.contact.website).toUpperCase()}
               </a>
             )}
           </div>

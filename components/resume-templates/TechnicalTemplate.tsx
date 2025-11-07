@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -44,7 +45,7 @@ export default function TechnicalTemplate({ content }: TemplateProps) {
               <div>
                 <span className="text-emerald-400 font-semibold">github:</span>{' '}
                 <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors">
-                  {content.contact.github}
+                  {formatUrlForDisplay(content.contact.github)}
                 </a>
               </div>
             )}
@@ -52,7 +53,7 @@ export default function TechnicalTemplate({ content }: TemplateProps) {
               <div>
                 <span className="text-emerald-400 font-semibold">linkedin:</span>{' '}
                 <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors">
-                  {content.contact.linkedin}
+                  {formatUrlForDisplay(content.contact.linkedin)}
                 </a>
               </div>
             )}
@@ -60,7 +61,7 @@ export default function TechnicalTemplate({ content }: TemplateProps) {
               <div>
                 <span className="text-emerald-400 font-semibold">website:</span>{' '}
                 <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors">
-                  {content.contact.website}
+                  {formatUrlForDisplay(content.contact.website)}
                 </a>
               </div>
             )}

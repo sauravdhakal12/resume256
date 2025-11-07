@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -59,7 +60,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
             <div>
               <span className="font-semibold">LinkedIn: </span>
               <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
-                {content.contact.linkedin}
+                {formatUrlForDisplay(content.contact.linkedin)}
               </a>
             </div>
           )}
@@ -67,7 +68,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
             <div>
               <span className="font-semibold">GitHub: </span>
               <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="underline">
-                {content.contact.github}
+                {formatUrlForDisplay(content.contact.github)}
               </a>
             </div>
           )}

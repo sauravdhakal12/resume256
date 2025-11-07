@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -39,17 +40,17 @@ export default function AnimeTemplate({ content }: TemplateProps) {
           <div className="flex gap-3 mt-4">
             {content.contact.linkedin && (
               <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="bg-white text-rose-600 px-5 py-2 rounded-full font-bold text-sm hover:bg-rose-50 transition-colors">
-                LinkedIn
+                {formatUrlForDisplay(content.contact.linkedin)}
               </a>
             )}
             {content.contact.github && (
               <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="bg-white text-purple-600 px-5 py-2 rounded-full font-bold text-sm hover:bg-purple-50 transition-colors">
-                GitHub
+                {formatUrlForDisplay(content.contact.github)}
               </a>
             )}
             {content.contact.website && (
               <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="bg-white text-pink-600 px-5 py-2 rounded-full font-bold text-sm hover:bg-pink-50 transition-colors">
-                Website
+                {formatUrlForDisplay(content.contact.website)}
               </a>
             )}
           </div>

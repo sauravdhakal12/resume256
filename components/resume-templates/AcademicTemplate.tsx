@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -28,17 +29,17 @@ export default function AcademicTemplate({ content }: TemplateProps) {
         <div className="flex justify-center gap-4 mt-3 text-sm" style={{ fontFamily: 'serif' }}>
           {content.contact.linkedin && (
             <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
-              LinkedIn
+              {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
             <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
-              GitHub
+              {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
           {content.contact.website && (
             <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
-              Website
+              {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
         </div>

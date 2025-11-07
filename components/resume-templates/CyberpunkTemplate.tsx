@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { formatUrlForDisplay } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -36,17 +37,17 @@ export default function CyberpunkTemplate({ content }: TemplateProps) {
             {content.contact.location && <span className="text-cyan-400">📍 {content.contact.location}</span>}
             {content.contact.linkedin && (
               <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors">
-                &lt;LinkedIn/&gt;
+                {formatUrlForDisplay(content.contact.linkedin)}
               </a>
             )}
             {content.contact.github && (
               <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="text-fuchsia-400 hover:text-fuchsia-300 transition-colors">
-                &lt;GitHub/&gt;
+                {formatUrlForDisplay(content.contact.github)}
               </a>
             )}
             {content.contact.website && (
               <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors">
-                &lt;Web/&gt;
+                {formatUrlForDisplay(content.contact.website)}
               </a>
             )}
           </div>
