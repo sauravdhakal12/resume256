@@ -75,10 +75,10 @@ export default function ColorSchemePicker({
               
               {/* Scheme name */}
               <div className={`
-                px-3 py-2 text-xs font-semibold text-center
-                ${isSelected 
-                  ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300' 
-                  : 'bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
+                px-3 py-2 text-sm font-bold text-center
+                ${isSelected
+                  ? 'bg-blue-500 dark:bg-blue-600 text-white dark:text-white'
+                  : 'bg-gray-700 dark:bg-gray-700 text-white dark:text-white'
                 }
               `}>
                 {scheme.name}
