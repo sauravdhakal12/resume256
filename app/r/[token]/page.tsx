@@ -282,7 +282,7 @@ export default function PublicResumePage() {
     const colorScheme = resume?.color_scheme || undefined;
     switch (theme) {
       case 'modern':
-        return <ModernTemplate content={content} />;
+        return <ModernTemplate content={content} colorScheme={colorScheme} />;
       case 'minimal':
         return <MinimalTemplate content={content} />;
       case 'creative':

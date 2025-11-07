@@ -3,7 +3,8 @@ import { getContrast, meetsContrastGuidelines } from 'polished';
 import {
   ColorScheme,
   PROFESSIONAL_COLOR_SCHEMES,
-  EXECUTIVE_COLOR_SCHEMES
+  EXECUTIVE_COLOR_SCHEMES,
+  MODERN_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -60,9 +61,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: PROFESSIONAL_COLOR_SCHEMES,
   },
   modern: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'ocean',
+    availableSchemes: MODERN_COLOR_SCHEMES,
   },
   minimal: {
     supportsCustomColors: false,

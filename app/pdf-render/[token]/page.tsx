@@ -83,7 +83,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
 
   switch (theme) {
     case 'modern':
-      templateComponent = <ModernTemplate content={content} />;
+      templateComponent = <ModernTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'minimal':
       templateComponent = <MinimalTemplate content={content} />;

@@ -18,6 +18,12 @@ import { teal } from './professional/teal';
 import { amber } from './executive/amber';
 import { violet } from './executive/violet';
 
+// Modern template schemes
+import { ocean } from './modern/ocean';
+import { sunset } from './modern/sunset';
+import { forest } from './modern/forest';
+import { purple } from './modern/purple';
+
 /**
  * Professional template color schemes
  */
@@ -39,6 +45,16 @@ export const EXECUTIVE_COLOR_SCHEMES: ColorScheme[] = [
   rubyExecutive,
   slateExecutive,
   violet,
+];
+
+/**
+ * Modern template color schemes
+ */
+export const MODERN_COLOR_SCHEMES: ColorScheme[] = [
+  ocean,
+  sunset,
+  forest,
+  purple,
 ];
 
 // Re-export types
