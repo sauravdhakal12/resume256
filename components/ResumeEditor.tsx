@@ -12,6 +12,92 @@ interface ResumeEditorProps {
   hideActions?: boolean;
 }
 
+interface SkillInputProps {
+  label: string;
+  placeholder: string;
+  skills: string[];
+  onAdd: (skill: string) => void;
+  onRemove: (index: number) => void;
+  colorClass: string;
+}
+
+function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass }: SkillInputProps) {
+  const [inputValue, setInputValue] = useState('');
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (inputValue.trim()) {
+        onAdd(inputValue.trim());
+        setInputValue('');
+      }
+    }
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    // Auto-add skill when comma or semicolon is typed
+    if (value.includes(',') || value.includes(';')) {
+      const skills = value.split(/[,;]/).map(s => s.trim()).filter(Boolean);
+      skills.forEach(skill => onAdd(skill));
+      setInputValue('');
+    } else {
+      setInputValue(value);
+    }
+  };
+
+  return (
+    <div>
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        {label}
+      </label>
+      {skills.length > 0 && (
+        <div className="mb-3 flex flex-wrap gap-2">
+          {skills.map((skill, idx) => (
+            <span
+              key={idx}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm border ${colorClass}`}
+            >
+              <span>{skill}</span>
+              <button
+                type="button"
+                onClick={() => onRemove(idx)}
+                className="hover:bg-black/10 dark:hover:bg-white/10 rounded-full p-0.5 transition-colors"
+                aria-label={`Remove ${skill}`}
+              >
+                <svg
+                  className="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <input
+        type="text"
+        placeholder={placeholder}
+        value={inputValue}
+        onChange={handleInputChange}
+        onKeyDown={handleKeyDown}
+        className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+      />
+      <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+        Press <kbd className="px-1.5 py-0.5 text-xs font-semibold bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded">Enter</kbd> to add, or use commas/semicolons
+      </p>
+    </div>
+  );
+}
+
 export default function ResumeEditor({
   initialContent,
   onSave,
@@ -172,8 +258,106 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
       ...content,
       skills: {
         ...content.skills,
-        [category]: value.split(',').map((s) => s.trim()).filter(Boolean),
+        // Accept both commas and semicolons as separators
+        [category]: value.split(/[,;]/).map((s) => s.trim()).filter(Boolean),
       },
+    };
+    updateContent(newContent);
+  };
+
+  const addSkill = (category: string, skill: string) => {
+    const trimmedSkill = skill.trim();
+    if (!trimmedSkill) return;
+
+    const currentSkills = content.skills[category as keyof typeof content.skills] || [];
+    if (currentSkills.includes(trimmedSkill)) return; // Avoid duplicates
+
+    const newContent = {
+      ...content,
+      skills: {
+        ...content.skills,
+        [category]: [...currentSkills, trimmedSkill],
+      },
+    };
+    updateContent(newContent);
+  };
+
+  const removeSkill = (category: string, index: number) => {
+    const currentSkills = content.skills[category as keyof typeof content.skills] || [];
+    const newContent = {
+      ...content,
+      skills: {
+        ...content.skills,
+        [category]: currentSkills.filter((_, i) => i !== index),
+      },
+    };
+    updateContent(newContent);
+  };
+
+  const addExperienceTechnology = (expIndex: number, technology: string) => {
+    const trimmedTech = technology.trim();
+    if (!trimmedTech) return;
+
+    const experience = content.experience[expIndex];
+    const currentTechs = experience.technologies || [];
+    if (currentTechs.includes(trimmedTech)) return; // Avoid duplicates
+
+    const newContent = {
+      ...content,
+      experience: content.experience.map((exp, i) =>
+        i === expIndex
+          ? { ...exp, technologies: [...currentTechs, trimmedTech] }
+          : exp
+      ),
+    };
+    updateContent(newContent);
+  };
+
+  const removeExperienceTechnology = (expIndex: number, techIndex: number) => {
+    const experience = content.experience[expIndex];
+    const currentTechs = experience.technologies || [];
+
+    const newContent = {
+      ...content,
+      experience: content.experience.map((exp, i) =>
+        i === expIndex
+          ? { ...exp, technologies: currentTechs.filter((_, ti) => ti !== techIndex) }
+          : exp
+      ),
+    };
+    updateContent(newContent);
+  };
+
+  const addProjectTechnology = (projIndex: number, technology: string) => {
+    const trimmedTech = technology.trim();
+    if (!trimmedTech) return;
+
+    const project = content.projects[projIndex];
+    const currentTechs = project.technologies || [];
+    if (currentTechs.includes(trimmedTech)) return; // Avoid duplicates
+
+    const newContent = {
+      ...content,
+      projects: content.projects.map((proj, i) =>
+        i === projIndex
+          ? { ...proj, technologies: [...currentTechs, trimmedTech] }
+          : proj
+      ),
+    };
+    updateContent(newContent);
+  };
+
+  const removeProjectTechnology = (projIndex: number, techIndex: number) => {
+    const project = content.projects[projIndex];
+    const currentTechs = project.technologies || [];
+
+    const newContent = {
+      ...content,
+      projects: content.projects.map((proj, i) =>
+        i === projIndex
+          ? { ...proj, technologies: currentTechs.filter((_, ti) => ti !== techIndex) }
+          : proj
+      ),
     };
     updateContent(newContent);
   };
@@ -258,34 +442,38 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
       {/* Skills */}
       <section className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
         <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">Skills</h3>
-        <div className="space-y-3">
-          <input
-            type="text"
-            placeholder="Technical Skills (comma-separated)"
-            value={content.skills.technical?.join(', ') || ''}
-            onChange={(e) => updateSkills('technical', e.target.value)}
-            className={inputClass}
+        <div className="space-y-5">
+          <SkillInput
+            label="Technical Skills"
+            placeholder="Type a skill and press Enter (e.g., System Design)"
+            skills={content.skills.technical || []}
+            onAdd={(skill) => addSkill('technical', skill)}
+            onRemove={(index) => removeSkill('technical', index)}
+            colorClass="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 border-blue-200 dark:border-blue-700"
           />
-          <input
-            type="text"
-            placeholder="Programming Languages (comma-separated)"
-            value={content.skills.languages?.join(', ') || ''}
-            onChange={(e) => updateSkills('languages', e.target.value)}
-            className={inputClass}
+          <SkillInput
+            label="Programming Languages"
+            placeholder="Type a language and press Enter (e.g., JavaScript)"
+            skills={content.skills.languages || []}
+            onAdd={(skill) => addSkill('languages', skill)}
+            onRemove={(index) => removeSkill('languages', index)}
+            colorClass="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 border-green-200 dark:border-green-700"
           />
-          <input
-            type="text"
-            placeholder="Frameworks (comma-separated)"
-            value={content.skills.frameworks?.join(', ') || ''}
-            onChange={(e) => updateSkills('frameworks', e.target.value)}
-            className={inputClass}
+          <SkillInput
+            label="Frameworks & Libraries"
+            placeholder="Type a framework and press Enter (e.g., React)"
+            skills={content.skills.frameworks || []}
+            onAdd={(skill) => addSkill('frameworks', skill)}
+            onRemove={(index) => removeSkill('frameworks', index)}
+            colorClass="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 border-purple-200 dark:border-purple-700"
           />
-          <input
-            type="text"
-            placeholder="Tools (comma-separated)"
-            value={content.skills.tools?.join(', ') || ''}
-            onChange={(e) => updateSkills('tools', e.target.value)}
-            className={inputClass}
+          <SkillInput
+            label="Tools & Technologies"
+            placeholder="Type a tool and press Enter (e.g., Docker)"
+            skills={content.skills.tools || []}
+            onAdd={(skill) => addSkill('tools', skill)}
+            onRemove={(index) => removeSkill('tools', index)}
+            colorClass="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 border-orange-200 dark:border-orange-700"
           />
         </div>
       </section>
@@ -362,19 +550,16 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
               className={`${textAreaClass} mb-3`}
               rows={4}
             />
-            <input
-              type="text"
-              placeholder="Technologies (comma-separated)"
-              value={exp.technologies?.join(', ') || ''}
-              onChange={(e) =>
-                updateExperience(
-                  index,
-                  'technologies',
-                  e.target.value.split(',').map((s) => s.trim()).filter(Boolean)
-                )
-              }
-              className={`${inputClass} mb-3`}
-            />
+            <div className="mb-3">
+              <SkillInput
+                label="Technologies Used"
+                placeholder="Type a technology and press Enter (e.g., React)"
+                skills={exp.technologies || []}
+                onAdd={(tech) => addExperienceTechnology(index, tech)}
+                onRemove={(techIndex) => removeExperienceTechnology(index, techIndex)}
+                colorClass="bg-cyan-100 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200 border-cyan-200 dark:border-cyan-700"
+              />
+            </div>
             <button
               type="button"
               onClick={() => removeExperience(index)}
@@ -487,19 +672,16 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 className={textAreaClass}
                 rows={3}
               />
-              <input
-                type="text"
-                placeholder="Technologies (comma-separated)"
-                value={project.technologies.join(', ')}
-                onChange={(e) =>
-                  updateProject(
-                    index,
-                    'technologies',
-                    e.target.value.split(',').map((s) => s.trim()).filter(Boolean)
-                  )
-                }
-                className={inputClass}
-              />
+              <div className="md:col-span-2">
+                <SkillInput
+                  label="Technologies Used"
+                  placeholder="Type a technology and press Enter (e.g., React)"
+                  skills={project.technologies || []}
+                  onAdd={(tech) => addProjectTechnology(index, tech)}
+                  onRemove={(techIndex) => removeProjectTechnology(index, techIndex)}
+                  colorClass="bg-cyan-100 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200 border-cyan-200 dark:border-cyan-700"
+                />
+              </div>
               <input
                 type="url"
                 placeholder="Project Link"
