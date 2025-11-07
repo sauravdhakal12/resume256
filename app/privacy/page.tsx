@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
             Back to Home
           </Link>
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">Privacy Policy</h1>
-          <p className="text-gray-600 dark:text-gray-300">Last updated: November 4, 2025</p>
+          <p className="text-gray-600 dark:text-gray-300">Last updated: November 7, 2025</p>
         </div>
 
         {/* Content */}

@@ -16,7 +16,7 @@ export default function TermsOfService() {
             Back to Home
           </Link>
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">Terms of Service</h1>
-          <p className="text-gray-600 dark:text-gray-300">Last updated: November 4, 2025</p>
+          <p className="text-gray-600 dark:text-gray-300">Last updated: November 7, 2025</p>
         </div>
 
         {/* Content */}
@@ -129,6 +129,29 @@ export default function TermsOfService() {
               <li>Share links remain active until you delete them or delete your account</li>
               <li>We are not responsible for unauthorized sharing of your links by third parties</li>
             </ul>
+          </section>
+
+          {/* Fees and Payment */}
+          <section>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Fees and Payment</h2>
+            <div className="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-4 mb-4">
+              <p className="text-blue-900 dark:text-blue-200 font-semibold">
+                💰 Resume256 is currently free to use. All features are available at no cost.
+              </p>
+            </div>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+              <strong>Future Pricing:</strong> We reserve the right to introduce paid features, premium tiers, or subscription plans in the future. If we do:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+              <li>We will provide advance notice before implementing any pricing changes</li>
+              <li>Existing users will be notified via email or in-app notification</li>
+              <li>Core features currently available will remain accessible</li>
+              <li>You will have the option to continue using free features or upgrade to paid plans</li>
+              <li>No charges will be applied to your account without your explicit consent</li>
+            </ul>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+              If paid features are introduced, payment terms, refund policies, and billing details will be clearly communicated at that time.
+            </p>
           </section>
 
           {/* Intellectual Property */}
