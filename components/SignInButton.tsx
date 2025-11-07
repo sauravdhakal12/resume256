@@ -29,6 +29,7 @@ export default function SignInButton({
 
   return (
     <form
+      className="w-full sm:w-auto"
       action={async () => {
         'use server';
         await signIn('github', { redirectTo: '/dashboard' });
@@ -36,7 +37,7 @@ export default function SignInButton({
     >
       <button
         type="submit"
-        className={`group ${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+        className={`group w-full ${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
       >
         {children || (
           <>

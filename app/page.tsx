@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-slate-50 dark:via-blue-50 dark:to-sky-100">
       {/* Hero Section */}
-      <section className="relative overflow-hidden h-screen flex items-center justify-center">
+      <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
         {/* Enhanced Decorative Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Professional animated gradient orbs - much lighter */}
@@ -68,7 +68,7 @@ export default function Home() {
                   <SignInButton variant="primary" size="lg" />
                   <Link
                     href="/demo"
-                    className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 bg-white rounded-xl hover:bg-slate-50 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-slate-200 hover:border-blue-300 transform hover:-translate-y-1 hover:scale-105"
+                    className="hidden sm:inline-flex group relative items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 bg-white rounded-xl hover:bg-slate-50 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-slate-200 hover:border-blue-300 transform hover:-translate-y-1 hover:scale-105"
                   >
                     <svg className="w-6 h-6 mr-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
