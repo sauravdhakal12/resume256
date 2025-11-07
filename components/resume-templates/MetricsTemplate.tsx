@@ -1,36 +1,41 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string | null;
 }
 
 /**
  * Metrics-Focused Resume Template
- * 
+ *
  * Inspired by data-driven resume best practices
  * Sources:
  * - Tech Interview Handbook
  * - FAANG resume guidelines
  * - Recruiter recommendations for quantifiable achievements
- * 
+ *
  * Design Characteristics:
  * - Heavy emphasis on numbers, percentages, and metrics
  * - Visual highlighting of quantifiable achievements
  * - Impact-focused bullet points
  * - Clean, professional layout
  * - Numbers and metrics stand out visually
- * 
+ *
  * Best For: Senior roles, leadership positions, data-driven companies, performance-focused roles
  */
-export default function MetricsTemplate({ content }: TemplateProps) {
+export default function MetricsTemplate({ content, colorScheme }: TemplateProps) {
+  // Get the color scheme (defaults to slate if not specified)
+  const colors = getColorScheme('metrics', colorScheme);
+
   // Helper function to highlight numbers in text
   const highlightMetrics = (text: string) => {
     const parts = text.split(/(\d+[%+]?|\$\d+[KMB]?|\d+x|\d+\.\d+[%+]?)/g);
     return parts.map((part, i) => {
       if (/\d/.test(part)) {
         return (
-          <span key={i} className="font-bold text-slate-900 bg-slate-100 px-1 rounded">
+          <span key={i} className="font-bold px-1 rounded" style={{ color: colors.primaryDark, backgroundColor: colors.badgeBg }}>
             {part}
           </span>
         );
@@ -45,13 +50,19 @@ export default function MetricsTemplate({ content }: TemplateProps) {
       id="resume-content"
     >
       {/* Header */}
-      <header className="mb-6 pb-4 border-b-2 border-slate-900">
-        <h1 className="text-[2.5rem] font-bold text-slate-900 mb-2">
+      <header className="mb-6 pb-4 border-b-2" style={{ borderColor: colors.borderColor }}>
+        <h1 className="text-[2.5rem] font-bold mb-2" style={{ color: colors.primaryDark }}>
           {content.contact.name}
         </h1>
         <div className="flex flex-wrap gap-2 text-sm text-slate-600">
           {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900">
+            <a
+              href={`mailto:${content.contact.email}`}
+              className="transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {content.contact.email}
             </a>
           )}
@@ -61,13 +72,29 @@ export default function MetricsTemplate({ content }: TemplateProps) {
           {content.contact.location && <span>{content.contact.location}</span>}
           {content.contact.location && content.contact.linkedin && <span>|</span>}
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+            <a
+              href={content.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.linkedin && content.contact.github && <span>|</span>}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+            <a
+              href={content.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
@@ -77,7 +104,7 @@ export default function MetricsTemplate({ content }: TemplateProps) {
       {/* Professional Summary with Metrics */}
       {content.summary && (
         <section className="mb-6">
-          <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide">
+          <h2 className="text-base font-bold mb-3 uppercase tracking-wide" style={{ color: colors.sectionHeaderText }}>
             Professional Summary
           </h2>
           <p className="text-sm text-slate-700 leading-relaxed">
@@ -88,7 +115,7 @@ export default function MetricsTemplate({ content }: TemplateProps) {
 
       {/* Experience - Metrics Highlighted */}
       <section className="mb-6">
-        <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide">
+        <h2 className="text-base font-bold mb-3 uppercase tracking-wide" style={{ color: colors.sectionHeaderText }}>
           Professional Experience
         </h2>
         <div className="space-y-5">
@@ -96,19 +123,19 @@ export default function MetricsTemplate({ content }: TemplateProps) {
             <div key={exp.id}>
               <div className="flex justify-between items-baseline mb-1">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">{exp.position}</h3>
+                  <h3 className="text-base font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
                   <div className="text-sm text-slate-700 font-medium">{exp.company} • {exp.location}</div>
                 </div>
                 <div className="text-sm text-slate-600 font-semibold">
                   {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                 </div>
               </div>
-              
+
               {/* Accomplishments with highlighted metrics */}
               <ul className="list-none space-y-2 mt-3">
                 {exp.description.map((item, idx) => (
                   <li key={idx} className="text-sm text-slate-700 relative pl-6 leading-relaxed">
-                    <span className="absolute left-0 top-1 w-2 h-2 bg-slate-900 rounded-full"></span>
+                    <span className="absolute left-0 top-1 w-2 h-2 rounded-full" style={{ backgroundColor: colors.bulletColor }}></span>
                     {highlightMetrics(item)}
                   </li>
                 ))}
@@ -117,7 +144,15 @@ export default function MetricsTemplate({ content }: TemplateProps) {
               {exp.technologies && exp.technologies.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {exp.technologies.map((tech, idx) => (
-                    <span key={idx} className="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded border border-slate-200">
+                    <span
+                      key={idx}
+                      className="text-xs px-2 py-1 rounded border"
+                      style={{
+                        backgroundColor: colors.badgeBg,
+                        color: colors.badgeText,
+                        borderColor: colors.badgeBorder
+                      }}
+                    >
                       {tech}
                     </span>
                   ))}
@@ -131,30 +166,46 @@ export default function MetricsTemplate({ content }: TemplateProps) {
       {/* Projects with Metrics */}
       {content.projects && content.projects.length > 0 && (
         <section className="mb-6">
-          <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide">
+          <h2 className="text-base font-bold mb-3 uppercase tracking-wide" style={{ color: colors.sectionHeaderText }}>
             Key Projects & Achievements
           </h2>
           <div className="space-y-4">
             {content.projects.map((project) => (
               <div key={project.id}>
                 <div className="flex justify-between items-baseline mb-1">
-                  <h3 className="text-base font-bold text-slate-900">{project.name}</h3>
+                  <h3 className="text-base font-bold" style={{ color: colors.primary }}>{project.name}</h3>
                   {(project.link || project.github) && (
                     <div className="text-xs text-slate-600 flex gap-2">
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-semibold">
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold transition-colors"
+                          style={{ color: 'inherit' }}
+                          onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                          onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                        >
                           [Demo]
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-semibold">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold transition-colors"
+                          style={{ color: 'inherit' }}
+                          onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                          onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                        >
                           [Code]
                         </a>
                       )}
                     </div>
                   )}
                 </div>
-                
+
                 {project.description && (
                   <p className="text-sm text-slate-700 mb-2">{highlightMetrics(project.description)}</p>
                 )}
@@ -163,7 +214,7 @@ export default function MetricsTemplate({ content }: TemplateProps) {
                   <ul className="list-none space-y-1.5">
                     {project.highlights.map((highlight, idx) => (
                       <li key={idx} className="text-sm text-slate-700 relative pl-6">
-                        <span className="absolute left-0 top-1 w-2 h-2 bg-slate-900 rounded-full"></span>
+                        <span className="absolute left-0 top-1 w-2 h-2 rounded-full" style={{ backgroundColor: colors.bulletColor }}></span>
                         {highlightMetrics(highlight)}
                       </li>
                     ))}
@@ -173,7 +224,15 @@ export default function MetricsTemplate({ content }: TemplateProps) {
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {project.technologies.map((tech, idx) => (
-                      <span key={idx} className="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded border border-slate-200">
+                      <span
+                        key={idx}
+                        className="text-xs px-2 py-1 rounded border"
+                        style={{
+                          backgroundColor: colors.badgeBg,
+                          color: colors.badgeText,
+                          borderColor: colors.badgeBorder
+                        }}
+                      >
                         {tech}
                       </span>
                     ))}
@@ -187,16 +246,20 @@ export default function MetricsTemplate({ content }: TemplateProps) {
 
       {/* Technical Skills */}
       <section className="mb-6">
-        <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide">
+        <h2 className="text-base font-bold mb-3 uppercase tracking-wide" style={{ color: colors.sectionHeaderText }}>
           Technical Skills
         </h2>
         <div className="space-y-3">
           {content.skills.technical && content.skills.technical.length > 0 && (
             <div>
-              <div className="text-sm font-bold text-slate-900 mb-1.5">Programming Languages</div>
+              <div className="text-sm font-bold mb-1.5" style={{ color: colors.primary }}>Programming Languages</div>
               <div className="flex flex-wrap gap-1.5">
                 {content.skills.technical.map((skill, idx) => (
-                  <span key={idx} className="text-xs bg-slate-900 text-white px-2.5 py-1 rounded font-medium">
+                  <span
+                    key={idx}
+                    className="text-xs text-white px-2.5 py-1 rounded font-medium"
+                    style={{ backgroundColor: colors.primaryDark }}
+                  >
                     {skill}
                   </span>
                 ))}
@@ -205,10 +268,14 @@ export default function MetricsTemplate({ content }: TemplateProps) {
           )}
           {content.skills.frameworks && content.skills.frameworks.length > 0 && (
             <div>
-              <div className="text-sm font-bold text-slate-900 mb-1.5">Frameworks & Libraries</div>
+              <div className="text-sm font-bold mb-1.5" style={{ color: colors.primary }}>Frameworks & Libraries</div>
               <div className="flex flex-wrap gap-1.5">
                 {content.skills.frameworks.map((skill, idx) => (
-                  <span key={idx} className="text-xs bg-slate-700 text-white px-2.5 py-1 rounded font-medium">
+                  <span
+                    key={idx}
+                    className="text-xs text-white px-2.5 py-1 rounded font-medium"
+                    style={{ backgroundColor: colors.primary }}
+                  >
                     {skill}
                   </span>
                 ))}
@@ -217,10 +284,14 @@ export default function MetricsTemplate({ content }: TemplateProps) {
           )}
           {content.skills.tools && content.skills.tools.length > 0 && (
             <div>
-              <div className="text-sm font-bold text-slate-900 mb-1.5">Tools & Platforms</div>
+              <div className="text-sm font-bold mb-1.5" style={{ color: colors.primary }}>Tools & Platforms</div>
               <div className="flex flex-wrap gap-1.5">
                 {content.skills.tools.map((skill, idx) => (
-                  <span key={idx} className="text-xs bg-slate-500 text-white px-2.5 py-1 rounded font-medium">
+                  <span
+                    key={idx}
+                    className="text-xs text-white px-2.5 py-1 rounded font-medium"
+                    style={{ backgroundColor: colors.primaryLight }}
+                  >
                     {skill}
                   </span>
                 ))}
@@ -232,7 +303,7 @@ export default function MetricsTemplate({ content }: TemplateProps) {
 
       {/* Education */}
       <section className="mb-6">
-        <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide">
+        <h2 className="text-base font-bold mb-3 uppercase tracking-wide" style={{ color: colors.sectionHeaderText }}>
           Education
         </h2>
         <div className="space-y-3">
@@ -240,7 +311,7 @@ export default function MetricsTemplate({ content }: TemplateProps) {
             <div key={edu.id}>
               <div className="flex justify-between items-baseline">
                 <div>
-                  <span className="font-bold text-slate-900">{edu.degree} in {edu.field}</span>
+                  <span className="font-bold" style={{ color: colors.primary }}>{edu.degree} in {edu.field}</span>
                   <span className="text-sm text-slate-700 ml-2">• {edu.institution}</span>
                 </div>
                 <div className="text-sm text-slate-600 font-semibold">
@@ -249,14 +320,14 @@ export default function MetricsTemplate({ content }: TemplateProps) {
               </div>
               {edu.gpa && (
                 <div className="text-sm text-slate-700 mt-1">
-                  GPA: <span className="font-bold text-slate-900">{edu.gpa}</span>
+                  GPA: <span className="font-bold" style={{ color: colors.primary }}>{edu.gpa}</span>
                 </div>
               )}
               {edu.achievements && edu.achievements.length > 0 && (
                 <ul className="list-none mt-2 space-y-1">
                   {edu.achievements.map((achievement, idx) => (
                     <li key={idx} className="text-sm text-slate-700 relative pl-6">
-                      <span className="absolute left-0 top-1 w-2 h-2 bg-slate-900 rounded-full"></span>
+                      <span className="absolute left-0 top-1 w-2 h-2 rounded-full" style={{ backgroundColor: colors.bulletColor }}></span>
                       {highlightMetrics(achievement)}
                     </li>
                   ))}

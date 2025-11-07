@@ -7,7 +7,8 @@ import {
   MODERN_COLOR_SCHEMES,
   CONSULTING_COLOR_SCHEMES,
   SIDEBARPRO_COLOR_SCHEMES,
-  CREATIVE_COLOR_SCHEMES
+  CREATIVE_COLOR_SCHEMES,
+  METRICS_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -139,9 +140,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: [],
   },
   metrics: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'slate',
+    availableSchemes: METRICS_COLOR_SCHEMES,
   },
   simpleats: {
     supportsCustomColors: false,

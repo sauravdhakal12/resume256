@@ -45,6 +45,13 @@ import { sunset as creativeSunset } from './creative/sunset';
 import { forest as creativeForest } from './creative/forest';
 import { berry } from './creative/berry';
 
+// Metrics template schemes
+import { slate as metricsSlate } from './metrics/slate';
+import { blue as metricsBlue } from './metrics/blue';
+import { emerald as metricsEmerald } from './metrics/emerald';
+import { amber as metricsAmber } from './metrics/amber';
+import { purple as metricsPurple } from './metrics/purple';
+
 /**
  * Professional template color schemes
  */
@@ -109,6 +116,17 @@ export const CREATIVE_COLOR_SCHEMES: ColorScheme[] = [
   creativeSunset,
   creativeForest,
   berry,
+];
+
+/**
+ * Metrics template color schemes
+ */
+export const METRICS_COLOR_SCHEMES: ColorScheme[] = [
+  metricsSlate,
+  metricsBlue,
+  metricsEmerald,
+  metricsAmber,
+  metricsPurple,
 ];
 
 // Re-export types

@@ -298,13 +298,13 @@ export default function PublicResumePage() {
       case 'corporate':
         return <CorporateTemplate content={content} />;
       case 'consulting':
-        return <ConsultingTemplate content={content} />;
+        return <ConsultingTemplate content={content} colorScheme={colorScheme} />;
       case 'academic':
         return <AcademicTemplate content={content} />;
       case 'classicats':
         return <ClassicATSTemplate content={content} />;
       case 'sidebarpro':
-        return <SidebarProTemplate content={content} />;
+        return <SidebarProTemplate content={content} colorScheme={colorScheme} />;
       case 'amazonlp':
         return <LeadershipFocusedTemplate content={content} />;
       case 'googleswe':
@@ -314,7 +314,7 @@ export default function PublicResumePage() {
       case 'hybridats':
         return <HybridATSTemplate content={content} />;
       case 'metrics':
-        return <MetricsTemplate content={content} />;
+        return <MetricsTemplate content={content} colorScheme={colorScheme} />;
       case 'simpleats':
         return <SimpleATSTemplate content={content} />;
       case 'professional':
