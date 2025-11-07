@@ -8,6 +8,7 @@ import { useEncryption } from '@/lib/crypto/encryption-context';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { useToast } from '@/components/ToastContainer';
+import { demoResumeContent } from '@/lib/demo-resumes';
 
 export default function AdminDashboard() {
   const [resumes, setResumes] = useState<ResumeListItem[]>([]);
@@ -23,10 +24,34 @@ export default function AdminDashboard() {
   const [aliasValue, setAliasValue] = useState<string>('');
   const [editingLinkId, setEditingLinkId] = useState<string | null>(null);
   const [editAliasValue, setEditAliasValue] = useState<string>('');
+  const [isAdding, setIsAdding] = useState(false);
+  const [addedCount, setAddedCount] = useState(0);
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const { fetchEncryptedResumes, hasKey, toggleShareable } = useEncryptedResumes();
+  const { fetchEncryptedResumes, hasKey, toggleShareable, createEncryptedResume } = useEncryptedResumes();
   const { userPassword } = useEncryption();
   const { showToast } = useToast();
+
+  const themes: { value: ResumeTheme; label: string }[] = [
+    { value: 'professional', label: 'Professional' },
+    { value: 'modern', label: 'Modern' },
+    { value: 'minimal', label: 'Minimal' },
+    { value: 'creative', label: 'Creative' },
+    { value: 'executive', label: 'Executive' },
+    { value: 'technical', label: 'Technical' },
+    { value: 'compact', label: 'Compact' },
+    { value: 'cyberpunk', label: 'Cyberpunk' },
+    { value: 'corporate', label: 'Corporate' },
+    { value: 'consulting', label: 'Consulting' },
+    { value: 'academic', label: 'Academic' },
+    { value: 'classicats', label: "ClassicATS's Resume" },
+    { value: 'sidebarpro', label: 'SidebarPro Resume' },
+    { value: 'amazonlp', label: 'Leadership Focused' },
+    { value: 'googleswe', label: 'FAANG SWE' },
+    { value: 'atsoptimized', label: 'ATS Optimized' },
+    { value: 'hybridats', label: 'Hybrid ATS' },
+    { value: 'metrics', label: 'Metrics Focused' },
+    { value: 'simpleats', label: 'Simple ATS' },
+  ];
 
   useEffect(() => {
     if (hasKey) {
@@ -196,7 +221,40 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleAddDemoResumes = async () => {
+    if (!hasKey) {
+      showToast('Encryption key not found. Please set up encryption first.', 'error');
+      return;
+    }
 
+    setIsAdding(true);
+    setAddedCount(0);
+
+    try {
+      // Add the demo template with all theme variants
+      for (let i = 0; i < themes.length; i++) {
+        const theme = themes[i];
+        const title = `Demo Resume - ${theme.label}`;
+        try {
+          await createEncryptedResume(title, demoResumeContent, theme.value, false);
+          setAddedCount(i + 1);
+          showToast(`Added: ${title}`, 'success');
+        } catch (error) {
+          console.error(`Failed to add ${title}:`, error);
+          showToast(`Failed to add: ${title}`, 'error');
+        }
+      }
+
+      showToast(`Successfully added ${themes.length} demo resumes!`, 'success');
+      // Refresh the resumes list
+      await fetchResumes();
+    } catch (error) {
+      console.error('Error adding demo resumes:', error);
+      showToast('Failed to add demo resumes', 'error');
+    } finally {
+      setIsAdding(false);
+    }
+  };
 
   const duplicateResume = async (id: string, title: string) => {
     try {
@@ -442,6 +500,30 @@ export default function AdminDashboard() {
               </svg>
               Create New
             </Link>
+            {process.env.NODE_ENV === 'development' && (
+              <button
+                onClick={handleAddDemoResumes}
+                disabled={isAdding}
+                className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 shadow-md hover:shadow-lg flex items-center gap-2"
+              >
+                {isAdding ? (
+                  <>
+                    <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Adding {addedCount}/{themes.length}...
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                    </svg>
+                    Add Demo Resumes
+                  </>
+                )}
+              </button>
+            )}
           </div>
         </div>
 
