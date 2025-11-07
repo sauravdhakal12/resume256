@@ -41,6 +41,7 @@ export default function PublicResumePage() {
   const [urlKey, setUrlKey] = useState<string | null>(null);
   const [urlKeyReady, setUrlKeyReady] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [viewTracked, setViewTracked] = useState(false);
 
   useEffect(() => {
     // Get encryption key from URL fragment (for shareable resumes)
@@ -67,6 +68,24 @@ export default function PublicResumePage() {
 
     fetchResume();
   }, [encryptionKey, keyLoading, urlKey, urlKeyReady]);
+
+  const trackView = async () => {
+    // Only track once per page load
+    if (viewTracked) {
+      return;
+    }
+
+    try {
+      const isPreview = searchParams.get('preview') === 'true';
+      const url = `/api/public/resume/${params.token}/view${isPreview ? '?preview=true' : ''}`;
+
+      await fetch(url, { method: 'POST' });
+      setViewTracked(true);
+    } catch (error) {
+      // Silently fail - don't break the page if view tracking fails
+      console.error('Failed to track view:', error);
+    }
+  };
 
   const fetchResume = async () => {
     try {
@@ -172,6 +191,9 @@ export default function PublicResumePage() {
         } else {
           setResume(data);
         }
+
+        // Track view after successfully loading the resume
+        trackView();
       } else {
         const errorData = await response.json();
         console.error('API error:', errorData);

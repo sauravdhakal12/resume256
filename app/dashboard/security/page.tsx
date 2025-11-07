@@ -56,7 +56,7 @@ export default function SecuritySettingsPage() {
       await deleteMasterKeySecurely();
       await refreshKeyStatus();
       showToast('Encryption key deleted successfully', 'success');
-      router.push('/admin');
+      router.push('/dashboard');
     } catch (error) {
       console.error('Failed to delete key:', error);
       showToast('Failed to delete encryption key', 'error');
@@ -67,7 +67,7 @@ export default function SecuritySettingsPage() {
     <div className="max-w-4xl mx-auto">
       <div className="mb-6">
         <Link
-          href="/admin"
+          href="/dashboard"
           className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center"
         >
           <svg

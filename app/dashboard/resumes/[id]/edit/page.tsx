@@ -74,7 +74,7 @@ const fetchResume = useCallback(async () => {
     } catch (error) {
       console.error('Error fetching resume:', error);
       showToastRef.current('Failed to load resume: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
-      routerRef.current.push('/admin');
+      routerRef.current.push('/dashboard');
     } finally {
       setLoading(false);
     }
@@ -138,7 +138,7 @@ const saveCurrent = useCallback(async () => {
 
   const handleCancel = () => {
     if (dirty && !confirm('Discard unsaved changes?')) return;
-    router.push('/admin');
+    router.push('/dashboard');
   };
 
   const handleDownload = useCallback(async () => {

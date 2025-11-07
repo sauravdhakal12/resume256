@@ -15,6 +15,7 @@ const redis = new Redis({
  * - PDF Generation: 5 requests per minute per IP (expensive operation)
  * - Public API: 100 requests per hour per IP
  * - Share Link Creation: 10 per hour per user
+ * - View Tracking: 20 requests per minute per IP (prevent view count inflation)
  *
  * Analytics:
  * - Enabled only for PDF generation (to monitor abuse patterns)
@@ -55,6 +56,15 @@ export const shareLinkRateLimit = new Ratelimit({
   limiter: Ratelimit.slidingWindow(10, '1 h'),
   analytics: false,
   prefix: 'ratelimit:sharelink',
+});
+
+// View tracking rate limiter: 20 requests per minute
+// Analytics disabled to reduce Redis storage costs
+export const viewTrackingRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(20, '1 m'),
+  analytics: false,
+  prefix: 'ratelimit:view',
 });
 
 /**

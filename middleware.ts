@@ -2,7 +2,7 @@ import { auth } from './auth';
 
 export default auth((req) => {
   const isLoggedIn = !!req.auth;
-  const isOnAdmin = req.nextUrl.pathname.startsWith('/admin');
+  const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');
   const isOnAPI = req.nextUrl.pathname.startsWith('/api');
 
   // Define public API routes that don't require authentication
@@ -15,8 +15,8 @@ export default auth((req) => {
     req.nextUrl.pathname.startsWith(route)
   );
 
-  // Protect admin routes
-  if (isOnAdmin && !isLoggedIn) {
+  // Protect dashboard routes
+  if (isOnDashboard && !isLoggedIn) {
     return Response.redirect(new URL('/auth/signin', req.nextUrl));
   }
 

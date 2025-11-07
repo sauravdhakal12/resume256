@@ -57,7 +57,7 @@ export default function NewResumePage() {
     try {
       await createEncryptedResume(title, content, undefined, false);
       showToast('Resume created successfully!', 'success');
-      router.push('/admin');
+      router.push('/dashboard');
     } catch (error) {
       console.error('Error creating resume:', error);
       showToast('Failed to create resume: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
@@ -67,7 +67,7 @@ export default function NewResumePage() {
   };
 
   const handleCancel = () => {
-    router.push('/admin');
+    router.push('/dashboard');
   };
 
   return (

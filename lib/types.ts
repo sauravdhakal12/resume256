@@ -21,6 +21,7 @@ export interface Resume {
   theme: ResumeTheme;
   is_encrypted?: boolean; // Flag to indicate if resume is encrypted
   is_shareable?: boolean; // Flag to indicate if resume uses per-resume key for sharing
+  view_count?: number; // Number of times the resume has been viewed
 }
 
 // Resume content structure
@@ -123,6 +124,7 @@ export interface ResumeListItem {
   theme: ResumeTheme;
   is_encrypted?: boolean;
   is_shareable?: boolean; // Whether resume uses per-resume encryption key
+  view_count?: number; // Number of times the resume has been viewed
 }
 
 // Note: ResumeListItem is used for both encrypted and unencrypted resumes

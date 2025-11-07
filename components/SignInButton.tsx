@@ -31,7 +31,7 @@ export default function SignInButton({
     <form
       action={async () => {
         'use server';
-        await signIn('github', { redirectTo: '/admin' });
+        await signIn('github', { redirectTo: '/dashboard' });
       }}
     >
       <button

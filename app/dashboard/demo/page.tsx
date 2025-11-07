@@ -166,13 +166,13 @@ export default function DemoPage() {
       <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 border-b border-blue-700">
         <div className="max-w-7xl mx-auto">
           <Link
-            href="/admin"
+            href="/dashboard"
             className="inline-flex items-center text-sm text-white/80 hover:text-white mb-3"
           >
             <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Back to Admin
+            Back to Dashboard
           </Link>
           <div className="flex items-center justify-between">
             <div>

@@ -55,8 +55,8 @@ export class ResumeDatabase {
    */
   static async getAllResumes(ownerId: string, includeArchived = false): Promise<ResumeListItem[]> {
     const result = includeArchived
-      ? await sql`SELECT id, owner_id, title, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
-      : await sql`SELECT id, owner_id, title, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
+      ? await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, is_encrypted, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
+      : await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, is_encrypted, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
 
     return result.rows.map(this.mapRowToResumeListItem);
   }
@@ -189,7 +189,7 @@ export class ResumeDatabase {
    */
   static async getResumeVersions(parentId: string, ownerId: string): Promise<ResumeListItem[]> {
     const result = await sql`
-      SELECT id, owner_id, title, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme
+      SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, is_encrypted, is_shareable, view_count
       FROM resumes
       WHERE parent_resume_id = ${parentId} AND owner_id = ${ownerId}
       ORDER BY created_at DESC
@@ -224,6 +224,7 @@ export class ResumeDatabase {
       theme: row.theme || 'professional',
       is_encrypted: row.is_encrypted || false,
       is_shareable: row.is_shareable || false,
+      view_count: row.view_count || 0,
     };
   }
 
@@ -246,6 +247,7 @@ export class ResumeDatabase {
       theme: row.theme || 'professional',
       is_encrypted: row.is_encrypted || false,
       is_shareable: row.is_shareable || false,
+      view_count: row.view_count || 0,
     };
   }
 
@@ -310,14 +312,14 @@ export class ResumeDatabase {
     const result = includeArchived
       ? await sql`
           SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived,
-                 is_public, private_token, parent_resume_id, theme, is_encrypted, is_shareable
+                 is_public, private_token, parent_resume_id, theme, is_encrypted, is_shareable, view_count
           FROM resumes
           WHERE owner_id = ${ownerId} AND is_encrypted = true
           ORDER BY updated_at DESC
         `
       : await sql`
           SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived,
-                 is_public, private_token, parent_resume_id, theme, is_encrypted, is_shareable
+                 is_public, private_token, parent_resume_id, theme, is_encrypted, is_shareable, view_count
           FROM resumes
           WHERE owner_id = ${ownerId} AND is_archived = false AND is_encrypted = true
           ORDER BY updated_at DESC
@@ -545,6 +547,17 @@ export class ResumeDatabase {
     `;
 
     return result.rowCount !== null && result.rowCount > 0;
+  }
+
+  /**
+   * Increment view count for a resume
+   */
+  static async incrementViewCount(resumeId: string): Promise<void> {
+    await sql`
+      UPDATE resumes
+      SET view_count = COALESCE(view_count, 0) + 1
+      WHERE id = ${resumeId}
+    `;
   }
 
   /**

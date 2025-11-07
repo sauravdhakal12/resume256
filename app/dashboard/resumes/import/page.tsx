@@ -76,9 +76,9 @@ export default function ImportResumePage() {
 
       // Store the parsed content in sessionStorage to pass to the new resume page
       sessionStorage.setItem('importedResumeContent', JSON.stringify(data.content));
-      
+
       // Redirect to new resume page
-      router.push('/admin/resumes/new?imported=true');
+      router.push('/dashboard/resumes/new?imported=true');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to import resume');
     } finally {
@@ -90,7 +90,7 @@ export default function ImportResumePage() {
     <div className="max-w-3xl mx-auto">
       <div className="mb-6">
         <Link
-          href="/admin"
+          href="/dashboard"
           className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-2"
         >
           ← Back to Dashboard
@@ -208,7 +208,7 @@ export default function ImportResumePage() {
           </button>
 
           <Link
-            href="/admin"
+            href="/dashboard"
             className="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-medium text-gray-900 dark:text-gray-100"
           >
             Cancel

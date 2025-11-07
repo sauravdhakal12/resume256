@@ -72,9 +72,9 @@ export const authConfig = {
     },
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const isOnAdmin = nextUrl.pathname.startsWith('/admin');
+      const isOnDashboard = nextUrl.pathname.startsWith('/dashboard');
 
-      if (isOnAdmin) {
+      if (isOnDashboard) {
         if (isLoggedIn) return true;
         return false; // Redirect unauthenticated users to login page
       }
