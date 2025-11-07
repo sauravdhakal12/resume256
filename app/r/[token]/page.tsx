@@ -312,7 +312,7 @@ export default function PublicResumePage() {
       case 'atsoptimized':
         return <ATSOptimizedTemplate content={content} />;
       case 'hybridats':
-        return <HybridATSTemplate content={content} />;
+        return <HybridATSTemplate content={content} colorScheme={colorScheme} />;
       case 'metrics':
         return <MetricsTemplate content={content} colorScheme={colorScheme} />;
       case 'simpleats':

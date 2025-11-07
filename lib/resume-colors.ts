@@ -8,7 +8,8 @@ import {
   CONSULTING_COLOR_SCHEMES,
   SIDEBARPRO_COLOR_SCHEMES,
   CREATIVE_COLOR_SCHEMES,
-  METRICS_COLOR_SCHEMES
+  METRICS_COLOR_SCHEMES,
+  HYBRIDATS_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -135,9 +136,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: [],
   },
   hybridats: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'navy',
+    availableSchemes: HYBRIDATS_COLOR_SCHEMES,
   },
   metrics: {
     supportsCustomColors: true,

@@ -52,6 +52,13 @@ import { emerald as metricsEmerald } from './metrics/emerald';
 import { amber as metricsAmber } from './metrics/amber';
 import { purple as metricsPurple } from './metrics/purple';
 
+// Hybrid ATS template schemes
+import { navy as hybridatsNavy } from './hybridats/navy';
+import { charcoal as hybridatsCharcoal } from './hybridats/charcoal';
+import { forest as hybridatsForest } from './hybridats/forest';
+import { burgundy as hybridatsBurgundy } from './hybridats/burgundy';
+import { teal as hybridatsTeal } from './hybridats/teal';
+
 /**
  * Professional template color schemes
  */
@@ -127,6 +134,17 @@ export const METRICS_COLOR_SCHEMES: ColorScheme[] = [
   metricsEmerald,
   metricsAmber,
   metricsPurple,
+];
+
+/**
+ * Hybrid ATS template color schemes
+ */
+export const HYBRIDATS_COLOR_SCHEMES: ColorScheme[] = [
+  hybridatsNavy,
+  hybridatsCharcoal,
+  hybridatsForest,
+  hybridatsBurgundy,
+  hybridatsTeal,
 ];
 
 // Re-export types

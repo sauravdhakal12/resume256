@@ -1,19 +1,21 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string | null;
 }
 
 /**
  * Hybrid ATS Template
- * 
+ *
  * Balances ATS compatibility with visual appeal
  * Based on best practices from:
  * - ATS optimization guidelines
  * - Modern resume design principles
  * - Recruiter feedback
- * 
+ *
  * Design Characteristics:
  * - Single-column layout for ATS compatibility
  * - Subtle visual enhancements (borders, spacing, typography)
@@ -21,23 +23,31 @@ interface TemplateProps {
  * - Clean hierarchy and readability
  * - Standard section headers for ATS parsing
  * - Visually appealing for human reviewers
- * 
+ *
  * Best For: Hybrid application processes, modern companies with ATS, balanced approach
  */
-export default function HybridATSTemplate({ content }: TemplateProps) {
+export default function HybridATSTemplate({ content, colorScheme }: TemplateProps) {
+  const colors = getColorScheme('hybridats', colorScheme);
+
   return (
     <div
       className="max-w-4xl mx-auto bg-white p-10"
       id="resume-content"
     >
       {/* Header with subtle styling */}
-      <header className="mb-6 pb-4 border-b-2 border-slate-800">
-        <h1 className="text-[2.25rem] font-bold text-slate-900 mb-2 tracking-tight">
+      <header className="mb-6 pb-4 border-b-2" style={{ borderColor: colors.borderColor }}>
+        <h1 className="text-[2.25rem] font-bold mb-2 tracking-tight" style={{ color: colors.sectionHeaderText }}>
           {content.contact.name}
         </h1>
         <div className="flex flex-wrap gap-2 text-sm text-slate-600">
           {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900 transition-colors">
+            <a
+              href={`mailto:${content.contact.email}`}
+              className="transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {content.contact.email}
             </a>
           )}
@@ -47,13 +57,29 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
           {content.contact.location && <span>{content.contact.location}</span>}
           {content.contact.location && content.contact.linkedin && <span className="text-slate-400">•</span>}
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors">
+            <a
+              href={content.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.linkedin && content.contact.github && <span className="text-slate-400">•</span>}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors">
+            <a
+              href={content.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
@@ -63,7 +89,7 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
       {/* Professional Summary */}
       {content.summary && (
         <section className="mb-6">
-          <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide border-l-4 border-slate-800 pl-3">
+          <h2 className="text-base font-bold mb-3 uppercase tracking-wide border-l-4 pl-3" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
             Professional Summary
           </h2>
           <p className="text-sm text-slate-700 leading-relaxed pl-3">
@@ -74,7 +100,7 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
 
       {/* Professional Experience */}
       <section className="mb-6">
-        <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide border-l-4 border-slate-800 pl-3">
+        <h2 className="text-base font-bold mb-3 uppercase tracking-wide border-l-4 pl-3" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
           Professional Experience
         </h2>
         <div className="space-y-4 pl-3">
@@ -82,15 +108,15 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
             <div key={exp.id}>
               <div className="flex justify-between items-baseline mb-1">
                 <div>
-                  <h3 className="font-bold text-slate-900">{exp.position}</h3>
+                  <h3 className="font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
                   <div className="text-sm text-slate-700">{exp.company} | {exp.location}</div>
                 </div>
                 <div className="text-sm text-slate-600 font-medium">
                   {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                 </div>
               </div>
-              
-              <ul className="list-disc ml-5 space-y-1.5 mt-2">
+
+              <ul className="ml-5 space-y-1.5 mt-2" style={{ listStyleType: 'disc', color: colors.accentText }}>
                 {exp.description.map((item, idx) => (
                   <li key={idx} className="text-sm text-slate-700 leading-relaxed">
                     {item}
@@ -100,7 +126,7 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
 
               {exp.technologies && exp.technologies.length > 0 && (
                 <div className="mt-2 text-xs text-slate-600">
-                  <span className="font-semibold text-slate-700">Technologies:</span> {exp.technologies.join(', ')}
+                  <span className="font-semibold" style={{ color: colors.primary }}>Technologies:</span> {exp.technologies.join(', ')}
                 </div>
               )}
             </div>
@@ -110,7 +136,7 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
 
       {/* Education */}
       <section className="mb-6">
-        <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide border-l-4 border-slate-800 pl-3">
+        <h2 className="text-base font-bold mb-3 uppercase tracking-wide border-l-4 pl-3" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
           Education
         </h2>
         <div className="space-y-3 pl-3">
@@ -118,7 +144,7 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
             <div key={edu.id}>
               <div className="flex justify-between items-baseline">
                 <div>
-                  <h3 className="font-bold text-slate-900">{edu.degree} in {edu.field}</h3>
+                  <h3 className="font-bold" style={{ color: colors.primary }}>{edu.degree} in {edu.field}</h3>
                   <div className="text-sm text-slate-700">{edu.institution} | {edu.location}</div>
                 </div>
                 <div className="text-sm text-slate-600 font-medium">
@@ -129,7 +155,7 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
                 <div className="text-sm text-slate-700 mt-1">GPA: {edu.gpa}</div>
               )}
               {edu.achievements && edu.achievements.length > 0 && (
-                <ul className="list-disc ml-5 mt-1 space-y-1">
+                <ul className="ml-5 mt-1 space-y-1" style={{ listStyleType: 'disc', color: colors.accentText }}>
                   {edu.achievements.map((achievement, idx) => (
                     <li key={idx} className="text-sm text-slate-700">
                       {achievement}
@@ -144,31 +170,31 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
 
       {/* Technical Skills */}
       <section className="mb-6">
-        <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide border-l-4 border-slate-800 pl-3">
+        <h2 className="text-base font-bold mb-3 uppercase tracking-wide border-l-4 pl-3" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
           Technical Skills
         </h2>
         <div className="space-y-2 pl-3">
           {content.skills.technical && content.skills.technical.length > 0 && (
             <div className="text-sm">
-              <span className="font-bold text-slate-900">Languages: </span>
+              <span className="font-bold" style={{ color: colors.primary }}>Languages: </span>
               <span className="text-slate-700">{content.skills.technical.join(', ')}</span>
             </div>
           )}
           {content.skills.frameworks && content.skills.frameworks.length > 0 && (
             <div className="text-sm">
-              <span className="font-bold text-slate-900">Frameworks: </span>
+              <span className="font-bold" style={{ color: colors.primary }}>Frameworks: </span>
               <span className="text-slate-700">{content.skills.frameworks.join(', ')}</span>
             </div>
           )}
           {content.skills.tools && content.skills.tools.length > 0 && (
             <div className="text-sm">
-              <span className="font-bold text-slate-900">Tools: </span>
+              <span className="font-bold" style={{ color: colors.primary }}>Tools: </span>
               <span className="text-slate-700">{content.skills.tools.join(', ')}</span>
             </div>
           )}
           {content.skills.other && content.skills.other.length > 0 && (
             <div className="text-sm">
-              <span className="font-bold text-slate-900">Other: </span>
+              <span className="font-bold" style={{ color: colors.primary }}>Other: </span>
               <span className="text-slate-700">{content.skills.other.join(', ')}</span>
             </div>
           )}
@@ -178,36 +204,52 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
       {/* Projects */}
       {content.projects && content.projects.length > 0 && (
         <section className="mb-6">
-          <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wide border-l-4 border-slate-800 pl-3">
+          <h2 className="text-base font-bold mb-3 uppercase tracking-wide border-l-4 pl-3" style={{ color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
             Projects
           </h2>
           <div className="space-y-4 pl-3">
             {content.projects.map((project) => (
               <div key={project.id}>
                 <div className="flex justify-between items-baseline mb-1">
-                  <h3 className="font-bold text-slate-900">{project.name}</h3>
+                  <h3 className="font-bold" style={{ color: colors.primary }}>{project.name}</h3>
                   {(project.link || project.github) && (
                     <div className="text-xs text-slate-600 flex gap-2">
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium transition-colors"
+                          style={{ color: 'inherit' }}
+                          onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                          onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                        >
                           [Demo]
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium transition-colors"
+                          style={{ color: 'inherit' }}
+                          onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                          onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                        >
                           [Code]
                         </a>
                       )}
                     </div>
                   )}
                 </div>
-                
+
                 {project.description && (
                   <p className="text-sm text-slate-700 mb-2">{project.description}</p>
                 )}
 
                 {project.highlights && project.highlights.length > 0 && (
-                  <ul className="list-disc ml-5 space-y-1">
+                  <ul className="ml-5 space-y-1" style={{ listStyleType: 'disc', color: colors.accentText }}>
                     {project.highlights.map((highlight, idx) => (
                       <li key={idx} className="text-sm text-slate-700">
                         {highlight}
@@ -218,7 +260,7 @@ export default function HybridATSTemplate({ content }: TemplateProps) {
 
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="mt-2 text-xs text-slate-600">
-                    <span className="font-semibold text-slate-700">Technologies:</span> {project.technologies.join(', ')}
+                    <span className="font-semibold" style={{ color: colors.primary }}>Technologies:</span> {project.technologies.join(', ')}
                   </div>
                 )}
               </div>

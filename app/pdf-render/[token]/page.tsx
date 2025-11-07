@@ -128,7 +128,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       templateComponent = <ATSOptimizedTemplate content={content} />;
       break;
     case 'hybridats':
-      templateComponent = <HybridATSTemplate content={content} />;
+      templateComponent = <HybridATSTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'metrics':
       templateComponent = <MetricsTemplate content={content} colorScheme={colorScheme} />;
