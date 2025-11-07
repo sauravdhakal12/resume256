@@ -1,0 +1,44 @@
+/**
+ * Color schemes organized by template
+ * This module exports all available color schemes for resume templates
+ */
+
+import { ColorScheme } from './types';
+
+// Shared schemes (with template-specific variants)
+import { navyProfessional, navyExecutive } from './shared/navy';
+import { emeraldProfessional, emeraldExecutive } from './shared/emerald';
+import { rubyProfessional, rubyExecutive } from './shared/ruby';
+import { slateProfessional, slateExecutive } from './shared/slate';
+
+// Unique schemes (template-specific)
+import { teal } from './unique/teal';
+import { amber } from './unique/amber';
+import { violet } from './unique/violet';
+
+/**
+ * Professional template color schemes
+ */
+export const PROFESSIONAL_COLOR_SCHEMES: ColorScheme[] = [
+  teal,
+  navyProfessional,
+  emeraldProfessional,
+  rubyProfessional,
+  slateProfessional,
+];
+
+/**
+ * Executive template color schemes
+ */
+export const EXECUTIVE_COLOR_SCHEMES: ColorScheme[] = [
+  amber,
+  navyExecutive,
+  emeraldExecutive,
+  rubyExecutive,
+  slateExecutive,
+  violet,
+];
+
+// Re-export types
+export type { ColorScheme } from './types';
+
