@@ -11,10 +11,12 @@ import { emeraldProfessional, emeraldExecutive } from './shared/emerald';
 import { rubyProfessional, rubyExecutive } from './shared/ruby';
 import { slateProfessional, slateExecutive } from './shared/slate';
 
-// Unique schemes (template-specific)
-import { teal } from './unique/teal';
-import { amber } from './unique/amber';
-import { violet } from './unique/violet';
+// Professional template schemes
+import { teal } from './professional/teal';
+
+// Executive template schemes
+import { amber } from './executive/amber';
+import { violet } from './executive/violet';
 
 /**
  * Professional template color schemes
