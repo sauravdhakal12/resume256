@@ -66,6 +66,13 @@ import { forest as hybridatsForest } from './hybridats/forest';
 import { burgundy as hybridatsBurgundy } from './hybridats/burgundy';
 import { teal as hybridatsTeal } from './hybridats/teal';
 
+// Academic template schemes
+import { navy as academicNavy } from './academic/navy';
+import { burgundy as academicBurgundy } from './academic/burgundy';
+import { forest as academicForest } from './academic/forest';
+import { slate as academicSlate } from './academic/slate';
+import { brown } from './academic/brown';
+
 /**
  * Professional template color schemes
  */
@@ -163,6 +170,17 @@ export const HYBRIDATS_COLOR_SCHEMES: ColorScheme[] = [
   hybridatsForest,
   hybridatsBurgundy,
   hybridatsTeal,
+];
+
+/**
+ * Academic template color schemes
+ */
+export const ACADEMIC_COLOR_SCHEMES: ColorScheme[] = [
+  academicNavy,
+  academicBurgundy,
+  academicForest,
+  academicSlate,
+  brown,
 ];
 
 // Re-export types

@@ -10,7 +10,8 @@ import {
   SIDEBARPRO_COLOR_SCHEMES,
   CREATIVE_COLOR_SCHEMES,
   METRICS_COLOR_SCHEMES,
-  HYBRIDATS_COLOR_SCHEMES
+  HYBRIDATS_COLOR_SCHEMES,
+  ACADEMIC_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -107,9 +108,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: CONSULTING_COLOR_SCHEMES,
   },
   academic: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'navy',
+    availableSchemes: ACADEMIC_COLOR_SCHEMES,
   },
   classicats: {
     supportsCustomColors: false,
@@ -274,6 +275,23 @@ function validateProfessionalScheme(scheme: ColorScheme): ContrastCheck[] {
   checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
   checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
   checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for Academic template
+ * Single column, serif fonts, traditional layout with borders
+ */
+function validateAcademicScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // All text on white background
+  checks.push(checkContrast('Accent Text on White (Links)', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Color on White (Section Borders)', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White (Header Border)', scheme.borderColor, '#ffffff', warnings));
 
   return checks;
 }
@@ -500,6 +518,9 @@ export function validateColorScheme(scheme: ColorScheme, templateTheme: ResumeTh
       break;
     case 'professional':
       checks = validateProfessionalScheme(scheme);
+      break;
+    case 'academic':
+      checks = validateAcademicScheme(scheme);
       break;
     case 'modern':
       checks = validateModernScheme(scheme);

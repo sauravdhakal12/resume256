@@ -1,22 +1,33 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string | null;
 }
 
-export default function AcademicTemplate({ content }: TemplateProps) {
+export default function AcademicTemplate({ content, colorScheme }: TemplateProps) {
+  // Get the color scheme (defaults to navy if not specified)
+  const colors = getColorScheme('academic', colorScheme);
+
   return (
     <div className="max-w-4xl mx-auto bg-white p-12 shadow-2xl" id="resume-content">
       {/* Academic Header - Traditional and Formal */}
-      <header className="text-center border-b-2 border-slate-800 pb-6 mb-8">
+      <header className="text-center pb-6 mb-8 border-b-2" style={{ borderColor: colors.borderColor }}>
         <h1 className="text-[2.5rem] font-bold text-slate-900 mb-3 tracking-tight leading-tight" style={{ fontFamily: 'serif' }}>
           {content.contact.name}
         </h1>
         
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-slate-700" style={{ fontFamily: 'serif' }}>
           {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900">
+            <a
+              href={`mailto:${content.contact.email}`}
+              className="transition-colors"
+              style={{ color: colors.accentText }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+            >
               {content.contact.email}
             </a>
           )}
@@ -25,20 +36,44 @@ export default function AcademicTemplate({ content }: TemplateProps) {
           {content.contact.location && <span>•</span>}
           {content.contact.location && <span>{content.contact.location}</span>}
         </div>
-        
+
         <div className="flex justify-center gap-4 mt-3 text-sm" style={{ fontFamily: 'serif' }}>
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
+            <a
+              href={content.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors"
+              style={{ color: colors.accentText }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+            >
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
+            <a
+              href={content.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors"
+              style={{ color: colors.accentText }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+            >
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
           {content.contact.website && (
-            <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900">
+            <a
+              href={content.contact.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors"
+              style={{ color: colors.accentText }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+            >
               {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
@@ -58,7 +93,7 @@ export default function AcademicTemplate({ content }: TemplateProps) {
       {/* Education - Primary section for academic CVs */}
       {content.education && content.education.length > 0 && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider pb-2 border-b" style={{ fontFamily: 'serif', borderColor: colors.primary }}>
             Education
           </h2>
           <div className="space-y-5">
@@ -95,7 +130,7 @@ export default function AcademicTemplate({ content }: TemplateProps) {
       {/* Professional Experience / Academic Positions */}
       {content.experience && content.experience.length > 0 && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider pb-2 border-b" style={{ fontFamily: 'serif', borderColor: colors.primary }}>
             Academic & Professional Experience
           </h2>
           <div className="space-y-5">
@@ -134,7 +169,7 @@ export default function AcademicTemplate({ content }: TemplateProps) {
       {/* Research Projects / Publications */}
       {content.projects && content.projects.length > 0 && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider pb-2 border-b" style={{ fontFamily: 'serif', borderColor: colors.primary }}>
             Research Projects
           </h2>
           <div className="space-y-5">
@@ -144,12 +179,28 @@ export default function AcademicTemplate({ content }: TemplateProps) {
                   <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>{project.name}</h3>
                   <div className="flex gap-3 text-xs ml-4" style={{ fontFamily: 'serif' }}>
                     {project.link && (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 underline">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline transition-colors"
+                        style={{ color: colors.accentText }}
+                        onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                        onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                      >
                         View
                       </a>
                     )}
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 underline">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline transition-colors"
+                        style={{ color: colors.accentText }}
+                        onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                        onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                      >
                         Repository
                       </a>
                     )}
@@ -177,7 +228,7 @@ export default function AcademicTemplate({ content }: TemplateProps) {
       {/* Technical Skills */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider border-b border-slate-400 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold text-slate-900 mb-5 text-center uppercase tracking-wider pb-2 border-b" style={{ fontFamily: 'serif', borderColor: colors.primary }}>
             Technical Skills
           </h2>
           <div className="space-y-3" style={{ fontFamily: 'serif' }}>

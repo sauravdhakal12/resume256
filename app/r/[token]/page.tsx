@@ -304,7 +304,7 @@ export default function PublicResumePage() {
       case 'consulting':
         return <ConsultingTemplate content={content} colorScheme={colorScheme} />;
       case 'academic':
-        return <AcademicTemplate content={content} />;
+        return <AcademicTemplate content={content} colorScheme={colorScheme} />;
       case 'classicats':
         return <ClassicATSTemplate content={content} />;
       case 'sidebarpro':
