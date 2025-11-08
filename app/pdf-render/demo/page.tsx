@@ -26,7 +26,7 @@ import { demoResumeContent } from '@/lib/demo-resumes';
 export default function PDFRenderDemoPage() {
   const searchParams = useSearchParams();
   const themeParam = searchParams.get('theme');
-  const colorScheme = searchParams.get('colorScheme');
+  const colorScheme = searchParams.get('colorScheme') ?? undefined;
   const theme = (themeParam || 'professional') as ResumeTheme;
 
   const content = demoResumeContent;

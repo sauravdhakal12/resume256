@@ -150,7 +150,7 @@ export default function PublicDemoPage() {
       case 'modern':
         return <ModernTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'minimal':
-        return <MinimalTemplate content={demoResumeContent} colorScheme={colorScheme} />;
+        return <MinimalTemplate content={demoResumeContent} />;
       case 'creative':
         return <CreativeTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'executive':
@@ -158,7 +158,7 @@ export default function PublicDemoPage() {
       case 'technical':
         return <TechnicalTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'compact':
-        return <CompactTemplate content={demoResumeContent} colorScheme={colorScheme} />;
+        return <CompactTemplate content={demoResumeContent} />;
       case 'cyberpunk':
         return <CyberpunkTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'corporate':
@@ -168,21 +168,21 @@ export default function PublicDemoPage() {
       case 'academic':
         return <AcademicTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'classicats':
-        return <ClassicATSTemplate content={demoResumeContent} colorScheme={colorScheme} />;
+        return <ClassicATSTemplate content={demoResumeContent} />;
       case 'sidebarpro':
         return <SidebarProTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'amazonlp':
-        return <LeadershipFocusedTemplate content={demoResumeContent} colorScheme={colorScheme} />;
+        return <LeadershipFocusedTemplate content={demoResumeContent} />;
       case 'googleswe':
-        return <FAANGSWETemplate content={demoResumeContent} colorScheme={colorScheme} />;
+        return <FAANGSWETemplate content={demoResumeContent} />;
       case 'atsoptimized':
-        return <ATSOptimizedTemplate content={demoResumeContent} colorScheme={colorScheme} />;
+        return <ATSOptimizedTemplate content={demoResumeContent} />;
       case 'hybridats':
         return <HybridATSTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'metrics':
         return <MetricsTemplate content={demoResumeContent} colorScheme={colorScheme} />;
       case 'simpleats':
-        return <SimpleATSTemplate content={demoResumeContent} colorScheme={colorScheme} />;
+        return <SimpleATSTemplate content={demoResumeContent} />;
       case 'professional':
       default:
         return <ProfessionalTemplate content={demoResumeContent} colorScheme={colorScheme} />;

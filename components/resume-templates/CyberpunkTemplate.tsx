@@ -49,8 +49,8 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                   color: colors.primaryLight,
                   borderColor: `${colors.primary}80`
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
-                onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight}>
+                onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter || ''}
+                onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight || ''}>
                 &gt; {content.contact.email}
               </a>
             )}
@@ -59,24 +59,24 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
             {content.contact.linkedin && (
               <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors"
                 style={{ color: colors.primaryLight }}
-                onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
-                onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight}>
+                onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter || ''}
+                onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight || ''}>
                 {formatUrlForDisplay(content.contact.linkedin)}
               </a>
             )}
             {content.contact.github && (
               <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="transition-colors"
                 style={{ color: colors.accent2Dark }}
-                onMouseEnter={(e) => e.currentTarget.style.color = colors.accent2}
-                onMouseLeave={(e) => e.currentTarget.style.color = colors.accent2Dark}>
+                onMouseEnter={(e) => e.currentTarget.style.color = colors.accent2 || ''}
+                onMouseLeave={(e) => e.currentTarget.style.color = colors.accent2Dark || ''}>
                 {formatUrlForDisplay(content.contact.github)}
               </a>
             )}
             {content.contact.website && (
               <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="transition-colors"
                 style={{ color: colors.primaryLight }}
-                onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
-                onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight}>
+                onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter || ''}
+                onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight || ''}>
                 {formatUrlForDisplay(content.contact.website)}
               </a>
             )}
@@ -286,8 +286,8 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                           color: colors.primaryLight,
                           borderColor: `${colors.primary}80`
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
-                        onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight}>
+                        onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter || ''}
+                        onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight || ''}>
                         [DEMO]
                       </a>
                     )}
@@ -297,8 +297,8 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                           color: colors.accent2Dark,
                           borderColor: `${colors.accent2}80`
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.color = colors.accent2}
-                        onMouseLeave={(e) => e.currentTarget.style.color = colors.accent2Dark}>
+                        onMouseEnter={(e) => e.currentTarget.style.color = colors.accent2 || ''}
+                        onMouseLeave={(e) => e.currentTarget.style.color = colors.accent2Dark || ''}>
                         [CODE]
                       </a>
                     )}

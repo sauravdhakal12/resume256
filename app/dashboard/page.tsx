@@ -1,14 +1,114 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { ResumeListItem, ResumeTheme, ShareLink } from '@/lib/types';
+import { ResumeListItem, ResumeTheme, ShareLink, ResumeContent } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
+import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
+import ModernTemplate from '@/components/resume-templates/ModernTemplate';
+import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
+import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
+import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
+import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
+import CompactTemplate from '@/components/resume-templates/CompactTemplate';
+import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
+import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
+import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
+import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
+import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
+import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
+import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
+import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
+import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
+import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
+import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
+import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
+
+// Helper function to render template preview
+function TemplatePreview({
+  theme,
+  colorScheme,
+  content,
+  isLoading
+}: {
+  theme: ResumeTheme;
+  colorScheme?: string | null;
+  content?: ResumeContent | null;
+  isLoading?: boolean;
+}) {
+  // Use real content if available, otherwise fall back to demo content
+  const contentToRender = content || demoResumeContent;
+  // Convert null to undefined for template props
+  const colorSchemeValue = colorScheme ?? undefined;
+
+  const renderTemplate = () => {
+    switch (theme) {
+      case 'professional':
+        return <ProfessionalTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'modern':
+        return <ModernTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'minimal':
+        return <MinimalTemplate content={contentToRender} />;
+      case 'creative':
+        return <CreativeTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'executive':
+        return <ExecutiveTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'technical':
+        return <TechnicalTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'compact':
+        return <CompactTemplate content={contentToRender} />;
+      case 'cyberpunk':
+        return <CyberpunkTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'corporate':
+        return <CorporateTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'consulting':
+        return <ConsultingTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'academic':
+        return <AcademicTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'classicats':
+        return <ClassicATSTemplate content={contentToRender} />;
+      case 'sidebarpro':
+        return <SidebarProTemplate content={contentToRender} />;
+      case 'amazonlp':
+        return <LeadershipFocusedTemplate content={contentToRender} />;
+      case 'googleswe':
+        return <FAANGSWETemplate content={contentToRender} />;
+      case 'atsoptimized':
+        return <ATSOptimizedTemplate content={contentToRender} />;
+      case 'hybridats':
+        return <HybridATSTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'metrics':
+        return <MetricsTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+      case 'simpleats':
+        return <SimpleATSTemplate content={contentToRender} />;
+      default:
+        return <ProfessionalTemplate content={contentToRender} colorScheme={colorSchemeValue} />;
+    }
+  };
+
+  return (
+    <div className="w-full h-full overflow-hidden bg-white relative">
+      <div className="origin-top-left" style={{ transform: 'scale(0.35)', width: '286%' }}>
+        {renderTemplate()}
+      </div>
+
+      {/* Loading overlay */}
+      {isLoading && (
+        <div className="absolute inset-0 bg-white/80 dark:bg-gray-900/80 flex items-center justify-center">
+          <div className="flex flex-col items-center gap-2">
+            <div className="w-8 h-8 border-3 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+            <span className="text-xs text-gray-600 dark:text-gray-400">Loading preview...</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function AdminDashboard() {
   const [resumes, setResumes] = useState<ResumeListItem[]>([]);
@@ -26,8 +126,15 @@ export default function AdminDashboard() {
   const [editAliasValue, setEditAliasValue] = useState<string>('');
   const [isAdding, setIsAdding] = useState(false);
   const [addedCount, setAddedCount] = useState(0);
+
+  // Lazy loading state for resume content
+  const [decryptedContent, setDecryptedContent] = useState<Record<string, ResumeContent>>({});
+  const [loadingContent, setLoadingContent] = useState<Record<string, boolean>>({});
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const { fetchEncryptedResumes, hasKey, toggleShareable, createEncryptedResume } = useEncryptedResumes();
+  const { fetchEncryptedResumes, fetchEncryptedResume, hasKey, toggleShareable, createEncryptedResume } = useEncryptedResumes();
   const { userPassword } = useEncryption();
   const { showToast } = useToast();
 
@@ -79,6 +186,72 @@ export default function AdminDashboard() {
       setLoading(false);
     }
   };
+
+  // Fetch and decrypt resume content for a specific resume
+  const fetchResumeContent = useCallback(async (resumeId: string) => {
+    // Skip if already loaded or currently loading
+    if (decryptedContent[resumeId] || loadingContent[resumeId]) {
+      return;
+    }
+
+    try {
+      setLoadingContent(prev => ({ ...prev, [resumeId]: true }));
+      const resume = await fetchEncryptedResume(resumeId);
+      setDecryptedContent(prev => ({ ...prev, [resumeId]: resume.content as ResumeContent }));
+    } catch (error) {
+      console.error('Error fetching resume content:', error);
+      // Don't show toast for content loading errors - just fall back to demo content
+    } finally {
+      setLoadingContent(prev => ({ ...prev, [resumeId]: false }));
+    }
+  }, [decryptedContent, loadingContent, fetchEncryptedResume]);
+
+  // Set up Intersection Observer for lazy loading
+  useEffect(() => {
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const resumeId = entry.target.getAttribute('data-resume-id');
+            if (resumeId) {
+              fetchResumeContent(resumeId);
+            }
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '50px', // Start loading 50px before the card enters viewport
+        threshold: 0.1,
+      }
+    );
+
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
+  }, [fetchResumeContent]);
+
+  // Observe cards when they're mounted
+  useEffect(() => {
+    const observer = observerRef.current;
+    if (!observer) return;
+
+    Object.values(cardRefs.current).forEach((card) => {
+      if (card) {
+        observer.observe(card);
+      }
+    });
+
+    return () => {
+      Object.values(cardRefs.current).forEach((card) => {
+        if (card) {
+          observer.unobserve(card);
+        }
+      });
+    };
+  }, [resumes]);
 
   const fetchShareLinks = async (resumeId: string) => {
     try {
@@ -600,353 +773,364 @@ export default function AdminDashboard() {
           </div>
         </div>
       ) : (
-        <div className="bg-white dark:bg-gray-800 shadow-xl rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700">
-              <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                  Title
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                  Theme
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                  Created
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                  Updated
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                  Visibility
-                </th>
-                <th className="px-6 py-4 text-right text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-              {resumes.map((resume) => (
-                <React.Fragment key={resume.id}>
-                  <tr className={`hover:bg-blue-50 dark:hover:bg-gray-700/50 transition-all duration-150 ${
-                    updatingResumeId === resume.id ? 'opacity-50' : 'opacity-100'
-                  }`}>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-2">
-                        {resume.is_shareable && (
-                          <button
-                            onClick={() => toggleExpandResume(resume.id)}
-                            className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-                          >
-                            {expandedResumeId === resume.id ? '▼' : '▶'}
-                          </button>
-                        )}
-                        <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                          {resume.title}
-                        </div>
-                      </div>
-                    </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <select
-                      value={resume.theme}
-                      onChange={(e) => updateTheme(resume.id, e.target.value as ResumeTheme)}
-                      className="text-sm border border-gray-300 dark:border-gray-600 rounded-md px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {resumes.map((resume) => (
+            <div
+              key={resume.id}
+              ref={(el) => { cardRefs.current[resume.id] = el; }}
+              data-resume-id={resume.id}
+              className={`bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-200 flex flex-col ${
+                updatingResumeId === resume.id ? 'opacity-50' : 'opacity-100'
+              }`}
+            >
+              {/* Template Preview */}
+              <div className="relative h-48 bg-gray-100 dark:bg-gray-900 overflow-hidden border-b border-gray-200 dark:border-gray-700 cursor-pointer group"
+                onClick={() => handlePreview(resume)}
+                title="Click to preview full resume"
+              >
+                <TemplatePreview
+                  theme={resume.theme}
+                  colorScheme={resume.color_scheme}
+                  content={decryptedContent[resume.id]}
+                  isLoading={loadingContent[resume.id]}
+                />
+
+                {/* Hover overlay */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-200 flex items-center justify-center">
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white dark:bg-gray-800 rounded-full p-3 shadow-lg">
+                    <svg className="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* View count badge */}
+                {resume.view_count > 0 && (
+                  <div className="absolute top-2 right-2 bg-purple-600 dark:bg-purple-500 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1 shadow-md z-10">
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    {resume.view_count}
+                  </div>
+                )}
+              </div>
+
+              {/* Resume Info */}
+              <div className="p-4 flex-1 flex flex-col">
+                {/* Title and expand button */}
+                <div className="flex items-start gap-2 mb-3">
+                  {resume.is_shareable && (
+                    <button
+                      onClick={() => toggleExpandResume(resume.id)}
+                      className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mt-0.5"
+                      title="Toggle share links"
                     >
-                      <option value="professional">Professional</option>
-                      <option value="modern">Modern</option>
-                      <option value="minimal">Minimal</option>
-                      <option value="creative">Creative</option>
-                      <option value="executive">Executive</option>
-                      <option value="technical">Technical (for fun)</option>
-                      <option value="compact">Compact</option>
-                      <option value="cyberpunk">Cyberpunk (for fun)</option>
-                      <option value="corporate">Corporate</option>
-                      <option value="consulting">Consulting</option>
-                      <option value="academic">Academic</option>
-                      <option value="classicats">Classic ATS</option>
-                      <option value="sidebarpro">Sidebar Pro</option>
-                      <option value="amazonlp">Leadership Focused</option>
-                      <option value="googleswe">FAANG SWE</option>
-                      <option value="atsoptimized">ATS Optimized</option>
-                      <option value="hybridats">Hybrid ATS</option>
-                      <option value="metrics">Metrics Focused</option>
-                      <option value="simpleats">Simple ATS</option>
-                    </select>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                    {new Date(resume.created_at).toLocaleDateString()}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                    {new Date(resume.updated_at).toLocaleDateString()}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                      {expandedResumeId === resume.id ? '▼' : '▶'}
+                    </button>
+                  )}
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100 flex-1 line-clamp-2">
+                    {resume.title}
+                  </h3>
+                </div>
+
+                {/* Theme selector */}
+                <div className="mb-3">
+                  <label className="text-xs text-gray-600 dark:text-gray-400 mb-1 block">Theme</label>
+                  <select
+                    value={resume.theme}
+                    onChange={(e) => updateTheme(resume.id, e.target.value as ResumeTheme)}
+                    className="w-full text-xs border border-gray-300 dark:border-gray-600 rounded-md px-2 py-1.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="professional">Professional</option>
+                    <option value="modern">Modern</option>
+                    <option value="minimal">Minimal</option>
+                    <option value="creative">Creative</option>
+                    <option value="executive">Executive</option>
+                    <option value="technical">Technical</option>
+                    <option value="compact">Compact</option>
+                    <option value="cyberpunk">Cyberpunk</option>
+                    <option value="corporate">Corporate</option>
+                    <option value="consulting">Consulting</option>
+                    <option value="academic">Academic</option>
+                    <option value="classicats">Classic ATS</option>
+                    <option value="sidebarpro">Sidebar Pro</option>
+                    <option value="amazonlp">Leadership Focused</option>
+                    <option value="googleswe">FAANG SWE</option>
+                    <option value="atsoptimized">ATS Optimized</option>
+                    <option value="hybridats">Hybrid ATS</option>
+                    <option value="metrics">Metrics Focused</option>
+                    <option value="simpleats">Simple ATS</option>
+                  </select>
+                </div>
+
+                {/* Metadata */}
+                <div className="space-y-2 mb-3 text-xs text-gray-600 dark:text-gray-400">
+                  <div className="flex justify-between">
+                    <span>Created:</span>
+                    <span>{new Date(resume.created_at).toLocaleDateString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Updated:</span>
+                    <span>{new Date(resume.updated_at).toLocaleDateString()}</span>
+                  </div>
+                </div>
+
+                {/* Status badges */}
+                <div className="flex items-center gap-2 mb-4">
+                  <span
+                    className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                      resume.is_archived
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300'
+                        : 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300'
+                    }`}
+                  >
+                    {resume.is_archived ? 'Archived' : 'Active'}
+                  </span>
+                  <button
+                    onClick={() => handleToggleShareable(resume.id, resume.is_shareable || false)}
+                    disabled={updatingResumeId === resume.id}
+                    className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                      resume.is_shareable
+                        ? 'bg-blue-600 dark:bg-blue-500'
+                        : 'bg-gray-300 dark:bg-gray-600'
+                    } ${updatingResumeId === resume.id ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                    title={resume.is_shareable ? 'Make non-shareable' : 'Make shareable'}
+                  >
                     <span
-                      className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                        resume.is_archived
-                          ? 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300'
-                          : 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300'
+                      className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                        resume.is_shareable ? 'translate-x-5' : 'translate-x-1'
                       }`}
-                    >
-                      {resume.is_archived ? 'Archived' : 'Active'}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-gray-600 dark:text-gray-400">Shareable:</span>
-                      <button
-                        onClick={() => handleToggleShareable(resume.id, resume.is_shareable || false)}
-                        disabled={updatingResumeId === resume.id}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          resume.is_shareable
-                            ? 'bg-blue-600 dark:bg-blue-500'
-                            : 'bg-gray-300 dark:bg-gray-600'
-                        } ${updatingResumeId === resume.id ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-                        title={resume.is_shareable ? 'Make non-shareable' : 'Make shareable'}
-                      >
-                        <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                            resume.is_shareable ? 'translate-x-6' : 'translate-x-1'
-                          }`}
-                        />
-                      </button>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <div className="inline-flex items-center gap-1 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-1 border border-gray-200 dark:border-gray-600">
-                      {/* Preview */}
-                      <button
-                        onClick={() => handlePreview(resume)}
-                        className="p-2 text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded transition-colors"
-                        title="Preview resume"
-                        aria-label="Preview resume"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                      </button>
+                    />
+                  </button>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">
+                    {resume.is_shareable ? 'Shareable' : 'Private'}
+                  </span>
+                </div>
 
-                      {/* Edit */}
-                      <Link
-                        href={`/dashboard/resumes/${resume.id}/edit`}
-                        className="p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/30 rounded transition-colors"
-                        title="Edit resume"
-                        aria-label="Edit resume"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                      </Link>
+                {/* Action buttons */}
+                <div className="grid grid-cols-5 gap-1 mt-auto">
+                  {/* Preview */}
+                  <button
+                    onClick={() => handlePreview(resume)}
+                    className="p-2 text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded transition-colors"
+                    title="Preview resume"
+                  >
+                    <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
 
-                      <div className="w-px h-6 bg-gray-300 dark:bg-gray-600 mx-1"></div>
+                  {/* Edit */}
+                  <Link
+                    href={`/dashboard/resumes/${resume.id}/edit`}
+                    className="p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/30 rounded transition-colors"
+                    title="Edit resume"
+                  >
+                    <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                  </Link>
 
-                      {/* Duplicate */}
-                      <button
-                        onClick={() => duplicateResume(resume.id, resume.title)}
-                        className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
-                        title="Duplicate resume"
-                        aria-label="Duplicate resume"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                      </button>
+                  {/* Duplicate */}
+                  <button
+                    onClick={() => duplicateResume(resume.id, resume.title)}
+                    className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
+                    title="Duplicate resume"
+                  >
+                    <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                  </button>
 
-                      {/* Archive */}
-                      <button
-                        onClick={() => archiveResume(resume.id, resume.is_archived)}
-                        className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
-                        title={resume.is_archived ? 'Unarchive resume' : 'Archive resume'}
-                        aria-label={resume.is_archived ? 'Unarchive resume' : 'Archive resume'}
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                        </svg>
-                      </button>
+                  {/* Archive */}
+                  <button
+                    onClick={() => archiveResume(resume.id, resume.is_archived)}
+                    className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
+                    title={resume.is_archived ? 'Unarchive resume' : 'Archive resume'}
+                  >
+                    <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                    </svg>
+                  </button>
 
-                      {/* Delete */}
-                      <button
-                        onClick={() => handleDeleteClick(resume.id)}
-                        className={`p-2 rounded transition-all ${
-                          confirmDeleteId === resume.id
-                            ? 'bg-orange-500 dark:bg-orange-600 text-white hover:bg-orange-600 dark:hover:bg-orange-700'
-                            : 'text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30'
-                        }`}
-                        title={confirmDeleteId === resume.id ? 'Click again to confirm delete' : 'Delete resume'}
-                        aria-label={confirmDeleteId === resume.id ? 'Click again to confirm delete' : 'Delete resume'}
-                      >
-                        {confirmDeleteId === resume.id ? (
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                        ) : (
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
+                  {/* Delete */}
+                  <button
+                    onClick={() => handleDeleteClick(resume.id)}
+                    className={`p-2 rounded transition-all ${
+                      confirmDeleteId === resume.id
+                        ? 'bg-orange-500 dark:bg-orange-600 text-white hover:bg-orange-600 dark:hover:bg-orange-700'
+                        : 'text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30'
+                    }`}
+                    title={confirmDeleteId === resume.id ? 'Click again to confirm delete' : 'Delete resume'}
+                  >
+                    {confirmDeleteId === resume.id ? (
+                      <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                    ) : (
+                      <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Expandable share links section */}
+              {expandedResumeId === resume.id && resume.is_shareable && (
+                <div className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 p-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                        Share Links
+                      </h4>
+                      <div className="flex items-center gap-2">
+                        {showAliasInput === resume.id && (
+                          <>
+                            <input
+                              type="text"
+                              value={aliasValue}
+                              onChange={(e) => setAliasValue(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  handleCreateShareLink(resume.id);
+                                } else if (e.key === 'Escape') {
+                                  setShowAliasInput(null);
+                                  setAliasValue('');
+                                }
+                              }}
+                              placeholder="custom-alias (optional)"
+                              className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                              autoFocus
+                            />
+                            <button
+                              onClick={() => {
+                                setShowAliasInput(null);
+                                setAliasValue('');
+                              }}
+                              className="px-2 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+                              title="Cancel"
+                            >
+                              ✕
+                            </button>
+                          </>
                         )}
-                      </button>
+                        <button
+                          onClick={() => handleCreateShareLink(resume.id)}
+                          className="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-md whitespace-nowrap"
+                        >
+                          {showAliasInput === resume.id ? 'Create' : '+ New Link'}
+                        </button>
+                      </div>
                     </div>
-                  </td>
-                </tr>
 
-                {/* Expandable row for share links */}
-                {expandedResumeId === resume.id && resume.is_shareable && (
-                  <tr key={`${resume.id}-expanded`}>
-                    <td colSpan={7} className="px-6 py-4 bg-gray-50 dark:bg-gray-900">
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                            Share Links
-                          </h4>
-                          <div className="flex items-center gap-2">
-                            {showAliasInput === resume.id && (
-                              <>
+                    {loadingShareLinks[resume.id] ? (
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Loading...</div>
+                    ) : shareLinks[resume.id]?.length > 0 ? (
+                      <div className="space-y-2">
+                        {shareLinks[resume.id].map((link) => (
+                          <div
+                            key={link.id}
+                            className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700"
+                          >
+                            {editingLinkId === link.id ? (
+                              // Edit mode
+                              <div className="flex-1 flex items-center gap-2">
                                 <input
                                   type="text"
-                                  value={aliasValue}
-                                  onChange={(e) => setAliasValue(e.target.value)}
+                                  value={editAliasValue}
+                                  onChange={(e) => setEditAliasValue(e.target.value)}
                                   onKeyDown={(e) => {
                                     if (e.key === 'Enter') {
-                                      handleCreateShareLink(resume.id);
+                                      updateShareLink(link.id, resume.id, editAliasValue);
                                     } else if (e.key === 'Escape') {
-                                      setShowAliasInput(null);
-                                      setAliasValue('');
+                                      setEditingLinkId(null);
+                                      setEditAliasValue('');
                                     }
                                   }}
-                                  placeholder="custom-alias (optional)"
-                                  className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  placeholder="Enter new alias"
+                                  className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                   autoFocus
                                 />
                                 <button
+                                  onClick={() => updateShareLink(link.id, resume.id, editAliasValue)}
+                                  className="px-2 py-1 text-xs bg-green-600 hover:bg-green-700 text-white rounded-md"
+                                >
+                                  Save
+                                </button>
+                                <button
                                   onClick={() => {
-                                    setShowAliasInput(null);
-                                    setAliasValue('');
+                                    setEditingLinkId(null);
+                                    setEditAliasValue('');
                                   }}
                                   className="px-2 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-                                  title="Cancel"
                                 >
-                                  ✕
+                                  Cancel
                                 </button>
+                              </div>
+                            ) : (
+                              // View mode
+                              <>
+                                <button
+                                  onClick={() => copyShareLink(link.token, resume.id)}
+                                  className="flex-1 text-left cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded p-2 -m-2 transition-colors"
+                                  title="Click to copy link"
+                                >
+                                  <div className="flex items-center gap-2">
+                                    {link.label && (
+                                      <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                        {link.label}
+                                      </span>
+                                    )}
+                                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                                      Created {new Date(link.created_at).toLocaleDateString()}
+                                    </span>
+                                    {copiedToken === link.token && (
+                                      <span className="text-xs text-green-600 dark:text-green-400">
+                                        ✓ Copied
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="text-xs text-blue-600 dark:text-blue-400 font-mono mt-1 hover:text-blue-800 dark:hover:text-blue-300">
+                                    {window.location.origin}/r/{link.token}#...
+                                  </div>
+                                </button>
+                                <div className="flex items-center gap-2 ml-2">
+                                  <button
+                                    onClick={() => {
+                                      setEditingLinkId(link.id);
+                                      setEditAliasValue(link.token);
+                                    }}
+                                    className="px-2 py-1 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300"
+                                    title="Edit alias"
+                                  >
+                                    Edit
+                                  </button>
+                                  <button
+                                    onClick={() => deleteShareLink(link.id, resume.id)}
+                                    className="px-2 py-1 text-xs text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
+                                  >
+                                    Delete
+                                  </button>
+                                </div>
                               </>
                             )}
-                            <button
-                              onClick={() => handleCreateShareLink(resume.id)}
-                              className="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-md whitespace-nowrap"
-                            >
-                              {showAliasInput === resume.id ? 'Create' : '+ New Link'}
-                            </button>
                           </div>
-                        </div>
-
-                        {loadingShareLinks[resume.id] ? (
-                          <div className="text-sm text-gray-600 dark:text-gray-400">Loading...</div>
-                        ) : shareLinks[resume.id]?.length > 0 ? (
-                          <div className="space-y-2">
-                            {shareLinks[resume.id].map((link) => (
-                              <div
-                                key={link.id}
-                                className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700"
-                              >
-                                {editingLinkId === link.id ? (
-                                  // Edit mode
-                                  <div className="flex-1 flex items-center gap-2">
-                                    <input
-                                      type="text"
-                                      value={editAliasValue}
-                                      onChange={(e) => setEditAliasValue(e.target.value)}
-                                      onKeyDown={(e) => {
-                                        if (e.key === 'Enter') {
-                                          updateShareLink(link.id, resume.id, editAliasValue);
-                                        } else if (e.key === 'Escape') {
-                                          setEditingLinkId(null);
-                                          setEditAliasValue('');
-                                        }
-                                      }}
-                                      placeholder="Enter new alias"
-                                      className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                      autoFocus
-                                    />
-                                    <button
-                                      onClick={() => updateShareLink(link.id, resume.id, editAliasValue)}
-                                      className="px-2 py-1 text-xs bg-green-600 hover:bg-green-700 text-white rounded-md"
-                                    >
-                                      Save
-                                    </button>
-                                    <button
-                                      onClick={() => {
-                                        setEditingLinkId(null);
-                                        setEditAliasValue('');
-                                      }}
-                                      className="px-2 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-                                    >
-                                      Cancel
-                                    </button>
-                                  </div>
-                                ) : (
-                                  // View mode
-                                  <>
-                                    <button
-                                      onClick={() => copyShareLink(link.token, resume.id)}
-                                      className="flex-1 text-left cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded p-2 -m-2 transition-colors"
-                                      title="Click to copy link"
-                                    >
-                                      <div className="flex items-center gap-2">
-                                        {link.label && (
-                                          <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                            {link.label}
-                                          </span>
-                                        )}
-                                        <span className="text-xs text-gray-500 dark:text-gray-400">
-                                          Created {new Date(link.created_at).toLocaleDateString()}
-                                        </span>
-                                        {copiedToken === link.token && (
-                                          <span className="text-xs text-green-600 dark:text-green-400">
-                                            ✓ Copied
-                                          </span>
-                                        )}
-                                      </div>
-                                      <div className="text-xs text-blue-600 dark:text-blue-400 font-mono mt-1 hover:text-blue-800 dark:hover:text-blue-300">
-                                        {window.location.origin}/r/{link.token}#...
-                                      </div>
-                                    </button>
-                                    <div className="flex items-center gap-2 ml-2">
-                                      <button
-                                        onClick={() => {
-                                          setEditingLinkId(link.id);
-                                          setEditAliasValue(link.token);
-                                        }}
-                                        className="px-2 py-1 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300"
-                                        title="Edit alias"
-                                      >
-                                        Edit
-                                      </button>
-                                      <button
-                                        onClick={() => deleteShareLink(link.id, resume.id)}
-                                        className="px-2 py-1 text-xs text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
-                                      >
-                                        Delete
-                                      </button>
-                                    </div>
-                                  </>
-                                )}
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          <div className="text-sm text-gray-600 dark:text-gray-400">
-                            No share links yet. Click "New Link" to create one.
-                          </div>
-                        )}
+                        ))}
                       </div>
-                    </td>
-                  </tr>
-                )}
-              </React.Fragment>
-              ))}
-            </tbody>
-          </table>
+                    ) : (
+                      <div className="text-sm text-gray-600 dark:text-gray-400">
+                        No share links yet. Click "New Link" to create one.
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       )}
     </div>

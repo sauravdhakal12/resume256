@@ -245,7 +245,7 @@ export class ResumeDatabase {
 
     if (updates.colorScheme !== undefined) {
       fields.push(`color_scheme = $${paramIndex++}`);
-      values.push(updates.colorScheme || null);
+      values.push(updates.colorScheme ?? null);
     }
 
     if (fields.length === 0) {

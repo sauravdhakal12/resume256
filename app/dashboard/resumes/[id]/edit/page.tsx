@@ -371,7 +371,7 @@ const saveCurrent = useCallback(async () => {
           </div>
 
           <ResumeEditor
-            initialContent={resume.content as ResumeContent}
+            initialContent={resume.content as unknown as ResumeContent}
             onSave={handleSave}
             onCancel={handleCancel}
             onChange={handleContentChange}

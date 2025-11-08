@@ -289,7 +289,7 @@ export default function PublicResumePage() {
 
   const renderTemplate = () => {
     const theme = resume?.theme || 'professional';
-    const content = resume.content as ResumeContent;
+    const content = resume.content as unknown as ResumeContent;
     const colorScheme = resume?.color_scheme || undefined;
     switch (theme) {
       case 'modern':
