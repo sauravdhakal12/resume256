@@ -97,13 +97,14 @@ export default function PublicResumePage() {
       if (response.ok) {
         const data = await response.json();
         console.log('Resume data:', {
-          is_encrypted: data.is_encrypted,
+          has_title_iv: !!data.title_iv,
+          has_content_iv: !!data.content_iv,
           has_title: !!data.title,
           has_content: !!data.content
         });
 
-        // If resume is encrypted, decrypt it
-        if (data.is_encrypted) {
+        // All resumes are encrypted - check for encryption IVs
+        if (data.title_iv && data.content_iv) {
           console.log('Resume is encrypted:', {
             is_shareable: data.is_shareable,
             urlKey: urlKey ? 'present' : 'not present',
@@ -185,7 +186,10 @@ export default function PublicResumePage() {
             setError(true);
           }
         } else {
-          setResume(data);
+          // All resumes should be encrypted
+          console.error('Resume missing encryption data');
+          setErrorMessage('Invalid resume: missing encryption data.');
+          setError(true);
         }
 
         // Track view after successfully loading the resume

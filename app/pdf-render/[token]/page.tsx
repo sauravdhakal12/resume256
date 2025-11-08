@@ -43,37 +43,37 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
     notFound();
   }
 
+  // All resumes are encrypted - decrypt the content
+  if (!resume.title_iv || !resume.content_iv) {
+    return <div>Invalid resume: missing encryption data</div>;
+  }
+
+  if (!key) {
+    return <div>Encryption key required</div>;
+  }
+
   let content: ResumeContent;
 
-  // If resume is encrypted, decrypt it
-  if (resume.is_encrypted) {
-    if (!key) {
-      return <div>Encryption key required</div>;
-    }
+  try {
+    // URL decode the key to handle special characters like + and /
+    const decodedKey = decodeURIComponent(key);
+    const cryptoKey = await importKeyFromBase64(decodedKey);
 
-    try {
-      // URL decode the key to handle special characters like + and /
-      const decodedKey = decodeURIComponent(key);
-      const cryptoKey = await importKeyFromBase64(decodedKey);
-      
-      // Decrypt both title and content
-      const encryptedTitle = {
-        ciphertext: resume.title,
-        iv: resume.title_iv || '',
-      };
-      const encryptedContent = {
-        ciphertext: typeof resume.content === 'string' ? resume.content : JSON.stringify(resume.content),
-        iv: resume.content_iv || '',
-      };
-      
-      const decrypted = await decryptResume(encryptedTitle, encryptedContent, cryptoKey);
-      content = decrypted.content as ResumeContent;
-    } catch (error) {
-      console.error('Error decrypting resume:', error);
-      return <div>Failed to decrypt resume</div>;
-    }
-  } else {
-    content = resume.content as ResumeContent;
+    // Decrypt both title and content
+    const encryptedTitle = {
+      ciphertext: resume.title,
+      iv: resume.title_iv,
+    };
+    const encryptedContent = {
+      ciphertext: typeof resume.content === 'string' ? resume.content : JSON.stringify(resume.content),
+      iv: resume.content_iv,
+    };
+
+    const decrypted = await decryptResume(encryptedTitle, encryptedContent, cryptoKey);
+    content = decrypted.content as ResumeContent;
+  } catch (error) {
+    console.error('Error decrypting resume:', error);
+    return <div>Failed to decrypt resume</div>;
   }
 
   // Render the appropriate template
