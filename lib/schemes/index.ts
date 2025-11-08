@@ -31,6 +31,13 @@ import { forest as consultingForest } from './consulting/forest';
 import { burgundy } from './consulting/burgundy';
 import { steel } from './consulting/steel';
 
+// Corporate template schemes
+import { charcoal as corporateCharcoal } from './corporate/charcoal';
+import { navy as corporateNavy } from './corporate/navy';
+import { forest as corporateForest } from './corporate/forest';
+import { burgundy as corporateBurgundy } from './corporate/burgundy';
+import { steel as corporateSteel } from './corporate/steel';
+
 // SidebarPro template schemes
 import { slate as sidebarproSlate } from './sidebarpro/slate';
 import { indigo } from './sidebarpro/indigo';
@@ -101,6 +108,17 @@ export const CONSULTING_COLOR_SCHEMES: ColorScheme[] = [
   consultingForest,
   burgundy,
   steel,
+];
+
+/**
+ * Corporate template color schemes
+ */
+export const CORPORATE_COLOR_SCHEMES: ColorScheme[] = [
+  corporateCharcoal,
+  corporateNavy,
+  corporateForest,
+  corporateBurgundy,
+  corporateSteel,
 ];
 
 /**

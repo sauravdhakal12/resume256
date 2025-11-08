@@ -6,6 +6,7 @@ import {
   EXECUTIVE_COLOR_SCHEMES,
   MODERN_COLOR_SCHEMES,
   CONSULTING_COLOR_SCHEMES,
+  CORPORATE_COLOR_SCHEMES,
   SIDEBARPRO_COLOR_SCHEMES,
   CREATIVE_COLOR_SCHEMES,
   METRICS_COLOR_SCHEMES,
@@ -96,9 +97,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: [],
   },
   corporate: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'charcoal',
+    availableSchemes: CORPORATE_COLOR_SCHEMES,
   },
   consulting: {
     supportsCustomColors: true,
@@ -422,6 +423,26 @@ function validateConsultingScheme(scheme: ColorScheme): ContrastCheck[] {
 }
 
 /**
+ * Validation for Corporate template
+ * Traditional single column layout with serif fonts and colored borders
+ */
+function validateCorporateScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // All text on white background - corporate template uses very conservative colors
+  checks.push(checkContrast('Primary Color on White (Header Border)', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White (Hover)', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text on White (Links)', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Section Header Text on White', scheme.sectionHeaderText, '#ffffff', warnings));
+  checks.push(checkContrast('Bullet Color on White', scheme.bulletColor, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+
+  return checks;
+}
+
+/**
  * Validation for Metrics template
  * Single column with emphasis on data and metrics
  */
@@ -491,6 +512,9 @@ export function validateColorScheme(scheme: ColorScheme, templateTheme: ResumeTh
       break;
     case 'consulting':
       checks = validateConsultingScheme(scheme);
+      break;
+    case 'corporate':
+      checks = validateCorporateScheme(scheme);
       break;
     case 'metrics':
       checks = validateMetricsScheme(scheme);

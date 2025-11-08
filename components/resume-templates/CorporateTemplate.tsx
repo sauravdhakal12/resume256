@@ -1,39 +1,73 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
+  colorScheme?: string | null;
 }
 
-export default function CorporateTemplate({ content }: TemplateProps) {
+export default function CorporateTemplate({ content, colorScheme }: TemplateProps) {
+  // Get the color scheme (defaults to charcoal if not specified)
+  const colors = getColorScheme('corporate', colorScheme);
   return (
     <div className="max-w-4xl mx-auto bg-white p-12 shadow-2xl" id="resume-content">
       {/* Corporate Header - Conservative and Professional */}
-      <header className="border-b-4 border-slate-900 pb-6 mb-8">
-        <h1 className="text-[2.5rem] font-bold text-slate-900 mb-4 tracking-tight leading-tight" style={{ fontFamily: 'serif' }}>
+      <header className="pb-6 mb-8 border-b-4" style={{ borderColor: colors.primary }}>
+        <h1 className="text-[2.5rem] font-bold mb-4 tracking-tight leading-tight" style={{ fontFamily: 'serif', color: colors.sectionHeaderText }}>
           {content.contact.name}
         </h1>
-        
+
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
           {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900 font-medium">
+            <a
+              href={`mailto:${content.contact.email}`}
+              className="font-medium transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {content.contact.email}
             </a>
           )}
           {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
           {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
+            <a
+              href={content.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
+            <a
+              href={content.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
           {content.contact.website && (
-            <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">
+            <a
+              href={content.contact.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium transition-colors"
+              style={{ color: 'inherit' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+            >
               {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
@@ -43,7 +77,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
       {/* Professional Summary */}
       {content.summary && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 mb-4 uppercase tracking-wider border-b-2 border-slate-300 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold mb-4 uppercase tracking-wider border-b-2 pb-2" style={{ fontFamily: 'serif', color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
             Executive Summary
           </h2>
           <p className="text-slate-800 leading-relaxed">{content.summary}</p>
@@ -53,31 +87,31 @@ export default function CorporateTemplate({ content }: TemplateProps) {
       {/* Core Competencies */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 mb-4 uppercase tracking-wider border-b-2 border-slate-300 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold mb-4 uppercase tracking-wider border-b-2 pb-2" style={{ fontFamily: 'serif', color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
             Core Competencies
           </h2>
           <div className="space-y-4">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <div>
-                <h3 className="font-bold text-slate-900 text-sm mb-2">Technical Expertise</h3>
+                <h3 className="font-bold text-sm mb-2" style={{ color: colors.accentText }}>Technical Expertise</h3>
                 <p className="text-slate-700 leading-relaxed">{content.skills.technical.join(' • ')}</p>
               </div>
             )}
             {content.skills.languages && content.skills.languages.length > 0 && (
               <div>
-                <h3 className="font-bold text-slate-900 text-sm mb-2">Programming Languages</h3>
+                <h3 className="font-bold text-sm mb-2" style={{ color: colors.accentText }}>Programming Languages</h3>
                 <p className="text-slate-700 leading-relaxed">{content.skills.languages.join(' • ')}</p>
               </div>
             )}
             {content.skills.frameworks && content.skills.frameworks.length > 0 && (
               <div>
-                <h3 className="font-bold text-slate-900 text-sm mb-2">Frameworks & Technologies</h3>
+                <h3 className="font-bold text-sm mb-2" style={{ color: colors.accentText }}>Frameworks & Technologies</h3>
                 <p className="text-slate-700 leading-relaxed">{content.skills.frameworks.join(' • ')}</p>
               </div>
             )}
             {content.skills.tools && content.skills.tools.length > 0 && (
               <div>
-                <h3 className="font-bold text-slate-900 text-sm mb-2">Tools & Platforms</h3>
+                <h3 className="font-bold text-sm mb-2" style={{ color: colors.accentText }}>Tools & Platforms</h3>
                 <p className="text-slate-700 leading-relaxed">{content.skills.tools.join(' • ')}</p>
               </div>
             )}
@@ -88,7 +122,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
       {/* Professional Experience */}
       {content.experience && content.experience.length > 0 && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 mb-5 uppercase tracking-wider border-b-2 border-slate-300 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold mb-5 uppercase tracking-wider border-b-2 pb-2" style={{ fontFamily: 'serif', color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
             Professional Experience
           </h2>
           <div className="space-y-6">
@@ -96,7 +130,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
               <div key={exp.id}>
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>{exp.position}</h3>
+                    <h3 className="text-base font-bold" style={{ fontFamily: 'serif', color: colors.accentText }}>{exp.position}</h3>
                     <p className="text-slate-800 font-semibold">{exp.company}</p>
                   </div>
                   <div className="text-right text-sm text-slate-700 font-medium ml-4">
@@ -110,7 +144,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
                   <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-4">
                     {exp.description.map((item, i) => (
                       <li key={i} className="flex">
-                        <span className="mr-3 mt-1">•</span>
+                        <span className="mr-3 mt-1" style={{ color: colors.bulletColor }}>•</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -130,22 +164,38 @@ export default function CorporateTemplate({ content }: TemplateProps) {
       {/* Key Projects */}
       {content.projects && content.projects.length > 0 && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 mb-5 uppercase tracking-wider border-b-2 border-slate-300 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold mb-5 uppercase tracking-wider border-b-2 pb-2" style={{ fontFamily: 'serif', color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
             Key Projects
           </h2>
           <div className="space-y-5">
             {content.projects.map((project) => (
               <div key={project.id}>
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>{project.name}</h3>
+                  <h3 className="text-base font-bold" style={{ fontFamily: 'serif', color: colors.accentText }}>{project.name}</h3>
                   <div className="flex gap-3 text-xs font-semibold ml-4">
                     {project.link && (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 underline">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline transition-colors"
+                        style={{ color: colors.accentText }}
+                        onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                        onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                      >
                         View Demo
                       </a>
                     )}
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 underline">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline transition-colors"
+                        style={{ color: colors.accentText }}
+                        onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
+                        onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                      >
                         View Code
                       </a>
                     )}
@@ -156,7 +206,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
                   <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-4">
                     {project.highlights.map((highlight, idx) => (
                       <li key={idx} className="flex">
-                        <span className="mr-3 mt-1">•</span>
+                        <span className="mr-3 mt-1" style={{ color: colors.bulletColor }}>•</span>
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -176,7 +226,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
       {/* Education */}
       {content.education && content.education.length > 0 && (
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-5 uppercase tracking-wider border-b-2 border-slate-300 pb-2" style={{ fontFamily: 'serif' }}>
+          <h2 className="text-lg font-bold mb-5 uppercase tracking-wider border-b-2 pb-2" style={{ fontFamily: 'serif', color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
             Education
           </h2>
           <div className="space-y-4">
@@ -184,7 +234,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
               <div key={edu.id}>
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>
+                    <h3 className="text-base font-bold" style={{ fontFamily: 'serif', color: colors.accentText }}>
                       {edu.degree}{edu.field && ` in ${edu.field}`}
                     </h3>
                     <p className="text-slate-800 font-semibold">{edu.institution}</p>
@@ -201,7 +251,7 @@ export default function CorporateTemplate({ content }: TemplateProps) {
                   <ul className="mt-2 space-y-1 text-sm text-slate-700 leading-relaxed ml-4">
                     {edu.achievements.map((achievement, idx) => (
                       <li key={idx} className="flex">
-                        <span className="mr-3 mt-1">•</span>
+                        <span className="mr-3 mt-1" style={{ color: colors.bulletColor }}>•</span>
                         <span>{achievement}</span>
                       </li>
                     ))}

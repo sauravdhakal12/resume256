@@ -300,7 +300,7 @@ export default function PublicResumePage() {
       case 'cyberpunk':
         return <CyberpunkTemplate content={content} />;
       case 'corporate':
-        return <CorporateTemplate content={content} />;
+        return <CorporateTemplate content={content} colorScheme={colorScheme} />;
       case 'consulting':
         return <ConsultingTemplate content={content} colorScheme={colorScheme} />;
       case 'academic':
