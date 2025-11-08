@@ -22,10 +22,7 @@ export default function ColorSchemePicker({
   const availableSchemes = getAvailableColorSchemes(templateTheme);
 
   return (
-    <div className="space-y-2">
-      <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-        Color Scheme
-      </label>
+    <div>
       <div className="flex flex-wrap gap-3">
         {availableSchemes.map((scheme) => {
           const isSelected = selectedScheme === scheme.id;
