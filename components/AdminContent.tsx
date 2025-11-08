@@ -1,17 +1,9 @@
 'use client';
 
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import EncryptionKeySetup from './EncryptionKeySetup';
 
 export default function AdminContent({ children }: { children: React.ReactNode }) {
-  const { hasKey, isLoading, refreshKeyStatus } = useEncryption();
-
-  // Derive showSetup from hasKey and isLoading - no separate state needed
-  const showSetup = !isLoading && !hasKey;
-
-  const handleSetupComplete = async () => {
-    await refreshKeyStatus();
-  };
+  const { isLoading } = useEncryption();
 
   if (isLoading) {
     return (
@@ -24,15 +16,7 @@ export default function AdminContent({ children }: { children: React.ReactNode }
     );
   }
 
-  if (showSetup) {
-    return (
-      <EncryptionKeySetup
-        inline={true}
-        onComplete={handleSetupComplete}
-      />
-    );
-  }
-
+  // Always show the dashboard - let individual pages handle encryption key setup
   return <>{children}</>;
 }
 

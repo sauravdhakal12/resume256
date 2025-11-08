@@ -51,6 +51,13 @@ export default function EditResumePage() {
 const fetchResume = useCallback(async () => {
     try {
       const data = await fetchEncryptedResumeRef.current(params.id as string);
+
+      // Validate that content is a proper ResumeContent object
+      // If decryption failed, data.content will be a string like '[Decryption Failed]'
+      if (typeof data.content === 'string') {
+        throw new Error('Failed to decrypt resume content');
+      }
+
       setResume(data as Resume);
       setTitle(data.title);
       setTheme((data.theme as ResumeTheme) || 'professional');
