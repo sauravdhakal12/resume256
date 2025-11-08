@@ -8,6 +8,7 @@ import ColorSchemePicker from '@/components/ColorSchemePicker';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useToast } from '@/components/ToastContainer';
+import { demoResumeContent } from '@/lib/demo-resumes';
 
 export default function NewResumePage() {
   const router = useRouter();
@@ -18,7 +19,7 @@ export default function NewResumePage() {
   const [saving, setSaving] = useState(false);
   const [importedContent, setImportedContent] = useState<ResumeContent | null>(null);
   const [showImportNotice, setShowImportNotice] = useState(false);
-  const [previewContent, setPreviewContent] = useState<ResumeContent | null>(null);
+  const [previewContent, setPreviewContent] = useState<ResumeContent | null>(demoResumeContent);
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
   const { createEncryptedResume, hasKey } = useEncryptedResumes();
   const { showToast } = useToast();
