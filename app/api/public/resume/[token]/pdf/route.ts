@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
 import puppeteer from 'puppeteer-core';
-import chromium from '@sparticuz/chromium';
+import chromium from '@sparticuz/chromium-min';
 import { pdfRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
