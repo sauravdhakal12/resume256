@@ -125,7 +125,7 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
             style={{
               width: '800px',
               marginLeft: '-400px',
-              transform: 'scale(0.43)',
+              transform: 'scale(0.33)',
               transformOrigin: 'top center'
             }}
           >
@@ -141,15 +141,15 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
       </div>
 
       {/* Template Info */}
-      <div className={`px-3 py-2.5 text-left transition-all duration-200 ${
+      <div className={`px-2.5 py-1.5 text-left transition-all duration-200 ${
         isSelected
           ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white'
           : 'bg-white border-t border-gray-100'
       }`}>
-        <div className={`font-semibold text-sm mb-0.5 truncate ${
+        <div className={`font-semibold text-xs mb-0 truncate ${
           isSelected ? 'text-white' : 'text-gray-900'
         }`}>{label}</div>
-        <div className={`text-xs line-clamp-1 ${
+        <div className={`text-[10px] line-clamp-1 ${
           isSelected ? 'text-blue-50' : 'text-gray-500'
         }`}>
           {description}
@@ -158,8 +158,8 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
 
       {/* Selected Indicator */}
       {isSelected && (
-        <div className="absolute top-2 right-2 bg-blue-600 text-white rounded-full p-1.5 shadow-lg ring-2 ring-white/50">
-          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+        <div className="absolute top-1.5 right-1.5 bg-blue-600 text-white rounded-full p-1 shadow-lg ring-2 ring-white/50">
+          <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
         </div>
@@ -202,7 +202,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vert
         {/* Vertical scrollable column */}
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-transparent hover:scrollbar-thumb-blue-500"
+          className="flex-1 overflow-y-auto px-2 py-2 space-y-2 scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-transparent hover:scrollbar-thumb-blue-500"
           style={{ scrollbarWidth: 'thin' }}
         >
           {templates.map((template) => (

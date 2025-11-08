@@ -237,7 +237,7 @@ export default function PublicDemoPage() {
       {/* Main Content - Vertical Layout */}
       <div className="flex h-[calc(100vh-120px)]">
         {/* Left Sidebar - Vertical Template Scroller */}
-        <div className="w-96 flex-shrink-0 border-r border-gray-200 bg-white/50 backdrop-blur-sm">
+        <div className="w-72 flex-shrink-0 border-r border-gray-200 bg-white/50 backdrop-blur-sm">
           <TemplatePreviewGrid
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
