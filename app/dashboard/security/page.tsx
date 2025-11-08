@@ -132,40 +132,6 @@ export default function SecuritySettingsPage() {
 
       <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Security Settings</h1>
 
-      {/* Encryption Status */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
-          Encryption Status
-        </h2>
-        <div className="flex items-center">
-          <div className="flex-shrink-0">
-            <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
-              <svg
-                className="w-6 h-6 text-green-600 dark:text-green-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-          </div>
-          <div className="ml-4">
-            <p className="text-lg font-medium text-gray-900 dark:text-gray-100">
-              Encryption is Active
-            </p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              Your resume data is encrypted with AES-256-GCM
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* Export Key */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-6">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
