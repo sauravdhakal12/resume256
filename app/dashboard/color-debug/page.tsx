@@ -9,6 +9,8 @@ type SupportedTemplate = typeof SUPPORTED_TEMPLATES[number];
 
 export default function ColorDebugPage() {
   const [copySuccess, setCopySuccess] = useState(false);
+  const [copiedScheme, setCopiedScheme] = useState<string | null>(null);
+  const [copiedTemplate, setCopiedTemplate] = useState<string | null>(null);
   const [expandedTemplates, setExpandedTemplates] = useState<Set<string>>(new Set());
   const [expandedSchemes, setExpandedSchemes] = useState<Set<string>>(new Set());
 
@@ -60,12 +62,104 @@ export default function ColorDebugPage() {
     return debugText;
   };
 
+  // Generate debug text for a single scheme
+  const generateSchemeDebugText = (template: string, validation: typeof allValidations[0]['validations'][0]) => {
+    let debugText = `# ${validation.schemeName} (${template} template)\n\n`;
+    debugText += `**Scheme ID:** ${validation.schemeId}\n\n`;
+
+    if (validation.isValid) {
+      debugText += `✅ All contrast checks pass WCAG AA standards!\n\n`;
+    } else {
+      debugText += `**Issues:**\n`;
+      validation.warnings.forEach((warning) => {
+        debugText += `- ${warning}\n`;
+      });
+      debugText += `\n`;
+    }
+
+    debugText += `**Detailed Checks:**\n`;
+    validation.checks.forEach((check) => {
+      const status = check.meetsAA ? '✓' : '✗';
+      debugText += `- ${status} ${check.label}: ${check.ratio.toFixed(2)}:1 (${check.foreground} on ${check.background})\n`;
+    });
+
+    debugText += `\n---\n`;
+    debugText += `**WCAG Standards:**\n`;
+    debugText += `- AA (Minimum): 4.5:1 for normal text, 3:1 for large text\n`;
+    debugText += `- AAA (Enhanced): 7:1 for normal text, 4.5:1 for large text\n`;
+
+    return debugText;
+  };
+
   const handleCopyDebug = async () => {
     const debugText = generateDebugText();
     try {
       await navigator.clipboard.writeText(debugText);
       setCopySuccess(true);
       setTimeout(() => setCopySuccess(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
+  };
+
+  const handleCopyScheme = async (schemeKey: string, template: string, validation: typeof allValidations[0]['validations'][0]) => {
+    const debugText = generateSchemeDebugText(template, validation);
+    try {
+      await navigator.clipboard.writeText(debugText);
+      setCopiedScheme(schemeKey);
+      setTimeout(() => setCopiedScheme(null), 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
+  };
+
+  // Generate debug text for all schemes in a template
+  const generateTemplateDebugText = (template: string, validations: typeof allValidations[0]['validations']) => {
+    const failedValidations = validations.filter(v => !v.isValid);
+
+    let debugText = `# ${template.toUpperCase()} Template - Color Contrast Report\n\n`;
+
+    if (failedValidations.length === 0) {
+      debugText += `✅ All ${validations.length} color schemes pass WCAG AA standards!\n\n`;
+    } else {
+      debugText += `Found ${failedValidations.length} color scheme(s) with contrast issues:\n\n`;
+    }
+
+    validations.forEach((validation) => {
+      debugText += `## ${validation.schemeName}\n\n`;
+      debugText += `**Scheme ID:** ${validation.schemeId}\n`;
+      debugText += `**Status:** ${validation.isValid ? '✅ Pass' : '⚠️ Has Issues'}\n\n`;
+
+      if (!validation.isValid) {
+        debugText += `**Issues:**\n`;
+        validation.warnings.forEach((warning) => {
+          debugText += `- ${warning}\n`;
+        });
+        debugText += `\n`;
+      }
+
+      debugText += `**Detailed Checks:**\n`;
+      validation.checks.forEach((check) => {
+        const status = check.meetsAA ? '✓' : '✗';
+        debugText += `- ${status} ${check.label}: ${check.ratio.toFixed(2)}:1 (${check.foreground} on ${check.background})\n`;
+      });
+      debugText += `\n`;
+    });
+
+    debugText += `---\n`;
+    debugText += `**WCAG Standards:**\n`;
+    debugText += `- AA (Minimum): 4.5:1 for normal text, 3:1 for large text\n`;
+    debugText += `- AAA (Enhanced): 7:1 for normal text, 4.5:1 for large text\n`;
+
+    return debugText;
+  };
+
+  const handleCopyTemplate = async (template: string, validations: typeof allValidations[0]['validations']) => {
+    const debugText = generateTemplateDebugText(template, validations);
+    try {
+      await navigator.clipboard.writeText(debugText);
+      setCopiedTemplate(template);
+      setTimeout(() => setCopiedTemplate(null), 2000);
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -196,11 +290,11 @@ export default function ColorDebugPage() {
             className="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
           >
             {/* Template Header */}
-            <button
-              onClick={() => toggleTemplate(template)}
-              className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
-            >
-              <div className="flex items-center gap-3">
+            <div className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+              <button
+                onClick={() => toggleTemplate(template)}
+                className="flex items-center gap-3 flex-1"
+              >
                 <svg
                   className={`w-5 h-5 text-gray-500 dark:text-gray-400 transition-transform ${
                     isTemplateExpanded ? 'rotate-90' : ''
@@ -224,25 +318,47 @@ export default function ColorDebugPage() {
                     )}
                   </p>
                 </div>
-              </div>
+              </button>
 
-              {/* Template Status Badge */}
-              {templateFailedCount === 0 ? (
-                <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 rounded-full text-sm font-semibold flex items-center gap-1">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  All Pass
-                </span>
-              ) : (
-                <span className="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 rounded-full text-sm font-semibold flex items-center gap-1">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
-                  {templateFailedCount} Issue{templateFailedCount !== 1 ? 's' : ''}
-                </span>
-              )}
-            </button>
+              <div className="flex items-center gap-2">
+                {/* Copy Template Debug Info Button */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCopyTemplate(template, validations);
+                  }}
+                  className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+                  title="Copy debug info for all schemes in this template"
+                >
+                  {copiedTemplate === template ? (
+                    <svg className="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                  )}
+                </button>
+
+                {/* Template Status Badge */}
+                {templateFailedCount === 0 ? (
+                  <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 rounded-full text-sm font-semibold flex items-center gap-1">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    All Pass
+                  </span>
+                ) : (
+                  <span className="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 rounded-full text-sm font-semibold flex items-center gap-1">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    {templateFailedCount} Issue{templateFailedCount !== 1 ? 's' : ''}
+                  </span>
+                )}
+              </div>
+            </div>
 
             {/* Template Content (Collapsible) */}
             {isTemplateExpanded && (
@@ -257,11 +373,11 @@ export default function ColorDebugPage() {
                       className="border-b border-gray-200 dark:border-gray-700 last:border-b-0"
                     >
                       {/* Scheme Header */}
-                      <button
-                        onClick={() => toggleScheme(schemeKey)}
-                        className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors"
-                      >
-                        <div className="flex items-center gap-3">
+                      <div className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                        <button
+                          onClick={() => toggleScheme(schemeKey)}
+                          className="flex items-center gap-3 flex-1"
+                        >
                           <svg
                             className={`w-4 h-4 text-gray-400 dark:text-gray-500 transition-transform ${
                               isSchemeExpanded ? 'rotate-90' : ''
@@ -280,25 +396,47 @@ export default function ColorDebugPage() {
                               ID: <code className="font-mono bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded">{validation.schemeId}</code>
                             </p>
                           </div>
-                        </div>
+                        </button>
 
-                        {/* Scheme Status Badge */}
-                        {validation.isValid ? (
-                          <span className="px-2.5 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 rounded-full text-xs font-semibold flex items-center gap-1">
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                            </svg>
-                            Pass
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 rounded-full text-xs font-semibold flex items-center gap-1">
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                            </svg>
-                            {validation.warnings.length} Warning{validation.warnings.length !== 1 ? 's' : ''}
-                          </span>
-                        )}
-                      </button>
+                        <div className="flex items-center gap-2">
+                          {/* Copy Debug Info Button */}
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleCopyScheme(schemeKey, template, validation);
+                            }}
+                            className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+                            title="Copy debug info for this scheme"
+                          >
+                            {copiedScheme === schemeKey ? (
+                              <svg className="w-4 h-4 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
+                            ) : (
+                              <svg className="w-4 h-4 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                              </svg>
+                            )}
+                          </button>
+
+                          {/* Scheme Status Badge */}
+                          {validation.isValid ? (
+                            <span className="px-2.5 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 rounded-full text-xs font-semibold flex items-center gap-1">
+                              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
+                              Pass
+                            </span>
+                          ) : (
+                            <span className="px-2.5 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 rounded-full text-xs font-semibold flex items-center gap-1">
+                              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                              </svg>
+                              {validation.warnings.length} Warning{validation.warnings.length !== 1 ? 's' : ''}
+                            </span>
+                          )}
+                        </div>
+                      </div>
 
                       {/* Scheme Content (Collapsible) */}
                       {isSchemeExpanded && (

@@ -196,167 +196,326 @@ export function getAvailableColorSchemes(templateTheme: ResumeTheme): ColorSchem
 }
 
 /**
+ * Helper function to create a contrast check
+ */
+function checkContrast(
+  label: string,
+  foreground: string,
+  background: string,
+  warnings: string[]
+): ContrastCheck {
+  const ratio = getContrast(foreground, background);
+  const guidelines = meetsContrastGuidelines(foreground, background);
+
+  const check: ContrastCheck = {
+    label,
+    foreground,
+    background,
+    ratio,
+    meetsAA: guidelines.AA,
+    meetsAALarge: guidelines.AALarge,
+    meetsAAA: guidelines.AAA,
+    meetsAAALarge: guidelines.AAALarge,
+  };
+
+  // Add warning if fails WCAG AA (minimum standard)
+  if (!guidelines.AA) {
+    warnings.push(
+      `${label}: ${ratio.toFixed(2)}:1 fails WCAG AA (needs 4.5:1 for normal text)`
+    );
+  }
+
+  return check;
+}
+
+/**
+ * Validation for Executive template
+ * Uses sidebar with gradient background
+ */
+function validateExecutiveScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // Sidebar text on sidebar background
+  checks.push(checkContrast('Sidebar Section Headers', scheme.sectionHeaderText, scheme.sidebarBgFrom, warnings));
+  checks.push(checkContrast('White Text on Sidebar', '#ffffff', scheme.sidebarBgFrom, warnings));
+  checks.push(checkContrast('Bullets on Sidebar', scheme.bulletColor, scheme.sidebarBgFrom, warnings));
+
+  // Sidebar gradient end checks
+  checks.push(checkContrast('White Text on Sidebar (Gradient End)', '#ffffff', scheme.sidebarBgTo, warnings));
+  checks.push(checkContrast('Section Headers on Sidebar (Gradient End)', scheme.sectionHeaderText, scheme.sidebarBgTo, warnings));
+  checks.push(checkContrast('Primary Lighter on Sidebar', scheme.primaryLighter, scheme.sidebarBgFrom, warnings));
+  checks.push(checkContrast('Primary Lighter on Sidebar (Gradient End)', scheme.primaryLighter, scheme.sidebarBgTo, warnings));
+
+  // Badge colors
+  checks.push(checkContrast('Badge Text', scheme.badgeText, scheme.badgeBg, warnings));
+
+  // Main content area (white background)
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for Professional template
+ * Single column, no sidebar, uses accent bars and borders
+ */
+function validateProfessionalScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // All text on white background
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Color on White (Bullets/Accents)', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for Modern template
+ * Uses header gradient and colored section borders
+ */
+function validateModernScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // Header gradient with white text
+  checks.push(checkContrast('White Text on Header (Gradient Start)', '#ffffff', scheme.sidebarBgFrom, warnings));
+  checks.push(checkContrast('White Text on Header (Gradient Middle)', '#ffffff', scheme.primary, warnings));
+  checks.push(checkContrast('White Text on Header (Gradient End)', '#ffffff', scheme.sidebarBgTo, warnings));
+
+  // Section borders and accents on white
+  checks.push(checkContrast('Primary Color on White (Section Borders)', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Light on White (Section Borders)', scheme.primaryLight, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Lighter on White (Timeline Borders)', scheme.primaryLighter, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+  checks.push(checkContrast('Bullet Color on White', scheme.bulletColor, '#ffffff', warnings));
+
+  // Text colors
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+
+  // Badge colors
+  checks.push(checkContrast('Badge Text', scheme.badgeText, scheme.badgeBg, warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for Creative template
+ * Uses header gradient and multiple accent colors for different sections
+ */
+function validateCreativeScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // Header gradient with white text
+  if (scheme.headerGradientStart && scheme.headerGradientMid && scheme.headerGradientEnd) {
+    checks.push(checkContrast('White Text on Header (Gradient Start)', '#ffffff', scheme.headerGradientStart, warnings));
+    checks.push(checkContrast('White Text on Header (Gradient Middle)', '#ffffff', scheme.headerGradientMid, warnings));
+    checks.push(checkContrast('White Text on Header (Gradient End)', '#ffffff', scheme.headerGradientEnd, warnings));
+  }
+
+  // Section-specific accent colors on white
+  if (scheme.accent1) {
+    checks.push(checkContrast('Accent 1 (Summary) on White', scheme.accent1, '#ffffff', warnings));
+  }
+  if (scheme.accent1Dark) {
+    checks.push(checkContrast('Accent 1 Dark (Summary Headers) on White', scheme.accent1Dark, '#ffffff', warnings));
+  }
+  if (scheme.accent2) {
+    checks.push(checkContrast('Accent 2 (Skills) on White', scheme.accent2, '#ffffff', warnings));
+  }
+  if (scheme.accent2Dark) {
+    checks.push(checkContrast('Accent 2 Dark (Skills Headers) on White', scheme.accent2Dark, '#ffffff', warnings));
+  }
+  if (scheme.accent3) {
+    checks.push(checkContrast('Accent 3 (Experience) on White', scheme.accent3, '#ffffff', warnings));
+  }
+  if (scheme.accent3Dark) {
+    checks.push(checkContrast('Accent 3 Dark (Experience Headers) on White', scheme.accent3Dark, '#ffffff', warnings));
+  }
+  if (scheme.accent4) {
+    checks.push(checkContrast('Accent 4 (Projects) on White', scheme.accent4, '#ffffff', warnings));
+  }
+  if (scheme.accent4Dark) {
+    checks.push(checkContrast('Accent 4 Dark (Projects Headers) on White', scheme.accent4Dark, '#ffffff', warnings));
+  }
+
+  // Skill badge colors (multiple categories)
+  if (scheme.skillBadge1Bg && scheme.skillBadge1Text) {
+    checks.push(checkContrast('Skill Badge 1 Text (Technical)', scheme.skillBadge1Text, scheme.skillBadge1Bg, warnings));
+  }
+  if (scheme.skillBadge2Bg && scheme.skillBadge2Text) {
+    checks.push(checkContrast('Skill Badge 2 Text (Languages)', scheme.skillBadge2Text, scheme.skillBadge2Bg, warnings));
+  }
+  if (scheme.skillBadge3Bg && scheme.skillBadge3Text) {
+    checks.push(checkContrast('Skill Badge 3 Text (Frameworks)', scheme.skillBadge3Text, scheme.skillBadge3Bg, warnings));
+  }
+  if (scheme.skillBadge4Bg && scheme.skillBadge4Text) {
+    checks.push(checkContrast('Skill Badge 4 Text (Tools)', scheme.skillBadge4Text, scheme.skillBadge4Bg, warnings));
+  }
+
+  // Standard colors
+  checks.push(checkContrast('Primary Color on White', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Badge Text', scheme.badgeText, scheme.badgeBg, warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for SidebarPro template
+ * Two-column layout with colored header and sidebar
+ */
+function validateSidebarProScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // Header with gradient background and white text
+  checks.push(checkContrast('White Text on Header (Gradient Start)', '#ffffff', scheme.sidebarBgFrom, warnings));
+  checks.push(checkContrast('White Text on Header (Gradient End)', '#ffffff', scheme.sidebarBgTo, warnings));
+
+  // Sidebar (uses primaryLight as background)
+  checks.push(checkContrast('Section Headers on Sidebar', scheme.sectionHeaderText, scheme.primaryLight, warnings));
+  checks.push(checkContrast('Border Color on Sidebar', scheme.borderColor, scheme.primaryLight, warnings));
+
+  // Main content on white
+  checks.push(checkContrast('Primary Color on White', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+  checks.push(checkContrast('Badge Text', scheme.badgeText, scheme.badgeBg, warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for Consulting template
+ * Single column, professional layout with colored headers and borders
+ */
+function validateConsultingScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // All text on white background
+  checks.push(checkContrast('Primary Color on White (Headers)', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Light on White (Borders)', scheme.primaryLight, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Lighter on White', scheme.primaryLighter, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+  checks.push(checkContrast('Badge Text', scheme.badgeText, scheme.badgeBg, warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for Metrics template
+ * Single column with emphasis on data and metrics
+ */
+function validateMetricsScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // All text on white background
+  checks.push(checkContrast('Primary Color on White (Headers)', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Section Header Text on White', scheme.sectionHeaderText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+  checks.push(checkContrast('Badge Text', scheme.badgeText, scheme.badgeBg, warnings));
+
+  return checks;
+}
+
+/**
+ * Validation for Hybrid ATS template
+ * Single column, ATS-friendly with subtle color accents
+ */
+function validateHybridATSScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // All text on white background
+  checks.push(checkContrast('Primary Color on White (Headers/Borders)', scheme.primary, '#ffffff', warnings));
+  checks.push(checkContrast('Primary Dark on White', scheme.primaryDark, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+  checks.push(checkContrast('Accent Text Hover on White', scheme.accentTextHover, '#ffffff', warnings));
+  checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
+  checks.push(checkContrast('Badge Text', scheme.badgeText, scheme.badgeBg, warnings));
+
+  return checks;
+}
+
+/**
  * Validates color contrast ratios for a color scheme
  * Checks all critical text/background combinations against WCAG standards
+ * Uses template-specific validation logic
  * @param scheme - The color scheme to validate
  * @param templateTheme - The template theme (to determine which checks are relevant)
  * @returns Validation result with contrast checks and warnings
  */
 export function validateColorScheme(scheme: ColorScheme, templateTheme: ResumeTheme = 'executive'): ColorSchemeValidation {
-  const checks: ContrastCheck[] = [];
+  let checks: ContrastCheck[] = [];
   const warnings: string[] = [];
 
-  // Determine if template uses sidebar
-  const hasSidebar = templateTheme === 'executive';
-
-  // Helper function to create a contrast check
-  const checkContrast = (
-    label: string,
-    foreground: string,
-    background: string
-  ): ContrastCheck => {
-    const ratio = getContrast(foreground, background);
-    const guidelines = meetsContrastGuidelines(foreground, background);
-
-    const check: ContrastCheck = {
-      label,
-      foreground,
-      background,
-      ratio,
-      meetsAA: guidelines.AA,
-      meetsAALarge: guidelines.AALarge,
-      meetsAAA: guidelines.AAA,
-      meetsAAALarge: guidelines.AAALarge,
-    };
-
-    // Add warning if fails WCAG AA (minimum standard)
-    if (!guidelines.AA) {
-      warnings.push(
-        `${label}: ${ratio.toFixed(2)}:1 fails WCAG AA (needs 4.5:1 for normal text)`
-      );
-    }
-
-    return check;
-  };
-
-  // Sidebar-specific checks (only for templates with sidebars)
-  if (hasSidebar) {
-    // Check sidebar text on sidebar background
-    checks.push(
-      checkContrast(
-        'Sidebar Section Headers',
-        scheme.sectionHeaderText,
-        scheme.sidebarBgFrom
-      )
-    );
-
-    // Check white text on sidebar (common for contact info)
-    checks.push(
-      checkContrast(
-        'White Text on Sidebar',
-        '#ffffff',
-        scheme.sidebarBgFrom
-      )
-    );
-
-    // Check bullet color on sidebar
-    checks.push(
-      checkContrast(
-        'Bullets on Sidebar',
-        scheme.bulletColor,
-        scheme.sidebarBgFrom
-      )
-    );
-
-    // Check sidebar gradient end color (sidebarBgTo)
-    checks.push(
-      checkContrast(
-        'White Text on Sidebar (Gradient End)',
-        '#ffffff',
-        scheme.sidebarBgTo
-      )
-    );
-
-    checks.push(
-      checkContrast(
-        'Section Headers on Sidebar (Gradient End)',
-        scheme.sectionHeaderText,
-        scheme.sidebarBgTo
-      )
-    );
-
-    // Check primaryLighter on sidebar backgrounds (actual usage in template)
-    checks.push(
-      checkContrast(
-        'Primary Lighter on Sidebar',
-        scheme.primaryLighter,
-        scheme.sidebarBgFrom
-      )
-    );
-
-    checks.push(
-      checkContrast(
-        'Primary Lighter on Sidebar (Gradient End)',
-        scheme.primaryLighter,
-        scheme.sidebarBgTo
-      )
-    );
-
-    // Check badge text on badge background (used in Executive template)
-    checks.push(
-      checkContrast(
-        'Badge Text',
-        scheme.badgeText,
-        scheme.badgeBg
-      )
-    );
+  // Use template-specific validation
+  switch (templateTheme) {
+    case 'executive':
+      checks = validateExecutiveScheme(scheme);
+      break;
+    case 'professional':
+      checks = validateProfessionalScheme(scheme);
+      break;
+    case 'modern':
+      checks = validateModernScheme(scheme);
+      break;
+    case 'creative':
+      checks = validateCreativeScheme(scheme);
+      break;
+    case 'sidebarpro':
+      checks = validateSidebarProScheme(scheme);
+      break;
+    case 'consulting':
+      checks = validateConsultingScheme(scheme);
+      break;
+    case 'metrics':
+      checks = validateMetricsScheme(scheme);
+      break;
+    case 'hybridats':
+      checks = validateHybridATSScheme(scheme);
+      break;
+    default:
+      // For templates without color customization, use basic checks
+      checks.push(checkContrast('Accent Text on White', scheme.accentText, '#ffffff', warnings));
+      checks.push(checkContrast('Primary Color on White', scheme.primary, '#ffffff', warnings));
+      checks.push(checkContrast('Border Color on White', scheme.borderColor, '#ffffff', warnings));
   }
 
-  // Common checks for all templates (text on white background)
-  checks.push(
-    checkContrast(
-      'Accent Text on White',
-      scheme.accentText,
-      '#ffffff'
-    )
-  );
-
-  // Check primary color visibility on white (for borders/bullets)
-  // Note: For Professional template, bullets use primary color on white
-  checks.push(
-    checkContrast(
-      'Primary Color on White (Bullets/Accents)',
-      scheme.primary,
-      '#ffffff'
-    )
-  );
-
-  // Check primary color variations on white
-  checks.push(
-    checkContrast(
-      'Primary Dark on White',
-      scheme.primaryDark,
-      '#ffffff'
-    )
-  );
-
-  // Check accent text hover state
-  checks.push(
-    checkContrast(
-      'Accent Text Hover on White',
-      scheme.accentTextHover,
-      '#ffffff'
-    )
-  );
-
-  // Check general border color
-  checks.push(
-    checkContrast(
-      'Border Color on White',
-      scheme.borderColor,
-      '#ffffff'
-    )
-  );
+  // Collect warnings from checks
+  checks.forEach(check => {
+    if (!check.meetsAA) {
+      const existingWarning = warnings.find(w => w.includes(check.label));
+      if (!existingWarning) {
+        warnings.push(
+          `${check.label}: ${check.ratio.toFixed(2)}:1 fails WCAG AA (needs 4.5:1 for normal text)`
+        );
+      }
+    }
+  });
 
   return {
     schemeId: scheme.id,
