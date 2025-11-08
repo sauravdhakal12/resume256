@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ShareLink, ResumeContent } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
@@ -35,12 +35,10 @@ function TemplatePreview({
   theme,
   colorScheme,
   content,
-  isLoading
 }: {
   theme: ResumeTheme;
   colorScheme?: string | null;
   content?: ResumeContent | null;
-  isLoading?: boolean;
 }) {
   // Use real content if available, otherwise fall back to demo content
   const contentToRender = content || demoResumeContent;
@@ -97,16 +95,6 @@ function TemplatePreview({
       <div className="origin-top-left" style={{ transform: 'scale(0.35)', width: '286%' }}>
         {renderTemplate()}
       </div>
-
-      {/* Loading overlay */}
-      {isLoading && (
-        <div className="absolute inset-0 bg-white/80 dark:bg-gray-900/80 flex items-center justify-center">
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-8 h-8 border-3 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
-            <span className="text-xs text-gray-600 dark:text-gray-400">Loading preview...</span>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -124,14 +112,8 @@ export default function AdminDashboard() {
   const [isAdding, setIsAdding] = useState(false);
   const [addedCount, setAddedCount] = useState(0);
 
-  // Lazy loading state for resume content
-  const [decryptedContent, setDecryptedContent] = useState<Record<string, ResumeContent>>({});
-  const [loadingContent, setLoadingContent] = useState<Record<string, boolean>>({});
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
-
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const { fetchEncryptedResumes, fetchEncryptedResume, hasKey, toggleShareable, createEncryptedResume } = useEncryptedResumes();
+  const { fetchEncryptedResumes, hasKey, toggleShareable, createEncryptedResume } = useEncryptedResumes();
   const { userPassword } = useEncryption();
   const { showToast } = useToast();
 
@@ -183,72 +165,6 @@ export default function AdminDashboard() {
       setLoading(false);
     }
   };
-
-  // Fetch and decrypt resume content for a specific resume
-  const fetchResumeContent = useCallback(async (resumeId: string) => {
-    // Skip if already loaded or currently loading
-    if (decryptedContent[resumeId] || loadingContent[resumeId]) {
-      return;
-    }
-
-    try {
-      setLoadingContent(prev => ({ ...prev, [resumeId]: true }));
-      const resume = await fetchEncryptedResume(resumeId);
-      setDecryptedContent(prev => ({ ...prev, [resumeId]: resume.content as ResumeContent }));
-    } catch (error) {
-      console.error('Error fetching resume content:', error);
-      // Don't show toast for content loading errors - just fall back to demo content
-    } finally {
-      setLoadingContent(prev => ({ ...prev, [resumeId]: false }));
-    }
-  }, [decryptedContent, loadingContent, fetchEncryptedResume]);
-
-  // Set up Intersection Observer for lazy loading
-  useEffect(() => {
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const resumeId = entry.target.getAttribute('data-resume-id');
-            if (resumeId) {
-              fetchResumeContent(resumeId);
-            }
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: '50px', // Start loading 50px before the card enters viewport
-        threshold: 0.1,
-      }
-    );
-
-    return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
-    };
-  }, [fetchResumeContent]);
-
-  // Observe cards when they're mounted
-  useEffect(() => {
-    const observer = observerRef.current;
-    if (!observer) return;
-
-    Object.values(cardRefs.current).forEach((card) => {
-      if (card) {
-        observer.observe(card);
-      }
-    });
-
-    return () => {
-      Object.values(cardRefs.current).forEach((card) => {
-        if (card) {
-          observer.unobserve(card);
-        }
-      });
-    };
-  }, [resumes]);
 
   const fetchShareLinks = async (resumeId: string) => {
     try {
@@ -790,8 +706,6 @@ export default function AdminDashboard() {
           {resumes.map((resume) => (
             <div
               key={resume.id}
-              ref={(el) => { cardRefs.current[resume.id] = el; }}
-              data-resume-id={resume.id}
               className={`bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-200 flex flex-col ${
                 updatingResumeId === resume.id ? 'opacity-50' : 'opacity-100'
               }`}
@@ -804,8 +718,7 @@ export default function AdminDashboard() {
                 <TemplatePreview
                   theme={resume.theme}
                   colorScheme={resume.color_scheme}
-                  content={decryptedContent[resume.id]}
-                  isLoading={loadingContent[resume.id]}
+                  content={resume.content as ResumeContent}
                 />
 
                 {/* Hover overlay */}

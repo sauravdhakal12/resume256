@@ -10,7 +10,7 @@ export function useEncryptedResumes() {
   const { encryptionKey, hasKey, userPassword } = useEncryption();
 
   /**
-   * Fetch all resumes and decrypt their titles for display
+   * Fetch all resumes and decrypt their titles and content for display
    */
   const fetchEncryptedResumes = async (includeArchived = false): Promise<ResumeListItem[]> => {
     if (!encryptionKey) {
@@ -24,7 +24,7 @@ export function useEncryptedResumes() {
 
     const encryptedResumes: ResumeListItem[] = await response.json();
 
-    // Decrypt titles for display
+    // Decrypt titles and content for display
     const decryptedResumes = await Promise.all(
       encryptedResumes.map(async (resume) => {
         try {
@@ -40,18 +40,22 @@ export function useEncryptedResumes() {
               return {
                 ...resume,
                 title: '[Key Not Found]',
+                content: '[Key Not Found]',
               } as ResumeListItem;
             }
           }
 
-          const title = await decryptResumeTitle(
+          // Decrypt both title and content
+          const { title, content } = await decryptResume(
             { ciphertext: resume.title, iv: resume.title_iv || '' },
+            { ciphertext: resume.content, iv: resume.content_iv || '' },
             keyToUse
           );
 
           return {
             ...resume,
             title,
+            content,
             is_encrypted: true,
           } as ResumeListItem;
         } catch (error) {
@@ -59,6 +63,7 @@ export function useEncryptedResumes() {
           return {
             ...resume,
             title: '[Decryption Failed]',
+            content: '[Decryption Failed]',
             is_encrypted: true,
           } as ResumeListItem;
         }

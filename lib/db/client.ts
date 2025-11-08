@@ -33,8 +33,8 @@ export class ResumeDatabase {
    */
   static async getAllResumes(ownerId: string, includeArchived = false): Promise<ResumeListItem[]> {
     const result = includeArchived
-      ? await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
-      : await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
+      ? await sql`SELECT id, owner_id, title, title_iv, content, content_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
+      : await sql`SELECT id, owner_id, title, title_iv, content, content_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
 
     return result.rows.map(this.mapRowToResumeListItem);
   }
@@ -145,6 +145,8 @@ export class ResumeDatabase {
       owner_id: row.owner_id,
       title: row.title,
       title_iv: row.title_iv,
+      content: row.content,
+      content_iv: row.content_iv,
       created_at: new Date(row.created_at),
       updated_at: new Date(row.updated_at),
       is_archived: row.is_archived,

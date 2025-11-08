@@ -111,6 +111,8 @@ export interface ResumeListItem {
   owner_id: string; // Unique identifier of the resume owner (GitHub user ID or UUID for email auth)
   title: string; // Base64 encrypted ciphertext
   title_iv: string; // IV for encrypted title
+  content: string; // Base64 encrypted ciphertext
+  content_iv: string; // IV for encrypted content
   created_at: Date;
   updated_at: Date;
   is_archived: boolean;
