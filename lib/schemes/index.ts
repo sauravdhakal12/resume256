@@ -73,6 +73,13 @@ import { forest as academicForest } from './academic/forest';
 import { slate as academicSlate } from './academic/slate';
 import { brown } from './academic/brown';
 
+// Technical template schemes
+import { matrix } from './technical/matrix';
+import { cyberpunk } from './technical/cyberpunk';
+import { hacker } from './technical/hacker';
+import { ocean as technicalOcean } from './technical/ocean';
+import { fire } from './technical/fire';
+
 /**
  * Professional template color schemes
  */
@@ -181,6 +188,17 @@ export const ACADEMIC_COLOR_SCHEMES: ColorScheme[] = [
   academicForest,
   academicSlate,
   brown,
+];
+
+/**
+ * Technical template color schemes
+ */
+export const TECHNICAL_COLOR_SCHEMES: ColorScheme[] = [
+  matrix,
+  cyberpunk,
+  hacker,
+  technicalOcean,
+  fire,
 ];
 
 // Re-export types

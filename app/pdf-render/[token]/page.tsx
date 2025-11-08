@@ -95,7 +95,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       templateComponent = <ExecutiveTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'technical':
-      templateComponent = <TechnicalTemplate content={content} />;
+      templateComponent = <TechnicalTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'compact':
       templateComponent = <CompactTemplate content={content} />;

@@ -294,7 +294,7 @@ export default function PublicResumePage() {
       case 'executive':
         return <ExecutiveTemplate content={content} colorScheme={colorScheme} />;
       case 'technical':
-        return <TechnicalTemplate content={content} />;
+        return <TechnicalTemplate content={content} colorScheme={colorScheme} />;
       case 'compact':
         return <CompactTemplate content={content} />;
       case 'cyberpunk':

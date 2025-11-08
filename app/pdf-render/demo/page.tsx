@@ -45,7 +45,7 @@ export default async function PDFRenderDemoPage({ searchParams }: PageProps) {
       templateComponent = <ExecutiveTemplate content={content} />;
       break;
     case 'technical':
-      templateComponent = <TechnicalTemplate content={content} />;
+      templateComponent = <TechnicalTemplate content={content} colorScheme={undefined} />;
       break;
     case 'compact':
       templateComponent = <CompactTemplate content={content} />;

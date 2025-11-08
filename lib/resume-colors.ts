@@ -11,7 +11,8 @@ import {
   CREATIVE_COLOR_SCHEMES,
   METRICS_COLOR_SCHEMES,
   HYBRIDATS_COLOR_SCHEMES,
-  ACADEMIC_COLOR_SCHEMES
+  ACADEMIC_COLOR_SCHEMES,
+  TECHNICAL_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -83,9 +84,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: CREATIVE_COLOR_SCHEMES,
   },
   technical: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'matrix',
+    availableSchemes: TECHNICAL_COLOR_SCHEMES,
   },
   compact: {
     supportsCustomColors: false,
@@ -500,6 +501,75 @@ function validateHybridATSScheme(scheme: ColorScheme): ContrastCheck[] {
 }
 
 /**
+ * Validation for Technical template
+ * Dark terminal theme with colored text on dark background
+ */
+function validateTechnicalScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // Technical template uses dark background (slate-950: #020617)
+  const darkBg = '#020617'; // slate-950
+  const sectionBg = '#0f172a'; // slate-900
+  const badgeBg = '#1e293b'; // slate-800
+
+  // Section borders and headers on dark backgrounds
+  if (scheme.headerGradientStart) {
+    checks.push(checkContrast('Header Border on Dark BG', scheme.headerGradientStart, sectionBg, warnings));
+  }
+  if (scheme.accent1) {
+    checks.push(checkContrast('Summary Border on Dark BG', scheme.accent1, sectionBg, warnings));
+  }
+  if (scheme.accent1Dark) {
+    checks.push(checkContrast('Summary Header on Dark BG', scheme.accent1Dark, sectionBg, warnings));
+  }
+  if (scheme.accent2) {
+    checks.push(checkContrast('Skills Border on Dark BG', scheme.accent2, sectionBg, warnings));
+  }
+  if (scheme.accent2Dark) {
+    checks.push(checkContrast('Skills Header on Dark BG', scheme.accent2Dark, sectionBg, warnings));
+  }
+  if (scheme.accent3) {
+    checks.push(checkContrast('Experience Border on Dark BG', scheme.accent3, sectionBg, warnings));
+  }
+  if (scheme.accent3Dark) {
+    checks.push(checkContrast('Experience Header/Company on Dark BG', scheme.accent3Dark, sectionBg, warnings));
+  }
+  if (scheme.accent4) {
+    checks.push(checkContrast('Projects Border on Dark BG', scheme.accent4, sectionBg, warnings));
+  }
+  if (scheme.accent4Dark) {
+    checks.push(checkContrast('Projects Header on Dark BG', scheme.accent4Dark, sectionBg, warnings));
+  }
+  if (scheme.borderColor) {
+    checks.push(checkContrast('Education Border on Dark BG', scheme.borderColor, sectionBg, warnings));
+  }
+  if (scheme.accentText) {
+    checks.push(checkContrast('Education Header on Dark BG', scheme.accentText, sectionBg, warnings));
+  }
+
+  // Primary colors used for labels and text
+  checks.push(checkContrast('Primary Light (Labels) on Dark BG', scheme.primaryLight, sectionBg, warnings));
+  checks.push(checkContrast('Primary Lighter (Directory Labels) on Dark BG', scheme.primaryLighter, sectionBg, warnings));
+
+  // Badge text on badge background
+  if (scheme.skillBadge1Text && scheme.skillBadge1Bg) {
+    checks.push(checkContrast('Technical Skills Badge', scheme.skillBadge1Text, scheme.skillBadge1Bg, warnings));
+  }
+  if (scheme.skillBadge2Text && scheme.skillBadge2Bg) {
+    checks.push(checkContrast('Languages Badge', scheme.skillBadge2Text, scheme.skillBadge2Bg, warnings));
+  }
+  if (scheme.skillBadge3Text && scheme.skillBadge3Bg) {
+    checks.push(checkContrast('Frameworks Badge', scheme.skillBadge3Text, scheme.skillBadge3Bg, warnings));
+  }
+  if (scheme.skillBadge4Text && scheme.skillBadge4Bg) {
+    checks.push(checkContrast('Tools Badge', scheme.skillBadge4Text, scheme.skillBadge4Bg, warnings));
+  }
+
+  return checks;
+}
+
+/**
  * Validates color contrast ratios for a color scheme
  * Checks all critical text/background combinations against WCAG standards
  * Uses template-specific validation logic
@@ -542,6 +612,9 @@ export function validateColorScheme(scheme: ColorScheme, templateTheme: ResumeTh
       break;
     case 'hybridats':
       checks = validateHybridATSScheme(scheme);
+      break;
+    case 'technical':
+      checks = validateTechnicalScheme(scheme);
       break;
     default:
       // For templates without color customization, use basic checks
