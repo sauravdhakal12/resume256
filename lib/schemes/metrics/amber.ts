@@ -14,7 +14,7 @@ export const amber: ColorScheme = {
   primaryDark: '#92400e', // amber-800 (skill badges, emphasized text)
   primaryLight: '#f59e0b', // amber-500
   primaryLighter: '#fbbf24', // amber-400
-  accentText: '#d97706', // amber-600 (body text)
+  accentText: '#b45309', // amber-700 (body text) - WCAG AA: 5.02:1 on white
   accentTextHover: '#b45309', // amber-700 (link hover)
   badgeBg: '#fef3c7', // amber-100 (metric highlights, tech badges)
   badgeText: '#92400e', // amber-800 (badge text)

@@ -22,6 +22,6 @@ export const slate: ColorScheme = {
   badgeBorder: '#e2e8f0', // slate-200 (sidebar border)
   sectionHeaderText: '#1e293b', // slate-800 (section headers)
   bulletColor: '#94a3b8', // slate-400 (bullets)
-  borderColor: '#cbd5e1', // slate-300 (section borders)
+  borderColor: '#64748b', // slate-500 (section borders) - WCAG AA: 4.6:1 on white
 };
 

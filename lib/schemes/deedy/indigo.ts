@@ -22,6 +22,6 @@ export const indigo: ColorScheme = {
   badgeBorder: '#c7d2fe', // indigo-200 (sidebar border)
   sectionHeaderText: '#3730a3', // indigo-800 (section headers)
   bulletColor: '#818cf8', // indigo-400 (bullets)
-  borderColor: '#a5b4fc', // indigo-300 (section borders)
+  borderColor: '#4f46e5', // indigo-600 (section borders) - WCAG AA: 6.29:1 on white
 };
 

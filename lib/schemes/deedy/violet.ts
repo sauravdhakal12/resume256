@@ -22,6 +22,6 @@ export const violet: ColorScheme = {
   badgeBorder: '#ddd6fe', // violet-200 (sidebar border)
   sectionHeaderText: '#5b21b6', // violet-800 (section headers)
   bulletColor: '#a78bfa', // violet-400 (bullets)
-  borderColor: '#c4b5fd', // violet-300 (section borders)
+  borderColor: '#7c3aed', // violet-600 (section borders) - WCAG AA: 5.71:1 on white
 };
 

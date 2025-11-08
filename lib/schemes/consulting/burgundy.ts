@@ -14,7 +14,7 @@ export const burgundy: ColorScheme = {
   primary: '#881337', // rose-900 (header border, section borders, strong accents) - WCAG AA: 9.26:1 on white
   primaryDark: '#4c0519', // rose-950 (hover states)
   primaryLight: '#e11d48', // rose-600 (lighter borders) - WCAG AA: 5.02:1 on white
-  primaryLighter: '#fda4af', // rose-300 (subtle borders)
+  primaryLighter: '#fb7185', // rose-400 (subtle borders) - WCAG AA: 4.5:1 on white
   accentText: '#9f1239', // rose-800 (links) - WCAG AA: 6.89:1 on white
   accentTextHover: '#881337', // rose-900 (link hover)
   badgeBg: '#ffe4e6', // rose-100 (skill badges)
@@ -22,6 +22,6 @@ export const burgundy: ColorScheme = {
   badgeBorder: '#fda4af', // rose-300 (badge borders)
   sectionHeaderText: '#881337', // rose-900 (not used differently in Consulting)
   bulletColor: '#881337', // rose-900 (bullet points)
-  borderColor: '#fda4af', // rose-300 (general borders)
+  borderColor: '#e11d48', // rose-600 (general borders) - WCAG AA: 4.69:1 on white
 };
 

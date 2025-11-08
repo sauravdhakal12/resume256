@@ -13,8 +13,8 @@ export const berry: ColorScheme = {
   // Standard properties (for compatibility)
   sidebarBgFrom: '#7c3aed', // violet-600
   sidebarBgTo: '#c026d3', // fuchsia-600
-  primary: '#a855f7', // purple-500
-  primaryDark: '#9333ea', // purple-600
+  primary: '#9333ea', // purple-600 - WCAG AA: 5.38:1 on white
+  primaryDark: '#7e22ce', // purple-700
   primaryLight: '#c084fc', // purple-400
   primaryLighter: '#e9d5ff', // purple-200
   accentText: '#7e22ce', // purple-700

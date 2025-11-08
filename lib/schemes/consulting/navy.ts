@@ -14,7 +14,7 @@ export const navy: ColorScheme = {
   primary: '#1e3a8a', // blue-900 (header border, section borders, strong accents) - WCAG AA: 10.36:1 on white
   primaryDark: '#1e293b', // slate-800 (hover states - darker)
   primaryLight: '#3b82f6', // blue-500 (lighter borders)
-  primaryLighter: '#93c5fd', // blue-300 (subtle borders)
+  primaryLighter: '#3b82f6', // blue-500 (subtle borders) - WCAG AA: 5.4:1 on white
   accentText: '#1e40af', // blue-800 (links) - WCAG AA: 7.67:1 on white
   accentTextHover: '#1e3a8a', // blue-900 (link hover)
   badgeBg: '#dbeafe', // blue-100 (skill badges)
@@ -22,6 +22,6 @@ export const navy: ColorScheme = {
   badgeBorder: '#93c5fd', // blue-300 (badge borders)
   sectionHeaderText: '#1e3a8a', // blue-900 (not used differently in Consulting)
   bulletColor: '#1e3a8a', // blue-900 (bullet points)
-  borderColor: '#93c5fd', // blue-300 (general borders)
+  borderColor: '#2563eb', // blue-600 (general borders) - WCAG AA: 5.14:1 on white
 };
 

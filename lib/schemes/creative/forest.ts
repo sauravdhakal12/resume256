@@ -13,8 +13,8 @@ export const forest: ColorScheme = {
   // Standard properties (for compatibility)
   sidebarBgFrom: '#15803d', // green-700
   sidebarBgTo: '#047857', // emerald-700
-  primary: '#059669', // emerald-600
-  primaryDark: '#047857', // emerald-700
+  primary: '#047857', // emerald-700 - WCAG AA: 5.5:1 on white
+  primaryDark: '#065f46', // emerald-800
   primaryLight: '#10b981', // emerald-500
   primaryLighter: '#6ee7b7', // emerald-300
   accentText: '#047857', // emerald-700

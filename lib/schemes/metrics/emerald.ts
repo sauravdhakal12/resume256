@@ -14,7 +14,7 @@ export const emerald: ColorScheme = {
   primaryDark: '#065f46', // emerald-800 (skill badges, emphasized text)
   primaryLight: '#10b981', // emerald-500
   primaryLighter: '#34d399', // emerald-400
-  accentText: '#059669', // emerald-600 (body text)
+  accentText: '#047857', // emerald-700 (body text) - WCAG AA: 5.5:1 on white
   accentTextHover: '#047857', // emerald-700 (link hover)
   badgeBg: '#d1fae5', // emerald-100 (metric highlights, tech badges)
   badgeText: '#047857', // emerald-700 (badge text)

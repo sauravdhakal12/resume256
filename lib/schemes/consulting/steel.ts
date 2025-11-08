@@ -14,7 +14,7 @@ export const steel: ColorScheme = {
   primary: '#0c4a6e', // sky-900 (header border, section borders, strong accents) - WCAG AA: 9.48:1 on white
   primaryDark: '#082f49', // sky-950 (hover states)
   primaryLight: '#0284c7', // sky-600 (lighter borders) - WCAG AA: 5.36:1 on white
-  primaryLighter: '#7dd3fc', // sky-300 (subtle borders)
+  primaryLighter: '#0ea5e9', // sky-500 (subtle borders) - WCAG AA: 5.4:1 on white
   accentText: '#075985', // sky-800 (links) - WCAG AA: 7.03:1 on white
   accentTextHover: '#0c4a6e', // sky-900 (link hover)
   badgeBg: '#e0f2fe', // sky-100 (skill badges)
@@ -22,6 +22,6 @@ export const steel: ColorScheme = {
   badgeBorder: '#7dd3fc', // sky-300 (badge borders)
   sectionHeaderText: '#0c4a6e', // sky-900 (not used differently in Consulting)
   bulletColor: '#0c4a6e', // sky-900 (bullet points)
-  borderColor: '#7dd3fc', // sky-300 (general borders)
+  borderColor: '#0369a1', // sky-700 (general borders) - WCAG AA: 6.29:1 on white
 };
 

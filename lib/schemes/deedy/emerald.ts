@@ -15,13 +15,13 @@ export const emerald: ColorScheme = {
   primaryDark: '#064e3b', // emerald-900 (titles, emphasis)
   primaryLight: '#d1fae5', // emerald-100 (sidebar background)
   primaryLighter: '#a7f3d0', // emerald-200 (sidebar border)
-  accentText: '#059669', // emerald-600 (links) - WCAG AA: 4.52:1 on white
-  accentTextHover: '#047857', // emerald-700 (link hover)
+  accentText: '#047857', // emerald-700 (links) - WCAG AA: 5.5:1 on white
+  accentTextHover: '#065f46', // emerald-800 (link hover)
   badgeBg: '#d1fae5', // emerald-100 (sidebar background)
   badgeText: '#065f46', // emerald-800 (sidebar text)
   badgeBorder: '#a7f3d0', // emerald-200 (sidebar border)
   sectionHeaderText: '#065f46', // emerald-800 (section headers)
   bulletColor: '#6ee7b7', // emerald-400 (bullets)
-  borderColor: '#6ee7b7', // emerald-300 (section borders)
+  borderColor: '#047857', // emerald-700 (section borders) - WCAG AA: 5.5:1 on white
 };
 

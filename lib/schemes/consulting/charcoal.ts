@@ -14,7 +14,7 @@ export const charcoal: ColorScheme = {
   primary: '#0f172a', // slate-900 (header border, section borders, strong accents) - WCAG AA: 16.05:1 on white
   primaryDark: '#020617', // slate-950 (hover states)
   primaryLight: '#475569', // slate-600 (lighter borders)
-  primaryLighter: '#cbd5e1', // slate-300 (subtle borders)
+  primaryLighter: '#64748b', // slate-500 (subtle borders) - WCAG AA: 4.6:1 on white
   accentText: '#0f172a', // slate-900 (links)
   accentTextHover: '#020617', // slate-950 (link hover)
   badgeBg: '#f1f5f9', // slate-100 (skill badges)
@@ -22,6 +22,6 @@ export const charcoal: ColorScheme = {
   badgeBorder: '#cbd5e1', // slate-300 (badge borders)
   sectionHeaderText: '#0f172a', // slate-900 (not used differently in Consulting)
   bulletColor: '#0f172a', // slate-900 (bullet points)
-  borderColor: '#cbd5e1', // slate-300 (general borders)
+  borderColor: '#64748b', // slate-500 (general borders) - WCAG AA: 4.6:1 on white
 };
 

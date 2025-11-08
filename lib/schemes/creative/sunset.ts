@@ -13,8 +13,8 @@ export const sunset: ColorScheme = {
   // Standard properties (for compatibility)
   sidebarBgFrom: '#ea580c', // orange-600
   sidebarBgTo: '#dc2626', // red-600
-  primary: '#f97316', // orange-500
-  primaryDark: '#ea580c', // orange-600
+  primary: '#c2410c', // orange-700 - WCAG AA: 5.17:1 on white
+  primaryDark: '#9a3412', // orange-800
   primaryLight: '#fb923c', // orange-400
   primaryLighter: '#fdba74', // orange-300
   accentText: '#c2410c', // orange-700
@@ -22,9 +22,9 @@ export const sunset: ColorScheme = {
   badgeBg: '#ffedd5', // orange-100
   badgeText: '#7c2d12', // orange-900
   badgeBorder: '#fed7aa', // orange-200
-  sectionHeaderText: '#f97316', // orange-500
+  sectionHeaderText: '#c2410c', // orange-700 - WCAG AA: 5.17:1 on white
   bulletColor: '#ea580c', // orange-600
-  borderColor: '#ea580c', // orange-600
+  borderColor: '#c2410c', // orange-700 - WCAG AA: 5.17:1 on white
   
   // Creative template specific colors
   // Header gradient
