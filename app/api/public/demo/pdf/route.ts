@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import puppeteer from 'puppeteer-core';
-import chromium from '@sparticuz/chromium-min';
 import { pdfRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
@@ -47,11 +45,26 @@ export async function GET(request: NextRequest) {
 
     // Launch Puppeteer and generate PDF
     // Use chromium binary for serverless environments (Vercel)
-    const browser = await puppeteer.launch({
-      args: chromium.args,
-      executablePath: await chromium.executablePath(),
-      headless: true,
-    });
+    const isProduction = process.env.NODE_ENV === 'production';
+
+    let browser: any;
+    if (isProduction) {
+      // In production (Vercel), use puppeteer-core with chromium
+      const puppeteerCore = (await import('puppeteer-core')).default;
+      const chromium = (await import('@sparticuz/chromium')).default;
+
+      browser = await puppeteerCore.launch({
+        args: chromium.args,
+        executablePath: await chromium.executablePath(),
+        headless: true,
+      });
+    } else {
+      // In development, use regular puppeteer with bundled Chrome
+      const puppeteer = (await import('puppeteer')).default;
+      browser = await puppeteer.launch({
+        headless: true,
+      });
+    }
 
     const page = await browser.newPage();
 
@@ -68,7 +81,7 @@ export async function GET(request: NextRequest) {
     await page.waitForSelector('#resume-content', { timeout: 15000 }).catch(() => {});
 
     try {
-      await page.evaluate(async () => {
+      await page.evaluate(() => {
         const style = document.createElement('style');
         style.textContent = '*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}';
         document.head.appendChild(style);
@@ -78,14 +91,10 @@ export async function GET(request: NextRequest) {
           (container as HTMLElement).style.maxHeight = 'none';
           (container as HTMLElement).style.height = 'auto';
         }
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        if (document.fonts && document.fonts.ready) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
-          await document.fonts.ready;
-        }
       });
+
+      // Wait for fonts separately
+      await page.evaluateHandle('document.fonts.ready');
     } catch {}
 
     await new Promise((r) => setTimeout(r, 800));
