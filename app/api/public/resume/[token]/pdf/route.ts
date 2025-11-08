@@ -65,7 +65,7 @@ export async function GET(
 
     // Launch Puppeteer and generate PDF
     // Use chromium binary for serverless environments (Vercel)
-    const isProduction = process.env.NODE_ENV === 'production';
+    const isProduction = process.env.VERCEL_ENV === 'production';
 
     let browser: any;
     if (isProduction) {
