@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
-import puppeteer from 'puppeteer';
+import puppeteer from 'puppeteer-core';
+import chromium from '@sparticuz/chromium';
 import { pdfRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
@@ -65,14 +66,11 @@ export async function GET(
     // SECURITY: Do not log key presence as it reveals encryption status
 
     // Launch Puppeteer and generate PDF
+    // Use chromium binary for serverless environments (Vercel)
     const browser = await puppeteer.launch({
+      args: chromium.args,
+      executablePath: await chromium.executablePath(),
       headless: true,
-      args: [
-        '--no-sandbox', // Required for containerized environments (Docker, Vercel)
-        '--disable-setuid-sandbox', // Required for containerized environments
-        '--disable-dev-shm-usage', // Prevents memory issues in containers
-        // SECURITY: Removed '--disable-web-security' flag (dangerous)
-      ],
     });
 
     const page = await browser.newPage();
@@ -195,8 +193,11 @@ export async function GET(
     });
   } catch (error) {
     // SECURITY: Log only non-sensitive metadata, not full error object or stack trace
+    // Temporarily adding more details for debugging production issue
     console.error('Error generating PDF', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+      errorMessage: error instanceof Error ? error.message : 'Unknown error',
+      errorStack: error instanceof Error ? error.stack?.split('\n')[0] : undefined,
       timestamp: new Date().toISOString(),
     });
     return NextResponse.json(
