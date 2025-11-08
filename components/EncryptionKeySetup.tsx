@@ -12,6 +12,7 @@ import {
 } from '@/lib/crypto/encryption';
 import {
   storeMasterKeySecurely,
+  storeResumeKeySecurely,
   deriveUserPassword,
 } from '@/lib/crypto/secure-key-storage';
 
@@ -176,6 +177,28 @@ export default function EncryptionKeySetup({
           // Store key securely (encrypted with password)
           await storeMasterKeySecurely(key, password);
         }
+
+        // Import all resume keys (format: resume-key-{resumeId})
+        let resumeKeyCount = 0;
+        for (const [keyName, keyValue] of Object.entries(parsed)) {
+          if (keyName.startsWith('resume-key-') && typeof keyValue === 'string') {
+            const resumeId = keyName.replace('resume-key-', '');
+            try {
+              const key = await importEncryptionKey(keyValue);
+              const isValid = await validateEncryptionKey(key);
+
+              if (isValid) {
+                await storeResumeKeySecurely(resumeId, key, password);
+                resumeKeyCount++;
+              }
+            } catch (error) {
+              console.error(`Failed to import resume key for ${resumeId}:`, error);
+              // Continue importing other keys even if one fails
+            }
+          }
+        }
+
+        console.log(`Imported ${resumeKeyCount} resume key(s)`);
 
         // Refresh the encryption context to load the newly stored key
         await refreshKeyStatus();

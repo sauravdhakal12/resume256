@@ -377,9 +377,9 @@ export async function deleteResumeKeySecurely(resumeId: string): Promise<void> {
     const db = await openDatabase();
     const transaction = db.transaction([STORE_NAME], 'readwrite');
     const store = transaction.objectStore(STORE_NAME);
-    
+
     const keyId = `${RESUME_KEY_PREFIX}${resumeId}`;
-    
+
     return new Promise((resolve, reject) => {
       const req1 = store.delete(keyId);
       const req2 = store.delete(`${keyId}-salt`);
@@ -402,6 +402,77 @@ export async function deleteResumeKeySecurely(resumeId: string): Promise<void> {
     });
   } catch (error) {
     throw new SecureKeyStorageError('Failed to delete resume key', error);
+  }
+}
+
+/**
+ * Get all resume key IDs from secure storage
+ * Returns an array of resume IDs that have keys stored
+ */
+export async function getAllResumeKeyIds(): Promise<string[]> {
+  try {
+    const db = await openDatabase();
+    const transaction = db.transaction([STORE_NAME], 'readonly');
+    const store = transaction.objectStore(STORE_NAME);
+
+    return new Promise((resolve, reject) => {
+      const request = store.getAllKeys();
+
+      request.onsuccess = () => {
+        const allKeys = request.result as string[];
+        // Filter for resume keys (not salt/iv suffixes, not master key)
+        const resumeKeyIds = allKeys
+          .filter(key =>
+            key.startsWith(RESUME_KEY_PREFIX) &&
+            !key.endsWith('-salt') &&
+            !key.endsWith('-iv')
+          )
+          .map(key => key.replace(RESUME_KEY_PREFIX, ''));
+
+        db.close();
+        resolve(resumeKeyIds);
+      };
+
+      request.onerror = () => {
+        db.close();
+        reject(request.error);
+      };
+    });
+  } catch (error) {
+    throw new SecureKeyStorageError('Failed to get resume key IDs', error);
+  }
+}
+
+/**
+ * Export all encryption keys (master + all resume keys) for backup
+ * Returns a JSON object with all keys in base64 format
+ */
+export async function exportAllKeys(password: string): Promise<Record<string, string>> {
+  const exportData: Record<string, string> = {};
+
+  try {
+    // Export master key
+    const masterKey = await getMasterKeySecurely(password);
+    if (masterKey) {
+      const { exportKeyToBase64 } = await import('./encryption');
+      const masterKeyBase64 = await exportKeyToBase64(masterKey);
+      exportData['master-encryption-key'] = masterKeyBase64;
+    }
+
+    // Export all resume keys
+    const resumeIds = await getAllResumeKeyIds();
+    for (const resumeId of resumeIds) {
+      const resumeKey = await getResumeKeySecurely(resumeId, password);
+      if (resumeKey) {
+        const { exportKeyToBase64 } = await import('./encryption');
+        const resumeKeyBase64 = await exportKeyToBase64(resumeKey);
+        exportData[`resume-key-${resumeId}`] = resumeKeyBase64;
+      }
+    }
+
+    return exportData;
+  } catch (error) {
+    throw new SecureKeyStorageError('Failed to export all keys', error);
   }
 }
 

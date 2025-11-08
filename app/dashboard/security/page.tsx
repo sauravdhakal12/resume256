@@ -3,14 +3,14 @@
 import { useState } from 'react';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { exportEncryptionKey } from '@/lib/crypto/encryption';
-import { deleteMasterKeySecurely } from '@/lib/crypto/secure-key-storage';
+import { deleteMasterKeySecurely, exportAllKeys } from '@/lib/crypto/secure-key-storage';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
 import { signOut } from 'next-auth/react';
 
 export default function SecuritySettingsPage() {
-  const { encryptionKey, refreshKeyStatus } = useEncryption();
+  const { encryptionKey, refreshKeyStatus, userPassword } = useEncryption();
   const [exportedKey, setExportedKey] = useState<string>('');
   const [showKey, setShowKey] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -28,18 +28,26 @@ export default function SecuritySettingsPage() {
       return;
     }
 
+    if (!userPassword) {
+      showToast('User password not available', 'error');
+      return;
+    }
+
     try {
-      // Export the master key for backup
-      const keyBase64 = await exportEncryptionKey(encryptionKey);
-      const exportData = {
-        'master-encryption-key': keyBase64
-      };
-      setExportedKey(JSON.stringify(exportData));
+      // Export all keys (master + all resume keys) for backup
+      const exportData = await exportAllKeys(userPassword);
+      setExportedKey(JSON.stringify(exportData, null, 2));
       setShowKey(true);
-      showToast('Encryption key exported successfully', 'success');
+
+      const keyCount = Object.keys(exportData).length;
+      const resumeKeyCount = keyCount - 1; // Subtract master key
+      showToast(
+        `Exported ${keyCount} key${keyCount !== 1 ? 's' : ''} (1 master + ${resumeKeyCount} resume key${resumeKeyCount !== 1 ? 's' : ''})`,
+        'success'
+      );
     } catch (error) {
-      console.error('Failed to export key:', error);
-      showToast('Failed to export encryption key', 'error');
+      console.error('Failed to export keys:', error);
+      showToast('Failed to export encryption keys', 'error');
     }
   };
 
