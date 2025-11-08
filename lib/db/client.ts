@@ -424,6 +424,32 @@ export class ResumeDatabase {
   }
 
   /**
+   * Delete all data for a user (account deletion)
+   * This deletes all resumes and associated share links for the user
+   */
+  static async deleteAllUserData(ownerId: string): Promise<boolean> {
+    try {
+      // Delete all share links for resumes owned by this user
+      await sql`
+        DELETE FROM share_links
+        WHERE resume_id IN (
+          SELECT id FROM resumes WHERE owner_id = ${ownerId}
+        )
+      `;
+
+      // Delete all resumes owned by this user
+      const result = await sql`
+        DELETE FROM resumes WHERE owner_id = ${ownerId}
+      `;
+
+      return result.rowCount !== null && result.rowCount >= 0;
+    } catch (error) {
+      console.error('Error deleting user data:', error);
+      return false;
+    }
+  }
+
+  /**
    * Map database row to ShareLink object
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

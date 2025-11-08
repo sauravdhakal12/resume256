@@ -7,6 +7,7 @@ import { deleteMasterKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
+import { signOut } from 'next-auth/react';
 
 export default function SecuritySettingsPage() {
   const { encryptionKey, refreshKeyStatus } = useEncryption();
@@ -15,6 +16,9 @@ export default function SecuritySettingsPage() {
   const [copied, setCopied] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [showDeleteAccountConfirm, setShowDeleteAccountConfirm] = useState(false);
+  const [deleteAccountConfirmText, setDeleteAccountConfirmText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
   const { showToast } = useToast();
 
@@ -60,6 +64,37 @@ export default function SecuritySettingsPage() {
     } catch (error) {
       console.error('Failed to delete key:', error);
       showToast('Failed to delete encryption key', 'error');
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    if (deleteAccountConfirmText !== 'DELETE MY ACCOUNT') {
+      showToast('Please type DELETE MY ACCOUNT to confirm', 'error');
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      // Delete all user data from the database
+      const response = await fetch('/api/account', {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete account');
+      }
+
+      // Delete encryption key from browser storage
+      await deleteMasterKeySecurely();
+
+      showToast('Account deleted successfully', 'success');
+
+      // Sign out and redirect to home page
+      await signOut({ callbackUrl: '/' });
+    } catch (error) {
+      console.error('Failed to delete account:', error);
+      showToast('Failed to delete account', 'error');
+      setIsDeleting(false);
     }
   };
 
@@ -250,6 +285,77 @@ export default function SecuritySettingsPage() {
                   setDeleteConfirmText('');
                 }}
                 className="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-medium py-2 px-4 rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Delete Account */}
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-red-300 dark:border-red-700 p-6 mt-6">
+        <h2 className="text-xl font-semibold text-red-900 dark:text-red-400 mb-4">Delete Account</h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">
+          Permanently delete your account and all associated data. This will delete:
+        </p>
+        <ul className="text-gray-600 dark:text-gray-400 mb-4 list-disc list-inside space-y-1">
+          <li>All your resumes and their content</li>
+          <li>All share links</li>
+          <li>Your encryption keys</li>
+          <li>All other account data</li>
+        </ul>
+        <p className="text-red-600 dark:text-red-400 font-semibold mb-4">
+          ⚠️ This action cannot be undone. Make sure you have exported any data you want to keep.
+        </p>
+
+        {!showDeleteAccountConfirm ? (
+          <button
+            onClick={() => setShowDeleteAccountConfirm(true)}
+            className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+          >
+            Delete Account
+          </button>
+        ) : (
+          <div className="space-y-4">
+            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+              <p className="text-sm font-medium text-red-800 dark:text-red-300 mb-2">
+                ⚠️ Warning: This will permanently delete your account and all data!
+              </p>
+              <p className="text-sm text-red-700 dark:text-red-400">
+                This action is irreversible. All your resumes, share links, and encryption keys will be permanently deleted.
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Type <span className="font-mono font-bold">DELETE MY ACCOUNT</span> to confirm
+              </label>
+              <input
+                type="text"
+                value={deleteAccountConfirmText}
+                onChange={(e) => setDeleteAccountConfirmText(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
+                placeholder="DELETE MY ACCOUNT"
+                disabled={isDeleting}
+              />
+            </div>
+
+            <div className="flex space-x-3">
+              <button
+                onClick={handleDeleteAccount}
+                disabled={deleteAccountConfirmText !== 'DELETE MY ACCOUNT' || isDeleting}
+                className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isDeleting ? 'Deleting...' : 'Confirm Delete Account'}
+              </button>
+              <button
+                onClick={() => {
+                  setShowDeleteAccountConfirm(false);
+                  setDeleteAccountConfirmText('');
+                }}
+                disabled={isDeleting}
+                className="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Cancel
               </button>
