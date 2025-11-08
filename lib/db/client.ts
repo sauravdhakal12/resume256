@@ -33,8 +33,8 @@ export class ResumeDatabase {
    */
   static async getAllResumes(ownerId: string, includeArchived = false): Promise<ResumeListItem[]> {
     const result = includeArchived
-      ? await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
-      : await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
+      ? await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
+      : await sql`SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
 
     return result.rows.map(this.mapRowToResumeListItem);
   }
@@ -74,7 +74,8 @@ export class ResumeDatabase {
         is_shareable,
         private_token,
         parent_resume_id,
-        theme
+        theme,
+        color_scheme
       )
       VALUES (
         ${newId},
@@ -86,7 +87,8 @@ export class ResumeDatabase {
         ${original.is_shareable},
         ${privateToken},
         ${id},
-        ${original.theme}
+        ${original.theme},
+        ${original.color_scheme}
       )
       RETURNING *
     `;
@@ -99,7 +101,7 @@ export class ResumeDatabase {
    */
   static async getResumeVersions(parentId: string, ownerId: string): Promise<ResumeListItem[]> {
     const result = await sql`
-      SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, is_shareable, view_count
+      SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count
       FROM resumes
       WHERE parent_resume_id = ${parentId} AND owner_id = ${ownerId}
       ORDER BY created_at DESC
@@ -127,6 +129,7 @@ export class ResumeDatabase {
       private_token: row.private_token,
       parent_resume_id: row.parent_resume_id,
       theme: row.theme || 'professional',
+      color_scheme: row.color_scheme || null,
       is_shareable: row.is_shareable || false,
       view_count: row.view_count || 0,
     };
@@ -149,6 +152,7 @@ export class ResumeDatabase {
       private_token: row.private_token,
       parent_resume_id: row.parent_resume_id,
       theme: row.theme || 'professional',
+      color_scheme: row.color_scheme || null,
       is_shareable: row.is_shareable || false,
       view_count: row.view_count || 0,
     };
