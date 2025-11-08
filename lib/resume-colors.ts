@@ -12,7 +12,8 @@ import {
   METRICS_COLOR_SCHEMES,
   HYBRIDATS_COLOR_SCHEMES,
   ACADEMIC_COLOR_SCHEMES,
-  TECHNICAL_COLOR_SCHEMES
+  TECHNICAL_COLOR_SCHEMES,
+  CYBERPUNK_COLOR_SCHEMES
 } from './schemes';
 
 /**
@@ -94,9 +95,9 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     availableSchemes: [],
   },
   cyberpunk: {
-    supportsCustomColors: false,
-    defaultScheme: '',
-    availableSchemes: [],
+    supportsCustomColors: true,
+    defaultScheme: 'neon-pink',
+    availableSchemes: CYBERPUNK_COLOR_SCHEMES,
   },
   corporate: {
     supportsCustomColors: true,
@@ -570,6 +571,101 @@ function validateTechnicalScheme(scheme: ColorScheme): ContrastCheck[] {
 }
 
 /**
+ * Validation for Cyberpunk template
+ * Dark cyberpunk theme with neon colors on dark background
+ */
+function validateCyberpunkScheme(scheme: ColorScheme): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  const warnings: string[] = [];
+
+  // Cyberpunk template uses dark background (slate-950: #020617, slate-900: #0f172a)
+  const darkBg = '#020617'; // slate-950 (main background)
+  const sectionBg = '#0f172a'; // slate-900 (section background)
+  const headerBg = '#0f172a'; // slate-900 (header background)
+
+  // Header section - primary color used for border and glitch lines
+  if (scheme.primary) {
+    checks.push(checkContrast('Header Border on Dark BG', scheme.primary, headerBg, warnings));
+  }
+
+  // Header text gradient colors on dark background
+  if (scheme.primaryLight) {
+    checks.push(checkContrast('Name Gradient (Primary Light) on Header BG', scheme.primaryLight, headerBg, warnings));
+  }
+  if (scheme.accent2Dark) {
+    checks.push(checkContrast('Name Gradient (Accent2 Dark) on Header BG', scheme.accent2Dark, headerBg, warnings));
+  }
+
+  // Contact links in header
+  if (scheme.primaryLight) {
+    checks.push(checkContrast('Contact Links (Primary Light) on Header BG', scheme.primaryLight, headerBg, warnings));
+  }
+  if (scheme.primaryLighter) {
+    checks.push(checkContrast('Contact Links Hover (Primary Lighter) on Header BG', scheme.primaryLighter, headerBg, warnings));
+  }
+  if (scheme.accent2Dark) {
+    checks.push(checkContrast('Phone/GitHub (Accent2 Dark) on Header BG', scheme.accent2Dark, headerBg, warnings));
+  }
+
+  // Section borders and headers on dark backgrounds
+  if (scheme.accent1) {
+    checks.push(checkContrast('Summary/Experience/Education Border on Dark BG', scheme.accent1, sectionBg, warnings));
+  }
+  if (scheme.accent1Dark) {
+    checks.push(checkContrast('Summary/Experience/Education Header on Dark BG', scheme.accent1Dark, sectionBg, warnings));
+  }
+  if (scheme.accent2) {
+    checks.push(checkContrast('Skills/Projects Border on Dark BG', scheme.accent2, sectionBg, warnings));
+  }
+  if (scheme.accent2Dark) {
+    checks.push(checkContrast('Skills/Projects Header on Dark BG', scheme.accent2Dark, sectionBg, warnings));
+  }
+
+  // Primary color used for section header prefixes and bullets
+  if (scheme.primary) {
+    checks.push(checkContrast('Section Prefix (//) on Dark BG', scheme.primary, sectionBg, warnings));
+  }
+
+  // Experience/Projects content colors
+  if (scheme.primaryLighter) {
+    checks.push(checkContrast('Position/Project Title on Dark BG', scheme.primaryLighter, sectionBg, warnings));
+  }
+  if (scheme.accent2Dark) {
+    checks.push(checkContrast('Company/Project Links on Dark BG', scheme.accent2Dark, sectionBg, warnings));
+  }
+
+  // Badge text on badge background (slate-950: #020617)
+  if (scheme.skillBadge1Text && scheme.skillBadge1Bg) {
+    checks.push(checkContrast('Technical Skills Badge', scheme.skillBadge1Text, scheme.skillBadge1Bg, warnings));
+  }
+  if (scheme.skillBadge2Text && scheme.skillBadge2Bg) {
+    checks.push(checkContrast('Languages Badge', scheme.skillBadge2Text, scheme.skillBadge2Bg, warnings));
+  }
+  if (scheme.skillBadge3Text && scheme.skillBadge3Bg) {
+    checks.push(checkContrast('Frameworks Badge', scheme.skillBadge3Text, scheme.skillBadge3Bg, warnings));
+  }
+  if (scheme.skillBadge4Text && scheme.skillBadge4Bg) {
+    checks.push(checkContrast('Tools Badge', scheme.skillBadge4Text, scheme.skillBadge4Bg, warnings));
+  }
+
+  // Skill category headers
+  if (scheme.skillBadge1Text) {
+    checks.push(checkContrast('Technical Skills Category Header on Dark BG', scheme.skillBadge1Text, sectionBg, warnings));
+  }
+  if (scheme.skillBadge2Text) {
+    checks.push(checkContrast('Languages Category Header on Dark BG', scheme.skillBadge2Text, sectionBg, warnings));
+  }
+  if (scheme.skillBadge3Text) {
+    checks.push(checkContrast('Frameworks Category Header on Dark BG', scheme.skillBadge3Text, sectionBg, warnings));
+  }
+  if (scheme.skillBadge4Text) {
+    checks.push(checkContrast('Tools Category Header on Dark BG', scheme.skillBadge4Text, sectionBg, warnings));
+  }
+
+  return checks;
+}
+
+/**
  * Validates color contrast ratios for a color scheme
  * Checks all critical text/background combinations against WCAG standards
  * Uses template-specific validation logic
@@ -615,6 +711,9 @@ export function validateColorScheme(scheme: ColorScheme, templateTheme: ResumeTh
       break;
     case 'technical':
       checks = validateTechnicalScheme(scheme);
+      break;
+    case 'cyberpunk':
+      checks = validateCyberpunkScheme(scheme);
       break;
     default:
       // For templates without color customization, use basic checks

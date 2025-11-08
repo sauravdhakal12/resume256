@@ -80,6 +80,13 @@ import { hacker } from './technical/hacker';
 import { ocean as technicalOcean } from './technical/ocean';
 import { fire } from './technical/fire';
 
+// Cyberpunk template schemes
+import { neonPink } from './cyberpunk/neon-pink';
+import { neonBlue } from './cyberpunk/neon-blue';
+import { neonGreen } from './cyberpunk/neon-green';
+import { synthwave } from './cyberpunk/synthwave';
+import { vaporwave } from './cyberpunk/vaporwave';
+
 /**
  * Professional template color schemes
  */
@@ -199,6 +206,17 @@ export const TECHNICAL_COLOR_SCHEMES: ColorScheme[] = [
   hacker,
   technicalOcean,
   fire,
+];
+
+/**
+ * Cyberpunk template color schemes
+ */
+export const CYBERPUNK_COLOR_SCHEMES: ColorScheme[] = [
+  neonPink,
+  neonBlue,
+  neonGreen,
+  synthwave,
+  vaporwave,
 ];
 
 // Re-export types
