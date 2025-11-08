@@ -257,17 +257,6 @@ export default function ColorDebugPage() {
         </div>
       </div>
 
-      {/* Supported Templates Info */}
-      <div className="mb-6 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-        <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2">
-          Supported Templates
-        </h3>
-        <p className="text-sm text-blue-800 dark:text-blue-400">
-          This tool validates color contrast for templates that support color customization: <strong>Executive</strong> and <strong>Professional</strong>.
-          Each template has different UI elements, so validation checks are template-specific.
-        </p>
-      </div>
-
       {/* WCAG Standards Info */}
       <div className="bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-700 rounded-lg p-4 mb-6">
         <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
