@@ -13,8 +13,8 @@ export const steel: ColorScheme = {
   sidebarBgTo: '#075985', // sky-800 (not used in Consulting but required by interface)
   primary: '#0c4a6e', // sky-900 (header border, section borders, strong accents) - WCAG AA: 9.48:1 on white
   primaryDark: '#082f49', // sky-950 (hover states)
-  primaryLight: '#0284c7', // sky-600 (lighter borders) - WCAG AA: 5.36:1 on white
-  primaryLighter: '#0ea5e9', // sky-500 (subtle borders) - WCAG AA: 5.4:1 on white
+  primaryLight: '#0369a1', // sky-700 (lighter borders) - WCAG AA: 5.93:1 on white
+  primaryLighter: '#0369a1', // sky-700 (subtle borders) - WCAG AA: 5.93:1 on white
   accentText: '#075985', // sky-800 (links) - WCAG AA: 7.03:1 on white
   accentTextHover: '#0c4a6e', // sky-900 (link hover)
   badgeBg: '#e0f2fe', // sky-100 (skill badges)

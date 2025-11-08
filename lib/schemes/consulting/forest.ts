@@ -13,8 +13,8 @@ export const forest: ColorScheme = {
   sidebarBgTo: '#166534', // green-800 (not used in Consulting but required by interface)
   primary: '#14532d', // green-900 (header border, section borders, strong accents) - WCAG AA: 10.77:1 on white
   primaryDark: '#052e16', // green-950 (hover states)
-  primaryLight: '#16a34a', // green-600 (lighter borders) - WCAG AA: 4.54:1 on white
-  primaryLighter: '#22c55e', // green-500 (subtle borders) - WCAG AA: 4.5:1 on white
+  primaryLight: '#15803d', // green-700 (lighter borders) - WCAG AA: 5.02:1 on white
+  primaryLighter: '#15803d', // green-700 (subtle borders) - WCAG AA: 5.02:1 on white
   accentText: '#166534', // green-800 (links) - WCAG AA: 7.84:1 on white
   accentTextHover: '#14532d', // green-900 (link hover)
   badgeBg: '#dcfce7', // green-100 (skill badges)

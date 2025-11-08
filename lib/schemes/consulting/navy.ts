@@ -13,8 +13,8 @@ export const navy: ColorScheme = {
   sidebarBgTo: '#1e40af', // blue-800 (not used in Consulting but required by interface)
   primary: '#1e3a8a', // blue-900 (header border, section borders, strong accents) - WCAG AA: 10.36:1 on white
   primaryDark: '#1e293b', // slate-800 (hover states - darker)
-  primaryLight: '#3b82f6', // blue-500 (lighter borders)
-  primaryLighter: '#3b82f6', // blue-500 (subtle borders) - WCAG AA: 5.4:1 on white
+  primaryLight: '#2563eb', // blue-600 (lighter borders) - WCAG AA: 5.17:1 on white
+  primaryLighter: '#1d4ed8', // blue-700 (subtle borders) - WCAG AA: 7.67:1 on white
   accentText: '#1e40af', // blue-800 (links) - WCAG AA: 7.67:1 on white
   accentTextHover: '#1e3a8a', // blue-900 (link hover)
   badgeBg: '#dbeafe', // blue-100 (skill badges)

@@ -11,8 +11,8 @@ export const forest: ColorScheme = {
   description: 'Greens, emeralds, and limes',
   
   // Standard properties (for compatibility)
-  sidebarBgFrom: '#15803d', // green-700
-  sidebarBgTo: '#047857', // emerald-700
+  sidebarBgFrom: '#15803d', // green-700 - WCAG AA: 5.02:1 with white text
+  sidebarBgTo: '#047857', // emerald-700 - WCAG AA: 5.50:1 with white text
   primary: '#047857', // emerald-700 - WCAG AA: 5.5:1 on white
   primaryDark: '#065f46', // emerald-800
   primaryLight: '#10b981', // emerald-500
@@ -28,19 +28,19 @@ export const forest: ColorScheme = {
   
   // Creative template specific colors
   // Header gradient
-  headerGradientStart: '#15803d', // green-700
-  headerGradientMid: '#059669', // emerald-600
-  headerGradientEnd: '#0d9488', // teal-600
+  headerGradientStart: '#15803d', // green-700 - WCAG AA: 5.02:1 with white text
+  headerGradientMid: '#047857', // emerald-700 - WCAG AA: 5.50:1 with white text
+  headerGradientEnd: '#0f766e', // teal-700 - WCAG AA: 5.47:1 with white text
   
   // Section colors
-  accent1: '#15803d', // green-700 (Summary)
-  accent1Dark: '#166534', // green-800
-  accent2: '#059669', // emerald-600 (Skills)
-  accent2Dark: '#047857', // emerald-700
-  accent3: '#0d9488', // teal-600 (Experience)
-  accent3Dark: '#0f766e', // teal-700
-  accent4: '#059669', // emerald-600 (Projects)
-  accent4Dark: '#047857', // emerald-700
+  accent1: '#15803d', // green-700 (Summary) - WCAG AA: 5.02:1 on white
+  accent1Dark: '#166534', // green-800 - WCAG AA: 7.14:1 on white
+  accent2: '#047857', // emerald-700 (Skills) - WCAG AA: 5.50:1 on white
+  accent2Dark: '#047857', // emerald-700 - WCAG AA: 5.50:1 on white
+  accent3: '#0f766e', // teal-700 (Experience) - WCAG AA: 5.47:1 on white
+  accent3Dark: '#0f766e', // teal-700 - WCAG AA: 5.47:1 on white
+  accent4: '#047857', // emerald-700 (Projects) - WCAG AA: 5.50:1 on white
+  accent4Dark: '#047857', // emerald-700 - WCAG AA: 5.50:1 on white
   
   // Skill badge colors
   skillBadge1Bg: '#dcfce7', // green-100 (Technical)

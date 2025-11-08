@@ -12,7 +12,7 @@ export const ocean: ColorScheme = {
   
   // Standard properties (for compatibility)
   sidebarBgFrom: '#0369a1', // sky-700
-  sidebarBgTo: '#0d9488', // teal-600
+  sidebarBgTo: '#0f766e', // teal-700 - WCAG AA: 5.47:1 with white text
   primary: '#0e7490', // cyan-700
   primaryDark: '#155e75', // cyan-800
   primaryLight: '#06b6d4', // cyan-500
@@ -28,19 +28,19 @@ export const ocean: ColorScheme = {
   
   // Creative template specific colors
   // Header gradient
-  headerGradientStart: '#0369a1', // sky-700
-  headerGradientMid: '#0e7490', // cyan-700
-  headerGradientEnd: '#0d9488', // teal-600
+  headerGradientStart: '#0369a1', // sky-700 - WCAG AA: 5.93:1 with white text
+  headerGradientMid: '#0e7490', // cyan-700 - WCAG AA: 5.36:1 with white text
+  headerGradientEnd: '#0f766e', // teal-700 - WCAG AA: 5.47:1 with white text
   
   // Section colors
-  accent1: '#0369a1', // sky-700 (Summary)
-  accent1Dark: '#075985', // sky-800
-  accent2: '#0e7490', // cyan-700 (Skills)
-  accent2Dark: '#155e75', // cyan-800
-  accent3: '#0d9488', // teal-600 (Experience)
-  accent3Dark: '#0f766e', // teal-700
-  accent4: '#0e7490', // cyan-700 (Projects)
-  accent4Dark: '#155e75', // cyan-800
+  accent1: '#0369a1', // sky-700 (Summary) - WCAG AA: 5.93:1 on white
+  accent1Dark: '#075985', // sky-800 - WCAG AA: 7.55:1 on white
+  accent2: '#0e7490', // cyan-700 (Skills) - WCAG AA: 5.36:1 on white
+  accent2Dark: '#155e75', // cyan-800 - WCAG AA: 7.29:1 on white
+  accent3: '#0f766e', // teal-700 (Experience) - WCAG AA: 5.47:1 on white
+  accent3Dark: '#0f766e', // teal-700 - WCAG AA: 5.47:1 on white
+  accent4: '#0e7490', // cyan-700 (Projects) - WCAG AA: 5.36:1 on white
+  accent4Dark: '#155e75', // cyan-800 - WCAG AA: 7.29:1 on white
   
   // Skill badge colors
   skillBadge1Bg: '#e0f2fe', // sky-100 (Technical)

@@ -22,6 +22,6 @@ export const crimson: ColorScheme = {
   badgeBorder: '#fecdd3', // rose-200 (sidebar border)
   sectionHeaderText: '#9f1239', // rose-800 (section headers)
   bulletColor: '#fb7185', // rose-400 (bullets)
-  borderColor: '#e11d48', // rose-600 (section borders) - WCAG AA: 4.69:1 on white
+  borderColor: '#be123c', // rose-700 (section borders) - WCAG AA: 6.29:1 on white, 5.25:1 on sidebar
 };
 

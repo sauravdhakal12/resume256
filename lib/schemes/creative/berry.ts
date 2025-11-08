@@ -11,8 +11,8 @@ export const berry: ColorScheme = {
   description: 'Purples, magentas, and roses',
   
   // Standard properties (for compatibility)
-  sidebarBgFrom: '#7c3aed', // violet-600
-  sidebarBgTo: '#c026d3', // fuchsia-600
+  sidebarBgFrom: '#7c3aed', // violet-600 - WCAG AA: 5.71:1 with white text
+  sidebarBgTo: '#c026d3', // fuchsia-600 - WCAG AA: 4.71:1 with white text
   primary: '#9333ea', // purple-600 - WCAG AA: 5.38:1 on white
   primaryDark: '#7e22ce', // purple-700
   primaryLight: '#c084fc', // purple-400
@@ -28,19 +28,19 @@ export const berry: ColorScheme = {
   
   // Creative template specific colors
   // Header gradient
-  headerGradientStart: '#7c3aed', // violet-600
-  headerGradientMid: '#a855f7', // purple-500
-  headerGradientEnd: '#c026d3', // fuchsia-600
+  headerGradientStart: '#7c3aed', // violet-600 - WCAG AA: 5.71:1 with white text
+  headerGradientMid: '#9333ea', // purple-600 - WCAG AA: 5.38:1 with white text
+  headerGradientEnd: '#c026d3', // fuchsia-600 - WCAG AA: 4.71:1 with white text
   
   // Section colors
-  accent1: '#7c3aed', // violet-600 (Summary)
-  accent1Dark: '#6d28d9', // violet-700
-  accent2: '#a855f7', // purple-500 (Skills)
-  accent2Dark: '#9333ea', // purple-600
-  accent3: '#c026d3', // fuchsia-600 (Experience)
-  accent3Dark: '#a21caf', // fuchsia-700
-  accent4: '#a855f7', // purple-500 (Projects)
-  accent4Dark: '#9333ea', // purple-600
+  accent1: '#7c3aed', // violet-600 (Summary) - WCAG AA: 5.71:1 on white
+  accent1Dark: '#6d28d9', // violet-700 - WCAG AA: 7.09:1 on white
+  accent2: '#9333ea', // purple-600 (Skills) - WCAG AA: 5.38:1 on white
+  accent2Dark: '#9333ea', // purple-600 - WCAG AA: 5.38:1 on white
+  accent3: '#c026d3', // fuchsia-600 (Experience) - WCAG AA: 4.71:1 on white
+  accent3Dark: '#a21caf', // fuchsia-700 - WCAG AA: 6.33:1 on white
+  accent4: '#9333ea', // purple-600 (Projects) - WCAG AA: 5.38:1 on white
+  accent4Dark: '#9333ea', // purple-600 - WCAG AA: 5.38:1 on white
   
   // Skill badge colors
   skillBadge1Bg: '#ede9fe', // violet-100 (Technical)

@@ -11,8 +11,8 @@ export const sunset: ColorScheme = {
   description: 'Oranges, reds, and yellows',
   
   // Standard properties (for compatibility)
-  sidebarBgFrom: '#ea580c', // orange-600
-  sidebarBgTo: '#dc2626', // red-600
+  sidebarBgFrom: '#c2410c', // orange-700 - WCAG AA: 5.17:1 with white text
+  sidebarBgTo: '#dc2626', // red-600 - WCAG AA: 4.84:1 with white text
   primary: '#c2410c', // orange-700 - WCAG AA: 5.17:1 on white
   primaryDark: '#9a3412', // orange-800
   primaryLight: '#fb923c', // orange-400
@@ -28,19 +28,19 @@ export const sunset: ColorScheme = {
   
   // Creative template specific colors
   // Header gradient
-  headerGradientStart: '#ea580c', // orange-600
-  headerGradientMid: '#dc2626', // red-600
-  headerGradientEnd: '#e11d48', // rose-600
+  headerGradientStart: '#c2410c', // orange-700 - WCAG AA: 5.17:1 with white text
+  headerGradientMid: '#dc2626', // red-600 - WCAG AA: 4.84:1 with white text
+  headerGradientEnd: '#e11d48', // rose-600 - WCAG AA: 4.69:1 with white text
   
   // Section colors
-  accent1: '#ea580c', // orange-600 (Summary)
-  accent1Dark: '#c2410c', // orange-700
-  accent2: '#dc2626', // red-600 (Skills)
-  accent2Dark: '#b91c1c', // red-700
-  accent3: '#e11d48', // rose-600 (Experience)
-  accent3Dark: '#be123c', // rose-700
-  accent4: '#dc2626', // red-600 (Projects)
-  accent4Dark: '#b91c1c', // red-700
+  accent1: '#c2410c', // orange-700 (Summary) - WCAG AA: 5.17:1 on white
+  accent1Dark: '#c2410c', // orange-700 - WCAG AA: 5.17:1 on white
+  accent2: '#dc2626', // red-600 (Skills) - WCAG AA: 4.84:1 on white
+  accent2Dark: '#b91c1c', // red-700 - WCAG AA: 6.48:1 on white
+  accent3: '#e11d48', // rose-600 (Experience) - WCAG AA: 4.69:1 on white
+  accent3Dark: '#be123c', // rose-700 - WCAG AA: 6.29:1 on white
+  accent4: '#dc2626', // red-600 (Projects) - WCAG AA: 4.84:1 on white
+  accent4Dark: '#b91c1c', // red-700 - WCAG AA: 6.48:1 on white
   
   // Skill badge colors
   skillBadge1Bg: '#ffedd5', // orange-100 (Technical)

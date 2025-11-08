@@ -13,8 +13,8 @@ export const burgundy: ColorScheme = {
   sidebarBgTo: '#9f1239', // rose-800 (not used in Consulting but required by interface)
   primary: '#881337', // rose-900 (header border, section borders, strong accents) - WCAG AA: 9.26:1 on white
   primaryDark: '#4c0519', // rose-950 (hover states)
-  primaryLight: '#e11d48', // rose-600 (lighter borders) - WCAG AA: 5.02:1 on white
-  primaryLighter: '#fb7185', // rose-400 (subtle borders) - WCAG AA: 4.5:1 on white
+  primaryLight: '#e11d48', // rose-600 (lighter borders) - WCAG AA: 4.69:1 on white
+  primaryLighter: '#e11d48', // rose-600 (subtle borders) - WCAG AA: 4.69:1 on white
   accentText: '#9f1239', // rose-800 (links) - WCAG AA: 6.89:1 on white
   accentTextHover: '#881337', // rose-900 (link hover)
   badgeBg: '#ffe4e6', // rose-100 (skill badges)
