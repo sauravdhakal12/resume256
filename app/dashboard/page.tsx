@@ -43,8 +43,8 @@ export default function AdminDashboard() {
     { value: 'corporate', label: 'Corporate' },
     { value: 'consulting', label: 'Consulting' },
     { value: 'academic', label: 'Academic' },
-    { value: 'classicats', label: "ClassicATS's Resume" },
-    { value: 'sidebarpro', label: 'SidebarPro Resume' },
+    { value: 'classicats', label: 'Classic ATS' },
+    { value: 'sidebarpro', label: 'Sidebar Pro' },
     { value: 'amazonlp', label: 'Leadership Focused' },
     { value: 'googleswe', label: 'FAANG SWE' },
     { value: 'atsoptimized', label: 'ATS Optimized' },
@@ -665,8 +665,8 @@ export default function AdminDashboard() {
                       <option value="corporate">Corporate</option>
                       <option value="consulting">Consulting</option>
                       <option value="academic">Academic</option>
-                      <option value="classicats">ClassicATS&apos;s Resume</option>
-                      <option value="sidebarpro">SidebarPro Resume</option>
+                      <option value="classicats">Classic ATS</option>
+                      <option value="sidebarpro">Sidebar Pro</option>
                       <option value="amazonlp">Leadership Focused</option>
                       <option value="googleswe">FAANG SWE</option>
                       <option value="atsoptimized">ATS Optimized</option>

@@ -2,7 +2,7 @@ import { ColorScheme } from '../types';
 
 /**
  * Indigo color scheme - Modern tech blue
- * SidebarPro template only
+ * Sidebar Pro template only
  * WCAG AA compliant for all text combinations
  */
 export const indigo: ColorScheme = {

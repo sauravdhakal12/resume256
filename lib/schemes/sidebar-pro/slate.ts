@@ -2,7 +2,7 @@ import { ColorScheme } from '../types';
 
 /**
  * Slate color scheme - Classic gray tones
- * SidebarPro template only (default)
+ * Sidebar Pro template only (default)
  * WCAG AA compliant for all text combinations
  */
 export const slate: ColorScheme = {

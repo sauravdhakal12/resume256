@@ -7,7 +7,7 @@ import {
   MODERN_COLOR_SCHEMES,
   CONSULTING_COLOR_SCHEMES,
   CORPORATE_COLOR_SCHEMES,
-  SIDEBARPRO_COLOR_SCHEMES,
+  SIDEBAR_PRO_COLOR_SCHEMES,
   CREATIVE_COLOR_SCHEMES,
   METRICS_COLOR_SCHEMES,
   HYBRIDATS_COLOR_SCHEMES,
@@ -122,7 +122,7 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
   sidebarpro: {
     supportsCustomColors: true,
     defaultScheme: 'slate',
-    availableSchemes: SIDEBARPRO_COLOR_SCHEMES,
+    availableSchemes: SIDEBAR_PRO_COLOR_SCHEMES,
   },
   amazonlp: {
     supportsCustomColors: false,

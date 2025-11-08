@@ -2,7 +2,7 @@ import { ColorScheme } from '../types';
 
 /**
  * Crimson color scheme - Bold red
- * SidebarPro template only
+ * Sidebar Pro template only
  * WCAG AA compliant for all text combinations
  */
 export const crimson: ColorScheme = {

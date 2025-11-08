@@ -2,7 +2,7 @@ import { ColorScheme } from '../types';
 
 /**
  * Violet color scheme - Creative purple
- * SidebarPro template only
+ * Sidebar Pro template only
  * WCAG AA compliant for all text combinations
  */
 export const violet: ColorScheme = {

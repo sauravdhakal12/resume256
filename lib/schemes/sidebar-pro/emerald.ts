@@ -2,7 +2,7 @@ import { ColorScheme } from '../types';
 
 /**
  * Emerald color scheme - Fresh green
- * SidebarPro template only
+ * Sidebar Pro template only
  * WCAG AA compliant for all text combinations
  */
 export const emerald: ColorScheme = {

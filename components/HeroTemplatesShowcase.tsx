@@ -25,8 +25,8 @@ import { ResumeTheme } from "@/lib/types";
 const themes: { value: ResumeTheme; label: string }[] = [
     { value: "executive", label: "Executive" },
   { value: "professional", label: "Professional" },
-  { value: "classicats", label: "ClassicATS's Resume" },
-  { value: "sidebarpro", label: "SidebarPro Resume" },
+  { value: "classicats", label: "Classic ATS" },
+  { value: "sidebarpro", label: "Sidebar Pro" },
   { value: "atsoptimized", label: "ATS Optimized" },
   { value: "minimal", label: "Minimal" },
   { value: "corporate", label: "Corporate" },

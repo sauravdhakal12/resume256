@@ -38,12 +38,12 @@ import { forest as corporateForest } from './corporate/forest';
 import { burgundy as corporateBurgundy } from './corporate/burgundy';
 import { steel as corporateSteel } from './corporate/steel';
 
-// SidebarPro template schemes
-import { slate as sidebarproSlate } from './sidebarpro/slate';
-import { indigo } from './sidebarpro/indigo';
-import { emerald as sidebarproEmerald } from './sidebarpro/emerald';
-import { crimson } from './sidebarpro/crimson';
-import { violet as sidebarproViolet } from './sidebarpro/violet';
+// Sidebar Pro template schemes
+import { slate as sidebarProSlate } from './sidebar-pro/slate';
+import { indigo } from './sidebar-pro/indigo';
+import { emerald as sidebarProEmerald } from './sidebar-pro/emerald';
+import { crimson } from './sidebar-pro/crimson';
+import { violet as sidebarProViolet } from './sidebar-pro/violet';
 
 // Creative template schemes
 import { vibrant } from './creative/vibrant';
@@ -143,14 +143,14 @@ export const CORPORATE_COLOR_SCHEMES: ColorScheme[] = [
 ];
 
 /**
- * SidebarPro template color schemes
+ * Sidebar Pro template color schemes
  */
-export const SIDEBARPRO_COLOR_SCHEMES: ColorScheme[] = [
-  sidebarproSlate,
+export const SIDEBAR_PRO_COLOR_SCHEMES: ColorScheme[] = [
+  sidebarProSlate,
   indigo,
-  sidebarproEmerald,
+  sidebarProEmerald,
   crimson,
-  sidebarproViolet,
+  sidebarProViolet,
 ];
 
 /**
