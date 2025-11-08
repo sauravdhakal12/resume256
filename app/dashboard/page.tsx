@@ -865,29 +865,13 @@ export default function AdminDashboard() {
                   </select>
                 </div>
 
-                {/* Metadata */}
-                <div className="space-y-2 mb-3 text-xs text-gray-600 dark:text-gray-400">
-                  <div className="flex justify-between">
-                    <span>Created:</span>
-                    <span>{new Date(resume.created_at).toLocaleDateString()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Updated:</span>
-                    <span>{new Date(resume.updated_at).toLocaleDateString()}</span>
-                  </div>
-                </div>
-
                 {/* Status badges */}
                 <div className="flex items-center gap-2 mb-4">
-                  <span
-                    className={`px-2 py-1 text-xs font-semibold rounded-full ${
-                      resume.is_archived
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300'
-                        : 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300'
-                    }`}
-                  >
-                    {resume.is_archived ? 'Archived' : 'Active'}
-                  </span>
+                  {resume.is_archived && (
+                    <span className="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300">
+                      Archived
+                    </span>
+                  )}
                   <button
                     onClick={() => handleToggleShareable(resume.id, resume.is_shareable || false)}
                     disabled={updatingResumeId === resume.id}
