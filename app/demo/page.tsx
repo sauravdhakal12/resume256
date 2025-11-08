@@ -28,13 +28,13 @@ import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
 import TemplatePreviewGrid from '@/components/TemplatePreviewGrid';
 
-function DemoPdfDownload({ selectedTheme }: { selectedTheme: ResumeTheme }) {
+function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: ResumeTheme; colorScheme: string }) {
   const [downloading, setDownloading] = useState(false);
 
   const handleDownload = useCallback(async () => {
     setDownloading(true);
     try {
-      const url = `/api/public/demo/pdf?theme=${encodeURIComponent(selectedTheme)}`;
+      const url = `/api/public/demo/pdf?theme=${encodeURIComponent(selectedTheme)}&colorScheme=${encodeURIComponent(colorScheme)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('Failed to generate PDF');
       const blob = await res.blob();
@@ -48,11 +48,11 @@ function DemoPdfDownload({ selectedTheme }: { selectedTheme: ResumeTheme }) {
       window.URL.revokeObjectURL(dlUrl);
     } catch (e) {
       console.error('Error downloading demo PDF:', e);
-      alert('Failed to download PDF');
+      alert('Failed to download PDF. Please try again.');
     } finally {
       setDownloading(false);
     }
-  }, [selectedTheme]);
+  }, [selectedTheme, colorScheme]);
 
   return (
     <div className="fixed top-32 right-6 z-50">
@@ -232,7 +232,7 @@ export default function PublicDemoPage() {
       </div>
 
       {/* Floating Download Button */}
-      <DemoPdfDownload selectedTheme={selectedTheme} />
+      <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
 
       {/* Main Content - Vertical Layout */}
       <div className="flex h-[calc(100vh-120px)]">

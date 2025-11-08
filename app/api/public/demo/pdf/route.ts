@@ -34,11 +34,15 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url);
     const theme = searchParams.get('theme') || 'professional';
+    const colorScheme = searchParams.get('colorScheme');
 
     // Build the URL to the demo pdf-render page
     const host = request.headers.get('host') || 'localhost:3000';
     const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
-    const renderUrl = `${proto}://${host}/pdf-render/demo?theme=${encodeURIComponent(theme)}`;
+    let renderUrl = `${proto}://${host}/pdf-render/demo?theme=${encodeURIComponent(theme)}`;
+    if (colorScheme) {
+      renderUrl += `&colorScheme=${encodeURIComponent(colorScheme)}`;
+    }
 
     // Launch Puppeteer and generate PDF
     const browser = await puppeteer.launch({

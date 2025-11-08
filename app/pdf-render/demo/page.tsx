@@ -1,3 +1,6 @@
+'use client';
+
+import { useSearchParams } from 'next/navigation';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
 import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
@@ -20,12 +23,10 @@ import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 
-interface PageProps {
-  searchParams: Promise<{ theme?: string }>;
-}
-
-export default async function PDFRenderDemoPage({ searchParams }: PageProps) {
-  const { theme: themeParam } = await searchParams;
+export default function PDFRenderDemoPage() {
+  const searchParams = useSearchParams();
+  const themeParam = searchParams.get('theme');
+  const colorScheme = searchParams.get('colorScheme');
   const theme = (themeParam || 'professional') as ResumeTheme;
 
   const content = demoResumeContent;
@@ -33,40 +34,40 @@ export default async function PDFRenderDemoPage({ searchParams }: PageProps) {
   let templateComponent;
   switch (theme) {
     case 'modern':
-      templateComponent = <ModernTemplate content={content} />;
+      templateComponent = <ModernTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'minimal':
       templateComponent = <MinimalTemplate content={content} />;
       break;
     case 'creative':
-      templateComponent = <CreativeTemplate content={content} />;
+      templateComponent = <CreativeTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'executive':
-      templateComponent = <ExecutiveTemplate content={content} />;
+      templateComponent = <ExecutiveTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'technical':
-      templateComponent = <TechnicalTemplate content={content} colorScheme={undefined} />;
+      templateComponent = <TechnicalTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'compact':
       templateComponent = <CompactTemplate content={content} />;
       break;
     case 'cyberpunk':
-      templateComponent = <CyberpunkTemplate content={content} />;
+      templateComponent = <CyberpunkTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'corporate':
-      templateComponent = <CorporateTemplate content={content} />;
+      templateComponent = <CorporateTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'consulting':
-      templateComponent = <ConsultingTemplate content={content} />;
+      templateComponent = <ConsultingTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'academic':
-      templateComponent = <AcademicTemplate content={content} />;
+      templateComponent = <AcademicTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'classicats':
       templateComponent = <ClassicATSTemplate content={content} />;
       break;
     case 'sidebarpro':
-      templateComponent = <SidebarProTemplate content={content} />;
+      templateComponent = <SidebarProTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'amazonlp':
       templateComponent = <LeadershipFocusedTemplate content={content} />;
@@ -78,17 +79,17 @@ export default async function PDFRenderDemoPage({ searchParams }: PageProps) {
       templateComponent = <ATSOptimizedTemplate content={content} />;
       break;
     case 'hybridats':
-      templateComponent = <HybridATSTemplate content={content} />;
+      templateComponent = <HybridATSTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'metrics':
-      templateComponent = <MetricsTemplate content={content} />;
+      templateComponent = <MetricsTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'simpleats':
       templateComponent = <SimpleATSTemplate content={content} />;
       break;
     case 'professional':
     default:
-      templateComponent = <ProfessionalTemplate content={content} />;
+      templateComponent = <ProfessionalTemplate content={content} colorScheme={colorScheme} />;
   }
 
   return (
