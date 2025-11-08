@@ -718,7 +718,7 @@ export default function AdminDashboard() {
                 <TemplatePreview
                   theme={resume.theme}
                   colorScheme={resume.color_scheme}
-                  content={resume.content as ResumeContent}
+                  content={resume.content as unknown as ResumeContent}
                 />
 
                 {/* Hover overlay */}

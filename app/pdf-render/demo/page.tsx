@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
@@ -23,7 +24,7 @@ import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 
-export default function PDFRenderDemoPage() {
+function PDFRenderDemoContent() {
   const searchParams = useSearchParams();
   const themeParam = searchParams.get('theme');
   const colorScheme = searchParams.get('colorScheme') ?? undefined;
@@ -113,5 +114,19 @@ export default function PDFRenderDemoPage() {
         {templateComponent}
       </body>
     </html>
+  );
+}
+
+export default function PDFRenderDemoPage() {
+  return (
+    <Suspense fallback={
+      <html lang="en">
+        <body>
+          <div>Loading...</div>
+        </body>
+      </html>
+    }>
+      <PDFRenderDemoContent />
+    </Suspense>
   );
 }

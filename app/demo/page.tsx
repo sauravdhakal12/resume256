@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
@@ -107,7 +107,7 @@ function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: Resume
   );
 }
 
-export default function PublicDemoPage() {
+function DemoPageContent() {
   const searchParams = useSearchParams();
   const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
@@ -274,3 +274,14 @@ export default function PublicDemoPage() {
   );
 }
 
+export default function PublicDemoPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+        <div className="text-gray-600 dark:text-gray-400">Loading...</div>
+      </div>
+    }>
+      <DemoPageContent />
+    </Suspense>
+  );
+}
