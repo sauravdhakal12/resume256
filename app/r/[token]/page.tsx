@@ -23,7 +23,7 @@ import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
 import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
 import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { decryptResume, importKeyFromBase64 } from '@/lib/crypto/encryption';
+import { decryptResume, importKeyFromBase64, exportKeyToBase64 } from '@/lib/crypto/encryption';
 
 export default function PublicResumePage() {
   const params = useParams();
@@ -216,8 +216,15 @@ export default function PublicResumePage() {
     try {
       // Build URL with encryption key if available
       let pdfUrl = `/api/public/resume/${params.token}/pdf`;
+
+      // Use urlKey if available (for shareable resumes with key in URL hash)
       if (urlKey) {
         pdfUrl += `?key=${encodeURIComponent(urlKey)}`;
+      }
+      // For preview mode, export the master encryption key
+      else if (isPreview && encryptionKey) {
+        const keyBase64 = await exportKeyToBase64(encryptionKey);
+        pdfUrl += `?key=${encodeURIComponent(keyBase64)}`;
       }
 
       // For Chrome compatibility, use a direct link approach
