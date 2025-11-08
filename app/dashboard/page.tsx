@@ -571,6 +571,37 @@ export default function AdminDashboard() {
   };
 
   const handleOpenShareModal = async (resumeId: string) => {
+    const resume = resumes.find(r => r.id === resumeId);
+
+    // If resume is not shareable yet, make it shareable first
+    if (resume && !resume.is_shareable) {
+      try {
+        setUpdatingResumeId(resumeId);
+        const result = await toggleShareable(resumeId, true);
+
+        // Update the resume in the local state
+        setResumes(prevResumes =>
+          prevResumes.map(r =>
+            r.id === resumeId ? { ...r, is_shareable: true } : r
+          )
+        );
+
+        // Create the first share link automatically
+        if (result.encryptionKey) {
+          await createShareLink(resumeId, 'Default');
+        }
+
+        showToast('Resume is now shareable!', 'success');
+      } catch (error) {
+        console.error('Error making resume shareable:', error);
+        showToast('Failed to make resume shareable: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
+        setUpdatingResumeId(null);
+        return; // Don't open modal if we failed to make it shareable
+      } finally {
+        setUpdatingResumeId(null);
+      }
+    }
+
     setShareModalResumeId(resumeId);
     // Fetch share links if not already loaded
     if (!shareLinks[resumeId]) {
@@ -837,32 +868,13 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Status badges */}
-                <div className="flex items-center gap-2 mb-4">
-                  {resume.is_archived && (
+                {resume.is_archived && (
+                  <div className="mb-4">
                     <span className="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300">
                       Archived
                     </span>
-                  )}
-                  <button
-                    onClick={() => handleToggleShareable(resume.id, resume.is_shareable || false)}
-                    disabled={updatingResumeId === resume.id}
-                    className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                      resume.is_shareable
-                        ? 'bg-blue-600 dark:bg-blue-500'
-                        : 'bg-gray-300 dark:bg-gray-600'
-                    } ${updatingResumeId === resume.id ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-                    title={resume.is_shareable ? 'Make non-shareable' : 'Make shareable'}
-                  >
-                    <span
-                      className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                        resume.is_shareable ? 'translate-x-5' : 'translate-x-1'
-                      }`}
-                    />
-                  </button>
-                  <span className="text-xs text-gray-600 dark:text-gray-400">
-                    {resume.is_shareable ? 'Shareable' : 'Private'}
-                  </span>
-                </div>
+                  </div>
+                )}
 
                 {/* Action buttons */}
                 <div className="grid grid-cols-6 gap-1 mt-auto">
@@ -890,17 +902,15 @@ export default function AdminDashboard() {
                   </Link>
 
                   {/* Share */}
-                  {resume.is_shareable && (
-                    <button
-                      onClick={() => handleOpenShareModal(resume.id)}
-                      className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded transition-colors"
-                      title="Manage share links"
-                    >
-                      <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                      </svg>
-                    </button>
-                  )}
+                  <button
+                    onClick={() => handleOpenShareModal(resume.id)}
+                    className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded transition-colors"
+                    title="Manage share links"
+                  >
+                    <svg className="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                    </svg>
+                  </button>
 
                   {/* Duplicate */}
                   <button
