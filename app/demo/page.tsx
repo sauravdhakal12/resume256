@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
+import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
 import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
@@ -109,7 +110,18 @@ export default function PublicDemoPage() {
   const searchParams = useSearchParams();
   const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
-  const [colorScheme, setColorScheme] = useState<string>('amber');
+  const [colorScheme, setColorScheme] = useState<string>(() => {
+    // Initialize with the default color scheme for the initial template
+    return TEMPLATE_COLOR_CONFIGS['professional'].defaultScheme;
+  });
+
+  // Update color scheme when template changes
+  useEffect(() => {
+    const config = TEMPLATE_COLOR_CONFIGS[selectedTheme];
+    if (config.supportsCustomColors && config.defaultScheme) {
+      setColorScheme(config.defaultScheme);
+    }
+  }, [selectedTheme]);
 
   const themes: { value: ResumeTheme; label: string; description: string }[] = [
     { value: 'professional', label: 'Professional', description: 'Classic and timeless' },
