@@ -1,4 +1,7 @@
-import { signIn } from '@/auth';
+'use client';
+
+import { useFormStatus } from 'react-dom';
+import { handleGitHubSignIn } from '@/lib/actions/auth';
 
 interface SignInButtonProps {
   variant?: 'primary' | 'secondary' | 'white';
@@ -7,20 +10,22 @@ interface SignInButtonProps {
   children?: React.ReactNode;
 }
 
-export default function SignInButton({ 
-  variant = 'primary', 
-  size = 'lg',
-  className = '',
-  children 
+function SubmitButton({
+  variant,
+  size,
+  className,
+  children
 }: SignInButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 hover:scale-105';
-  
+  const { pending } = useFormStatus();
+
+  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 hover:scale-105 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none';
+
   const variantStyles = {
     primary: 'text-white bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600',
     secondary: 'text-gray-700 bg-white hover:bg-gray-50 border-2 border-gray-200',
     white: 'text-blue-600 bg-white hover:bg-gray-50'
   };
-  
+
   const sizeStyles = {
     sm: 'px-4 py-2 text-sm',
     md: 'px-6 py-3 text-base',
@@ -28,18 +33,21 @@ export default function SignInButton({
   };
 
   return (
-    <form
-      className="w-full sm:w-auto"
-      action={async () => {
-        'use server';
-        await signIn('github', { redirectTo: '/dashboard' });
-      }}
+    <button
+      type="submit"
+      disabled={pending}
+      className={`group w-full ${baseStyles} ${variantStyles[variant!]} ${sizeStyles[size!]} ${className}`}
     >
-      <button
-        type="submit"
-        className={`group w-full ${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
-      >
-        {children || (
+      {pending ? (
+        <>
+          <svg className="animate-spin -ml-1 mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Signing in...
+        </>
+      ) : (
+        children || (
           <>
             <svg
               className="w-5 h-5 mr-2"
@@ -57,8 +65,26 @@ export default function SignInButton({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </>
-        )}
-      </button>
+        )
+      )}
+    </button>
+  );
+}
+
+export default function SignInButton({
+  variant = 'primary',
+  size = 'lg',
+  className = '',
+  children
+}: SignInButtonProps) {
+  return (
+    <form
+      className="w-full sm:w-auto"
+      action={handleGitHubSignIn}
+    >
+      <SubmitButton variant={variant} size={size} className={className}>
+        {children}
+      </SubmitButton>
     </form>
   );
 }
