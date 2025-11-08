@@ -323,8 +323,7 @@ export class ResumeDatabase {
       } catch (error: unknown) {
         // Check if it's a unique constraint violation (token collision)
         if (error && typeof error === 'object' && 'code' in error && error.code === '23505' && attempt < maxRetries - 1) {
-          // Token collision detected, retry with a new token
-          console.log(`Token collision detected, retrying... (attempt ${attempt + 1}/${maxRetries})`);
+          // Token collision detected, retry with a new token (silent retry)
           continue;
         }
         // If it's not a collision error or we've exhausted retries, throw the error

@@ -13,7 +13,7 @@ interface ParsedResume {
 export async function parseResumePDF(buffer: Buffer): Promise<ParsedResume> {
   // Parse PDF using pdf2json
   const text = await extractTextFromPDF(buffer);
-  console.log('Extracted text length:', text.length);
+  // SECURITY: Don't log text length - could reveal document size patterns
 
   // Extract structured data
   const content = extractResumeData(text);

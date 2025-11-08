@@ -54,13 +54,13 @@ export function EncryptionProvider({ children }: { children: ReactNode }) {
           setHasKey(false);
         }
       } else {
-        console.log('[EncryptionContext] No key in storage or no session');
+        // No key in storage or no session
         setEncryptionKey(null);
         setUserPassword(null);
         setHasKey(false);
       }
     } catch (error) {
-      console.error('[EncryptionContext] Failed to check encryption key:', error);
+      // SECURITY: Don't log error details - user will see UI state
       setHasKey(false);
       setEncryptionKey(null);
       setUserPassword(null);
