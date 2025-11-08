@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
       browser = await puppeteerCore.launch({
         args: chromium.args,
         executablePath: await chromium.executablePath(
-          'https://github.com/Sparticuz/chromium/releases/download/v141.0.0/chromium-v141.0.0-pack.tar'
+          'https://github.com/Sparticuz/chromium/releases/download/v141.0.0/chromium-v141.0.0-pack.x64.tar'
         ),
         headless: true,
       });
