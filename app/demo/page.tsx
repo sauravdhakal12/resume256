@@ -27,6 +27,7 @@ import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
 import TemplatePreviewGrid from '@/components/TemplatePreviewGrid';
+import TemplateInfoPanel from '@/components/TemplateInfoPanel';
 
 function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: ResumeTheme; colorScheme: string }) {
   const [downloading, setDownloading] = useState(false);
@@ -248,6 +249,11 @@ export default function PublicDemoPage() {
         {/* Right Side - Template Preview */}
         <div className="flex-1 overflow-auto bg-gray-100">
           <div className="p-8">
+            {/* Template Info Panel */}
+            <div className="max-w-4xl mx-auto mb-6">
+              <TemplateInfoPanel theme={selectedTheme} />
+            </div>
+
             {/* Color Scheme Picker */}
             <div className="mb-6 max-w-4xl mx-auto">
               <ColorSchemePicker

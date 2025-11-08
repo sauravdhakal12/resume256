@@ -11,6 +11,7 @@ import { useEncryption } from '@/lib/crypto/encryption-context';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { useToast } from '@/components/ToastContainer';
+import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata';
 
 export default function EditResumePage() {
   const router = useRouter();
@@ -201,27 +202,7 @@ const saveCurrent = useCallback(async () => {
     return null;
   }
 
-  const themes: { value: ResumeTheme; label: string }[] = [
-    { value: 'professional', label: 'Professional' },
-    { value: 'modern', label: 'Modern' },
-    { value: 'minimal', label: 'Minimal' },
-    { value: 'creative', label: 'Creative' },
-    { value: 'executive', label: 'Executive' },
-    { value: 'technical', label: 'Technical (for fun)' },
-    { value: 'compact', label: 'Compact' },
-    { value: 'cyberpunk', label: 'Cyberpunk (for fun)' },
-    { value: 'corporate', label: 'Corporate' },
-    { value: 'consulting', label: 'Consulting' },
-    { value: 'academic', label: 'Academic' },
-    { value: 'classicats', label: 'Classic ATS' },
-    { value: 'sidebarpro', label: 'Sidebar Pro' },
-    { value: 'amazonlp', label: 'Leadership Focused' },
-    { value: 'googleswe', label: 'FAANG SWE' },
-    { value: 'atsoptimized', label: 'ATS Optimized' },
-    { value: 'hybridats', label: 'Hybrid ATS' },
-    { value: 'metrics', label: 'Metrics Focused' },
-    { value: 'simpleats', label: 'Simple ATS' },
-  ];
+  const themes = TEMPLATE_METADATA;
 
   return (
     <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
@@ -361,6 +342,22 @@ const saveCurrent = useCallback(async () => {
       <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden">
         {/* LEFT: Editor Form */}
         <div className={`w-full md:col-span-5 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+          {/* Template Info */}
+          {(() => {
+            const metadata = getTemplateMetadata(theme);
+            return metadata ? (
+              <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                <div className="text-xs font-semibold text-blue-900 dark:text-blue-100 mb-1">
+                  {metadata.label}
+                </div>
+                <div className="text-[11px] text-blue-700 dark:text-blue-300 mb-2">
+                  Best for: {metadata.industries.slice(0, 3).join(', ')}
+                  {metadata.industries.length > 3 && ` +${metadata.industries.length - 3} more`}
+                </div>
+              </div>
+            ) : null;
+          })()}
+
           {/* Color Scheme Picker */}
           <div className="mb-6">
             <ColorSchemePicker

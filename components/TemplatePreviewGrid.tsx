@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
+import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
 import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
@@ -23,45 +24,18 @@ import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
 import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
 import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 
-interface TemplateInfo {
-  value: ResumeTheme;
-  label: string;
-  description: string;
-}
-
-const templates: TemplateInfo[] = [
-  // Professional/Traditional templates first
-  { value: 'professional', label: 'Professional', description: 'Classic and timeless' },
-  { value: 'modern', label: 'Modern', description: 'Contemporary design' },
-  { value: 'minimal', label: 'Minimal', description: 'Clean and simple' },
-  { value: 'executive', label: 'Executive', description: 'Elegant sidebar layout' },
-  { value: 'corporate', label: 'Corporate', description: 'Fortune 500 style' },
-  { value: 'consulting', label: 'Consulting', description: 'McKinsey/BCG style' },
-  { value: 'academic', label: 'Academic', description: 'Scholarly design' },
-  { value: 'compact', label: 'Compact', description: 'Space-efficient' },
-  { value: 'classicats', label: 'Classic ATS', description: 'ATS-optimized favorite' },
-  { value: 'sidebarpro', label: 'Sidebar Pro', description: 'Two-column minimalist' },
-  { value: 'amazonlp', label: 'Leadership Focused', description: 'Leadership principles focused' },
-  { value: 'googleswe', label: 'FAANG SWE', description: 'Clean, accomplishment-focused' },
-  { value: 'atsoptimized', label: 'ATS Optimized', description: 'Maximum ATS compatibility' },
-  { value: 'hybridats', label: 'Hybrid ATS', description: 'ATS-friendly + visual' },
-  { value: 'metrics', label: 'Metrics Focused', description: 'Emphasizes numbers & impact' },
-  { value: 'simpleats', label: 'Simple ATS', description: 'Ultra-simple, highest parse rate' },
-  // Colorful/Creative templates last
-  { value: 'creative', label: 'Creative', description: 'Bold and colorful' },
-  { value: 'technical', label: 'Technical', description: 'Terminal-style (for fun, not job applications)' },
-  { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic aesthetic (for fun, not job applications)' },
-];
+const templates = TEMPLATE_METADATA;
 
 interface TemplatePreviewThumbnailProps {
   theme: ResumeTheme;
   label: string;
   description: string;
+  industries: string[];
   isSelected: boolean;
   onClick: () => void;
 }
 
-function TemplatePreviewThumbnail({ theme, label, description, isSelected, onClick }: TemplatePreviewThumbnailProps) {
+function TemplatePreviewThumbnail({ theme, label, description, industries, isSelected, onClick }: TemplatePreviewThumbnailProps) {
   const renderTemplate = () => {
     switch (theme) {
       case 'professional':
@@ -154,6 +128,32 @@ function TemplatePreviewThumbnail({ theme, label, description, isSelected, onCli
         }`}>
           {description}
         </div>
+        {/* Industry Tags */}
+        <div className="flex flex-wrap gap-1 mt-1.5">
+          {industries.slice(0, 2).map((industry, idx) => (
+            <span
+              key={idx}
+              className={`text-[9px] px-1.5 py-0.5 rounded ${
+                isSelected
+                  ? 'bg-blue-500 text-white'
+                  : 'bg-blue-50 text-blue-700'
+              }`}
+            >
+              {industry}
+            </span>
+          ))}
+          {industries.length > 2 && (
+            <span
+              className={`text-[9px] px-1.5 py-0.5 rounded ${
+                isSelected
+                  ? 'bg-blue-500 text-white'
+                  : 'bg-blue-50 text-blue-700'
+              }`}
+            >
+              +{industries.length - 2}
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Selected Indicator */}
@@ -211,6 +211,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vert
                 theme={template.value}
                 label={template.label}
                 description={template.description}
+                industries={template.industries}
                 isSelected={selectedTheme === template.value}
                 onClick={() => onSelectTheme(template.value)}
               />
@@ -246,6 +247,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vert
               theme={template.value}
               label={template.label}
               description={template.description}
+              industries={template.industries}
               isSelected={selectedTheme === template.value}
               onClick={() => onSelectTheme(template.value)}
             />
