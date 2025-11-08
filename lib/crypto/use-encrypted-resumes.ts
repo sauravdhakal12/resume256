@@ -180,10 +180,28 @@ export function useEncryptedResumes() {
       throw new Error('Encryption key not available');
     }
 
+    // First, fetch the resume to check if it's shareable
+    const fetchResponse = await fetch(`/api/resumes/${id}`);
+    if (!fetchResponse.ok) {
+      throw new Error('Failed to fetch resume metadata');
+    }
+    const resumeMetadata: Resume = await fetchResponse.json();
+
+    // Determine which key to use for encryption
+    let keyToUse = encryptionKey;
+    if (resumeMetadata.is_shareable && userPassword) {
+      const resumeKey = await getResumeKeySecurely(id, userPassword);
+      if (resumeKey) {
+        keyToUse = resumeKey;
+      } else {
+        throw new Error('Resume key not found for shareable resume');
+      }
+    }
+
     const { encryptedTitle, encryptedContent } = await encryptResume(
       title,
       content,
-      encryptionKey
+      keyToUse
     );
 
     const response = await fetch(`/api/resumes/${id}`, {
