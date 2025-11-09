@@ -225,7 +225,10 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Contact Information</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              If you have any questions about these Terms of Service, please contact us through GitHub issues or by email.
+              If you have any questions about these Terms of Service, please contact us at{' '}
+              <a href="mailto:resume256@protonmail.com" className="text-blue-600 dark:text-blue-400 hover:underline">
+                resume256@protonmail.com
+              </a>.
             </p>
           </section>
 

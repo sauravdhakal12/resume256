@@ -1,0 +1,39 @@
+# Security Contact Information for Resume256
+# RFC 9116 compliant security.txt file
+# https://securitytxt.org/
+
+Contact: mailto:resume256@protonmail.com
+Expires: 2026-11-09T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://resume256.com/.well-known/security.txt
+
+# Disclosure Policy
+Policy: We take security seriously and appreciate responsible disclosure of vulnerabilities.
+
+# Scope
+# In Scope:
+# - Authentication and authorization issues
+# - Data encryption vulnerabilities
+# - XSS, CSRF, injection attacks
+# - API security issues
+# - Client-side encryption implementation
+
+# Out of Scope:
+# - Social engineering attacks
+# - Physical security issues
+# - Denial of service attacks
+# - Issues in third-party dependencies (report to the vendor)
+
+# Response Timeline
+# - Initial response: Within 48 hours
+# - Status update: Within 7 days
+# - Resolution timeline: Depends on severity (Critical: 7 days, High: 14 days, Medium: 30 days)
+
+# Safe Harbor
+# Found a security issue? We appreciate you letting us know!
+# We're cool with security research as long as you:
+# - Don't mess with user data or break things
+# - Give us a heads up about what you found
+# - Only poke around enough to prove the issue exists
+# - Keep it between us until we've fixed it
+
