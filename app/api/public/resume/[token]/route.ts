@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
 import { auth } from '@/auth';
-import { publicApiRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { publicApiRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // GET /api/public/resume/[token] - Get resume by private token (public access)
 export async function GET(
@@ -16,8 +16,7 @@ export async function GET(
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: 'Too many requests',
-          message: 'Rate limit exceeded. Please try again later.',
+          error: formatRateLimitError(rateLimitResult.reset),
           retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
         },
         {

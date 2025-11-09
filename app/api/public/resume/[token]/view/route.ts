@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
-import { viewTrackingRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { viewTrackingRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // POST /api/public/resume/[token]/view - Track resume view (public access)
 export async function POST(
@@ -15,8 +15,7 @@ export async function POST(
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: 'Too many requests',
-          message: 'Rate limit exceeded. Please try again later.',
+          error: formatRateLimitError(rateLimitResult.reset),
         },
         {
           status: 429,

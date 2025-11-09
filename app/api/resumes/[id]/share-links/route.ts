@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { ResumeDatabase } from '@/lib/db/client';
-import { resumeRateLimit, shareLinkRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { resumeRateLimit, shareLinkRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // GET /api/resumes/[id]/share-links - Get all share links for a resume (with owner verification)
 export async function GET(
@@ -21,8 +21,7 @@ export async function GET(
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: 'Too many requests',
-          message: 'Rate limit exceeded. Please try again later.',
+          error: formatRateLimitError(rateLimitResult.reset),
           retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
         },
         {
@@ -80,8 +79,7 @@ export async function POST(
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: 'Too many requests',
-          message: 'Rate limit exceeded. Please try again later.',
+          error: formatRateLimitError(rateLimitResult.reset),
           retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
         },
         {

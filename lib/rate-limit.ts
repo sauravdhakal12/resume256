@@ -82,3 +82,17 @@ export function getClientIdentifier(request: Request, userId?: string): string {
   return `ip:${ip}`;
 }
 
+/**
+ * Helper function to format rate limit error message with wait time
+ */
+export function formatRateLimitError(resetTimestamp: number): string {
+  const waitSeconds = Math.ceil((resetTimestamp - Date.now()) / 1000);
+
+  if (waitSeconds < 60) {
+    return `Rate limit: Wait ${waitSeconds} sec`;
+  } else {
+    const waitMinutes = Math.ceil(waitSeconds / 60);
+    return `Rate limit: Wait ${waitMinutes} min`;
+  }
+}
+

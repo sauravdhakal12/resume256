@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { pdfRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { pdfRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -15,8 +15,7 @@ export async function GET(request: NextRequest) {
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: 'Too many requests',
-          message: 'PDF generation is rate limited to 5 requests per minute. Please try again later.',
+          error: formatRateLimitError(rateLimitResult.reset),
           retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
         },
         {

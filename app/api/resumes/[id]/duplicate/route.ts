@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { ResumeDatabase } from '@/lib/db/client';
-import { resumeRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { resumeRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // POST /api/resumes/[id]/duplicate - Duplicate a resume (with owner verification)
 export async function POST(
@@ -21,8 +21,7 @@ export async function POST(
   if (!rateLimitResult.success) {
     return NextResponse.json(
       {
-        error: 'Too many requests',
-        message: 'Rate limit exceeded. Please try again later.',
+        error: formatRateLimitError(rateLimitResult.reset),
         retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
       },
       {

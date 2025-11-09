@@ -6,7 +6,7 @@ import {
   MAX_ENCRYPTED_TITLE_SIZE,
   MAX_ENCRYPTED_CONTENT_SIZE,
 } from '@/lib/validation/constants';
-import { resumeRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { resumeRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // GET /api/resumes/[id] - Get a specific resume (with owner verification)
 export async function GET(
@@ -26,8 +26,7 @@ export async function GET(
   if (!rateLimitResult.success) {
     return NextResponse.json(
       {
-        error: 'Too many requests',
-        message: 'Rate limit exceeded. Please try again later.',
+        error: formatRateLimitError(rateLimitResult.reset),
         retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
       },
       {
@@ -82,8 +81,7 @@ export async function PATCH(
   if (!rateLimitResult.success) {
     return NextResponse.json(
       {
-        error: 'Too many requests',
-        message: 'Rate limit exceeded. Please try again later.',
+        error: formatRateLimitError(rateLimitResult.reset),
         retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
       },
       {
@@ -176,8 +174,7 @@ export async function DELETE(
   if (!rateLimitResult.success) {
     return NextResponse.json(
       {
-        error: 'Too many requests',
-        message: 'Rate limit exceeded. Please try again later.',
+        error: formatRateLimitError(rateLimitResult.reset),
         retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
       },
       {

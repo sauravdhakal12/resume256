@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { ResumeDatabase } from '@/lib/db/client';
-import { resumeRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { resumeRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // PATCH /api/share-links/[id] - Update a share link's alias (with owner verification)
 export async function PATCH(
@@ -21,8 +21,7 @@ export async function PATCH(
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: 'Too many requests',
-          message: 'Rate limit exceeded. Please try again later.',
+          error: formatRateLimitError(rateLimitResult.reset),
           retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
         },
         {
@@ -92,8 +91,7 @@ export async function DELETE(
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: 'Too many requests',
-          message: 'Rate limit exceeded. Please try again later.',
+          error: formatRateLimitError(rateLimitResult.reset),
           retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
         },
         {
