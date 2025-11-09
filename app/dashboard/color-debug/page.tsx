@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState, useMemo } from 'react';
 import { validateAllColorSchemes, type ContrastCheck } from '@/lib/resume-colors';
+import { copyToClipboard } from '@/lib/utils/clipboard';
 
 const SUPPORTED_TEMPLATES = ['executive', 'professional', 'academic', 'modern', 'consulting', 'corporate', 'sidebarpro', 'creative', 'metrics', 'hybridats', 'technical', 'cyberpunk'] as const;
 type SupportedTemplate = typeof SUPPORTED_TEMPLATES[number];
@@ -91,25 +92,21 @@ export default function ColorDebugPage() {
     return debugText;
   };
 
-  const handleCopyDebug = async () => {
+  const handleCopyDebug = () => {
     const debugText = generateDebugText();
-    try {
-      await navigator.clipboard.writeText(debugText);
+    const success = copyToClipboard(debugText);
+    if (success) {
       setCopySuccess(true);
       setTimeout(() => setCopySuccess(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
     }
   };
 
-  const handleCopyScheme = async (schemeKey: string, template: string, validation: typeof allValidations[0]['validations'][0]) => {
+  const handleCopyScheme = (schemeKey: string, template: string, validation: typeof allValidations[0]['validations'][0]) => {
     const debugText = generateSchemeDebugText(template, validation);
-    try {
-      await navigator.clipboard.writeText(debugText);
+    const success = copyToClipboard(debugText);
+    if (success) {
       setCopiedScheme(schemeKey);
       setTimeout(() => setCopiedScheme(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
     }
   };
 
@@ -154,14 +151,12 @@ export default function ColorDebugPage() {
     return debugText;
   };
 
-  const handleCopyTemplate = async (template: string, validations: typeof allValidations[0]['validations']) => {
+  const handleCopyTemplate = (template: string, validations: typeof allValidations[0]['validations']) => {
     const debugText = generateTemplateDebugText(template, validations);
-    try {
-      await navigator.clipboard.writeText(debugText);
+    const success = copyToClipboard(debugText);
+    if (success) {
       setCopiedTemplate(template);
       setTimeout(() => setCopiedTemplate(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
     }
   };
 

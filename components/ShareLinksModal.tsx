@@ -36,6 +36,7 @@ export default function ShareLinksModal({
   const [aliasValue, setAliasValue] = useState('');
   const [editingLinkId, setEditingLinkId] = useState<string | null>(null);
   const [editAliasValue, setEditAliasValue] = useState('');
+  const [fullUrls, setFullUrls] = useState<Record<string, string>>({});
 
   // Reset state when modal closes
   useEffect(() => {
@@ -44,8 +45,27 @@ export default function ShareLinksModal({
       setAliasValue('');
       setEditingLinkId(null);
       setEditAliasValue('');
+      setFullUrls({});
     }
   }, [isOpen]);
+
+  // Load full URLs when share links change
+  useEffect(() => {
+    const loadFullUrls = async () => {
+      const urls: Record<string, string> = {};
+      for (const link of shareLinks) {
+        const fullUrl = await onGetFullUrl(link.token, resumeId);
+        if (fullUrl) {
+          urls[link.token] = fullUrl;
+        }
+      }
+      setFullUrls(urls);
+    };
+
+    if (isOpen && shareLinks.length > 0) {
+      loadFullUrls();
+    }
+  }, [isOpen, shareLinks, resumeId, onGetFullUrl]);
 
   const handleCreateLink = async () => {
     if (showAliasInput) {
@@ -238,7 +258,7 @@ export default function ShareLinksModal({
                           <div className="p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
                             <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Share Link:</div>
                             <div className="text-sm text-blue-600 dark:text-blue-400 font-mono break-all">
-                              {window.location.origin}/r/{link.token}#...
+                              {fullUrls[link.token] || `${window.location.origin}/r/${link.token}#...`}
                             </div>
                           </div>
 

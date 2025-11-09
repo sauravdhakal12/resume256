@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
 import { signOut } from 'next-auth/react';
+import { copyToClipboard } from '@/lib/utils/clipboard';
 
 export default function SecuritySettingsPage() {
   const { encryptionKey, refreshKeyStatus, userPassword } = useEncryption();
@@ -52,10 +53,13 @@ export default function SecuritySettingsPage() {
   };
 
   const handleCopyKey = () => {
-    navigator.clipboard.writeText(exportedKey);
-    setCopied(true);
-    showToast('Encryption key copied to clipboard', 'success');
-    setTimeout(() => setCopied(false), 2000);
+    const success = copyToClipboard(exportedKey);
+    if (success) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } else {
+      showToast('Failed to copy encryption key', 'error');
+    }
   };
 
   const handleDeleteKey = async () => {

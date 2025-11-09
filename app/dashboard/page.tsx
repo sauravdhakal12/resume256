@@ -116,7 +116,6 @@ export default function AdminDashboard() {
   const [isAdding, setIsAdding] = useState(false);
   const [hasExistingResumes, setHasExistingResumes] = useState(false);
   const [checkingResumes, setCheckingResumes] = useState(true);
-  const [manualCopyUrl, setManualCopyUrl] = useState<string | null>(null);
 
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { fetchEncryptedResumes, hasKey, toggleShareable, createEncryptedResume } = useEncryptedResumes();
@@ -311,17 +310,14 @@ export default function AdminDashboard() {
       return;
     }
 
-    // Try to copy to clipboard with fallback
-    const success = await copyToClipboard(shareUrl);
+    // Use reliable copy method (works in production without clipboard permissions)
+    const successful = copyToClipboard(shareUrl);
 
-    if (success) {
+    if (successful) {
       setCopiedToken(token);
       setTimeout(() => setCopiedToken(null), 2000);
-      showToast('Link copied to clipboard!', 'success');
     } else {
-      // Show manual copy modal as fallback
-      setManualCopyUrl(shareUrl);
-      showToast('Please copy the link manually', 'info');
+      showToast('Failed to copy link', 'error');
     }
   };
 
@@ -980,78 +976,6 @@ export default function AdminDashboard() {
           onGetFullUrl={getFullShareUrl}
           copiedToken={copiedToken}
         />
-      )}
-
-      {/* Manual Copy Modal */}
-      {manualCopyUrl && (
-        <>
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-black/50 z-50 transition-opacity"
-            onClick={() => setManualCopyUrl(null)}
-          />
-
-          {/* Modal */}
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full p-6 pointer-events-auto">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                  Copy Resume Link
-                </h3>
-                <button
-                  onClick={() => setManualCopyUrl(null)}
-                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-                >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Automatic clipboard access is not available. Please copy the link manually:
-              </p>
-
-              <div className="relative">
-                <input
-                  type="text"
-                  value={manualCopyUrl}
-                  readOnly
-                  className="w-full px-4 py-3 pr-24 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-mono text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  onClick={(e) => (e.target as HTMLInputElement).select()}
-                />
-                <button
-                  onClick={async () => {
-                    const success = await copyToClipboard(manualCopyUrl);
-                    if (success) {
-                      showToast('Link copied to clipboard!', 'success');
-                      setManualCopyUrl(null);
-                    } else {
-                      // Select the text for manual copying
-                      const input = document.querySelector('input[readonly]') as HTMLInputElement;
-                      if (input) {
-                        input.select();
-                        showToast('Text selected - press Ctrl+C (Cmd+C on Mac) to copy', 'info');
-                      }
-                    }
-                  }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-md transition-colors"
-                >
-                  Copy
-                </button>
-              </div>
-
-              <div className="mt-4 flex justify-end">
-                <button
-                  onClick={() => setManualCopyUrl(null)}
-                  className="px-4 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        </>
       )}
     </div>
   );

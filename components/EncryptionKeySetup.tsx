@@ -15,6 +15,7 @@ import {
   storeResumeKeySecurely,
   deriveUserPassword,
 } from '@/lib/crypto/secure-key-storage';
+import { copyToClipboard } from '@/lib/utils/clipboard';
 
 interface EncryptionKeySetupProps {
   onComplete: () => void;
@@ -234,9 +235,11 @@ export default function EncryptionKeySetup({
   };
 
   const handleCopyKey = () => {
-    navigator.clipboard.writeText(generatedKey);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const success = copyToClipboard(generatedKey);
+    if (success) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   if (mode === 'choice') {
