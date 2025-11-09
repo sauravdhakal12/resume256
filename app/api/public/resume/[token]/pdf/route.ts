@@ -67,6 +67,9 @@ export async function GET(
     // Use chromium binary for serverless environments (Vercel)
     const isProduction = process.env.VERCEL_ENV === 'production';
 
+    const startTime = Date.now();
+    console.log('[PDF] Starting browser launch...');
+
     let browser: any;
     if (isProduction) {
       // In production (Vercel), use puppeteer-core with chromium
@@ -74,7 +77,15 @@ export async function GET(
       const chromium = (await import('@sparticuz/chromium')).default;
 
       browser = await puppeteerCore.launch({
-        args: chromium.args,
+        args: [
+          ...chromium.args,
+          '--disable-gpu',
+          '--disable-dev-shm-usage',
+          '--disable-setuid-sandbox',
+          '--no-sandbox',
+          '--single-process',
+          '--no-zygote',
+        ],
         executablePath: await chromium.executablePath(
           'https://github.com/Sparticuz/chromium/releases/download/v141.0.0/chromium-v141.0.0-pack.x64.tar'
         ),
@@ -87,6 +98,8 @@ export async function GET(
         headless: true,
       });
     }
+
+    console.log(`[PDF] Browser launched in ${Date.now() - startTime}ms`);
 
     const page = await browser.newPage();
 

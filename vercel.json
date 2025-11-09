@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "app/api/public/demo/pdf/route.ts": {
+      "memory": 3008,
+      "maxDuration": 60
+    },
+    "app/api/public/resume/[token]/pdf/route.ts": {
+      "memory": 3008,
+      "maxDuration": 60
+    }
+  }
+}
+
