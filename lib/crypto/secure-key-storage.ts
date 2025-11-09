@@ -6,7 +6,7 @@
 const DB_NAME = 'ResumeEncryptionDB';
 const DB_VERSION = 2; // Increment version for schema upgrade
 const STORE_NAME = 'encrypted-keys';
-const MASTER_KEY_ID = 'master-key-wrapped';
+const MASTER_KEY_PREFIX = 'master-key-wrapped-';
 const RESUME_KEY_PREFIX = 'resume-key-wrapped-';
 
 // PBKDF2 configuration (following industry standards)
@@ -270,19 +270,23 @@ async function getWrappedKey(keyId: string): Promise<WrappedKeyData | null> {
  */
 export async function storeMasterKeySecurely(
   key: CryptoKey,
-  password: string
+  password: string,
+  userId: string
 ): Promise<void> {
   const wrappedData = await wrapKey(key, password);
-  await storeWrappedKey(MASTER_KEY_ID, wrappedData);
+  const keyId = `${MASTER_KEY_PREFIX}${userId}`;
+  await storeWrappedKey(keyId, wrappedData);
 }
 
 /**
  * Retrieve master encryption key securely
  */
 export async function getMasterKeySecurely(
-  password: string
+  password: string,
+  userId: string
 ): Promise<CryptoKey | null> {
-  const wrappedData = await getWrappedKey(MASTER_KEY_ID);
+  const keyId = `${MASTER_KEY_PREFIX}${userId}`;
+  const wrappedData = await getWrappedKey(keyId);
   if (!wrappedData) {
     return null;
   }
@@ -301,10 +305,12 @@ export async function getMasterKeySecurely(
 export async function storeResumeKeySecurely(
   resumeId: string,
   key: CryptoKey,
-  password: string
+  password: string,
+  userId: string
 ): Promise<void> {
   const wrappedData = await wrapKey(key, password);
-  await storeWrappedKey(`${RESUME_KEY_PREFIX}${resumeId}`, wrappedData);
+  const keyId = `${RESUME_KEY_PREFIX}${userId}-${resumeId}`;
+  await storeWrappedKey(keyId, wrappedData);
 }
 
 /**
@@ -312,13 +318,15 @@ export async function storeResumeKeySecurely(
  */
 export async function getResumeKeySecurely(
   resumeId: string,
-  password: string
+  password: string,
+  userId: string
 ): Promise<CryptoKey | null> {
-  const wrappedData = await getWrappedKey(`${RESUME_KEY_PREFIX}${resumeId}`);
+  const keyId = `${RESUME_KEY_PREFIX}${userId}-${resumeId}`;
+  const wrappedData = await getWrappedKey(keyId);
   if (!wrappedData) {
     return null;
   }
-  
+
   try {
     return await unwrapKey(wrappedData, password);
   } catch (error) {
@@ -330,24 +338,27 @@ export async function getResumeKeySecurely(
 /**
  * Check if master key exists in secure storage
  */
-export async function hasMasterKeySecurely(): Promise<boolean> {
-  const wrappedData = await getWrappedKey(MASTER_KEY_ID);
+export async function hasMasterKeySecurely(userId: string): Promise<boolean> {
+  const keyId = `${MASTER_KEY_PREFIX}${userId}`;
+  const wrappedData = await getWrappedKey(keyId);
   return wrappedData !== null;
 }
 
 /**
  * Delete master key from secure storage
  */
-export async function deleteMasterKeySecurely(): Promise<void> {
+export async function deleteMasterKeySecurely(userId: string): Promise<void> {
   try {
     const db = await openDatabase();
     const transaction = db.transaction([STORE_NAME], 'readwrite');
     const store = transaction.objectStore(STORE_NAME);
-    
+
+    const keyId = `${MASTER_KEY_PREFIX}${userId}`;
+
     return new Promise((resolve, reject) => {
-      const req1 = store.delete(MASTER_KEY_ID);
-      const req2 = store.delete(`${MASTER_KEY_ID}-salt`);
-      const req3 = store.delete(`${MASTER_KEY_ID}-iv`);
+      const req1 = store.delete(keyId);
+      const req2 = store.delete(`${keyId}-salt`);
+      const req3 = store.delete(`${keyId}-iv`);
 
       req1.onerror = () => reject(req1.error);
       req2.onerror = () => reject(req2.error);
@@ -372,13 +383,13 @@ export async function deleteMasterKeySecurely(): Promise<void> {
 /**
  * Delete per-resume key from secure storage
  */
-export async function deleteResumeKeySecurely(resumeId: string): Promise<void> {
+export async function deleteResumeKeySecurely(resumeId: string, userId: string): Promise<void> {
   try {
     const db = await openDatabase();
     const transaction = db.transaction([STORE_NAME], 'readwrite');
     const store = transaction.objectStore(STORE_NAME);
 
-    const keyId = `${RESUME_KEY_PREFIX}${resumeId}`;
+    const keyId = `${RESUME_KEY_PREFIX}${userId}-${resumeId}`;
 
     return new Promise((resolve, reject) => {
       const req1 = store.delete(keyId);
@@ -406,10 +417,10 @@ export async function deleteResumeKeySecurely(resumeId: string): Promise<void> {
 }
 
 /**
- * Get all resume key IDs from secure storage
+ * Get all resume key IDs from secure storage for a specific user
  * Returns an array of resume IDs that have keys stored
  */
-export async function getAllResumeKeyIds(): Promise<string[]> {
+export async function getAllResumeKeyIds(userId: string): Promise<string[]> {
   try {
     const db = await openDatabase();
     const transaction = db.transaction([STORE_NAME], 'readonly');
@@ -420,14 +431,16 @@ export async function getAllResumeKeyIds(): Promise<string[]> {
 
       request.onsuccess = () => {
         const allKeys = request.result as string[];
-        // Filter for resume keys (not salt/iv suffixes, not master key)
+        const userPrefix = `${RESUME_KEY_PREFIX}${userId}-`;
+
+        // Filter for resume keys belonging to this user (not salt/iv suffixes)
         const resumeKeyIds = allKeys
           .filter(key =>
-            key.startsWith(RESUME_KEY_PREFIX) &&
+            key.startsWith(userPrefix) &&
             !key.endsWith('-salt') &&
             !key.endsWith('-iv')
           )
-          .map(key => key.replace(RESUME_KEY_PREFIX, ''));
+          .map(key => key.replace(userPrefix, ''));
 
         db.close();
         resolve(resumeKeyIds);
@@ -444,21 +457,21 @@ export async function getAllResumeKeyIds(): Promise<string[]> {
 }
 
 /**
- * Delete all encryption keys from secure storage
+ * Delete all encryption keys from secure storage for a specific user
  * This includes the master key and all per-resume shareable keys
  */
-export async function deleteAllKeysSecurely(): Promise<void> {
+export async function deleteAllKeysSecurely(userId: string): Promise<void> {
   try {
     // Get all resume key IDs first
-    const resumeKeyIds = await getAllResumeKeyIds();
+    const resumeKeyIds = await getAllResumeKeyIds(userId);
 
     // Delete all resume keys
     for (const resumeId of resumeKeyIds) {
-      await deleteResumeKeySecurely(resumeId);
+      await deleteResumeKeySecurely(resumeId, userId);
     }
 
     // Delete master key
-    await deleteMasterKeySecurely();
+    await deleteMasterKeySecurely(userId);
   } catch (error) {
     throw new SecureKeyStorageError('Failed to delete all keys', error);
   }
@@ -468,12 +481,12 @@ export async function deleteAllKeysSecurely(): Promise<void> {
  * Export all encryption keys (master + all resume keys) for backup
  * Returns a JSON object with all keys in base64 format
  */
-export async function exportAllKeys(password: string): Promise<Record<string, string>> {
+export async function exportAllKeys(password: string, userId: string): Promise<Record<string, string>> {
   const exportData: Record<string, string> = {};
 
   try {
     // Export master key
-    const masterKey = await getMasterKeySecurely(password);
+    const masterKey = await getMasterKeySecurely(password, userId);
     if (masterKey) {
       const { exportKeyToBase64 } = await import('./encryption');
       const masterKeyBase64 = await exportKeyToBase64(masterKey);
@@ -481,9 +494,9 @@ export async function exportAllKeys(password: string): Promise<Record<string, st
     }
 
     // Export all resume keys
-    const resumeIds = await getAllResumeKeyIds();
+    const resumeIds = await getAllResumeKeyIds(userId);
     for (const resumeId of resumeIds) {
-      const resumeKey = await getResumeKeySecurely(resumeId, password);
+      const resumeKey = await getResumeKeySecurely(resumeId, password, userId);
       if (resumeKey) {
         const { exportKeyToBase64 } = await import('./encryption');
         const resumeKeyBase64 = await exportKeyToBase64(resumeKey);

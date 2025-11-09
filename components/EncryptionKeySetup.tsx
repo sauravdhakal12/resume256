@@ -127,7 +127,7 @@ export default function EncryptionKeySetup({
       const password = await deriveUserPassword(userId);
 
       // Store key securely (encrypted with password)
-      await storeMasterKeySecurely(key, password);
+      await storeMasterKeySecurely(key, password, userId);
 
       // Export the key for backup (unencrypted format for user to save)
       const exportedKey = await exportEncryptionKey(key);
@@ -191,7 +191,7 @@ export default function EncryptionKeySetup({
           }
 
           // Store key securely (encrypted with password)
-          await storeMasterKeySecurely(key, password);
+          await storeMasterKeySecurely(key, password, userId);
         }
 
         // Import all resume keys (format: resume-key-{resumeId})
@@ -204,7 +204,7 @@ export default function EncryptionKeySetup({
               const isValid = await validateEncryptionKey(key);
 
               if (isValid) {
-                await storeResumeKeySecurely(resumeId, key, password);
+                await storeResumeKeySecurely(resumeId, key, password, userId);
                 resumeKeyCount++;
               }
             } catch (error) {
@@ -233,7 +233,7 @@ export default function EncryptionKeySetup({
         }
 
         // Store key securely (encrypted with password)
-        await storeMasterKeySecurely(key, password);
+        await storeMasterKeySecurely(key, password, userId);
 
         // Refresh the encryption context to load the newly stored key
         await refreshKeyStatus();

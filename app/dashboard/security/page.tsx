@@ -10,7 +10,7 @@ import { useToast } from '@/components/ToastContainer';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 
 export default function SecuritySettingsPage() {
-  const { encryptionKey, refreshKeyStatus, userPassword } = useEncryption();
+  const { encryptionKey, refreshKeyStatus, userPassword, userId } = useEncryption();
   const [exportedKey, setExportedKey] = useState<string>('');
   const [showKey, setShowKey] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -33,9 +33,14 @@ export default function SecuritySettingsPage() {
       return;
     }
 
+    if (!userId) {
+      showToast('User ID not available', 'error');
+      return;
+    }
+
     try {
       // Export all keys (master + all resume keys) for backup
-      const exportData = await exportAllKeys(userPassword);
+      const exportData = await exportAllKeys(userPassword, userId);
       setExportedKey(JSON.stringify(exportData, null, 2));
       setShowKey(true);
 
@@ -71,9 +76,14 @@ export default function SecuritySettingsPage() {
       return;
     }
 
+    if (!userId) {
+      showToast('User ID not available', 'error');
+      return;
+    }
+
     try {
       // Delete all encryption keys (master + all per-resume shareable keys)
-      await deleteAllKeysSecurely();
+      await deleteAllKeysSecurely(userId);
       await refreshKeyStatus();
       showToast('All encryption keys deleted successfully', 'success');
       router.push('/dashboard');
@@ -93,6 +103,11 @@ export default function SecuritySettingsPage() {
       return;
     }
 
+    if (!userId) {
+      showToast('User ID not available', 'error');
+      return;
+    }
+
     setIsDeleting(true);
     try {
       // Delete all user data from the database
@@ -105,7 +120,7 @@ export default function SecuritySettingsPage() {
       }
 
       // Delete all encryption keys from browser storage (master + all per-resume shareable keys)
-      await deleteAllKeysSecurely();
+      await deleteAllKeysSecurely(userId);
 
       showToast('Account deleted successfully', 'success');
 

@@ -14,6 +14,7 @@ interface EncryptionContextType {
   setEncryptionKey: (key: CryptoKey | null) => void;
   refreshKeyStatus: () => Promise<void>;
   userPassword: string | null;
+  userId: string | null;
 }
 
 const EncryptionContext = createContext<EncryptionContextType | undefined>(undefined);
@@ -32,11 +33,20 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
   const refreshKeyStatus = async () => {
     setIsLoading(true);
     try {
-      // Check if secure key exists
-      const keyExists = await hasMasterKeySecurely();
+      if (!userId) {
+        // No user available - clear state
+        setEncryptionKey(null);
+        setUserPassword(null);
+        setHasKey(false);
+        setIsLoading(false);
+        return;
+      }
+
+      // Check if secure key exists for this user
+      const keyExists = await hasMasterKeySecurely(userId);
       console.log('[EncryptionContext] Key exists in storage:', keyExists);
 
-      if (keyExists && userId) {
+      if (keyExists) {
         // Derive password from user ID + device UUID
         const password = await deriveUserPassword(userId);
         console.log('[EncryptionContext] Derived password for user', {
@@ -45,7 +55,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
         setUserPassword(password);
 
         // Try to retrieve and unwrap the key
-        const key = await getMasterKeySecurely(password);
+        const key = await getMasterKeySecurely(password, userId);
         console.log('[EncryptionContext] Key retrieved successfully:', !!key);
 
         if (key) {
@@ -59,7 +69,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
           setHasKey(false);
         }
       } else {
-        // No key in storage or no user
+        // No key in storage for this user
         setEncryptionKey(null);
         setUserPassword(null);
         setHasKey(false);
@@ -93,6 +103,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
         setEncryptionKey,
         refreshKeyStatus,
         userPassword,
+        userId: userId ?? null,
       }}
     >
       {children}

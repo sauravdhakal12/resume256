@@ -31,7 +31,7 @@ export default function EditResumePage() {
   const { fetchEncryptedResume, updateEncryptedResume, hasKey } = useEncryptedResumes();
   const fetchEncryptedResumeRef = useRef(fetchEncryptedResume);
   useEffect(() => { fetchEncryptedResumeRef.current = fetchEncryptedResume; }, [fetchEncryptedResume]);
-  const { encryptionKey, userPassword } = useEncryption();
+  const { encryptionKey, userPassword, userId } = useEncryption();
   const { showToast } = useToast();
   const showToastRef = useRef(showToast);
   const routerRef = useRef(router);
@@ -68,9 +68,9 @@ const fetchResume = useCallback(async () => {
       // Get the encryption key for PDF generation
       let keyToExport: CryptoKey | null = null;
 
-      if (data.is_shareable && userPassword) {
+      if (data.is_shareable && userPassword && userId) {
         // For shareable resumes, get the per-resume key
-        keyToExport = await getResumeKeySecurely(params.id as string, userPassword);
+        keyToExport = await getResumeKeySecurely(params.id as string, userPassword, userId);
       } else {
         // For non-shareable resumes, use the master key
         keyToExport = encryptionKey;

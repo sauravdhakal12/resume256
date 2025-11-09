@@ -7,7 +7,7 @@ import { ResumeContent, ResumeListItem, Resume } from '../types';
 import { storeResumeKeySecurely, getResumeKeySecurely } from './secure-key-storage';
 
 export function useEncryptedResumes() {
-  const { encryptionKey, hasKey, userPassword } = useEncryption();
+  const { encryptionKey, hasKey, userPassword, userId } = useEncryption();
 
   /**
    * Fetch all resumes and decrypt their titles and content for display
@@ -31,8 +31,8 @@ export function useEncryptedResumes() {
           let keyToUse = encryptionKey;
 
           // Shareable resumes use per-resume keys stored in IndexedDB (encrypted)
-          if (resume.is_shareable && userPassword) {
-            const resumeKey = await getResumeKeySecurely(resume.id, userPassword);
+          if (resume.is_shareable && userPassword && userId) {
+            const resumeKey = await getResumeKeySecurely(resume.id, userPassword, userId);
             if (resumeKey) {
               keyToUse = resumeKey;
             } else {
@@ -119,10 +119,10 @@ export function useEncryptedResumes() {
     const resume = await response.json();
 
     // For shareable resumes, store the key in IndexedDB (encrypted with user password)
-    if (shareable && key && userPassword) {
+    if (shareable && key && userPassword && userId) {
       try {
         const cryptoKey = await importKeyFromBase64(key);
-        await storeResumeKeySecurely(resume.id, cryptoKey, userPassword);
+        await storeResumeKeySecurely(resume.id, cryptoKey, userPassword, userId);
       } catch (error) {
         // SECURITY: Don't log error details - key storage failure is non-critical
         // Resume is still created successfully, key just won't be cached locally
@@ -150,8 +150,8 @@ export function useEncryptedResumes() {
 
     // Determine which key to use
     let keyToUse = encryptionKey;
-    if (encryptedResume.is_shareable && userPassword) {
-      const resumeKey = await getResumeKeySecurely(id, userPassword);
+    if (encryptedResume.is_shareable && userPassword && userId) {
+      const resumeKey = await getResumeKeySecurely(id, userPassword, userId);
       if (resumeKey) {
         keyToUse = resumeKey;
       } else {
@@ -194,8 +194,8 @@ export function useEncryptedResumes() {
 
     // Determine which key to use for encryption
     let keyToUse = encryptionKey;
-    if (resumeMetadata.is_shareable && userPassword) {
-      const resumeKey = await getResumeKeySecurely(id, userPassword);
+    if (resumeMetadata.is_shareable && userPassword && userId) {
+      const resumeKey = await getResumeKeySecurely(id, userPassword, userId);
       if (resumeKey) {
         keyToUse = resumeKey;
       } else {
@@ -268,10 +268,10 @@ export function useEncryptedResumes() {
     const updatedResume = await response.json();
 
     // If making shareable, store the new key
-    if (makeShareable && key && userPassword) {
+    if (makeShareable && key && userPassword && userId) {
       try {
         const cryptoKey = await importKeyFromBase64(key);
-        await storeResumeKeySecurely(id, cryptoKey, userPassword);
+        await storeResumeKeySecurely(id, cryptoKey, userPassword, userId);
       } catch (error) {
         // SECURITY: Don't log error details - key storage failure is non-critical
       }

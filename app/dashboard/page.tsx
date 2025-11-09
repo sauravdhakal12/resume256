@@ -117,7 +117,7 @@ export default function AdminDashboard() {
 
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { fetchEncryptedResumes, hasKey, toggleShareable, createEncryptedResume } = useEncryptedResumes();
-  const { userPassword, refreshKeyStatus } = useEncryption();
+  const { userPassword, refreshKeyStatus, userId } = useEncryption();
   const { showToast } = useToast();
 
   const themes: { value: ResumeTheme; label: string }[] = [
@@ -282,12 +282,12 @@ export default function AdminDashboard() {
   };
 
   const getFullShareUrl = async (token: string, resumeId: string): Promise<string | null> => {
-    if (!userPassword) {
+    if (!userPassword || !userId) {
       return null;
     }
 
     try {
-      const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
+      const cryptoKey = await getResumeKeySecurely(resumeId, userPassword, userId);
       if (!cryptoKey) {
         return null;
       }
@@ -413,14 +413,16 @@ export default function AdminDashboard() {
 
       if (response.ok) {
         // Clean up per-resume encryption key from IndexedDB if it exists
-        try {
-          await deleteResumeKeySecurely(id);
-        } catch (error) {
-          // Key might not exist (non-shareable resume), log only metadata
-          console.debug('Resume key cleanup', {
-            errorType: error instanceof Error ? error.constructor.name : 'Unknown',
-            timestamp: new Date().toISOString(),
-          });
+        if (userId) {
+          try {
+            await deleteResumeKeySecurely(id, userId);
+          } catch (error) {
+            // Key might not exist (non-shareable resume), log only metadata
+            console.debug('Resume key cleanup', {
+              errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+              timestamp: new Date().toISOString(),
+            });
+          }
         }
 
         // Remove the resume from the local state instead of refetching
@@ -539,10 +541,10 @@ export default function AdminDashboard() {
   };
 
   const handlePreview = async (resume: ResumeListItem) => {
-    if (resume.is_shareable && userPassword) {
+    if (resume.is_shareable && userPassword && userId) {
       // For shareable resumes, include the encryption key in the URL
       try {
-        const cryptoKey = await getResumeKeySecurely(resume.id, userPassword);
+        const cryptoKey = await getResumeKeySecurely(resume.id, userPassword, userId);
         if (cryptoKey) {
           const key = await exportKeyToBase64(cryptoKey);
           const previewUrl = `${window.location.origin}/r/${resume.private_token}#${key}`;
