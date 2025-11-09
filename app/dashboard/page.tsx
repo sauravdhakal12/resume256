@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ShareLink, ResumeContent } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
+import { getResumeKeySecurely, deleteResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
@@ -432,6 +432,17 @@ export default function AdminDashboard() {
       });
 
       if (response.ok) {
+        // Clean up per-resume encryption key from IndexedDB if it exists
+        try {
+          await deleteResumeKeySecurely(id);
+        } catch (error) {
+          // Key might not exist (non-shareable resume), log only metadata
+          console.debug('Resume key cleanup', {
+            errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+            timestamp: new Date().toISOString(),
+          });
+        }
+
         // Remove the resume from the local state instead of refetching
         setResumes(prevResumes => prevResumes.filter(r => r.id !== id));
         showToast('Resume deleted successfully', 'success');
