@@ -519,12 +519,12 @@ export default function Home() {
             <div>
               <h3 className="text-slate-100 font-semibold mb-4">Tech Stack</h3>
               <ul className="space-y-2 text-sm text-slate-400">
-                <li>Next.js 15 + TypeScript</li>
+                <li>Next.js 16 + TypeScript</li>
                 <li>Tailwind CSS v4</li>
                 <li>AES-256-GCM Encryption</li>
                 <li>Web Crypto API</li>
                 <li>Vercel Postgres (Neon)</li>
-                <li>NextAuth.js v5</li>
+                <li>Stack Auth</li>
                 <li>IndexedDB Key Storage</li>
               </ul>
             </div>
