@@ -11,7 +11,6 @@ import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ShareLinksModal from '@/components/ShareLinksModal';
 import EncryptionKeySetup from '@/components/EncryptionKeySetup';
-import { copyToClipboard } from '@/lib/utils/clipboard';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
 import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
@@ -107,7 +106,6 @@ export default function AdminDashboard() {
   const [resumes, setResumes] = useState<ResumeListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [includeArchived, setIncludeArchived] = useState(false);
-  const [copiedToken, setCopiedToken] = useState<string | null>(null);
   const [shareModalResumeId, setShareModalResumeId] = useState<string | null>(null);
   const [shareLinks, setShareLinks] = useState<Record<string, ShareLink[]>>({});
   const [loadingShareLinks, setLoadingShareLinks] = useState<Record<string, boolean>>({});
@@ -299,25 +297,6 @@ export default function AdminDashboard() {
     } catch (error) {
       console.error('Error preparing share link:', error);
       return null;
-    }
-  };
-
-  const copyShareLink = async (token: string, resumeId: string) => {
-    const shareUrl = await getFullShareUrl(token, resumeId);
-
-    if (!shareUrl) {
-      showToast('Failed to prepare share link', 'error');
-      return;
-    }
-
-    // Use reliable copy method (works in production without clipboard permissions)
-    const successful = copyToClipboard(shareUrl);
-
-    if (successful) {
-      setCopiedToken(token);
-      setTimeout(() => setCopiedToken(null), 2000);
-    } else {
-      showToast('Failed to copy link', 'error');
     }
   };
 
@@ -972,9 +951,7 @@ export default function AdminDashboard() {
           onCreateLink={createShareLink}
           onUpdateLink={updateShareLink}
           onDeleteLink={deleteShareLink}
-          onCopyLink={copyShareLink}
           onGetFullUrl={getFullShareUrl}
-          copiedToken={copiedToken}
         />
       )}
     </div>

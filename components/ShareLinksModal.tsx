@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { ShareLink } from '@/lib/types';
+import { copyToClipboard } from '@/lib/utils/clipboard';
+import { useToast } from '@/components/ToastContainer';
 
 interface ShareLinksModalProps {
   isOpen: boolean;
@@ -13,9 +15,7 @@ interface ShareLinksModalProps {
   onCreateLink: (resumeId: string, alias?: string) => Promise<void>;
   onUpdateLink: (linkId: string, resumeId: string, newAlias: string) => Promise<void>;
   onDeleteLink: (linkId: string, resumeId: string) => Promise<void>;
-  onCopyLink: (token: string, resumeId: string) => Promise<void>;
   onGetFullUrl: (token: string, resumeId: string) => Promise<string | null>;
-  copiedToken: string | null;
 }
 
 export default function ShareLinksModal({
@@ -28,15 +28,15 @@ export default function ShareLinksModal({
   onCreateLink,
   onUpdateLink,
   onDeleteLink,
-  onCopyLink,
   onGetFullUrl,
-  copiedToken,
 }: ShareLinksModalProps) {
+  const { showToast } = useToast();
   const [showAliasInput, setShowAliasInput] = useState(false);
   const [aliasValue, setAliasValue] = useState('');
   const [editingLinkId, setEditingLinkId] = useState<string | null>(null);
   const [editAliasValue, setEditAliasValue] = useState('');
   const [fullUrls, setFullUrls] = useState<Record<string, string>>({});
+  const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
   // Reset state when modal closes
   useEffect(() => {
@@ -46,6 +46,7 @@ export default function ShareLinksModal({
       setEditingLinkId(null);
       setEditAliasValue('');
       setFullUrls({});
+      setCopiedToken(null);
     }
   }, [isOpen]);
 
@@ -91,6 +92,26 @@ export default function ShareLinksModal({
   const handleCancelAliasInput = () => {
     setShowAliasInput(false);
     setAliasValue('');
+  };
+
+  const handleCopyLink = (token: string) => {
+    const shareUrl = fullUrls[token];
+
+    if (!shareUrl) {
+      showToast('Share link is still loading, please try again', 'error');
+      return;
+    }
+
+    // Use reliable copy method (works in production without clipboard permissions)
+    // This is synchronous and happens within the user gesture context
+    const successful = copyToClipboard(shareUrl);
+
+    if (successful) {
+      setCopiedToken(token);
+      setTimeout(() => setCopiedToken(null), 2000);
+    } else {
+      showToast('Failed to copy link', 'error');
+    }
   };
 
   if (!isOpen) return null;
@@ -281,7 +302,7 @@ export default function ShareLinksModal({
                             </button>
 
                             <button
-                              onClick={() => onCopyLink(link.token, resumeId)}
+                              onClick={() => handleCopyLink(link.token)}
                               className="flex-1 px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
                               title="Copy link to clipboard"
                             >
