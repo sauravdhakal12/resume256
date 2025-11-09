@@ -13,7 +13,7 @@ export async function GET() {
   return NextResponse.json({ user });
 }
 
-// DELETE /api/account - Delete user account and all associated data
+// DELETE /api/account - Delete application data and mark Stack Auth account for deletion
 export async function DELETE(request: NextRequest) {
   const user = await getAuthenticatedUser();
 
@@ -23,8 +23,9 @@ export async function DELETE(request: NextRequest) {
 
   try {
     const ownerId = user.id;
-    
-    // Delete all user data (resumes and share links)
+    const scheduledDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days from now
+
+    // 1. Delete all application data (resumes and share links)
     const success = await ResumeDatabase.deleteAllUserData(ownerId);
 
     if (!success) {
@@ -34,15 +35,43 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({ success: true });
+    // 2. Create deletion request record (for reference/audit)
+    const { sql } = await import('@vercel/postgres');
+    await sql`
+      INSERT INTO user_deletion_requests (owner_id, requested_at, scheduled_for)
+      VALUES (${ownerId}, NOW(), ${scheduledDate})
+      ON CONFLICT (owner_id) DO UPDATE
+      SET requested_at = NOW(), scheduled_for = ${scheduledDate}, deleted = FALSE
+    `;
+
+    // 3. Update Stack Auth metadata (blocks user immediately)
+    const { stackServerApp } = await import('@/src/stack');
+    const stackUser = await stackServerApp.getUser({ userId: ownerId });
+
+    if (stackUser) {
+      await stackUser.update({
+        serverMetadata: {
+          accountStatus: 'pending_deletion',
+          deletionRequestedAt: new Date().toISOString(),
+          scheduledDeletionAt: scheduledDate.toISOString(),
+        }
+      });
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Account data deleted, Stack Auth account marked for deletion',
+      scheduledFor: scheduledDate.toISOString(),
+      gracePeriodDays: 30
+    });
   } catch (error) {
     // SECURITY: Log only non-sensitive metadata, not full error object
-    console.error('Error deleting account', {
+    console.error('Error processing account deletion', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
     });
     return NextResponse.json(
-      { error: 'Failed to delete account' },
+      { error: 'Failed to process account deletion' },
       { status: 500 }
     );
   }

@@ -110,7 +110,7 @@ export default function SecuritySettingsPage() {
 
     setIsDeleting(true);
     try {
-      // Delete all user data from the database
+      // Delete all user data from the database and mark Stack Auth account for deletion
       const response = await fetch('/api/account', {
         method: 'DELETE',
       });
@@ -122,7 +122,7 @@ export default function SecuritySettingsPage() {
       // Delete all encryption keys from browser storage (master + all per-resume shareable keys)
       await deleteAllKeysSecurely(userId);
 
-      showToast('Account deleted successfully', 'success');
+      showToast('Account data deleted. Your account will be permanently removed in 30 days.', 'success');
 
       // Redirect to sign out page
       window.location.href = '/handler/signout';

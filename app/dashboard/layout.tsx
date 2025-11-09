@@ -16,6 +16,13 @@ export default async function AdminLayout({
     redirect('/handler/signin');
   }
 
+  // Check if user is banned or pending deletion
+  const accountStatus = user.serverMetadata?.accountStatus as string | undefined;
+
+  if (accountStatus === 'banned' || accountStatus === 'pending_deletion') {
+    redirect('/account-status');
+  }
+
   return (
     <AdminLayoutClient userId={user.id}>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
