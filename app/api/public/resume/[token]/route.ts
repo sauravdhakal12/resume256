@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ResumeDatabase } from '@/lib/db/client';
-import { auth } from '@/auth';
+import { getAuthenticatedUser } from '@/lib/auth-helper';
 import { publicApiRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // GET /api/public/resume/[token] - Get resume by private token (public access)
@@ -65,8 +65,8 @@ export async function GET(
     }
 
     // Verify user is authenticated for preview
-    const session = await auth();
-    if (!session?.user) {
+    const user = await getAuthenticatedUser();
+    if (!user?.id) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
@@ -83,8 +83,8 @@ export async function GET(
       }
 
       // Verify user is authenticated for preview
-      const session = await auth();
-      if (!session?.user) {
+      const user = await getAuthenticatedUser();
+      if (!user?.id) {
         return NextResponse.json(
           { error: 'Unauthorized' },
           { status: 401 }

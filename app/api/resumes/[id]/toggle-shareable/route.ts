@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
+import { getAuthenticatedUser } from '@/lib/auth-helper';
 import { ResumeDatabase } from '@/lib/db/client';
 import {
   MAX_ENCRYPTED_TITLE_SIZE,
@@ -12,14 +12,14 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await auth();
+  const user = await getAuthenticatedUser();
 
-  if (!session?.user?.id) {
+  if (!user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   // RATE LIMITING: 30 requests per minute per user
-  const identifier = getClientIdentifier(request, session.user.id);
+  const identifier = getClientIdentifier(request, user.id);
   const rateLimitResult = await resumeRateLimit.limit(identifier);
 
   if (!rateLimitResult.success) {
@@ -45,7 +45,7 @@ export async function POST(
     const { id } = await params;
     const body = await request.json();
     const { isShareable, encryptedTitle, encryptedContent } = body;
-    const ownerId = session.user.id;
+    const ownerId = user.id;
 
     if (isShareable === undefined) {
       return NextResponse.json(

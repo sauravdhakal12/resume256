@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
+import { getAuthenticatedUser } from '@/lib/auth-helper';
 import { parseResumePDF } from '@/lib/pdf-parser';
 import { resumeRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
@@ -8,13 +8,13 @@ export async function POST(request: NextRequest) {
     // SECURITY: Minimal operational logging only, no sensitive data
 
     // Check authentication
-    const session = await auth();
-    if (!session?.user) {
+    const user = await getAuthenticatedUser();
+    if (!user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     // RATE LIMITING: 30 requests per minute per user
-    const identifier = getClientIdentifier(request, session.user.id);
+    const identifier = getClientIdentifier(request, user.id);
     const rateLimitResult = await resumeRateLimit.limit(identifier);
 
     if (!rateLimitResult.success) {

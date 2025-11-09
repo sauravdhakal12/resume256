@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { useSession } from 'next-auth/react';
+import { useState, useEffect } from 'react';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import {
   generateEncryptionKey,
@@ -30,8 +29,8 @@ export default function EncryptionKeySetup({
   inline = false,
   hasExistingResumes = false,
 }: EncryptionKeySetupProps) {
-  const { data: session } = useSession();
   const { refreshKeyStatus } = useEncryption();
+  const [userId, setUserId] = useState<string | null>(null);
   const [mode, setMode] = useState<'choice' | 'generate' | 'import'>('choice');
   const [generatedKey, setGeneratedKey] = useState<string>('');
   const [importKeyValue, setImportKeyValue] = useState<string>('');
@@ -39,6 +38,20 @@ export default function EncryptionKeySetup({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>('');
   const [copied, setCopied] = useState(false);
+
+  // Get userId from API
+  useEffect(() => {
+    fetch('/api/account')
+      .then(res => res.json())
+      .then(data => {
+        if (data.user?.id) {
+          setUserId(data.user.id);
+        }
+      })
+      .catch(() => {
+        setError('Failed to get user information');
+      });
+  }, []);
 
   // Wrapper component for inline vs overlay display
   const Wrapper = ({ children }: { children: React.ReactNode }) => {
@@ -99,7 +112,7 @@ export default function EncryptionKeySetup({
   }
 
   const handleGenerateKey = async () => {
-    if (!session?.user?.id) {
+    if (!userId) {
       setError('User session not available. Please sign in again.');
       return;
     }
@@ -110,8 +123,8 @@ export default function EncryptionKeySetup({
       // Generate new encryption key
       const key = await generateEncryptionKey();
 
-      // Derive password from GitHub user ID + device UUID
-      const password = await deriveUserPassword(session.user.id);
+      // Derive password from user ID + device UUID
+      const password = await deriveUserPassword(userId);
 
       // Store key securely (encrypted with password)
       await storeMasterKeySecurely(key, password);
@@ -151,7 +164,7 @@ export default function EncryptionKeySetup({
       return;
     }
 
-    if (!session?.user?.id) {
+    if (!userId) {
       setError('User session not available. Please sign in again.');
       return;
     }
@@ -159,8 +172,8 @@ export default function EncryptionKeySetup({
     setLoading(true);
     setError('');
     try {
-      // Derive password from GitHub user ID + device UUID
-      const password = await deriveUserPassword(session.user.id);
+      // Derive password from user ID + device UUID
+      const password = await deriveUserPassword(userId);
 
       // Try to parse as JSON (new format with per-resume keys)
       try {

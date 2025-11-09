@@ -11,16 +11,15 @@
     "audit:security": "bash scripts/run-security-audit.sh"
   },
   "dependencies": {
-    "@auth/core": "^0.41.1",
     "@react-pdf/renderer": "^4.3.1",
     "@sparticuz/chromium": "^141.0.0",
+    "@stackframe/stack": "^2.7.6",
     "@upstash/ratelimit": "^2.0.7",
     "@upstash/redis": "^1.35.6",
     "@vercel/postgres": "^0.10.0",
     "lucide-react": "^0.552.0",
     "nanoid": "^5.1.6",
     "next": "16.0.0",
-    "next-auth": "^5.0.0-beta.30",
     "pdf2json": "^4.0.0",
     "polished": "^4.3.1",
     "puppeteer": "^24.27.0",

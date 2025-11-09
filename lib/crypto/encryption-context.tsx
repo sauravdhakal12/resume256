@@ -1,7 +1,6 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useSession } from 'next-auth/react';
 import {
   hasMasterKeySecurely,
   getMasterKeySecurely,
@@ -19,8 +18,12 @@ interface EncryptionContextType {
 
 const EncryptionContext = createContext<EncryptionContextType | undefined>(undefined);
 
-export function EncryptionProvider({ children }: { children: ReactNode }) {
-  const { data: session, status: sessionStatus } = useSession();
+interface EncryptionProviderProps {
+  children: ReactNode;
+  userId?: string | null;
+}
+
+export function EncryptionProvider({ children, userId }: EncryptionProviderProps) {
   const [encryptionKey, setEncryptionKey] = useState<CryptoKey | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [hasKey, setHasKey] = useState(false);
@@ -33,10 +36,12 @@ export function EncryptionProvider({ children }: { children: ReactNode }) {
       const keyExists = await hasMasterKeySecurely();
       console.log('[EncryptionContext] Key exists in storage:', keyExists);
 
-      if (keyExists && session?.user?.id) {
-        // Derive password from GitHub user ID + device UUID
-        const password = await deriveUserPassword(session.user.id);
-        console.log('[EncryptionContext] Derived password for user:', session.user.id);
+      if (keyExists && userId) {
+        // Derive password from user ID + device UUID
+        const password = await deriveUserPassword(userId);
+        console.log('[EncryptionContext] Derived password for user', {
+          timestamp: new Date().toISOString()
+        });
         setUserPassword(password);
 
         // Try to retrieve and unwrap the key
@@ -54,7 +59,7 @@ export function EncryptionProvider({ children }: { children: ReactNode }) {
           setHasKey(false);
         }
       } else {
-        // No key in storage or no session
+        // No key in storage or no user
         setEncryptionKey(null);
         setUserPassword(null);
         setHasKey(false);
@@ -70,20 +75,14 @@ export function EncryptionProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    // Wait for session to finish loading before checking for keys
-    if (sessionStatus === 'loading') {
-      // Keep isLoading true while session is loading
-      return;
-    }
-
-    // Only refresh when session is available
-    if (session?.user?.id) {
+    // Only refresh when user is available
+    if (userId) {
       refreshKeyStatus();
     } else {
-      // No session available and not loading - set loading to false
+      // No user available - set loading to false
       setIsLoading(false);
     }
-  }, [session?.user?.id, sessionStatus]);
+  }, [userId]);
 
   return (
     <EncryptionContext.Provider

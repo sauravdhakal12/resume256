@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'", // Tailwind requires unsafe-inline
               "img-src 'self' data: https:",
               "font-src 'self' data:",
-              "connect-src 'self' https://vercel.live", // Vercel Live for development
+              "connect-src 'self' https://vercel.live https://api.stack-auth.com https://app.stack-auth.com https://1.1.1.1", // Vercel Live + Stack Auth API
               "frame-src 'self'", // Allow same-origin iframes (for preview)
               "frame-ancestors 'self'", // Allow embedding in same-origin iframes
               "base-uri 'self'",

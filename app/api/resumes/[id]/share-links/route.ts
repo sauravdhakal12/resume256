@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
+import { getAuthenticatedUser } from '@/lib/auth-helper';
 import { ResumeDatabase } from '@/lib/db/client';
 import { resumeRateLimit, shareLinkRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
@@ -9,13 +9,13 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getAuthenticatedUser();
+    if (!user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     // RATE LIMITING: 30 requests per minute per user
-    const identifier = getClientIdentifier(request, session.user.id);
+    const identifier = getClientIdentifier(request, user.id);
     const rateLimitResult = await resumeRateLimit.limit(identifier);
 
     if (!rateLimitResult.success) {
@@ -37,7 +37,7 @@ export async function GET(
     }
 
     const { id } = await params;
-    const ownerId = session.user.id;
+    const ownerId = user.id;
 
     // Verify ownership before fetching share links
     const resume = await ResumeDatabase.getResumeById(id, ownerId);
@@ -67,13 +67,13 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getAuthenticatedUser();
+    if (!user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     // RATE LIMITING: 10 share link creations per hour per user
-    const identifier = getClientIdentifier(request, session.user.id);
+    const identifier = getClientIdentifier(request, user.id);
     const rateLimitResult = await shareLinkRateLimit.limit(identifier);
 
     if (!rateLimitResult.success) {
@@ -97,7 +97,7 @@ export async function POST(
     const { id } = await params;
     const body = await request.json();
     const { label, alias } = body;
-    const ownerId = session.user.id;
+    const ownerId = user.id;
 
     // Verify the resume exists, belongs to the user, and is shareable
     const resume = await ResumeDatabase.getResumeById(id, ownerId);

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
+import { getAuthenticatedUser } from '@/lib/auth-helper';
 import { ResumeDatabase } from '@/lib/db/client';
 import { CreateResumeRequest } from '@/lib/types';
 import {
@@ -10,14 +10,14 @@ import { resumeRateLimit, getClientIdentifier, formatRateLimitError } from '@/li
 
 // GET /api/resumes - List all resumes for the authenticated user
 export async function GET(request: NextRequest) {
-  const session = await auth();
+  const user = await getAuthenticatedUser();
 
-  if (!session?.user?.id) {
+  if (!user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   // RATE LIMITING: 30 requests per minute per user
-  const identifier = getClientIdentifier(request, session.user.id);
+  const identifier = getClientIdentifier(request, user.id);
   const rateLimitResult = await resumeRateLimit.limit(identifier);
 
   if (!rateLimitResult.success) {
@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
     const includeArchived = searchParams.get('includeArchived') === 'true';
 
     // Filter resumes by owner_id (user isolation)
-    const ownerId = session.user.id;
+    const ownerId = user.id;
     const resumes = await ResumeDatabase.getAllResumes(ownerId, includeArchived);
     return NextResponse.json(resumes);
   } catch (error) {
@@ -61,14 +61,14 @@ export async function GET(request: NextRequest) {
 
 // POST /api/resumes - Create a new resume for the authenticated user
 export async function POST(request: NextRequest) {
-  const session = await auth();
+  const user = await getAuthenticatedUser();
 
-  if (!session?.user?.id) {
+  if (!user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   // RATE LIMITING: 30 requests per minute per user
-  const identifier = getClientIdentifier(request, session.user.id);
+  const identifier = getClientIdentifier(request, user.id);
   const rateLimitResult = await resumeRateLimit.limit(identifier);
 
   if (!rateLimitResult.success) {
@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body: CreateResumeRequest = await request.json();
-    const ownerId = session.user.id;
+    const ownerId = user.id;
 
     // SECURITY: Validate encrypted data sizes to prevent DoS and storage exhaustion
     const titleSize = body.encryptedTitle.ciphertext?.length || 0;

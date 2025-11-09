@@ -1,14 +1,16 @@
-import { auth } from './auth';
+import { stackServerApp } from './src/stack';
+import { NextRequest, NextResponse } from 'next/server';
 
-export default auth((req) => {
-  const isLoggedIn = !!req.auth;
+export async function middleware(req: NextRequest) {
+  const user = await stackServerApp.getUser();
+  const isLoggedIn = !!user;
   const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');
   const isOnAPI = req.nextUrl.pathname.startsWith('/api');
 
   // Define public API routes that don't require authentication
   const publicAPIRoutes = [
-    '/api/auth/', // NextAuth endpoints
     '/api/public/', // Public resume viewing
+    '/handler/', // Stack Auth handler
   ];
 
   const isPublicAPI = publicAPIRoutes.some(route =>
@@ -17,12 +19,12 @@ export default auth((req) => {
 
   // Protect dashboard routes
   if (isOnDashboard && !isLoggedIn) {
-    return Response.redirect(new URL('/auth/signin', req.nextUrl));
+    return NextResponse.redirect(new URL('/handler/signin', req.nextUrl));
   }
 
   // Protect private API routes (except public endpoints)
   if (isOnAPI && !isPublicAPI && !isLoggedIn) {
-    return new Response(
+    return new NextResponse(
       JSON.stringify({ error: 'Unauthorized' }),
       {
         status: 401,
@@ -31,8 +33,8 @@ export default auth((req) => {
     );
   }
 
-  return undefined;
-});
+  return NextResponse.next();
+}
 
 export const config = {
   // Now includes /api/* routes for protection

@@ -1,18 +1,20 @@
 'use client';
 
-import { SessionProvider } from 'next-auth/react';
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
 import { ToastProvider } from './ToastContainer';
 
-export default function AdminLayoutClient({ children }: { children: React.ReactNode }) {
+interface AdminLayoutClientProps {
+  children: React.ReactNode;
+  userId?: string;
+}
+
+export default function AdminLayoutClient({ children, userId }: AdminLayoutClientProps) {
   return (
-    <SessionProvider>
-      <EncryptionProvider>
-        <ToastProvider>
-          {children}
-        </ToastProvider>
-      </EncryptionProvider>
-    </SessionProvider>
+    <EncryptionProvider userId={userId}>
+      <ToastProvider>
+        {children}
+      </ToastProvider>
+    </EncryptionProvider>
   );
 }
 

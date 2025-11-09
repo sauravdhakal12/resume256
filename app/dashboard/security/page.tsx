@@ -7,7 +7,6 @@ import { deleteAllKeysSecurely, exportAllKeys } from '@/lib/crypto/secure-key-st
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
-import { signOut } from 'next-auth/react';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 
 export default function SecuritySettingsPage() {
@@ -110,8 +109,8 @@ export default function SecuritySettingsPage() {
 
       showToast('Account deleted successfully', 'success');
 
-      // Sign out and redirect to home page
-      await signOut({ callbackUrl: '/' });
+      // Redirect to sign out page
+      window.location.href = '/handler/signout';
     } catch (error) {
       // SECURITY: Log only non-sensitive metadata, not full error object
       console.error('Failed to delete account', {
