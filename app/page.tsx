@@ -539,7 +539,17 @@ export default function Home() {
                 Terms of Service
               </Link>
             </div>
-            <p className="text-center text-sm text-slate-400">&copy; {new Date().getFullYear()} Resume256</p>
+            <p className="text-center text-sm text-slate-400">
+              &copy; {new Date().getFullYear()} Resume256 • Built by{' '}
+              <a
+                href="https://hdcode.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-slate-200 transition-colors underline decoration-slate-600 hover:decoration-slate-200"
+              >
+                hdcode.dev
+              </a>
+            </p>
           </div>
         </div>
       </footer>
