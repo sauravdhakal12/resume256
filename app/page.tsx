@@ -539,7 +539,7 @@ export default function Home() {
                 Terms of Service
               </Link>
             </div>
-            <p className="text-center text-sm text-slate-400">&copy; {new Date().getFullYear()} Resume256. Built with Next.js.</p>
+            <p className="text-center text-sm text-slate-400">&copy; {new Date().getFullYear()} Resume256</p>
           </div>
         </div>
       </footer>
