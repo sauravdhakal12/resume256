@@ -223,27 +223,6 @@ export default function AdminDashboard() {
           ...prev,
           [resumeId]: [newLink, ...(prev[resumeId] || [])],
         }));
-
-        // Try to copy the share URL to clipboard
-        try {
-          const resume = resumes.find(r => r.id === resumeId);
-          if (resume && userPassword) {
-            const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
-            if (cryptoKey) {
-              const key = await exportKeyToBase64(cryptoKey);
-              const shareUrl = `${window.location.origin}/r/${newLink.token}#${key}`;
-              await navigator.clipboard.writeText(shareUrl);
-              showToast('Share link created and copied to clipboard!', 'success');
-            } else {
-              showToast('Share link created, but encryption key not found', 'warning');
-            }
-          } else {
-            showToast('Share link created, but unable to copy to clipboard', 'warning');
-          }
-        } catch (clipboardError) {
-          console.error('Error copying to clipboard:', clipboardError);
-          showToast('Share link created, but failed to copy to clipboard', 'warning');
-        }
       } else {
         const error = await response.json();
         showToast(error.error || 'Failed to create share link', 'error');
