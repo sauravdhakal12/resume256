@@ -24,6 +24,7 @@ export async function DELETE(request: NextRequest) {
   try {
     const ownerId = user.id;
     const scheduledDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days from now
+    const scheduledDateISO = scheduledDate.toISOString(); // Convert to ISO string for SQL
 
     // 1. Delete all application data (resumes and share links)
     const success = await ResumeDatabase.deleteAllUserData(ownerId);
@@ -39,9 +40,9 @@ export async function DELETE(request: NextRequest) {
     const { sql } = await import('@vercel/postgres');
     await sql`
       INSERT INTO user_deletion_requests (owner_id, requested_at, scheduled_for)
-      VALUES (${ownerId}, NOW(), ${scheduledDate})
+      VALUES (${ownerId}, NOW(), ${scheduledDateISO})
       ON CONFLICT (owner_id) DO UPDATE
-      SET requested_at = NOW(), scheduled_for = ${scheduledDate}, deleted = FALSE
+      SET requested_at = NOW(), scheduled_for = ${scheduledDateISO}, deleted = FALSE
     `;
 
     // 3. Update Stack Auth metadata (blocks user immediately)
