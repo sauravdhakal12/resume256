@@ -314,7 +314,6 @@ export default function AdminDashboard() {
       const title = `Demo Resume - ${randomTheme.label}`;
 
       await createEncryptedResume(title, demoResumeContent, randomTheme.value, false);
-      showToast(`Successfully added demo resume with ${randomTheme.label} template!`, 'success');
 
       // Refresh the resumes list
       await fetchResumes();
