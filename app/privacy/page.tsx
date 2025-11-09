@@ -160,19 +160,11 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          {/* Children's Privacy */}
+          {/* Age Requirement */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Children&apos;s Privacy</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Age Requirement</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              Our service is not intended for users under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have collected information from a child under 13, please contact us immediately.
-            </p>
-          </section>
-
-          {/* International Users */}
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">International Users</h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              Our services are hosted on Vercel&apos;s global infrastructure. By using our service, you consent to the transfer of your data to the United States and other countries where our service providers operate. We ensure appropriate safeguards are in place for international data transfers.
+              You must be at least 13 years old to use Resume256. By using the service, you confirm that you meet this age requirement.
             </p>
           </section>
 
@@ -180,7 +172,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Changes to This Privacy Policy</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date. Your continued use of the service after changes constitutes acceptance of the updated policy.
+              We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated &quot;Last updated&quot; date. Please check back periodically to stay informed.
             </p>
           </section>
 

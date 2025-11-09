@@ -182,15 +182,15 @@ export default function TermsOfService() {
             </p>
           </section>
 
-          {/* Disclaimer of Warranties */}
+          {/* Disclaimer */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Disclaimer of Warranties</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Service Disclaimer</h2>
             <div className="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-4">
-              <p className="text-yellow-900 dark:text-yellow-200 font-semibold uppercase mb-2">
-                Important Legal Notice
+              <p className="text-yellow-900 dark:text-yellow-200 font-semibold mb-2">
+                Important Notice
               </p>
-              <p className="text-yellow-900 dark:text-yellow-200 text-sm">
-                THE SERVICE IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICE WILL BE SECURE, ERROR-FREE, OR THAT DATA LOSS WILL NOT OCCUR.
+              <p className="text-yellow-900 dark:text-yellow-200">
+                Resume256 is provided &quot;as is&quot; without any warranties. We do our best to keep the service running smoothly, but we cannot guarantee it will always be available, error-free, or that your data will never be lost. Please keep backups of important information.
               </p>
             </div>
           </section>
@@ -199,19 +199,15 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Limitation of Liability</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              TO THE MAXIMUM EXTENT PERMITTED BY LAW, RESUME256 SHALL NOT BE LIABLE FOR:
+              Resume256 is not liable for:
             </p>
             <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
-              <li>Any indirect, incidental, special, consequential, or punitive damages</li>
-              <li>Loss of profits, data, use, or goodwill</li>
-              <li>Service interruptions or data loss</li>
-              <li>Unauthorized access to your account or data</li>
-              <li>Errors or omissions in content</li>
-              <li>Any damages arising from your use or inability to use the Service</li>
+              <li>Loss of data or inability to access your resumes</li>
+              <li>Service interruptions or downtime</li>
+              <li>Unauthorized access to your account</li>
+              <li>Errors or issues with the service</li>
+              <li>Any damages from using or being unable to use the service</li>
             </ul>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
-              Our total liability shall not exceed the amount you paid us in the past 12 months, or $100, whichever is greater.
-            </p>
           </section>
 
           {/* Termination */}
@@ -222,33 +218,6 @@ export default function TermsOfService() {
             </p>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
               <strong>By Us:</strong> We may suspend or terminate your account immediately if you violate these Terms, engage in fraudulent activity, or for any other reason at our discretion. We will attempt to provide notice when possible, but are not obligated to do so.
-            </p>
-          </section>
-
-          {/* Governing Law */}
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Governing Law and Disputes</h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              These Terms shall be governed by and construed in accordance with the laws of the United States, without regard to conflict of law principles. Any disputes arising from these Terms or the Service shall be resolved through binding arbitration, except where prohibited by law.
-            </p>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              You agree to waive any right to a jury trial or to participate in a class action lawsuit.
-            </p>
-          </section>
-
-          {/* Severability */}
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Severability</h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              If any provision of these Terms is found to be unenforceable or invalid, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall remain in full force and effect.
-            </p>
-          </section>
-
-          {/* Entire Agreement */}
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Entire Agreement</h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              These Terms, together with our Privacy Policy, constitute the entire agreement between you and Resume256 regarding the Service and supersede all prior agreements and understandings.
             </p>
           </section>
 
