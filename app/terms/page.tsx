@@ -214,14 +214,6 @@ export default function TermsOfService() {
             </p>
           </section>
 
-          {/* Indemnification */}
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Indemnification</h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              You agree to indemnify, defend, and hold harmless Resume256, its officers, directors, employees, and agents from any claims, liabilities, damages, losses, and expenses (including legal fees) arising from your use of the Service, violation of these Terms, or infringement of any third-party rights.
-            </p>
-          </section>
-
           {/* Termination */}
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Termination</h2>
