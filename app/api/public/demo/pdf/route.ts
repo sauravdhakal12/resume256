@@ -47,9 +47,6 @@ export async function GET(request: NextRequest) {
     // Use chromium binary for serverless environments (Vercel)
     const isProduction = process.env.VERCEL_ENV === 'production';
 
-    const startTime = Date.now();
-    console.log('[PDF] Starting browser launch...');
-
     let browser: any;
     if (isProduction) {
       // In production (Vercel), use puppeteer-core with chromium
@@ -79,20 +76,13 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    console.log(`[PDF] Browser launched in ${Date.now() - startTime}ms`);
-
-    const pageStartTime = Date.now();
     const page = await browser.newPage();
 
     // Set an A4-like viewport and use screen media
     await page.setViewport({ width: 794, height: 1200, deviceScaleFactor: 2 });
     await page.emulateMediaType('screen');
 
-    console.log(`[PDF] Page created in ${Date.now() - pageStartTime}ms`);
-
-    const navStartTime = Date.now();
     const response = await page.goto(renderUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    console.log(`[PDF] Page loaded in ${Date.now() - navStartTime}ms`);
     if (!response || response.status() !== 200) {
       await browser.close();
       throw new Error(`Failed to load page: ${response?.status()}`);
@@ -133,7 +123,6 @@ export async function GET(request: NextRequest) {
       return { width, height };
     });
 
-    const pdfStartTime = Date.now();
     const pdfBuffer = await page.pdf({
       width: `${dimensions.width}px`,
       height: `${dimensions.height}px`,
@@ -141,10 +130,8 @@ export async function GET(request: NextRequest) {
       preferCSSPageSize: false,
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
     });
-    console.log(`[PDF] PDF generated in ${Date.now() - pdfStartTime}ms`);
 
     await browser.close();
-    console.log(`[PDF] Total time: ${Date.now() - startTime}ms`);
 
     const uint8 = new Uint8Array(pdfBuffer.length);
     uint8.set(pdfBuffer);

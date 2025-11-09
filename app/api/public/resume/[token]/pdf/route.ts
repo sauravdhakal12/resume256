@@ -67,9 +67,6 @@ export async function GET(
     // Use chromium binary for serverless environments (Vercel)
     const isProduction = process.env.VERCEL_ENV === 'production';
 
-    const startTime = Date.now();
-    console.log('[PDF] Starting browser launch...');
-
     let browser: any;
     if (isProduction) {
       // In production (Vercel), use puppeteer-core with chromium
@@ -98,8 +95,6 @@ export async function GET(
         headless: true,
       });
     }
-
-    console.log(`[PDF] Browser launched in ${Date.now() - startTime}ms`);
 
     const page = await browser.newPage();
 
