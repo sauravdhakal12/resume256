@@ -1,4 +1,3 @@
-import "server-only";
 import { StackServerApp } from "@stackframe/stack";
 
 if (!process.env.NEXT_PUBLIC_STACK_PROJECT_ID) {
