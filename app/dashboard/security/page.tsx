@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { exportEncryptionKey } from '@/lib/crypto/encryption';
-import { deleteMasterKeySecurely, exportAllKeys } from '@/lib/crypto/secure-key-storage';
+import { deleteAllKeysSecurely, exportAllKeys } from '@/lib/crypto/secure-key-storage';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
@@ -47,7 +47,11 @@ export default function SecuritySettingsPage() {
         'success'
       );
     } catch (error) {
-      console.error('Failed to export keys:', error);
+      // SECURITY: Log only non-sensitive metadata, not full error object
+      console.error('Failed to export keys', {
+        errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+        timestamp: new Date().toISOString(),
+      });
       showToast('Failed to export encryption keys', 'error');
     }
   };
@@ -69,13 +73,18 @@ export default function SecuritySettingsPage() {
     }
 
     try {
-      await deleteMasterKeySecurely();
+      // Delete all encryption keys (master + all per-resume shareable keys)
+      await deleteAllKeysSecurely();
       await refreshKeyStatus();
-      showToast('Encryption key deleted successfully', 'success');
+      showToast('All encryption keys deleted successfully', 'success');
       router.push('/dashboard');
     } catch (error) {
-      console.error('Failed to delete key:', error);
-      showToast('Failed to delete encryption key', 'error');
+      // SECURITY: Log only non-sensitive metadata, not full error object
+      console.error('Failed to delete keys', {
+        errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+        timestamp: new Date().toISOString(),
+      });
+      showToast('Failed to delete encryption keys', 'error');
     }
   };
 
@@ -96,15 +105,19 @@ export default function SecuritySettingsPage() {
         throw new Error('Failed to delete account');
       }
 
-      // Delete encryption key from browser storage
-      await deleteMasterKeySecurely();
+      // Delete all encryption keys from browser storage (master + all per-resume shareable keys)
+      await deleteAllKeysSecurely();
 
       showToast('Account deleted successfully', 'success');
 
       // Sign out and redirect to home page
       await signOut({ callbackUrl: '/' });
     } catch (error) {
-      console.error('Failed to delete account:', error);
+      // SECURITY: Log only non-sensitive metadata, not full error object
+      console.error('Failed to delete account', {
+        errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+        timestamp: new Date().toISOString(),
+      });
       showToast('Failed to delete account', 'error');
       setIsDeleting(false);
     }

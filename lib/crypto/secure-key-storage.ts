@@ -444,6 +444,27 @@ export async function getAllResumeKeyIds(): Promise<string[]> {
 }
 
 /**
+ * Delete all encryption keys from secure storage
+ * This includes the master key and all per-resume shareable keys
+ */
+export async function deleteAllKeysSecurely(): Promise<void> {
+  try {
+    // Get all resume key IDs first
+    const resumeKeyIds = await getAllResumeKeyIds();
+
+    // Delete all resume keys
+    for (const resumeId of resumeKeyIds) {
+      await deleteResumeKeySecurely(resumeId);
+    }
+
+    // Delete master key
+    await deleteMasterKeySecurely();
+  } catch (error) {
+    throw new SecureKeyStorageError('Failed to delete all keys', error);
+  }
+}
+
+/**
  * Export all encryption keys (master + all resume keys) for backup
  * Returns a JSON object with all keys in base64 format
  */
