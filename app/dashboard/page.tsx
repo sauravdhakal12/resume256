@@ -284,37 +284,44 @@ export default function AdminDashboard() {
     }
   };
 
-  const copyShareLink = async (token: string, resumeId: string) => {
+  const getFullShareUrl = async (token: string, resumeId: string): Promise<string | null> => {
     if (!userPassword) {
-      showToast('User password not available', 'error');
-      return;
+      return null;
     }
 
     try {
       const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
       if (!cryptoKey) {
-        showToast('Encryption key not found', 'error');
-        return;
+        return null;
       }
 
       const key = await exportKeyToBase64(cryptoKey);
-      const shareUrl = `${window.location.origin}/r/${token}#${key}`;
-
-      // Try to copy to clipboard with fallback
-      const success = await copyToClipboard(shareUrl);
-
-      if (success) {
-        setCopiedToken(token);
-        setTimeout(() => setCopiedToken(null), 2000);
-        showToast('Link copied to clipboard!', 'success');
-      } else {
-        // Show manual copy modal as fallback
-        setManualCopyUrl(shareUrl);
-        showToast('Please copy the link manually', 'info');
-      }
+      return `${window.location.origin}/r/${token}#${key}`;
     } catch (error) {
       console.error('Error preparing share link:', error);
+      return null;
+    }
+  };
+
+  const copyShareLink = async (token: string, resumeId: string) => {
+    const shareUrl = await getFullShareUrl(token, resumeId);
+
+    if (!shareUrl) {
       showToast('Failed to prepare share link', 'error');
+      return;
+    }
+
+    // Try to copy to clipboard with fallback
+    const success = await copyToClipboard(shareUrl);
+
+    if (success) {
+      setCopiedToken(token);
+      setTimeout(() => setCopiedToken(null), 2000);
+      showToast('Link copied to clipboard!', 'success');
+    } else {
+      // Show manual copy modal as fallback
+      setManualCopyUrl(shareUrl);
+      showToast('Please copy the link manually', 'info');
     }
   };
 
@@ -970,6 +977,7 @@ export default function AdminDashboard() {
           onUpdateLink={updateShareLink}
           onDeleteLink={deleteShareLink}
           onCopyLink={copyShareLink}
+          onGetFullUrl={getFullShareUrl}
           copiedToken={copiedToken}
         />
       )}

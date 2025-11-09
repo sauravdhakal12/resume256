@@ -14,6 +14,7 @@ interface ShareLinksModalProps {
   onUpdateLink: (linkId: string, resumeId: string, newAlias: string) => Promise<void>;
   onDeleteLink: (linkId: string, resumeId: string) => Promise<void>;
   onCopyLink: (token: string, resumeId: string) => Promise<void>;
+  onGetFullUrl: (token: string, resumeId: string) => Promise<string | null>;
   copiedToken: string | null;
 }
 
@@ -28,6 +29,7 @@ export default function ShareLinksModal({
   onUpdateLink,
   onDeleteLink,
   onCopyLink,
+  onGetFullUrl,
   copiedToken,
 }: ShareLinksModalProps) {
   const [showAliasInput, setShowAliasInput] = useState(false);
@@ -230,26 +232,57 @@ export default function ShareLinksModal({
                             </button>
                           </div>
                         </div>
-                        <button
-                          onClick={() => onCopyLink(link.token, resumeId)}
-                          className="w-full text-left p-3 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors group"
-                          title="Click to copy link"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="text-sm text-blue-600 dark:text-blue-400 font-mono truncate group-hover:text-blue-800 dark:group-hover:text-blue-300">
+                        {/* Link display with actions */}
+                        <div className="space-y-2">
+                          {/* URL display */}
+                          <div className="p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                            <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Share Link:</div>
+                            <div className="text-sm text-blue-600 dark:text-blue-400 font-mono break-all">
                               {window.location.origin}/r/{link.token}#...
                             </div>
-                            {copiedToken === link.token ? (
-                              <span className="text-xs text-green-600 dark:text-green-400 font-medium whitespace-nowrap">
-                                ✓ Copied!
-                              </span>
-                            ) : (
-                              <svg className="w-4 h-4 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                              </svg>
-                            )}
                           </div>
-                        </button>
+
+                          {/* Action buttons */}
+                          <div className="flex gap-2">
+                            <button
+                              onClick={async () => {
+                                const fullUrl = await onGetFullUrl(link.token, resumeId);
+                                if (fullUrl) {
+                                  window.open(fullUrl, '_blank');
+                                }
+                              }}
+                              className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                              title="Open link in new tab"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                              </svg>
+                              Open
+                            </button>
+
+                            <button
+                              onClick={() => onCopyLink(link.token, resumeId)}
+                              className="flex-1 px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                              title="Copy link to clipboard"
+                            >
+                              {copiedToken === link.token ? (
+                                <>
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                  </svg>
+                                  Copied!
+                                </>
+                              ) : (
+                                <>
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                  </svg>
+                                  Copy
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     )}
                   </div>
