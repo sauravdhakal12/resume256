@@ -224,16 +224,25 @@ export default function AdminDashboard() {
           [resumeId]: [newLink, ...(prev[resumeId] || [])],
         }));
 
-        // Copy the share URL to clipboard
-        const resume = resumes.find(r => r.id === resumeId);
-        if (resume && userPassword) {
-          const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
-          if (cryptoKey) {
-            const key = await exportKeyToBase64(cryptoKey);
-            const shareUrl = `${window.location.origin}/r/${newLink.token}#${key}`;
-            await navigator.clipboard.writeText(shareUrl);
-            showToast('Share link created and copied to clipboard!', 'success');
+        // Try to copy the share URL to clipboard
+        try {
+          const resume = resumes.find(r => r.id === resumeId);
+          if (resume && userPassword) {
+            const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
+            if (cryptoKey) {
+              const key = await exportKeyToBase64(cryptoKey);
+              const shareUrl = `${window.location.origin}/r/${newLink.token}#${key}`;
+              await navigator.clipboard.writeText(shareUrl);
+              showToast('Share link created and copied to clipboard!', 'success');
+            } else {
+              showToast('Share link created, but encryption key not found', 'warning');
+            }
+          } else {
+            showToast('Share link created, but unable to copy to clipboard', 'warning');
           }
+        } catch (clipboardError) {
+          console.error('Error copying to clipboard:', clipboardError);
+          showToast('Share link created, but failed to copy to clipboard', 'warning');
         }
       } else {
         const error = await response.json();
@@ -303,19 +312,32 @@ export default function AdminDashboard() {
 
     try {
       const cryptoKey = await getResumeKeySecurely(resumeId, userPassword);
-      if (cryptoKey) {
-        const key = await exportKeyToBase64(cryptoKey);
-        const shareUrl = `${window.location.origin}/r/${token}#${key}`;
+      if (!cryptoKey) {
+        showToast('Encryption key not found', 'error');
+        return;
+      }
+
+      const key = await exportKeyToBase64(cryptoKey);
+      const shareUrl = `${window.location.origin}/r/${token}#${key}`;
+
+      // Try to copy to clipboard
+      try {
         await navigator.clipboard.writeText(shareUrl);
         setCopiedToken(token);
         setTimeout(() => setCopiedToken(null), 2000);
         showToast('Link copied to clipboard!', 'success');
-      } else {
-        showToast('Encryption key not found', 'error');
+      } catch (clipboardError) {
+        console.error('Clipboard API error:', clipboardError);
+        // Provide more specific error message
+        if (clipboardError instanceof Error && clipboardError.name === 'NotAllowedError') {
+          showToast('Clipboard access denied. Please grant permission and try again.', 'error');
+        } else {
+          showToast('Failed to copy link. Please copy manually.', 'error');
+        }
       }
     } catch (error) {
-      console.error('Error copying share link:', error);
-      showToast('Failed to copy link', 'error');
+      console.error('Error preparing share link:', error);
+      showToast('Failed to prepare share link', 'error');
     }
   };
 
