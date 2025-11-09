@@ -47,7 +47,7 @@ export async function DELETE(request: NextRequest) {
 
     // 3. Update Stack Auth metadata (blocks user immediately)
     const { stackServerApp } = await import('@/src/stack');
-    const stackUser = await stackServerApp.getUser({ userId: ownerId });
+    const stackUser = await stackServerApp.getUser();
 
     if (stackUser) {
       await stackUser.update({
