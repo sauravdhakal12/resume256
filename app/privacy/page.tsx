@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
             Back to Home
           </Link>
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">Privacy Policy</h1>
-          <p className="text-gray-600 dark:text-gray-300">Last updated: November 7, 2025</p>
+          <p className="text-gray-600 dark:text-gray-300">Last updated: November 9, 2025</p>
         </div>
 
         {/* Content */}
@@ -50,13 +50,14 @@ export default function PrivacyPolicy() {
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">1. Account Information</h3>
             <div className="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-4 mb-4">
               <p className="text-blue-900 dark:text-blue-200 font-semibold">
-                🔒 We only store your GitHub numeric user ID (e.g., &quot;12345678&quot;) for authentication. We do NOT store your GitHub username, email, or any other profile information in our database.
+                🔒 We store your GitHub numeric user ID (e.g., &quot;12345678&quot;) and email address for authentication and communication. We do NOT store your GitHub username or other profile information in our database.
               </p>
             </div>
             <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
-              <li><strong>GitHub User ID only:</strong> A numeric identifier provided by GitHub (not personally identifiable)</li>
+              <li><strong>GitHub User ID:</strong> A numeric identifier provided by GitHub (not personally identifiable)</li>
+              <li><strong>Email address:</strong> Your email address from GitHub OAuth for account management and important notifications</li>
               <li><strong>Session tokens:</strong> Temporary JWT tokens stored in secure HTTP-only cookies</li>
-              <li><strong>No email, no username, no profile data:</strong> We deliberately avoid storing any GitHub profile information</li>
+              <li><strong>Limited profile data:</strong> We only store the minimum information necessary for authentication and communication</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">2. Encrypted Resume Data</h3>
@@ -84,6 +85,7 @@ export default function PrivacyPolicy() {
               <li>To authenticate your identity and manage your account</li>
               <li>To store your encrypted resume data securely</li>
               <li>To generate and manage shareable links for your resumes</li>
+              <li>To communicate important service updates, security alerts, and account notifications</li>
               <li>To improve our service and develop new features</li>
               <li>To detect and prevent security threats and abuse</li>
               <li>To comply with legal obligations</li>
@@ -116,11 +118,11 @@ export default function PrivacyPolicy() {
               <li><strong>Service Providers:</strong> With trusted third-party services:
                 <ul className="list-circle list-inside ml-6 mt-2 space-y-1">
                   <li>GitHub (OAuth authentication only - they already have your data)</li>
-                  <li>Vercel (hosting and database - stores only encrypted data and numeric user IDs)</li>
+                  <li>Vercel (hosting and database - stores encrypted resume data, numeric user IDs, and email addresses)</li>
                 </ul>
               </li>
               <li><strong>Legal Requirements:</strong> When required by law or to protect our rights and safety</li>
-              <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets (only encrypted data and numeric IDs would transfer)</li>
+              <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets (only encrypted data, numeric IDs, and email addresses would transfer)</li>
             </ul>
           </section>
 
@@ -154,7 +156,7 @@ export default function PrivacyPolicy() {
               We retain your encrypted resume data for as long as your account is active. If you delete your account, all associated data will be permanently deleted within 30 days. Share links will be immediately invalidated upon account deletion.
             </p>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              <strong>Note:</strong> Since we use GitHub OAuth without storing profile data, &quot;deleting your account&quot; means deleting all your resumes from our database. Your GitHub account remains unaffected. You can revoke our app&apos;s access to your GitHub account at any time through GitHub&apos;s settings.
+              <strong>Note:</strong> &quot;Deleting your account&quot; means deleting all your resumes, your user ID, and your email address from our database. Your GitHub account remains unaffected. You can revoke our app&apos;s access to your GitHub account at any time through GitHub&apos;s settings.
             </p>
           </section>
 
