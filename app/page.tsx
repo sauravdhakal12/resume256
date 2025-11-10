@@ -552,6 +552,10 @@ export default function Home() {
               <Link href="/terms" className="text-sm text-slate-400 hover:text-slate-200 transition-colors">
                 Terms of Service
               </Link>
+              <span className="hidden sm:inline text-slate-600">•</span>
+              <Link href="/security-audits" className="text-sm text-slate-400 hover:text-slate-200 transition-colors">
+                Security Audits
+              </Link>
             </div>
             <p className="text-center text-sm text-slate-400">
               &copy; {new Date().getFullYear()} Resume256 • Built by{' '}
