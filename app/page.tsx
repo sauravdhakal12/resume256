@@ -513,10 +513,10 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-slate-800 text-slate-300 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-center">
             <div>
               <h3 className="text-slate-100 font-semibold mb-4">Resume256</h3>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-slate-400 leading-relaxed">
                 Encrypted resume management with AES-256-GCM protection. You own your data and encryption keys. Create, customize, and share your resume with complete control.
               </p>
             </div>
@@ -531,15 +531,12 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="text-slate-100 font-semibold mb-4">Tech Stack</h3>
+              <h3 className="text-slate-100 font-semibold mb-4">Security</h3>
               <ul className="space-y-2 text-sm text-slate-400">
-                <li>Next.js 16 + TypeScript</li>
-                <li>Tailwind CSS v4</li>
                 <li>AES-256-GCM Encryption</li>
                 <li>Web Crypto API</li>
-                <li>Vercel Postgres (Neon)</li>
-                <li>Stack Auth</li>
-                <li>IndexedDB Key Storage</li>
+                <li>End-to-End Encryption</li>
+                <li>Client-Side Key Storage</li>
               </ul>
             </div>
           </div>
