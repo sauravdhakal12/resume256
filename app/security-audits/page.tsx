@@ -16,7 +16,7 @@ export default function SecurityAudits() {
             Back to Home
           </Link>
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">Security Audits</h1>
-          <p className="text-gray-600 dark:text-gray-300">Transparency through regular security reviews</p>
+          <p className="text-gray-600 dark:text-gray-300">Regular security audits and results</p>
         </div>
 
         {/* Content */}
@@ -24,14 +24,14 @@ export default function SecurityAudits() {
 
           {/* Introduction */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Commitment to Transparency</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Overview</h2>
             <div className="bg-emerald-50 dark:bg-emerald-900/20 border-l-4 border-emerald-500 p-4 mb-4">
               <p className="text-emerald-900 dark:text-emerald-200 font-semibold">
-                🔒 Resume256 undergoes regular security audits to ensure your data remains protected with the highest standards.
+                🔒 Resume256 undergoes regular security audits to ensure your data remains protected.
               </p>
             </div>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              We believe in transparency about our security posture. This page publicly shares our security audit grades, key findings, grading methodology, and complete audit history.
+              This page publicly shares our security audit grades, audit results, grading methodology, and complete audit history.
             </p>
           </section>
 
@@ -39,7 +39,7 @@ export default function SecurityAudits() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Audit History</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-              Below is our complete audit history, showing continuous improvement in our security posture over time.
+              Complete audit history showing improvement over time.
             </p>
 
             {/* Timeline Container */}
@@ -149,9 +149,9 @@ export default function SecurityAudits() {
 
           {/* Grading Scale Section */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Understanding Our Security Grades</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Grading Scale</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              Each audit receives a letter grade based on a comprehensive evaluation of our security posture. Here's what each grade means:
+              Each audit receives a letter grade based on an evaluation of security across multiple categories:
             </p>
 
             {/* Clean table-style grading scale */}
@@ -238,8 +238,7 @@ export default function SecurityAudits() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Scoring Methodology</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              Our security scores are calculated based on a comprehensive evaluation of multiple security categories,
-              each weighted according to its importance:
+              Security scores are calculated by evaluating multiple categories, each weighted by importance:
             </p>
 
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Evaluation Categories</h3>
@@ -266,8 +265,7 @@ export default function SecurityAudits() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Security Policy</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              We maintain a comprehensive security policy that outlines our commitment to protecting your data and
-              provides information on how to report security vulnerabilities.
+              Our security policy provides information on data protection practices and how to report security vulnerabilities.
             </p>
             <div className="flex items-center gap-4">
               <a
