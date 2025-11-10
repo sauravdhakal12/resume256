@@ -5,6 +5,20 @@ import HeroTemplatesShowcase from '@/components/HeroTemplatesShowcase';
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-slate-50 dark:via-blue-50 dark:to-sky-100">
+      {/* Registration Banner */}
+      <div className="sticky top-0 z-50 bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 border-b-4 border-yellow-600 shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="text-center">
+            <p className="text-base sm:text-lg font-bold text-black">
+              🚧 Registrations Are Not Open Yet
+            </p>
+            <p className="text-sm sm:text-base text-black/80 mt-1">
+              We're putting the finishing touches on Resume256. Check back soon for early access!
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
         {/* Enhanced Decorative Background */}
