@@ -61,7 +61,7 @@ export default function SecurityAudits() {
                   </div>
                   <div className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
                     <p><span className="font-medium text-gray-900 dark:text-white">Findings:</span> 0 critical, 1 high, 2 medium, 2 low</p>
-                    <p><span className="font-medium text-gray-900 dark:text-white">Key Results:</span> Zero vulnerabilities across 620 packages, rate limiting deployed, comprehensive security headers</p>
+                    <p><span className="font-medium text-gray-900 dark:text-white">Highlights:</span> Zero vulnerabilities across 620 packages, rate limiting deployed, comprehensive security headers</p>
                   </div>
                 </div>
               </div>
@@ -79,7 +79,7 @@ export default function SecurityAudits() {
                   </div>
                   <div className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
                     <p><span className="font-medium text-gray-900 dark:text-white">Findings:</span> 0 critical, 2 high, 3 medium, 2 low</p>
-                    <p><span className="font-medium text-gray-900 dark:text-white">Key Issues:</span> Information disclosure via logging, missing rate limiting, input size validation needed</p>
+                    <p><span className="font-medium text-gray-900 dark:text-white">Highlights:</span> Strong security fundamentals with information disclosure and rate limiting improvements needed</p>
                   </div>
                 </div>
               </div>
@@ -97,7 +97,7 @@ export default function SecurityAudits() {
                   </div>
                   <div className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
                     <p><span className="font-medium text-gray-900 dark:text-white">Findings:</span> 1 critical (fixed), 3 high, 4 medium, 2 low</p>
-                    <p><span className="font-medium text-gray-900 dark:text-white">Fixed:</span> Critical IDOR vulnerability in share links, improved TypeScript type safety</p>
+                    <p><span className="font-medium text-gray-900 dark:text-white">Highlights:</span> Critical IDOR vulnerability in share links fixed, improved TypeScript type safety</p>
                   </div>
                 </div>
               </div>
@@ -108,14 +108,17 @@ export default function SecurityAudits() {
                 <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-5 border border-gray-200 dark:border-gray-700">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">A</span>
-                      <p className="text-sm font-semibold text-gray-900 dark:text-white mt-1">November 1, 2025</p>
+                      <div className="flex items-center gap-3 mb-1">
+                        <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">A</span>
+                        <span className="text-xs px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full font-medium">Follow-up</span>
+                      </div>
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">November 1, 2025</p>
                     </div>
                     <span className="text-sm font-medium text-gray-600 dark:text-gray-400">92/100</span>
                   </div>
                   <div className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
                     <p><span className="font-medium text-gray-900 dark:text-white">Findings:</span> 0 critical, 2 high, 4 medium, 2 low</p>
-                    <p><span className="font-medium text-gray-900 dark:text-white">Status:</span> All critical issues from initial audit resolved, TypeScript errors fixed</p>
+                    <p><span className="font-medium text-gray-900 dark:text-white">Highlights:</span> All critical issues from initial audit resolved, TypeScript compilation errors fixed</p>
                   </div>
                 </div>
               </div>
@@ -126,14 +129,17 @@ export default function SecurityAudits() {
                 <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-5 border border-gray-200 dark:border-gray-700">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <span className="text-2xl font-bold text-orange-600 dark:text-orange-400">B+</span>
-                      <p className="text-sm font-semibold text-gray-900 dark:text-white mt-1">November 1, 2025</p>
+                      <div className="flex items-center gap-3 mb-1">
+                        <span className="text-2xl font-bold text-orange-600 dark:text-orange-400">B+</span>
+                        <span className="text-xs px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full font-medium">Initial</span>
+                      </div>
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">November 1, 2025</p>
                     </div>
                     <span className="text-sm font-medium text-gray-600 dark:text-gray-400">85/100</span>
                   </div>
                   <div className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
                     <p><span className="font-medium text-gray-900 dark:text-white">Findings:</span> 3 critical, 4 high, 5 medium, 3 low</p>
-                    <p><span className="font-medium text-gray-900 dark:text-white">Key Issues:</span> Sensitive data logging in crypto code, encryption keys in PDF generation logs, database schema mismatch</p>
+                    <p><span className="font-medium text-gray-900 dark:text-white">Highlights:</span> Excellent cryptographic fundamentals with critical logging issues requiring immediate attention</p>
                   </div>
                 </div>
               </div>
