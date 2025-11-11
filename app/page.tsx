@@ -368,24 +368,24 @@ export default function Home() {
               <thead>
                 <tr className="bg-gradient-to-r from-blue-500 via-sky-500 to-teal-500 text-white">
                   <th className="px-2 py-2 sm:px-6 sm:py-5 text-left">
-                    <span className="text-xs sm:text-lg font-bold">Feature</span>
+                    <span className="text-sm sm:text-lg font-bold">Feature</span>
                   </th>
                   <th className="px-1 py-2 sm:px-6 sm:py-5 text-center">
                     <div className="flex items-center justify-center gap-0.5 sm:gap-2">
                       <svg className="w-3 h-3 sm:w-5 sm:h-5 hidden sm:block" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                       </svg>
-                      <span className="text-xs sm:text-lg font-bold"><span className="sm:hidden">Us</span><span className="hidden sm:inline">Our Platform</span></span>
+                      <span className="text-sm sm:text-lg font-bold"><span className="sm:hidden">Us</span><span className="hidden sm:inline">Our Platform</span></span>
                     </div>
                   </th>
                   <th className="px-1 py-2 sm:px-6 sm:py-5 text-center">
-                    <span className="text-xs sm:text-lg font-bold"><span className="sm:hidden">Others</span><span className="hidden sm:inline">Traditional Builders</span></span>
+                    <span className="text-sm sm:text-lg font-bold"><span className="sm:hidden">Others</span><span className="hidden sm:inline">Traditional Builders</span></span>
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr className="hover:bg-blue-50/30 transition-all duration-200 group">
-                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-[10px] leading-tight sm:text-base text-slate-800 font-semibold">End-to-End Encryption</td>
+                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-xs leading-tight sm:text-base text-slate-800 font-semibold">End-to-End Encryption</td>
                   <td className="px-1 py-2 sm:px-6 sm:py-5 text-center">
                     <div className="flex justify-center">
                       <div className="w-6 h-6 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform">
@@ -406,7 +406,7 @@ export default function Home() {
                   </td>
                 </tr>
                 <tr className="hover:bg-blue-50/30 transition-all duration-200 group">
-                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-[10px] leading-tight sm:text-base text-slate-800 font-semibold">You Own Your Data</td>
+                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-xs leading-tight sm:text-base text-slate-800 font-semibold">You Own Your Data</td>
                   <td className="px-1 py-2 sm:px-6 sm:py-5 text-center">
                     <div className="flex justify-center">
                       <div className="w-6 h-6 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform">
@@ -427,7 +427,7 @@ export default function Home() {
                   </td>
                 </tr>
                 <tr className="hover:bg-blue-50/30 transition-all duration-200 group">
-                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-[10px] leading-tight sm:text-base text-slate-800 font-semibold">Multiple Resume Versions</td>
+                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-xs leading-tight sm:text-base text-slate-800 font-semibold">Multiple Resume Versions</td>
                   <td className="px-1 py-2 sm:px-6 sm:py-5 text-center">
                     <div className="flex justify-center">
                       <div className="w-6 h-6 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform">
@@ -437,11 +437,11 @@ export default function Home() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-1 py-2 sm:px-6 sm:py-5 text-center text-[10px] leading-tight sm:text-base text-slate-600">Limited</td>
+                  <td className="px-1 py-2 sm:px-6 sm:py-5 text-center text-xs leading-tight sm:text-base text-slate-600">Limited</td>
                 </tr>
 
                 <tr className="hover:bg-blue-50/30 transition-all duration-200 group">
-                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-[10px] leading-tight sm:text-base text-slate-800 font-semibold">Client-Side Encryption</td>
+                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-xs leading-tight sm:text-base text-slate-800 font-semibold">Client-Side Encryption</td>
                   <td className="px-1 py-2 sm:px-6 sm:py-5 text-center">
                     <div className="flex justify-center">
                       <div className="w-6 h-6 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
@@ -462,7 +462,7 @@ export default function Home() {
                   </td>
                 </tr>
                 <tr className="hover:bg-blue-50/30 transition-all duration-200 group">
-                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-[10px] leading-tight sm:text-base text-slate-800 font-semibold">Data Unreadable if Breached</td>
+                  <td className="px-2 py-2 sm:px-6 sm:py-5 text-xs leading-tight sm:text-base text-slate-800 font-semibold">Data Unreadable if Breached</td>
                   <td className="px-1 py-2 sm:px-6 sm:py-5 text-center">
                     <div className="flex justify-center">
                       <div className="w-6 h-6 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
