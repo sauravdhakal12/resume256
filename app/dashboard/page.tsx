@@ -17,7 +17,7 @@ import EmptyResumeState from '@/components/EmptyResumeState';
 
 export default function AdminDashboard() {
   const [resumes, setResumes] = useState<ResumeListItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [includeArchived, setIncludeArchived] = useState(false);
   const [shareModalResumeId, setShareModalResumeId] = useState<string | null>(null);
   const [shareLinks, setShareLinks] = useState<Record<string, ShareLink[]>>({});
@@ -56,8 +56,6 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (hasKey) {
       fetchResumes();
-    } else {
-      setLoading(false);
     }
   }, [includeArchived, hasKey]);
 
@@ -454,10 +452,16 @@ export default function AdminDashboard() {
     }
   };
 
-  if (loading) {
+  // Show unified loading spinner
+  const isLoading = checkingResumes || (loading && hasKey);
+
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="text-gray-600">Loading...</div>
+        <svg className="animate-spin h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
       </div>
     );
   }
@@ -474,7 +478,7 @@ export default function AdminDashboard() {
       />
 
       {/* Encryption Key Setup Banner - Show if user has resumes but no key */}
-      {!hasKey && hasExistingResumes && !checkingResumes && (
+      {!hasKey && hasExistingResumes && (
         <EncryptionKeySetup
           inline={true}
           hasExistingResumes={true}
@@ -486,7 +490,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Show key setup for new users (no resumes, no key) */}
-      {!hasKey && !hasExistingResumes && !checkingResumes && (
+      {!hasKey && !hasExistingResumes && (
         <EncryptionKeySetup
           inline={true}
           hasExistingResumes={false}
@@ -512,7 +516,8 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {resumes.length === 0 && hasKey && !loading && !checkingResumes ? (
+      {/* Resume Grid */}
+      {resumes.length === 0 && hasKey ? (
         <EmptyResumeState />
       ) : resumes.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
