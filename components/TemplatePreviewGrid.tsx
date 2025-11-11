@@ -4,25 +4,7 @@ import { useRef } from 'react';
 import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
-import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
-import ModernTemplate from '@/components/resume-templates/ModernTemplate';
-import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
-import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
-import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
-import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
-import CompactTemplate from '@/components/resume-templates/CompactTemplate';
-import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
-import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
-import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
-import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
-import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
-import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
-import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
-import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
-import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
-import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
+import { getTemplateComponent } from '@/lib/template-registry';
 
 const templates = TEMPLATE_METADATA;
 
@@ -36,50 +18,8 @@ interface TemplatePreviewThumbnailProps {
 }
 
 function TemplatePreviewThumbnail({ theme, label, description, industries, isSelected, onClick }: TemplatePreviewThumbnailProps) {
-  const renderTemplate = () => {
-    switch (theme) {
-      case 'professional':
-        return <ProfessionalTemplate content={demoResumeContent} />;
-      case 'modern':
-        return <ModernTemplate content={demoResumeContent} />;
-      case 'minimal':
-        return <MinimalTemplate content={demoResumeContent} />;
-      case 'creative':
-        return <CreativeTemplate content={demoResumeContent} />;
-      case 'executive':
-        return <ExecutiveTemplate content={demoResumeContent} />;
-      case 'technical':
-        return <TechnicalTemplate content={demoResumeContent} />;
-      case 'compact':
-        return <CompactTemplate content={demoResumeContent} />;
-      case 'cyberpunk':
-        return <CyberpunkTemplate content={demoResumeContent} />;
-      case 'corporate':
-        return <CorporateTemplate content={demoResumeContent} />;
-      case 'consulting':
-        return <ConsultingTemplate content={demoResumeContent} />;
-      case 'academic':
-        return <AcademicTemplate content={demoResumeContent} />;
-      case 'classicats':
-        return <ClassicATSTemplate content={demoResumeContent} />;
-      case 'sidebarpro':
-        return <SidebarProTemplate content={demoResumeContent} />;
-      case 'amazonlp':
-        return <LeadershipFocusedTemplate content={demoResumeContent} />;
-      case 'googleswe':
-        return <FAANGSWETemplate content={demoResumeContent} />;
-      case 'atsoptimized':
-        return <ATSOptimizedTemplate content={demoResumeContent} />;
-      case 'hybridats':
-        return <HybridATSTemplate content={demoResumeContent} />;
-      case 'metrics':
-        return <MetricsTemplate content={demoResumeContent} />;
-      case 'simpleats':
-        return <SimpleATSTemplate content={demoResumeContent} />;
-      default:
-        return <ProfessionalTemplate content={demoResumeContent} />;
-    }
-  };
+  // Get the template component from registry
+  const TemplateComponent = getTemplateComponent(theme);
 
   return (
     <button
@@ -103,7 +43,7 @@ function TemplatePreviewThumbnail({ theme, label, description, industries, isSel
               transformOrigin: 'top center'
             }}
           >
-            {renderTemplate()}
+            <TemplateComponent content={demoResumeContent} />
           </div>
         </div>
         {/* Gradient overlay for depth */}

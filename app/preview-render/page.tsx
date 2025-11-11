@@ -1,48 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ResumeContent } from '@/lib/types';
-import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
-import ModernTemplate from '@/components/resume-templates/ModernTemplate';
-import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
-import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
-import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
-import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
-import CompactTemplate from '@/components/resume-templates/CompactTemplate';
-import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
-import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
-import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
-import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
-import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
-import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
-import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
-import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
-import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
-import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
-
-const templates = {
-  professional: ProfessionalTemplate,
-  modern: ModernTemplate,
-  minimal: MinimalTemplate,
-  creative: CreativeTemplate,
-  executive: ExecutiveTemplate,
-  technical: TechnicalTemplate,
-  compact: CompactTemplate,
-  cyberpunk: CyberpunkTemplate,
-  corporate: CorporateTemplate,
-  consulting: ConsultingTemplate,
-  academic: AcademicTemplate,
-  classicats: ClassicATSTemplate,
-  sidebarpro: SidebarProTemplate,
-  amazonlp: LeadershipFocusedTemplate,
-  googleswe: FAANGSWETemplate,
-  atsoptimized: ATSOptimizedTemplate,
-  hybridats: HybridATSTemplate,
-  metrics: MetricsTemplate,
-  simpleats: SimpleATSTemplate,
-};
+import { ResumeContent, ResumeTheme } from '@/lib/types';
+import { getTemplateComponent } from '@/lib/template-registry';
 
 const PAGE_WIDTH_PX = 794; // ~210mm at 96dpi
 
@@ -109,7 +69,7 @@ export default function PreviewRenderPage() {
     );
   }
 
-  const TemplateComponent = templates[theme as keyof typeof templates] || ProfessionalTemplate;
+  const TemplateComponent = getTemplateComponent(theme as ResumeTheme);
 
   return (
     <div className="min-h-screen bg-transparent" style={{ background: 'transparent' }}>
