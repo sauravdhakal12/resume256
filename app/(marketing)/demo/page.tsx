@@ -28,6 +28,7 @@ import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
 import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
+import NavigationHeader from '@/components/NavigationHeader';
 import TemplatePreviewGrid from '@/components/TemplatePreviewGrid';
 import TemplateInfoPanel from '@/components/TemplateInfoPanel';
 
@@ -195,44 +196,25 @@ function DemoPageContent() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40">
       {/* Header */}
-      <div className="relative bg-gradient-to-r from-blue-600 via-blue-700 to-sky-600 px-6 py-6 border-b border-blue-800/50 shadow-xl overflow-hidden">
-        {/* Decorative background pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
-        </div>
-
-        <div className="max-w-7xl mx-auto relative">
-          <div className="flex items-end justify-between">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <Link
-                  href={fromDashboard ? "/dashboard" : "/"}
-                  className="inline-flex items-center justify-center w-8 h-8 text-white/90 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-200 backdrop-blur-sm border border-white/20 hover:border-white/30"
-                  aria-label="Go back"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                  </svg>
-                </Link>
-                <h1 className="text-3xl font-bold text-white tracking-tight">Resume256 Demo</h1>
-              </div>
-              <p className="text-blue-100 text-sm flex items-center gap-2">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                </svg>
-                Choose from {TEMPLATE_METADATA.length} professional templates • Click to preview • Download as PDF
-              </p>
-            </div>
-            <div className="hidden md:flex items-center gap-2 text-white/80 text-sm">
-              <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
-                <span className="font-semibold text-white">{TEMPLATE_METADATA.length}</span> Templates
-              </div>
+      <NavigationHeader
+        title="Resume256 Demo"
+        backHref={fromDashboard ? "/dashboard" : "/"}
+        subtitle={
+          <>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+            Choose from {TEMPLATE_METADATA.length} professional templates • Click to preview • Download as PDF
+          </>
+        }
+        rightContent={
+          <div className="text-white/80 text-sm">
+            <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
+              <span className="font-semibold text-white">{TEMPLATE_METADATA.length}</span> Templates
             </div>
           </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* Floating Download Button */}
       <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
