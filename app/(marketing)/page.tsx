@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SignInButton from '@/components/SignInButton';
 import HeroTemplatesShowcase from '@/components/HeroTemplatesShowcase';
+import ComparisonTable from '@/components/ComparisonTable';
 
 export default function Home() {
   return (
@@ -41,19 +42,14 @@ export default function Home() {
               <div className="space-y-8">
                 {/* Massive Heading with Animation */}
                 <h1 className="relative space-y-2">
-                  <div className="text-5xl sm:text-6xl lg:text-7xl font-black text-slate-800 mb-3 tracking-tight leading-none">
-                    Your Resume.
-                  </div>
-                  <div className="text-5xl sm:text-6xl lg:text-7xl font-black mb-3 tracking-tight leading-none">
+                  <div className="text-6xl sm:text-7xl lg:text-8xl font-black mb-3 tracking-tight leading-none">
+                    <span className="text-slate-800">Resumes </span>
                     <span className="relative inline-block">
                       <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 animate-gradient">
                         Encrypted.
                       </span>
                       <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/20 via-sky-400/20 to-teal-400/20 blur-2xl"></div>
                     </span>
-                  </div>
-                  <div className="text-5xl sm:text-6xl lg:text-7xl font-black text-slate-800 tracking-tight leading-none">
-                    Your Control.
                   </div>
                 </h1>
 
@@ -202,6 +198,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Comparison Table Section */}
+      <ComparisonTable />
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-blue-500 via-sky-500 to-teal-500">
