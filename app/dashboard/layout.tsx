@@ -1,11 +1,9 @@
 import { stackServerApp } from '@/src/stack';
 import { redirect } from 'next/navigation';
-import Link from 'next/link';
 import { Suspense } from 'react';
 import AdminLayoutClient from '@/components/AdminLayoutClient';
 import AdminContent from '@/components/AdminContent';
 import DashboardSidebar from '@/components/DashboardSidebar';
-import DashboardLogo from '@/components/DashboardLogo';
 import DashboardSidebarSkeleton from '@/components/DashboardSidebarSkeleton';
 
 export default async function AdminLayout({
@@ -28,56 +26,20 @@ export default async function AdminLayout({
 
   return (
     <AdminLayoutClient userId={user.id}>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex flex-col">
-        {/* Modern Header with Gradient */}
-        <nav className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-lg border-b border-gray-200/50 dark:border-gray-700/50 sticky top-0 z-50">
-          <div className="px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between h-16">
-              <div className="flex items-center space-x-8">
-                {/* Logo/Brand - New Impressive Design */}
-                <DashboardLogo size="md" showText={true} />
-              </div>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex">
+        {/* Sidebar */}
+        <Suspense fallback={<DashboardSidebarSkeleton />}>
+          <DashboardSidebar />
+        </Suspense>
 
-              {/* User Menu */}
-              <div className="flex items-center space-x-4">
-                <div className="flex items-center space-x-3 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800">
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center text-white font-semibold text-xs">
-                    {(user.primaryEmail || user.displayName || 'U').charAt(0).toUpperCase()}
-                  </div>
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    {user.primaryEmail || user.displayName}
-                  </span>
-                </div>
-                <Link
-                  href="/handler/signout"
-                  className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all duration-200 flex items-center space-x-2"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                  </svg>
-                  <span>Sign out</span>
-                </Link>
-              </div>
-            </div>
+        {/* Main Content */}
+        <main className="flex-1 overflow-y-auto">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <AdminContent>
+              {children}
+            </AdminContent>
           </div>
-        </nav>
-
-        {/* Main Layout with Sidebar */}
-        <div className="flex flex-1">
-          {/* Sidebar */}
-          <Suspense fallback={<DashboardSidebarSkeleton />}>
-            <DashboardSidebar />
-          </Suspense>
-
-          {/* Main Content */}
-          <main className="flex-1 overflow-y-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              <AdminContent>
-                {children}
-              </AdminContent>
-            </div>
-          </main>
-        </div>
+        </main>
       </div>
     </AdminLayoutClient>
   );
