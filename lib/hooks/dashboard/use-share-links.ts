@@ -198,9 +198,13 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
   const handleOpenShareModal = async (resumeId: string) => {
     const resume = resumes.find(r => r.id === resumeId);
 
+    // Open modal immediately for instant feedback
+    setShareModalResumeId(resumeId);
+
     // If resume is not shareable yet, make it shareable first
     if (resume && !resume.is_shareable) {
       try {
+        setLoadingShareLinks(prev => ({ ...prev, [resumeId]: true }));
         setUpdatingResumeId(resumeId);
         const result = await toggleShareable(resumeId, true);
 
@@ -214,23 +218,23 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
         // Create the first share link automatically
         if (result.encryptionKey) {
           await createShareLink(resumeId, 'Default');
+          // No need to fetch - createShareLink already updates local state
         }
 
         showToast('Resume is now shareable!', 'success');
       } catch (error) {
         console.error('Error making resume shareable:', error);
         showToast('Failed to make resume shareable: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
-        setUpdatingResumeId(null);
-        return; // Don't open modal if we failed to make it shareable
+        setShareModalResumeId(null); // Close modal on error
       } finally {
         setUpdatingResumeId(null);
+        setLoadingShareLinks(prev => ({ ...prev, [resumeId]: false }));
       }
-    }
-
-    setShareModalResumeId(resumeId);
-    // Fetch share links if not already loaded
-    if (!shareLinks[resumeId]) {
-      await fetchShareLinks(resumeId);
+    } else {
+      // Resume is already shareable, fetch share links if not cached
+      if (!shareLinks[resumeId]) {
+        fetchShareLinks(resumeId); // Run in background, don't await
+      }
     }
   };
 
