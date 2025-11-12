@@ -203,20 +203,20 @@ function DemoPageContent() {
         </div>
 
         <div className="max-w-7xl mx-auto relative">
-          <div className="mb-4">
-            <Link
-              href={fromDashboard ? "/dashboard" : "/"}
-              className="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-white/90 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-200 backdrop-blur-sm border border-white/20 hover:border-white/30"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-              {fromDashboard ? "Back to Dashboard" : "Back to Home"}
-            </Link>
-          </div>
           <div className="flex items-end justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-white mb-2 tracking-tight">Resume256 Demo</h1>
+              <div className="flex items-center gap-3 mb-2">
+                <Link
+                  href={fromDashboard ? "/dashboard" : "/"}
+                  className="inline-flex items-center justify-center w-8 h-8 text-white/90 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-200 backdrop-blur-sm border border-white/20 hover:border-white/30"
+                  aria-label="Go back"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                  </svg>
+                </Link>
+                <h1 className="text-3xl font-bold text-white tracking-tight">Resume256 Demo</h1>
+              </div>
               <p className="text-blue-100 text-sm flex items-center gap-2">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
