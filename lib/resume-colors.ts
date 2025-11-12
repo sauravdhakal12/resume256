@@ -14,7 +14,7 @@ import {
   ACADEMIC_COLOR_SCHEMES,
   TECHNICAL_COLOR_SCHEMES,
   CYBERPUNK_COLOR_SCHEMES
-} from './schemes';
+} from './schemes/index';
 
 /**
  * Contrast check result for a specific color pair

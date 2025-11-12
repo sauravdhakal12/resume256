@@ -50,6 +50,12 @@ export const TEMPLATE_REGISTRY: Record<ResumeTheme, TemplateComponent> = {
 };
 
 /**
+ * Array of all available template themes
+ * Automatically derived from TEMPLATE_REGISTRY to stay in sync
+ */
+export const ALL_TEMPLATES = Object.keys(TEMPLATE_REGISTRY) as ResumeTheme[];
+
+/**
  * Get the template component for a given theme
  * Falls back to ProfessionalTemplate if theme not found
  */

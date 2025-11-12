@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useMemo, useState } from 'react';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
-import { ResumeTheme } from '@/lib/types';
+import { ALL_TEMPLATES } from '@/lib/template-registry';
 import DashboardLogo from './DashboardLogo';
 import { useUser } from '@stackframe/stack';
 
@@ -17,24 +17,6 @@ interface NavItem {
   badge?: string;
 }
 
-// All templates that support color customization
-const SUPPORTED_TEMPLATES: ResumeTheme[] = [
-  'executive',
-  'professional',
-  'modern',
-  'consulting',
-  'corporate',
-  'sidebarpro',
-  'creative',
-  'metrics',
-  'hybridats',
-  'technical',
-  'cyberpunk',
-  'minimal',
-  'compact',
-  'academic',
-];
-
 export default function DashboardSidebar() {
   const pathname = usePathname();
   const { hasKey } = useEncryption();
@@ -45,7 +27,7 @@ export default function DashboardSidebar() {
   const totalColorIssues = useMemo(() => {
     if (process.env.NODE_ENV !== 'development') return 0;
     let count = 0;
-    SUPPORTED_TEMPLATES.forEach(template => {
+    ALL_TEMPLATES.forEach(template => {
       const validations = validateAllColorSchemes(template);
       const failedValidations = validations.filter(v => !v.isValid);
       count += failedValidations.length;

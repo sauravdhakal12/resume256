@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { useState, useMemo } from 'react';
 import { validateAllColorSchemes, type ContrastCheck } from '@/lib/resume-colors';
 import { copyToClipboard } from '@/lib/utils/clipboard';
-
-const SUPPORTED_TEMPLATES = ['executive', 'professional', 'academic', 'modern', 'consulting', 'corporate', 'sidebarpro', 'creative', 'metrics', 'hybridats', 'technical', 'cyberpunk'] as const;
-type SupportedTemplate = typeof SUPPORTED_TEMPLATES[number];
+import { ALL_TEMPLATES } from '@/lib/template-registry';
+import { ResumeTheme } from '@/lib/types';
 
 export default function ColorDebugPage() {
   const [copySuccess, setCopySuccess] = useState(false);
@@ -17,7 +16,7 @@ export default function ColorDebugPage() {
 
   // Validate all templates
   const allValidations = useMemo(() => {
-    return SUPPORTED_TEMPLATES.map(template => ({
+    return ALL_TEMPLATES.map(template => ({
       template,
       validations: validateAllColorSchemes(template)
     }));
@@ -219,7 +218,7 @@ export default function ColorDebugPage() {
               Color Contrast Debug Tool
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              {totalSchemes} color scheme{totalSchemes !== 1 ? 's' : ''} across {SUPPORTED_TEMPLATES.length} templates •
+              {totalSchemes} color scheme{totalSchemes !== 1 ? 's' : ''} across {ALL_TEMPLATES.length} templates •
               {' '}{totalFailed > 0 ? (
                 <span className="text-yellow-600 dark:text-yellow-400">{totalFailed} with issues</span>
               ) : (
