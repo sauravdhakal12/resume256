@@ -15,6 +15,7 @@ import {
   deriveUserPassword,
 } from '@/lib/crypto/secure-key-storage';
 import { copyToClipboard } from '@/lib/utils/clipboard';
+import Loading from '@/components/Loading';
 
 interface EncryptionKeySetupProps {
   onComplete: () => void;
@@ -314,9 +315,16 @@ export default function EncryptionKeySetup({
               <button
                 onClick={handleGenerateKey}
                 disabled={loading}
-                className="w-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50"
+                className="w-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
               >
-                {loading ? 'Generating...' : 'Generate New Key'}
+                {loading ? (
+                  <>
+                    <Loading size="xs" color="text-gray-700 dark:text-gray-200" />
+                    <span>Generating...</span>
+                  </>
+                ) : (
+                  'Generate New Key'
+                )}
               </button>
             )}
 
@@ -496,9 +504,16 @@ export default function EncryptionKeySetup({
             <button
               onClick={handleImportKey}
               disabled={loading || !importKeyValue.trim()}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              {loading ? 'Importing...' : 'Import Key'}
+              {loading ? (
+                <>
+                  <Loading size="xs" color="text-white" />
+                  <span>Importing...</span>
+                </>
+              ) : (
+                'Import Key'
+              )}
             </button>
             <button
               onClick={() => {

@@ -37,6 +37,7 @@ export function useResumeViewer({
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [viewTracked, setViewTracked] = useState(false);
+  const [hasFetched, setHasFetched] = useState(false);
 
   const trackView = useCallback(async () => {
     // Only track once per page load
@@ -55,6 +56,14 @@ export function useResumeViewer({
   }, [token, isPreview, viewTracked]);
 
   const fetchResume = useCallback(async () => {
+    // Prevent multiple fetches
+    if (hasFetched) {
+      console.log('Already fetched, skipping...');
+      return;
+    }
+
+    setHasFetched(true);
+
     try {
       const url = `/api/public/resume/${token}${isPreview ? '?preview=true' : ''}`;
 
@@ -130,7 +139,25 @@ export function useResumeViewer({
       } else {
         const errorData = await response.json();
         console.error('API error:', errorData);
-        setErrorMessage('Resume not found or has been removed.');
+
+        // Handle rate limiting specifically
+        if (response.status === 429) {
+          const retryAfter = errorData.retryAfter || 0;
+          const waitTime = retryAfter < 60
+            ? `${retryAfter} seconds`
+            : `${Math.ceil(retryAfter / 60)} minutes`;
+          setErrorMessage(
+            `Too many requests. Please wait ${waitTime} before trying again.`
+          );
+        } else if (response.status === 404) {
+          setErrorMessage('Resume not found or has been removed.');
+        } else if (response.status === 401) {
+          setErrorMessage('You need to be logged in to view this resume.');
+        } else if (response.status === 403) {
+          setErrorMessage('This resume is encrypted and cannot be viewed publicly.');
+        } else {
+          setErrorMessage('Failed to load resume. Please try again later.');
+        }
         setError(true);
       }
     } catch (err) {

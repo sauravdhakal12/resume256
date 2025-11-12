@@ -4,6 +4,7 @@ import React, { useCallback, useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
+import Loading from '@/components/Loading';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
 import ModernTemplate from '@/components/resume-templates/ModernTemplate';
@@ -278,7 +279,7 @@ export default function PublicDemoPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
-        <div className="text-gray-600 dark:text-gray-400">Loading...</div>
+        <Loading size="lg" color="text-gray-600 dark:text-gray-400" />
       </div>
     }>
       <DemoPageContent />

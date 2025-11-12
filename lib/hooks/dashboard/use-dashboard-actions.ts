@@ -85,6 +85,13 @@ export function useDashboardActions({
         // Add the new resume to the list
         setResumes(prevResumes => [newResume, ...prevResumes]);
         showToast('Resume duplicated successfully', 'success');
+      } else if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
         showToast('Failed to duplicate resume', 'error');
       }
@@ -118,6 +125,15 @@ export function useDashboardActions({
           );
         });
         showToast(isArchived ? 'Resume unarchived' : 'Resume archived', 'success');
+      } else if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
+      } else {
+        showToast('Failed to archive resume', 'error');
       }
     } catch (error) {
       console.error('Error archiving resume:', error);
@@ -175,6 +191,13 @@ export function useDashboardActions({
         // Remove the resume from the local state instead of refetching
         setResumes(prevResumes => prevResumes.filter(r => r.id !== id));
         showToast('Resume deleted successfully', 'success');
+      } else if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
         showToast('Failed to delete resume', 'error');
       }
@@ -203,7 +226,16 @@ export function useDashboardActions({
 
       if (!response.ok) {
         // Revert on error
-        showToast('Failed to update theme', 'error');
+        if (response.status === 429) {
+          const errorData = await response.json();
+          const retryAfter = errorData.retryAfter || 0;
+          const waitTime = retryAfter < 60
+            ? `${retryAfter} seconds`
+            : `${Math.ceil(retryAfter / 60)} minutes`;
+          showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
+        } else {
+          showToast('Failed to update theme', 'error');
+        }
         fetchResumes();
       }
     } catch (error) {

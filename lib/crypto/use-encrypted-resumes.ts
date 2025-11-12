@@ -113,6 +113,14 @@ export function useEncryptedResumes() {
     });
 
     if (!response.ok) {
+      if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      }
       throw new Error('Failed to create resume');
     }
 
@@ -143,6 +151,14 @@ export function useEncryptedResumes() {
 
     const response = await fetch(`/api/resumes/${id}`);
     if (!response.ok) {
+      if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      }
       throw new Error('Failed to fetch resume');
     }
 
@@ -220,6 +236,14 @@ export function useEncryptedResumes() {
     });
 
     if (!response.ok) {
+      if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      }
       throw new Error('Failed to update resume');
     }
 
@@ -262,6 +286,14 @@ export function useEncryptedResumes() {
     });
 
     if (!response.ok) {
+      if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      }
       throw new Error('Failed to toggle shareable');
     }
 

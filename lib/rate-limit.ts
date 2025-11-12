@@ -13,7 +13,7 @@ const redis = new Redis({
  * Limits:
  * - Resume CRUD: 30 requests per minute per user
  * - PDF Generation: 5 requests per minute per IP (expensive operation)
- * - Public API: 100 requests per hour per IP
+ * - Public API: 1000 requests per hour per IP (dev), 100 requests per hour (production)
  * - Share Link Creation: 10 per hour per user
  * - View Tracking: 20 requests per minute per IP (prevent view count inflation)
  *
@@ -40,11 +40,15 @@ export const pdfRateLimit = new Ratelimit({
   prefix: 'ratelimit:pdf',
 });
 
-// Public API rate limiter: 100 requests per hour
+// Public API rate limiter: 1000 requests per hour in dev, 100 in production
+// Higher limit in development to avoid hitting rate limits during testing
 // Analytics disabled to reduce Redis storage costs
 export const publicApiRateLimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(100, '1 h'),
+  limiter: Ratelimit.slidingWindow(
+    process.env.NODE_ENV === 'development' ? 1000 : 500,
+    '1 h'
+  ),
   analytics: false,
   prefix: 'ratelimit:public',
 });

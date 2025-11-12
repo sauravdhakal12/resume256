@@ -1,21 +1,11 @@
 import { Suspense } from "react";
 import { StackHandler } from "@stackframe/stack";
 import { stackServerApp } from "@/src/stack";
+import Loading from "@/components/Loading";
 
 interface HandlerProps {
   params: Promise<{ stack: string[] }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}
-
-function LoadingFallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-        <p className="mt-4 text-gray-600">Loading...</p>
-      </div>
-    </div>
-  );
 }
 
 export default async function Handler(props: HandlerProps) {
@@ -24,7 +14,7 @@ export default async function Handler(props: HandlerProps) {
   const searchParams = await props.searchParams;
 
   return (
-    <Suspense fallback={<LoadingFallback />}>
+    <Suspense fallback={<Loading fullScreen size="lg" />}>
       <StackHandler fullPage app={stackServerApp} routeProps={{
         params: Promise.resolve(params),
         searchParams: Promise.resolve(searchParams)

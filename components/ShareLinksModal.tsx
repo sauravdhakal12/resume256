@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { ShareLink } from '@/lib/types';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import { useToast } from '@/components/ToastContainer';
+import Loading from '@/components/Loading';
 
 interface ShareLinksModalProps {
   isOpen: boolean;
@@ -194,10 +195,7 @@ export default function ShareLinksModal({
             {/* Share links list */}
             {loadingShareLinks ? (
               <div className="flex items-center justify-center py-12">
-                <div className="flex flex-col items-center gap-3">
-                  <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                  <span className="text-sm text-gray-600 dark:text-gray-400">Loading share links...</span>
-                </div>
+                <Loading size="md" />
               </div>
             ) : shareLinks.length > 0 ? (
               <div className="space-y-3">

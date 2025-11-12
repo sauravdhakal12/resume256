@@ -34,6 +34,15 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
       if (response.ok) {
         const links = await response.json();
         setShareLinks(prev => ({ ...prev, [resumeId]: links }));
+      } else if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
+      } else {
+        showToast('Failed to load share links', 'error');
       }
     } catch (error) {
       console.error('Error fetching share links:', error);
@@ -57,6 +66,13 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           ...prev,
           [resumeId]: [newLink, ...(prev[resumeId] || [])],
         }));
+      } else if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
         const error = await response.json();
         showToast(error.error || 'Failed to create share link', 'error');
@@ -84,6 +100,13 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           ),
         }));
         showToast('Alias updated successfully!', 'success');
+      } else if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
         const error = await response.json();
         showToast(error.error || 'Failed to update alias', 'error');
@@ -106,6 +129,13 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           [resumeId]: (prev[resumeId] || []).filter(link => link.id !== linkId),
         }));
         showToast('Share link deleted', 'success');
+      } else if (response.status === 429) {
+        const errorData = await response.json();
+        const retryAfter = errorData.retryAfter || 0;
+        const waitTime = retryAfter < 60
+          ? `${retryAfter} seconds`
+          : `${Math.ceil(retryAfter / 60)} minutes`;
+        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
         showToast('Failed to delete share link', 'error');
       }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
+import Loading from '@/components/Loading';
 
 const PAGE_WIDTH_PX = 794; // ~210mm at 96dpi
 
@@ -61,10 +62,7 @@ export default function PreviewRenderPage() {
   if (!resumeData) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-transparent" style={{ background: 'transparent' }}>
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading preview...</p>
-        </div>
+        <Loading size="lg" color="text-gray-900" />
       </div>
     );
   }
