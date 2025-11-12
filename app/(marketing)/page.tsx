@@ -4,26 +4,11 @@ import HeroTemplatesShowcase from '@/components/HeroTemplatesShowcase';
 import ScrambleText from '@/components/ScrambleText';
 
 export default function Home() {
-  // Hide registration banner in development (localhost)
+  // Disable CTA buttons in production
   const isDevelopment = process.env.NODE_ENV === 'development';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-slate-50 dark:via-blue-50 dark:to-sky-100">
-      {/* Registration Banner - Hidden in development */}
-      {!isDevelopment && (
-        <div className="sticky top-0 z-50 bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 border-b-4 border-yellow-600 shadow-lg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div className="text-center">
-              <p className="text-base sm:text-lg font-bold text-black">
-                🚧 Registrations Are Not Open Yet
-              </p>
-              <p className="text-sm sm:text-base text-black/80 mt-1">
-                We're putting the finishing touches on Resume256. Check back soon for early access!
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
@@ -72,7 +57,7 @@ export default function Home() {
 
                 {/* Prominent CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <SignInButton variant="primary" size="lg" />
+                  <SignInButton variant="primary" size="lg" disabled={!isDevelopment} />
                   <Link
                     href="/demo"
                     className="hidden sm:inline-flex group relative items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 bg-white rounded-xl hover:bg-slate-50 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-slate-200 hover:border-blue-300 transform hover:-translate-y-1 hover:scale-105"
@@ -220,7 +205,7 @@ export default function Home() {
           <p className="text-xl text-white/90 mb-8">
             Join professionals who own their data and trust our encrypted platform to manage their career documents
           </p>
-          <SignInButton variant="white" size="lg">
+          <SignInButton variant="white" size="lg" disabled={!isDevelopment}>
             <>
               Get Started
               <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
