@@ -1,141 +1,40 @@
 'use client';
 
-import { useState } from 'react';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { exportEncryptionKey } from '@/lib/crypto/encryption';
-import { deleteAllKeysSecurely, exportAllKeys } from '@/lib/crypto/secure-key-storage';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
-import { copyToClipboard } from '@/lib/utils/clipboard';
+import { useSecurityActions } from '@/lib/hooks/dashboard/use-security-actions';
 
 export default function SecuritySettingsPage() {
   const { encryptionKey, refreshKeyStatus, userPassword, userId } = useEncryption();
-  const [exportedKey, setExportedKey] = useState<string>('');
-  const [showKey, setShowKey] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [deleteConfirmText, setDeleteConfirmText] = useState('');
-  const [showDeleteAccountConfirm, setShowDeleteAccountConfirm] = useState(false);
-  const [deleteAccountConfirmText, setDeleteAccountConfirmText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const router = useRouter();
   const { showToast } = useToast();
 
-  const handleExportKey = async () => {
-    if (!encryptionKey) {
-      showToast('No encryption key found', 'error');
-      return;
-    }
-
-    if (!userPassword) {
-      showToast('User password not available', 'error');
-      return;
-    }
-
-    if (!userId) {
-      showToast('User ID not available', 'error');
-      return;
-    }
-
-    try {
-      // Export all keys (master + all resume keys) for backup
-      const exportData = await exportAllKeys(userPassword, userId);
-      setExportedKey(JSON.stringify(exportData, null, 2));
-      setShowKey(true);
-
-      const keyCount = Object.keys(exportData).length;
-      const resumeKeyCount = keyCount - 1; // Subtract master key
-      showToast(
-        `Exported ${keyCount} key${keyCount !== 1 ? 's' : ''} (1 master + ${resumeKeyCount} resume key${resumeKeyCount !== 1 ? 's' : ''})`,
-        'success'
-      );
-    } catch (error) {
-      // SECURITY: Log only non-sensitive metadata, not full error object
-      console.error('Failed to export keys', {
-        errorType: error instanceof Error ? error.constructor.name : 'Unknown',
-        timestamp: new Date().toISOString(),
-      });
-      showToast('Failed to export encryption keys', 'error');
-    }
-  };
-
-  const handleCopyKey = () => {
-    const success = copyToClipboard(exportedKey);
-    if (success) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } else {
-      showToast('Failed to copy encryption key', 'error');
-    }
-  };
-
-  const handleDeleteKey = async () => {
-    if (deleteConfirmText !== 'DELETE') {
-      showToast('Please type DELETE to confirm', 'error');
-      return;
-    }
-
-    if (!userId) {
-      showToast('User ID not available', 'error');
-      return;
-    }
-
-    try {
-      // Delete all encryption keys (master + all per-resume shareable keys)
-      await deleteAllKeysSecurely(userId);
-      await refreshKeyStatus();
-      showToast('All encryption keys deleted successfully', 'success');
-      router.push('/dashboard');
-    } catch (error) {
-      // SECURITY: Log only non-sensitive metadata, not full error object
-      console.error('Failed to delete keys', {
-        errorType: error instanceof Error ? error.constructor.name : 'Unknown',
-        timestamp: new Date().toISOString(),
-      });
-      showToast('Failed to delete encryption keys', 'error');
-    }
-  };
-
-  const handleDeleteAccount = async () => {
-    if (deleteAccountConfirmText !== 'DELETE MY ACCOUNT') {
-      showToast('Please type DELETE MY ACCOUNT to confirm', 'error');
-      return;
-    }
-
-    if (!userId) {
-      showToast('User ID not available', 'error');
-      return;
-    }
-
-    setIsDeleting(true);
-    try {
-      // Delete all user data from the database and mark Stack Auth account for deletion
-      const response = await fetch('/api/account', {
-        method: 'DELETE',
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to delete account');
-      }
-
-      // Delete all encryption keys from browser storage (master + all per-resume shareable keys)
-      await deleteAllKeysSecurely(userId);
-
-      showToast('Account data deleted. Your account will be permanently removed in 30 days.', 'success');
-
-      // Redirect to sign out page
-      window.location.href = '/handler/signout';
-    } catch (error) {
-      // SECURITY: Log only non-sensitive metadata, not full error object
-      console.error('Failed to delete account', {
-        errorType: error instanceof Error ? error.constructor.name : 'Unknown',
-        timestamp: new Date().toISOString(),
-      });
-      showToast('Failed to delete account', 'error');
-      setIsDeleting(false);
-    }
-  };
+  const {
+    exportedKey,
+    setExportedKey,
+    showKey,
+    setShowKey,
+    copied,
+    showDeleteConfirm,
+    setShowDeleteConfirm,
+    deleteConfirmText,
+    setDeleteConfirmText,
+    showDeleteAccountConfirm,
+    setShowDeleteAccountConfirm,
+    deleteAccountConfirmText,
+    setDeleteAccountConfirmText,
+    isDeleting,
+    handleExportKey,
+    handleCopyKey,
+    handleDeleteKey,
+    handleDeleteAccount,
+  } = useSecurityActions({
+    encryptionKey,
+    userPassword,
+    userId,
+    refreshKeyStatus,
+    showToast,
+  });
 
   return (
     <div className="max-w-4xl mx-auto">

@@ -1,197 +1,65 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import ResumeEditor from '@/components/ResumeEditor';
 import LiveResumePreview from '@/components/LiveResumePreview';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
-import { Resume, ResumeContent, ResumeTheme } from '@/lib/types';
+import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { exportKeyToBase64 } from '@/lib/crypto/encryption';
-import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { useToast } from '@/components/ToastContainer';
 import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata';
+import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
+import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
+import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
 
 export default function EditResumePage() {
-  const router = useRouter();
   const params = useParams();
-  const [resume, setResume] = useState<Resume | null>(null);
-  const [title, setTitle] = useState('');
-  const [theme, setTheme] = useState<ResumeTheme>('professional');
-  const [colorScheme, setColorScheme] = useState<string>('amber');
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [previewContent, setPreviewContent] = useState<ResumeContent | null>(null);
-  const [encryptionKeyBase64, setEncryptionKeyBase64] = useState<string>('');
-  const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
-  const [dirty, setDirty] = useState(false);
-  const [downloading, setDownloading] = useState(false);
-  const initialContentRef = useRef<string>('');
   const { fetchEncryptedResume, updateEncryptedResume, hasKey } = useEncryptedResumes();
-  const fetchEncryptedResumeRef = useRef(fetchEncryptedResume);
-  useEffect(() => { fetchEncryptedResumeRef.current = fetchEncryptedResume; }, [fetchEncryptedResume]);
   const { encryptionKey, userPassword, userId } = useEncryption();
   const { showToast } = useToast();
-  const showToastRef = useRef(showToast);
-  const routerRef = useRef(router);
-  useEffect(() => { showToastRef.current = showToast; routerRef.current = router; }, [showToast, router]);
 
-  useEffect(() => {
-    const onBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (dirty) {
-        e.preventDefault();
-        e.returnValue = '';
-      }
-    };
-    window.addEventListener('beforeunload', onBeforeUnload);
-    return () => window.removeEventListener('beforeunload', onBeforeUnload);
-  }, [dirty]);
+  // Resume editor logic
+  const {
+    resume,
+    title,
+    setTitle,
+    theme,
+    setTheme,
+    colorScheme,
+    setColorScheme,
+    loading,
+    saving,
+    previewContent,
+    encryptionKeyBase64,
+    activeTab,
+    setActiveTab,
+    dirty,
+    handleContentChange,
+    handleSave,
+    saveCurrent,
+    handleCancel,
+  } = useResumeEditor({
+    resumeId: params.id as string,
+    fetchEncryptedResume,
+    updateEncryptedResume,
+    hasKey,
+    encryptionKey,
+    userPassword,
+    userId,
+    showToast,
+  });
 
-const fetchResume = useCallback(async () => {
-    try {
-      const data = await fetchEncryptedResumeRef.current(params.id as string);
+  // Dirty tracking with beforeunload warning
+  useDirtyTracking({ isDirty: dirty });
 
-      // Validate that content is a proper ResumeContent object
-      // If decryption failed, data.content will be a string like '[Decryption Failed]'
-      if (typeof data.content === 'string') {
-        throw new Error('Failed to decrypt resume content');
-      }
-
-      setResume(data as Resume);
-      setTitle(data.title);
-      setTheme((data.theme as ResumeTheme) || 'professional');
-      setColorScheme((data as Resume).color_scheme || 'amber');
-      setPreviewContent(data.content as ResumeContent);
-      initialContentRef.current = JSON.stringify(data.content);
-
-      // Get the encryption key for PDF generation
-      let keyToExport: CryptoKey | null = null;
-
-      if (data.is_shareable && userPassword && userId) {
-        // For shareable resumes, get the per-resume key
-        keyToExport = await getResumeKeySecurely(params.id as string, userPassword, userId);
-      } else {
-        // For non-shareable resumes, use the master key
-        keyToExport = encryptionKey;
-      }
-
-      if (keyToExport) {
-        const keyBase64 = await exportKeyToBase64(keyToExport);
-        setEncryptionKeyBase64(keyBase64);
-      }
-    } catch (error) {
-      console.error('Error fetching resume:', error);
-      showToastRef.current('Failed to load resume: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
-      routerRef.current.push('/dashboard');
-    } finally {
-      setLoading(false);
-    }
-  }, [params.id, encryptionKey]);
-
-  useEffect(() => {
-    if (hasKey) {
-      fetchResume();
-    }
-  }, [hasKey, fetchResume]);
-
-  const handleContentChange = (content: ResumeContent) => {
-    setPreviewContent(content);
-    try {
-      setDirty(JSON.stringify(content) !== initialContentRef.current);
-    } catch {
-      setDirty(true);
-    }
-  };
-
-const handleSave = useCallback(async (content: ResumeContent) => {
-    if (!title.trim()) {
-      showToast('Please enter a resume title', 'error');
-      return;
-    }
-
-    if (!hasKey) {
-      showToast('Encryption key not found. Please refresh the page.', 'error');
-      return;
-    }
-
-    setSaving(true);
-    try {
-      await updateEncryptedResume(params.id as string, title, content, { theme, colorScheme });
-      showToast('Resume updated successfully!', 'success');
-      setDirty(false);
-      initialContentRef.current = JSON.stringify(content);
-    } catch (error) {
-      console.error('Error updating resume:', error);
-      showToast('Failed to update resume: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
-    } finally {
-      setSaving(false);
-    }
-  }, [title, hasKey, params.id, updateEncryptedResume, showToast, theme, colorScheme]);
-
-const saveCurrent = useCallback(async () => {
-    if (!previewContent) return;
-    await handleSave(previewContent);
-  }, [previewContent, handleSave]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
-        e.preventDefault();
-        saveCurrent();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [saveCurrent]);
-
-  const handleCancel = () => {
-    if (dirty && !confirm('Discard unsaved changes?')) return;
-    router.push('/dashboard');
-  };
-
-  const handleDownload = useCallback(async () => {
-    if (!resume?.private_token || downloading) return;
-
-    setDownloading(true);
-    try {
-      const url = `/api/public/resume/${resume.private_token}/pdf${
-        encryptionKeyBase64 ? `?key=${encodeURIComponent(encryptionKeyBase64)}` : ''
-      }`;
-
-      // Create a temporary link and trigger download
-      const link = document.createElement('a');
-      link.href = url;
-
-      // Sanitize filename for Chrome compatibility
-      const sanitizeFilename = (name: string) => {
-        return name
-          .replace(/[<>:"/\\|?*\x00-\x1f]/g, '') // Remove invalid characters
-          .replace(/\s+/g, '_') // Replace spaces with underscores
-          .substring(0, 200); // Limit length
-      };
-
-      const filename = sanitizeFilename(title || 'resume');
-      link.download = `${filename}.pdf`;
-
-      // Chrome requires the link to be in the document
-      link.style.display = 'none';
-      document.body.appendChild(link);
-
-      // Trigger download
-      link.click();
-
-      // Clean up and reset loading state after a delay
-      setTimeout(() => {
-        document.body.removeChild(link);
-        setDownloading(false);
-      }, 2000); // Keep loading state for 2 seconds to show feedback
-    } catch (e) {
-      console.error('Error downloading PDF:', e);
-      showToastRef.current('Failed to download PDF', 'error');
-      setDownloading(false);
-    }
-  }, [resume?.private_token, encryptionKeyBase64, title, downloading]);
+  // PDF download
+  const { downloading, downloadPdf } = usePdfDownload({
+    resumeToken: resume?.private_token || '',
+    resumeTitle: title,
+    encryptionKey: encryptionKeyBase64,
+    onError: (message) => showToast(message, 'error'),
+  });
 
   if (loading) {
     return (
@@ -217,7 +85,7 @@ const saveCurrent = useCallback(async () => {
       {resume?.private_token && (
         <div className="fixed top-20 right-6 z-50">
           <button
-            onClick={handleDownload}
+            onClick={downloadPdf}
             disabled={downloading}
             className="group relative bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
             aria-label={downloading ? "Generating PDF..." : "Download PDF"}
