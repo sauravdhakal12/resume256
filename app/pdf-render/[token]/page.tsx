@@ -118,10 +118,10 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
     case 'sidebarpro':
       templateComponent = <SidebarProTemplate content={content} colorScheme={colorScheme} />;
       break;
-    case 'amazonlp':
+    case 'leadership':
       templateComponent = <LeadershipFocusedTemplate content={content} />;
       break;
-    case 'googleswe':
+    case 'faaangswe':
       templateComponent = <FAANGSWETemplate content={content} />;
       break;
     case 'atsoptimized':

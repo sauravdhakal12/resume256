@@ -26,6 +26,8 @@ import { useResumeEncryption } from '@/lib/hooks/resume-viewer/use-resume-encryp
 import { useResumeViewer } from '@/lib/hooks/resume-viewer/use-resume-viewer';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useEffect, useState } from 'react';
+import React from 'react';
+import { getTemplateComponent } from '@/lib/template-registry';
 
 export default function PublicResumePage() {
   const params = useParams();
@@ -96,47 +98,11 @@ export default function PublicResumePage() {
     const theme = resume?.theme || 'professional';
     const content = resume.content as unknown as ResumeContent;
     const colorScheme = resume?.color_scheme || undefined;
-    switch (theme) {
-      case 'modern':
-        return <ModernTemplate content={content} colorScheme={colorScheme} />;
-      case 'minimal':
-        return <MinimalTemplate content={content} />;
-      case 'creative':
-        return <CreativeTemplate content={content} colorScheme={colorScheme} />;
-      case 'executive':
-        return <ExecutiveTemplate content={content} colorScheme={colorScheme} />;
-      case 'technical':
-        return <TechnicalTemplate content={content} colorScheme={colorScheme} />;
-      case 'compact':
-        return <CompactTemplate content={content} />;
-      case 'cyberpunk':
-        return <CyberpunkTemplate content={content} colorScheme={colorScheme} />;
-      case 'corporate':
-        return <CorporateTemplate content={content} colorScheme={colorScheme} />;
-      case 'consulting':
-        return <ConsultingTemplate content={content} colorScheme={colorScheme} />;
-      case 'academic':
-        return <AcademicTemplate content={content} colorScheme={colorScheme} />;
-      case 'classicats':
-        return <ClassicATSTemplate content={content} />;
-      case 'sidebarpro':
-        return <SidebarProTemplate content={content} colorScheme={colorScheme} />;
-      case 'amazonlp':
-        return <LeadershipFocusedTemplate content={content} />;
-      case 'googleswe':
-        return <FAANGSWETemplate content={content} />;
-      case 'atsoptimized':
-        return <ATSOptimizedTemplate content={content} />;
-      case 'hybridats':
-        return <HybridATSTemplate content={content} colorScheme={colorScheme} />;
-      case 'metrics':
-        return <MetricsTemplate content={content} colorScheme={colorScheme} />;
-      case 'simpleats':
-        return <SimpleATSTemplate content={content} />;
-      case 'professional':
-      default:
-        return <ProfessionalTemplate content={content} colorScheme={colorScheme} />;
-    }
+
+    return React.createElement(getTemplateComponent(theme), {
+      content,
+      colorScheme
+    });
   };
 
   return (

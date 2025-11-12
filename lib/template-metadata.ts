@@ -115,19 +115,19 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
     characteristics: ['Two-column', 'Minimalist', 'Visually appealing']
   },
   {
-    value: 'amazonlp',
+    value: 'leadership',
     label: 'Leadership Focused',
-    description: 'Leadership Principles focused',
-    industries: ['E-commerce', 'Tech (Amazon)', 'Leadership Roles'],
-    bestFor: ['Amazon applications', 'Leadership roles', 'Metric-focused positions'],
+    description: 'Leadership Principles and metrics focused',
+    industries: ['E-commerce', 'Tech Leadership', 'Management Roles'],
+    bestFor: ['Leadership roles', 'Senior positions', 'Metric-focused positions'],
     characteristics: ['Metrics highlighted', 'STAR format', 'Impact-focused']
   },
   {
-    value: 'googleswe',
+    value: 'faaangswe',
     label: 'FAANG SWE',
-    description: 'Google engineering style',
+    description: 'Big tech engineering style',
     industries: ['Software Engineering', 'FAANG', 'Tech Giants'],
-    bestFor: ['Google', 'Meta', 'Apple', 'Netflix', 'Microsoft applications'],
+    bestFor: ['Big tech companies', 'Software engineering roles', 'Tech startups'],
     characteristics: ['Clean', 'Accomplishment-focused', 'Minimalist']
   },
   {

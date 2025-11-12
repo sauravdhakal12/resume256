@@ -124,12 +124,12 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     defaultScheme: 'slate',
     availableSchemes: SIDEBAR_PRO_COLOR_SCHEMES,
   },
-  amazonlp: {
+  leadership: {
     supportsCustomColors: false,
     defaultScheme: '',
     availableSchemes: [],
   },
-  googleswe: {
+  faaangswe: {
     supportsCustomColors: false,
     defaultScheme: '',
     availableSchemes: [],

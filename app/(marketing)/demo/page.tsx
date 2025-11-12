@@ -141,8 +141,8 @@ function DemoPageContent() {
     { value: 'academic', label: 'Academic', description: 'Scholarly design' },
     { value: 'classicats', label: 'Classic ATS', description: 'ATS-optimized, r/EngineeringResumes favorite' },
     { value: 'sidebarpro', label: 'Sidebar Pro', description: 'Two-column minimalist design' },
-    { value: 'amazonlp', label: 'Leadership Focused', description: 'Leadership principles & metrics focused' },
-    { value: 'googleswe', label: 'FAANG SWE', description: 'Clean, accomplishment-focused' },
+    { value: 'leadership', label: 'Leadership Focused', description: 'Leadership principles & metrics focused' },
+    { value: 'faaangswe', label: 'FAANG SWE', description: 'Clean, accomplishment-focused' },
     { value: 'atsoptimized', label: 'ATS Optimized', description: 'Maximum ATS compatibility' },
     { value: 'hybridats', label: 'Hybrid ATS', description: 'ATS-friendly + visually appealing' },
     { value: 'metrics', label: 'Metrics Focused', description: 'Emphasizes numbers & impact' },
@@ -175,9 +175,9 @@ function DemoPageContent() {
         return <ClassicATSTemplate content={demoResumeContent} />;
       case 'sidebarpro':
         return <SidebarProTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'amazonlp':
+      case 'leadership':
         return <LeadershipFocusedTemplate content={demoResumeContent} />;
-      case 'googleswe':
+      case 'faaangswe':
         return <FAANGSWETemplate content={demoResumeContent} />;
       case 'atsoptimized':
         return <ATSOptimizedTemplate content={demoResumeContent} />;
