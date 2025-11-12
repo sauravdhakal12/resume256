@@ -23,12 +23,11 @@ export default function ScrambleText({
   decryptedPause = 2500,
   loop = false,
 }: ScrambleTextProps) {
-  // Start with scrambled text for immediate visual impact
-  const [displayText, setDisplayText] = useState(() => {
-    const scrambleChars = '0123456789ABCDEF0123456789abcdef0123456789!@#$%^&*';
-    return text.split('').map(() => scrambleChars[Math.floor(Math.random() * scrambleChars.length)]).join('');
-  });
+  // Start with actual text to prevent hydration mismatch
+  // Will be replaced with scrambled text after mount
+  const [displayText, setDisplayText] = useState(text);
   const [phase, setPhase] = useState<'encrypting' | 'encrypted' | 'decrypting' | 'decrypted'>('encrypted');
+  const [mounted, setMounted] = useState(false);
   const animationRef = useRef<NodeJS.Timeout | null>(null);
   const phaseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -193,6 +192,9 @@ export default function ScrambleText({
   };
 
   useEffect(() => {
+    // Mark as mounted to prevent hydration issues
+    setMounted(true);
+
     // Check for reduced motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -203,7 +205,11 @@ export default function ScrambleText({
       return;
     }
 
-    // Start the animation with encrypted state (already showing scrambled text)
+    // Initialize with scrambled text immediately after mount
+    const scrambleChars = '0123456789ABCDEF0123456789abcdef0123456789!@#$%^&*';
+    setDisplayText(text.split('').map(() => scrambleChars[Math.floor(Math.random() * scrambleChars.length)]).join(''));
+
+    // Start the animation with encrypted state
     startAnimation(true);
 
     // Cleanup
@@ -217,23 +223,11 @@ export default function ScrambleText({
     };
   }, []); // Only run once on mount
 
-  // Add subtle visual feedback based on phase
-  const getPhaseStyles = () => {
-    switch (phase) {
-      case 'encrypted':
-        return 'opacity-90'; // Slightly dimmed when fully encrypted
-      case 'encrypting':
-      case 'decrypting':
-        return 'opacity-95'; // Slightly dimmed during transition
-      case 'decrypted':
-      default:
-        return 'opacity-100'; // Full opacity when readable
-    }
-  };
-
+  // Removed opacity transitions to prevent blinking
+  // Keep full opacity at all times for smooth visual experience
   return (
     <span
-      className={`${className} ${getPhaseStyles()} transition-opacity duration-300`}
+      className={className}
       aria-label={text}
       suppressHydrationWarning
     >
