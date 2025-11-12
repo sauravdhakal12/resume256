@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ResumeEditor from '@/components/ResumeEditor';
 import LiveResumePreview from '@/components/LiveResumePreview';
@@ -11,20 +11,75 @@ import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata';
+import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 
 export default function NewResumePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [title, setTitle] = useState('');
-  const [theme, setTheme] = useState<ResumeTheme>('professional');
-  const [colorScheme, setColorScheme] = useState<string>('amber');
-  const [saving, setSaving] = useState(false);
-  const [importedContent, setImportedContent] = useState<ResumeContent | null>(null);
-  const [showImportNotice, setShowImportNotice] = useState(false);
-  const [previewContent, setPreviewContent] = useState<ResumeContent | null>(demoResumeContent);
-  const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
   const { createEncryptedResume, hasKey } = useEncryptedResumes();
   const { showToast } = useToast();
+  const { state, updateCreateNewView, resetCreateNewView } = useDashboardState();
+
+  // Use a ref to track if we've initialized from context
+  // This ensures we only restore state once when the component first mounts
+  const initializedFromContext = useRef(false);
+
+  // Determine initial content: use context if available and has actual data
+  // This function checks if we have saved content in context (not demo data)
+  const getInitialContent = () => {
+    if (state.createNewView.previewContent &&
+        state.createNewView.previewContent !== demoResumeContent) {
+      return state.createNewView.previewContent;
+    }
+    return null;
+  };
+
+  // Use state from context
+  const [title, setTitle] = useState(state.createNewView.title);
+  const [theme, setTheme] = useState<ResumeTheme>(state.createNewView.theme);
+  const [colorScheme, setColorScheme] = useState<string>(state.createNewView.colorScheme);
+  const [saving, setSaving] = useState(false);
+  const [importedContent, setImportedContent] = useState<ResumeContent | null>(state.createNewView.importedContent);
+  const [showImportNotice, setShowImportNotice] = useState(state.createNewView.showImportNotice);
+  const [previewContent, setPreviewContent] = useState<ResumeContent | null>(
+    state.createNewView.previewContent || demoResumeContent
+  );
+  const [activeTab, setActiveTab] = useState<'editor' | 'preview'>(state.createNewView.activeTab);
+  const [editorKey, setEditorKey] = useState(0);
+
+  // Restore state from context when component mounts
+  useEffect(() => {
+    if (!initializedFromContext.current) {
+      setTitle(state.createNewView.title);
+      setTheme(state.createNewView.theme);
+      setColorScheme(state.createNewView.colorScheme);
+      setImportedContent(state.createNewView.importedContent);
+      setShowImportNotice(state.createNewView.showImportNotice);
+      setPreviewContent(state.createNewView.previewContent || demoResumeContent);
+      setActiveTab(state.createNewView.activeTab);
+
+      // Force ResumeEditor to remount with restored content
+      if (state.createNewView.previewContent) {
+        setEditorKey(prev => prev + 1);
+      }
+
+      initializedFromContext.current = true;
+    }
+  }, []); // Only run on mount
+
+  // Sync local state to context whenever it changes
+  useEffect(() => {
+    updateCreateNewView({
+      title,
+      theme,
+      colorScheme,
+      previewContent,
+      importedContent,
+      showImportNotice,
+      activeTab,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, theme, colorScheme, previewContent, importedContent, showImportNotice, activeTab]);
 
   useEffect(() => {
     // Check if we're coming from import
@@ -71,6 +126,8 @@ export default function NewResumePage() {
     try {
       await createEncryptedResume(title, content, theme, false, colorScheme);
       showToast('Resume created successfully!', 'success');
+      // Reset the form state in context after successful save
+      resetCreateNewView();
       router.push('/dashboard');
     } catch (error) {
       console.error('Error creating resume:', error);
@@ -87,6 +144,7 @@ export default function NewResumePage() {
   };
 
   const handleCancel = () => {
+    // Don't reset state on cancel - preserve it for when user comes back
     router.push('/dashboard');
   };
 
@@ -243,9 +301,10 @@ export default function NewResumePage() {
           </div>
 
           <ResumeEditor
+            key={editorKey}
             onSave={handleSave}
             onCancel={handleCancel}
-            initialContent={importedContent || undefined}
+            initialContent={getInitialContent() || importedContent || undefined}
             onChange={handleContentChange}
             hideActions
           />

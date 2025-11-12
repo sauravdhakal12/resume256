@@ -2,6 +2,7 @@
 
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
 import { ToastProvider } from './ToastContainer';
+import { DashboardStateProvider } from '@/lib/contexts/dashboard-state-context';
 
 interface AdminLayoutClientProps {
   children: React.ReactNode;
@@ -12,7 +13,9 @@ export default function AdminLayoutClient({ children, userId }: AdminLayoutClien
   return (
     <EncryptionProvider userId={userId}>
       <ToastProvider>
-        {children}
+        <DashboardStateProvider>
+          {children}
+        </DashboardStateProvider>
       </ToastProvider>
     </EncryptionProvider>
   );

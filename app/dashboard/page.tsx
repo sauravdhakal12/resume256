@@ -12,16 +12,31 @@ import EmptyResumeState from '@/components/EmptyResumeState';
 import Loading from '@/components/Loading';
 import { useDashboardActions } from '@/lib/hooks/dashboard/use-dashboard-actions';
 import { useShareLinks } from '@/lib/hooks/dashboard/use-share-links';
+import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 
 export default function AdminDashboard() {
-  const [resumes, setResumes] = useState<ResumeListItem[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [includeArchived, setIncludeArchived] = useState(false);
-  const [hasExistingResumes, setHasExistingResumes] = useState(false);
-  const [checkingResumes, setCheckingResumes] = useState(true);
-
   const { fetchEncryptedResumes, hasKey } = useEncryptedResumes();
   const { userPassword, refreshKeyStatus, userId } = useEncryption();
+  const {
+    state,
+    updateResumesView,
+    setResumes,
+    setLoading,
+    setHasExistingResumes,
+    setCheckingResumes
+  } = useDashboardState();
+
+  // Get state from context
+  const includeArchived = state.resumesView.includeArchived;
+  const resumes = state.resumesView.resumes;
+  const loading = state.resumesView.loading;
+  const hasExistingResumes = state.resumesView.hasExistingResumes;
+  const checkingResumes = state.resumesView.checkingResumes;
+
+  // Update context when includeArchived changes
+  const setIncludeArchived = (value: boolean) => {
+    updateResumesView({ includeArchived: value });
+  };
 
   // Define fetchResumes before hooks that depend on it
   const fetchResumes = async () => {
@@ -94,11 +109,22 @@ export default function AdminDashboard() {
       }
     };
 
-    checkForExistingResumes();
+    // Only check if we haven't checked yet
+    if (checkingResumes && !hasExistingResumes && resumes.length === 0) {
+      checkForExistingResumes();
+    }
   }, []);
 
   useEffect(() => {
-    if (hasKey) {
+    // Generate a key for this fetch to track if we need to refetch
+    const fetchKey = `${includeArchived}-${hasKey}`;
+    const lastFetchKey = state.resumesView.lastFetchKey;
+
+    // Only fetch if we have a key and either:
+    // 1. We haven't fetched yet (no resumes and not loading)
+    // 2. The fetch parameters changed (includeArchived or hasKey changed)
+    if (hasKey && (fetchKey !== lastFetchKey || (resumes.length === 0 && !loading))) {
+      updateResumesView({ lastFetchKey: fetchKey });
       fetchResumes();
     }
   }, [includeArchived, hasKey]);

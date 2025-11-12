@@ -7,7 +7,7 @@ import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getResumeKeySecurely, deleteResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
-import { exportKeyToBase64 } from '@/lib/crypto/encryption';
+import { exportKeyToBase64, decryptResumeTitle } from '@/lib/crypto/encryption';
 
 interface UseDashboardActionsProps {
   resumes: ResumeListItem[];
@@ -33,10 +33,10 @@ export function useDashboardActions({
   const [updatingResumeId, setUpdatingResumeId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
-  
+
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { showToast } = useToast();
-  const { createEncryptedResume } = useEncryptedResumes();
+  const { createEncryptedResume, encryptionKey } = useEncryptedResumes();
 
   // Cleanup timeout on unmount
   useEffect(() => {
@@ -48,7 +48,7 @@ export function useDashboardActions({
   }, []);
 
   const handleAddDemoResumes = async () => {
-    if (!hasKey) {
+    if (!hasKey || !encryptionKey) {
       showToast('Encryption key not found. Please set up encryption first.', 'error');
       return;
     }
@@ -60,10 +60,17 @@ export function useDashboardActions({
       const randomTemplate = TEMPLATE_METADATA[Math.floor(Math.random() * TEMPLATE_METADATA.length)];
       const title = `Demo Resume - ${randomTemplate.label}`;
 
-      await createEncryptedResume(title, demoResumeContent, randomTemplate.value, false);
+      const newResume = await createEncryptedResume(title, demoResumeContent, randomTemplate.value, false);
 
-      // Refresh the resumes list
-      await fetchResumes();
+      // Decrypt the title before adding to state
+      const decryptedTitle = await decryptResumeTitle(
+        { ciphertext: newResume.title, iv: newResume.title_iv || '' },
+        encryptionKey
+      );
+
+      // Add the new resume to the list with decrypted title
+      setResumes(prevResumes => [{...newResume, title: decryptedTitle}, ...prevResumes]);
+      showToast('Demo resume added successfully', 'success');
     } catch (error) {
       console.error('Error adding demo resume:', error);
       showToast('Failed to add demo resume', 'error');
@@ -73,6 +80,11 @@ export function useDashboardActions({
   };
 
   const duplicateResume = async (id: string, title: string) => {
+    if (!encryptionKey) {
+      showToast('Encryption key not found', 'error');
+      return;
+    }
+
     try {
       setUpdatingResumeId(id);
       const response = await fetch(`/api/resumes/${id}/duplicate`, {
@@ -82,8 +94,15 @@ export function useDashboardActions({
 
       if (response.ok) {
         const newResume = await response.json();
-        // Add the new resume to the list
-        setResumes(prevResumes => [newResume, ...prevResumes]);
+
+        // Decrypt the title before adding to state
+        const decryptedTitle = await decryptResumeTitle(
+          { ciphertext: newResume.title, iv: newResume.title_iv || '' },
+          encryptionKey
+        );
+
+        // Add the new resume to the list with decrypted title
+        setResumes(prevResumes => [{...newResume, title: decryptedTitle}, ...prevResumes]);
         showToast('Resume duplicated successfully', 'success');
       } else if (response.status === 429) {
         const errorData = await response.json();
