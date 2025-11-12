@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { demoResumeContent } from "@/lib/demo-resumes";
+import React, { useEffect, useState, useMemo } from "react";
 import { ResumeTheme } from "@/lib/types";
 import { getTemplateComponent } from "@/lib/template-registry";
+import { generateStableEncryptedContent } from "@/lib/demo-resumes";
 
 // Best templates for hero showcase - ordered by relevance and professionalism
 const themes: { value: ResumeTheme; label: string }[] = [
@@ -27,8 +27,9 @@ const themes: { value: ResumeTheme; label: string }[] = [
 ];
 
 function TemplatePreview({ theme }: { theme: ResumeTheme }) {
-  // Get the template component from registry and render using React.createElement
-  // This avoids the "component created during render" linter error
+  // Generate stable encrypted data based on theme name for SSR/CSR consistency
+  const encryptedContent = useMemo(() => generateStableEncryptedContent(theme), [theme]);
+
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
@@ -38,7 +39,7 @@ function TemplatePreview({ theme }: { theme: ResumeTheme }) {
             {/* Each template renders at its natural width; we scale the whole canvas down */}
             {/* The inner container has a white background to avoid transparency artifacts */}
             <div className="bg-white">
-              {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
+              {React.createElement(getTemplateComponent(theme), { content: encryptedContent })}
             </div>
           </div>
         </div>
@@ -49,11 +50,16 @@ function TemplatePreview({ theme }: { theme: ResumeTheme }) {
 
 export default function HeroTemplatesShowcase() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   // Auto-cycle through templates
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % themes.length);
+      setIsAnimating(true);
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 1) % themes.length);
+        setIsAnimating(false);
+      }, 300); // Duration of fade-out
     }, 3000); // Change every 3 seconds
 
     return () => clearInterval(interval);
@@ -63,8 +69,13 @@ export default function HeroTemplatesShowcase() {
 
   return (
     <div className="relative">
-      {/* Only render ONE template at a time */}
-      <TemplatePreview theme={currentTheme.value} />
+      {/* Animated wrapper with key to trigger re-mount animation */}
+      <div
+        key={currentIndex}
+        className="animate-fadeInScale"
+      >
+        <TemplatePreview theme={currentTheme.value} />
+      </div>
     </div>
   );
 }

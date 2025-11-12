@@ -39,19 +39,6 @@ export default function Home() {
             {/* Left Column - Text Content */}
             <div className="relative">
               <div className="space-y-8">
-                {/* Premium Badge */}
-                <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-600 dark:from-blue-100 dark:via-sky-100 dark:to-teal-100 border-2 border-blue-700/50 dark:border-blue-200 text-white dark:text-blue-700 text-sm font-semibold animate-fade-in shadow-lg">
-                  <div className="relative">
-                    <svg className="w-5 h-5 text-white dark:text-blue-600 animate-pulse-glow" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-                    </svg>
-                    <div className="absolute inset-0 bg-white/30 dark:bg-blue-400 rounded-full blur-md opacity-50 animate-pulse"></div>
-                  </div>
-                  <span className="font-bold">
-                    Enterprise-Grade Encryption
-                  </span>
-                </div>
-
                 {/* Massive Heading with Animation */}
                 <h1 className="relative space-y-2">
                   <div className="text-5xl sm:text-6xl lg:text-7xl font-black text-slate-800 mb-3 tracking-tight leading-none">
@@ -72,9 +59,7 @@ export default function Home() {
 
                 {/* Enhanced Subheading */}
                 <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 leading-relaxed font-medium max-w-xl">
-                  Create stunning resumes with <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500 font-bold">AES-256-GCM encryption</span>.
-                  <br />
-                  Your data. Your keys. Your privacy.
+                  Create professional resumes. <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500 font-bold">Privately.</span>
                 </p>
 
                 {/* Prominent CTA Buttons */}
