@@ -127,11 +127,11 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
 export const demoResumeContent: ResumeContent = {
   contact: {
     name: 'Alex Johnson',
-    email: 'alex.johnson@resume256.com',
+    email: 'resume256@protonmail.com',
     phone: '+1 (555) 123-4567',
     location: 'San Francisco, CA',
-    linkedin: 'resume256.com',
-    github: 'resume256.com',
+    linkedin: 'linkedin.com/in/resume256',
+    github: 'github.com/hdcodedev',
     website: 'resume256.com'
   },
   summary: 'Experienced full-stack software engineer with 8+ years of expertise in building scalable web applications. Specialized in React, Node.js, and cloud architecture. Passionate about clean code, performance optimization, and mentoring junior developers.',
