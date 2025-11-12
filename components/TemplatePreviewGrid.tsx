@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
@@ -18,9 +18,7 @@ interface TemplatePreviewThumbnailProps {
 }
 
 function TemplatePreviewThumbnail({ theme, label, description, industries, isSelected, onClick }: TemplatePreviewThumbnailProps) {
-  // Get the template component from registry
-  const TemplateComponent = getTemplateComponent(theme);
-
+  // Render template using React.createElement to avoid "component created during render" error
   return (
     <button
       onClick={onClick}
@@ -43,7 +41,7 @@ function TemplatePreviewThumbnail({ theme, label, description, industries, isSel
               transformOrigin: 'top center'
             }}
           >
-            <TemplateComponent content={demoResumeContent} />
+            {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
           </div>
         </div>
         {/* Gradient overlay for depth */}

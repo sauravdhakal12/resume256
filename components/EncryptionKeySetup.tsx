@@ -138,9 +138,9 @@ export default function EncryptionKeySetup({
       };
       setGeneratedKey(JSON.stringify(exportData));
       setMode('generate');
-    } catch (err) {
+    } catch {
       setError('Failed to generate encryption key. Please try again.');
-      console.error(err);
+      // SECURITY: Don't log error - could contain sensitive key material
     } finally {
       setLoading(false);
     }
@@ -240,9 +240,9 @@ export default function EncryptionKeySetup({
         await refreshKeyStatus();
         onComplete();
       }
-    } catch (err) {
+    } catch {
       setError('Failed to import encryption key. Please check the key and try again.');
-      console.error(err);
+      // SECURITY: Don't log error - could contain sensitive key material
     } finally {
       setLoading(false);
     }

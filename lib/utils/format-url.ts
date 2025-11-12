@@ -19,7 +19,7 @@ export function formatUrlForDisplay(url: string): string {
     formatted = formatted.replace(/\/$/, '');
     
     return formatted;
-  } catch (error) {
+  } catch {
     // If any error occurs, return the original URL
     return url;
   }

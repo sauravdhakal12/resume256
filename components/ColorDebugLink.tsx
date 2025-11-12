@@ -3,8 +3,26 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
+import { ResumeTheme } from '@/lib/types';
 
-const SUPPORTED_TEMPLATES = ['executive', 'professional', 'modern', 'consulting', 'corporate', 'sidebarpro', 'creative', 'metrics', 'hybridats', 'technical', 'cyberpunk'] as const;
+// All templates that support color customization
+// Note: Some templates may not have color schemes defined yet
+const SUPPORTED_TEMPLATES: ResumeTheme[] = [
+  'executive',
+  'professional',
+  'modern',
+  'consulting',
+  'corporate',
+  'sidebarpro',
+  'creative',
+  'metrics',
+  'hybridats',
+  'technical',
+  'cyberpunk',
+  'minimal',
+  'compact',
+  'academic',
+];
 
 export default function ColorDebugLink() {
   // Calculate total issues across all templates

@@ -25,13 +25,14 @@ export default function TemplatePreview({
   // Convert null to undefined for template props
   const colorSchemeValue = colorScheme ?? undefined;
 
-  // Get the template component from registry
-  const TemplateComponent = getTemplateComponent(theme);
-
+  // Render template using React.createElement to avoid "component created during render" error
   return (
     <div className="w-full h-full overflow-hidden bg-white relative">
       <div className="origin-top-left" style={{ transform: 'scale(0.35)', width: '286%' }}>
-        <TemplateComponent content={contentToRender} colorScheme={colorSchemeValue} />
+        {React.createElement(getTemplateComponent(theme), {
+          content: contentToRender,
+          colorScheme: colorSchemeValue
+        })}
       </div>
     </div>
   );

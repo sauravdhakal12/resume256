@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
 import Loading from '@/components/Loading';
@@ -67,8 +67,7 @@ export default function PreviewRenderPage() {
     );
   }
 
-  const TemplateComponent = getTemplateComponent(theme as ResumeTheme);
-
+  // Render template using React.createElement to avoid "component created during render" error
   return (
     <div className="min-h-screen bg-transparent" style={{ background: 'transparent' }}>
       <style jsx global>{`
@@ -84,7 +83,10 @@ export default function PreviewRenderPage() {
               transformOrigin: 'top left',
             }}
           >
-            <TemplateComponent content={resumeData} colorScheme={colorScheme || undefined} />
+            {React.createElement(getTemplateComponent(theme as ResumeTheme), {
+              content: resumeData,
+              colorScheme: colorScheme || undefined
+            })}
           </div>
         </div>
       </div>

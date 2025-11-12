@@ -1,4 +1,4 @@
-import { nanoid, customAlphabet } from 'nanoid';
+import { customAlphabet } from 'nanoid';
 
 /**
  * Validate if a string is a valid alias for share links

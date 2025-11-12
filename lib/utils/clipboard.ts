@@ -29,9 +29,8 @@ export function copyToClipboard(text: string): boolean {
     document.body.removeChild(textarea);
 
     return successful;
-  } catch (err) {
-    // SECURITY: Don't log full error object - could contain sensitive data being copied
-    console.error('Copy to clipboard failed');
+  } catch {
+    // SECURITY: Don't log error - could contain sensitive data being copied
     return false;
   }
 }
