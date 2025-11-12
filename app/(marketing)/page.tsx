@@ -120,7 +120,7 @@ export default function Home() {
               <h3 className="text-slate-100 font-semibold mb-4">Security</h3>
               <ul className="space-y-2 text-sm text-slate-400">
                 <li>
-                  <Link href="/how-it-works" className="hover:text-slate-200 transition-colors">
+                  <Link href="/how-it-works" className="hover:text-slate-200 transition-colors underline">
                     How It Works
                   </Link>
                 </li>
@@ -138,10 +138,6 @@ export default function Home() {
               <span className="hidden sm:inline text-slate-600">•</span>
               <Link href="/terms" className="text-sm text-slate-400 hover:text-slate-200 transition-colors">
                 Terms of Service
-              </Link>
-              <span className="hidden sm:inline text-slate-600">•</span>
-              <Link href="/security-audits" className="text-sm text-slate-400 hover:text-slate-200 transition-colors">
-                Security Audits
               </Link>
             </div>
             <p className="text-center text-sm text-slate-400">
