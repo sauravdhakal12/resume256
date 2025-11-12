@@ -131,7 +131,7 @@ export const demoResumeContent: ResumeContent = {
     phone: '+1 (555) 123-4567',
     location: 'San Francisco, CA',
     linkedin: 'linkedin.com/in/resume256',
-    github: 'github.com/hdcodedev',
+    github: 'github.com/resume256',
     website: 'resume256.com'
   },
   summary: 'Experienced full-stack software engineer with 8+ years of expertise in building scalable web applications. Specialized in React, Node.js, and cloud architecture. Passionate about clean code, performance optimization, and mentoring junior developers.',
