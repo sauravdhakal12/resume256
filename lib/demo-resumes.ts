@@ -127,12 +127,12 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
 export const demoResumeContent: ResumeContent = {
   contact: {
     name: 'Alex Johnson',
-    email: 'alex.johnson@example.com',
+    email: 'alex.johnson@resume256.com',
     phone: '+1 (555) 123-4567',
     location: 'San Francisco, CA',
-    linkedin: 'linkedin.com/in/alexjohnson',
-    github: 'github.com/alexjohnson',
-    website: 'alexjohnson.dev'
+    linkedin: 'resume256.com',
+    github: 'resume256.com',
+    website: 'resume256.com'
   },
   summary: 'Experienced full-stack software engineer with 8+ years of expertise in building scalable web applications. Specialized in React, Node.js, and cloud architecture. Passionate about clean code, performance optimization, and mentoring junior developers.',
   skills: {
@@ -212,8 +212,8 @@ export const demoResumeContent: ResumeContent = {
       name: 'DevTools Dashboard',
       description: 'Open-source developer productivity dashboard with real-time metrics and integrations',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-      github: 'github.com/alexjohnson/devtools-dashboard',
-      link: 'devtools-dashboard.com',
+      github: 'resume256.com',
+      link: 'resume256.com',
       highlights: [
         '2.5K+ GitHub stars',
         'Featured on Product Hunt',
@@ -225,7 +225,7 @@ export const demoResumeContent: ResumeContent = {
       name: 'API Performance Monitor',
       description: 'Lightweight monitoring tool for tracking API response times and error rates',
       technologies: ['Node.js', 'Express', 'PostgreSQL', 'Chart.js'],
-      github: 'github.com/alexjohnson/api-monitor',
+      github: 'resume256.com',
       highlights: [
         'Monitors 10K+ API endpoints',
         'Real-time alerting system'
