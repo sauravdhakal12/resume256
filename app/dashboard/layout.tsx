@@ -69,7 +69,7 @@ export default async function AdminLayout({
         </nav>
 
         {/* Main Layout with Sidebar */}
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1">
           {/* Sidebar */}
           <DashboardSidebar />
 

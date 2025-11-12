@@ -107,19 +107,12 @@ export default function DashboardSidebar() {
   };
 
   return (
-    <aside className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col h-full">
-      {/* Sidebar Header */}
-      <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-          Navigation
-        </h2>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-          Manage your resumes
-        </p>
-      </div>
+    <aside className="w-64 bg-gradient-to-b from-white via-gray-50/50 to-white dark:from-gray-900 dark:via-gray-800/30 dark:to-gray-900 border-r border-gray-200 dark:border-gray-700 flex flex-col min-h-screen relative overflow-hidden">
+      {/* Subtle gradient accent on left edge */}
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 opacity-60"></div>
 
-      {/* Navigation Items */}
-      <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+      {/* Navigation Items - Start from top */}
+      <nav className="flex-1 pt-6 px-4 space-y-1.5 overflow-y-auto">
         {navItems.map((item) => {
           const active = isActive(item.href);
           return (
@@ -127,24 +120,32 @@ export default function DashboardSidebar() {
               key={item.href}
               href={item.href}
               className={`
-                group flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200
+                group relative flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-out
                 ${
                   active
-                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 shadow-sm'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100'
+                    ? 'bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 text-blue-700 dark:text-blue-300 shadow-lg shadow-blue-500/10 dark:shadow-blue-500/5 scale-[1.02]'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 dark:hover:from-gray-800/50 dark:hover:to-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
               title={item.description}
             >
+              {/* Active indicator - left border accent */}
+              {active && (
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 rounded-r-full shadow-lg shadow-blue-500/50"></div>
+              )}
+
               <span className={`
-                flex-shrink-0 mr-3
-                ${active ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-400'}
+                flex-shrink-0 mr-3.5 transition-all duration-300
+                ${active
+                  ? 'text-blue-600 dark:text-blue-400 scale-110'
+                  : 'text-gray-400 dark:text-gray-500 group-hover:text-blue-500 dark:group-hover:text-blue-400 group-hover:scale-105'
+                }
               `}>
                 {item.icon}
               </span>
-              <span className="flex-1">{item.name}</span>
+              <span className="flex-1 font-medium">{item.name}</span>
               {item.badge && (
-                <span className="ml-auto flex-shrink-0 w-5 h-5 flex items-center justify-center bg-yellow-400 text-yellow-900 text-xs font-bold rounded-full">
+                <span className="ml-auto flex-shrink-0 w-5 h-5 flex items-center justify-center bg-gradient-to-br from-yellow-400 to-yellow-500 text-black text-xs font-bold rounded-full shadow-lg shadow-yellow-500/30 animate-pulse">
                   {item.badge}
                 </span>
               )}
@@ -155,35 +156,45 @@ export default function DashboardSidebar() {
         {/* Developer Tools - Only in Development */}
         {process.env.NODE_ENV === 'development' && (
           <>
-            <div className="pt-4 pb-2">
-              <div className="px-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                Developer
+            <div className="pt-6 pb-2">
+              <div className="px-4 text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider flex items-center gap-2">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
+                <span>Developer</span>
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
               </div>
             </div>
             <Link
               href="/dashboard/color-debug"
               className={`
-                group flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200
+                group relative flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-out
                 ${
                   pathname === '/dashboard/color-debug'
-                    ? 'bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-400 shadow-sm'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100'
+                    ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
               title="Debug color schemes"
             >
+              {/* Active indicator for debug page */}
+              {pathname === '/dashboard/color-debug' && (
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50"></div>
+              )}
+
               <span className={`
-                flex-shrink-0 mr-3
-                ${pathname === '/dashboard/color-debug' ? 'text-purple-600 dark:text-purple-400' : 'text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-400'}
+                flex-shrink-0 mr-3.5 transition-all duration-300
+                ${pathname === '/dashboard/color-debug'
+                  ? 'text-purple-600 dark:text-purple-400 scale-110'
+                  : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                }
               `}>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
                 </svg>
               </span>
-              <span className="flex-1">
+              <span className="flex-1 font-medium">
                 Color Debug
                 {totalColorIssues > 0 && (
-                  <span className="ml-1 text-orange-600 dark:text-orange-400 font-bold text-xs">
+                  <span className="ml-1.5 text-orange-600 dark:text-orange-400 font-bold text-xs">
                     ({totalColorIssues})
                   </span>
                 )}
@@ -192,6 +203,20 @@ export default function DashboardSidebar() {
           </>
         )}
       </nav>
+
+      {/* Footer branding - subtle */}
+      <div className="p-6 border-t border-gray-200/50 dark:border-gray-700/50 bg-gradient-to-t from-gray-50/80 to-transparent dark:from-gray-800/50 dark:to-transparent">
+        <div className="flex items-center justify-center gap-2 text-xs text-gray-400 dark:text-gray-500">
+          <div className="w-6 h-6 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-md">
+            <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <span className="font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            Resume256
+          </span>
+        </div>
+      </div>
     </aside>
   );
 }
