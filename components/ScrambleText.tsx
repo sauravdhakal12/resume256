@@ -9,8 +9,6 @@ interface ScrambleTextProps {
   encryptSpeed?: number; // milliseconds between encrypting each character
   decryptSpeed?: number; // milliseconds between decrypting each character
   encryptedPause?: number; // how long to stay fully encrypted (ms)
-  decryptedPause?: number; // how long to stay fully decrypted (ms)
-  loop?: boolean; // whether to continuously loop the animation
 }
 
 export default function ScrambleText({
@@ -20,8 +18,6 @@ export default function ScrambleText({
   encryptSpeed = 80,
   decryptSpeed = 80,
   encryptedPause = 800,
-  decryptedPause = 2500,
-  loop = false,
 }: ScrambleTextProps) {
   // Start with actual text to prevent hydration mismatch
   // Will be replaced with scrambled text after mount
@@ -29,7 +25,6 @@ export default function ScrambleText({
   const [phase, setPhase] = useState<'encrypting' | 'encrypted' | 'decrypting' | 'decrypted'>('encrypted');
   const [mounted, setMounted] = useState(false);
   const animationRef = useRef<NodeJS.Timeout | null>(null);
-  const phaseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Characters to use for scrambling - heavily weighted towards hex for authenticity
   // AES-256 output is hexadecimal, so we use mostly hex chars with some visual noise
@@ -145,14 +140,8 @@ export default function ScrambleText({
           // Add random variance to decryption timing
           animationRef.current = setTimeout(animate, getRandomDelay(scrambleSpeed, 0.4));
         } else {
-          // Move to decrypted pause phase
-          currentPhase = 'decrypted-pause';
+          // Animation complete - stay in decrypted state
           setPhase('decrypted');
-          if (loop) {
-            phaseTimeoutRef.current = setTimeout(() => {
-              startAnimation();
-            }, decryptedPause);
-          }
         }
       }
     };
@@ -216,9 +205,6 @@ export default function ScrambleText({
     return () => {
       if (animationRef.current) {
         clearTimeout(animationRef.current);
-      }
-      if (phaseTimeoutRef.current) {
-        clearTimeout(phaseTimeoutRef.current);
       }
     };
   }, []); // Only run once on mount

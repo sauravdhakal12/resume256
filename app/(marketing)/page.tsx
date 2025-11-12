@@ -42,8 +42,6 @@ export default function Home() {
                         encryptSpeed={100}
                         decryptSpeed={120}
                         encryptedPause={1500}
-                        decryptedPause={3000}
-                        loop={false}
                       />
                       <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/20 via-sky-400/20 to-teal-400/20 blur-2xl"></div>
                     </span>
