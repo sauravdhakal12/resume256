@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -59,7 +59,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
           {content.contact.linkedin && (
             <div>
               <span className="font-semibold">LinkedIn: </span>
-              <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
+              <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="underline">
                 {formatUrlForDisplay(content.contact.linkedin)}
               </a>
             </div>
@@ -67,7 +67,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
           {content.contact.github && (
             <div>
               <span className="font-semibold">GitHub: </span>
-              <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="underline">
+              <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="underline">
                 {formatUrlForDisplay(content.contact.github)}
               </a>
             </div>
@@ -227,7 +227,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
                     {project.link && (
                       <div>
                         <span className="font-semibold">Project Link: </span>
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="underline">
+                        <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="underline">
                           {project.link}
                         </a>
                       </div>
@@ -235,7 +235,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
                     {project.github && (
                       <div>
                         <span className="font-semibold">GitHub: </span>
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="underline">
+                        <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="underline">
                           {project.github}
                         </a>
                       </div>

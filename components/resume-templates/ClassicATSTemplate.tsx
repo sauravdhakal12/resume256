@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -43,13 +43,13 @@ export default function ClassicATSTemplate({ content }: TemplateProps) {
           )}
           {content.contact.email && content.contact.linkedin && <span>|</span>}
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="underline text-black">
+            <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="underline text-black">
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.linkedin && content.contact.github && <span>|</span>}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="underline text-black">
+            <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="underline text-black">
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}

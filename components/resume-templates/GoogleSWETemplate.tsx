@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -46,19 +46,19 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
           {content.contact.location && <span>{content.contact.location}</span>}
           {content.contact.location && content.contact.linkedin && <span className="text-slate-400">|</span>}
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+            <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.linkedin && content.contact.github && <span className="text-slate-400">|</span>}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+            <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
           {content.contact.github && content.contact.website && <span className="text-slate-400">|</span>}
           {content.contact.website && (
-            <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+            <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
               {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
@@ -160,12 +160,12 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
                   {(project.link || project.github) && (
                     <div className="text-xs text-slate-600 flex gap-2">
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+                        <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
                           [Demo]
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+                        <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
                           [Code]
                         </a>
                       )}

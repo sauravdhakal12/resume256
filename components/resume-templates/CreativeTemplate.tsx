@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -33,17 +33,17 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
             {content.contact.phone && <span>{content.contact.phone}</span>}
             {content.contact.location && <span>{content.contact.location}</span>}
             {content.contact.linkedin && (
-              <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {formatUrlForDisplay(content.contact.linkedin)}
               </a>
             )}
             {content.contact.github && (
-              <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {formatUrlForDisplay(content.contact.github)}
               </a>
             )}
             {content.contact.website && (
-              <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {formatUrlForDisplay(content.contact.website)}
               </a>
             )}
@@ -287,7 +287,7 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
                 <div className="flex gap-3 text-sm">
                   {project.link && (
                     <a
-                      href={project.link}
+                      href={normalizeUrl(project.link)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:underline font-medium"
@@ -298,7 +298,7 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
                   )}
                   {project.github && (
                     <a
-                      href={project.github}
+                      href={normalizeUrl(project.github)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:underline font-medium"

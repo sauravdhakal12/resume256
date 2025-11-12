@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -24,7 +24,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
           <div className="flex justify-center flex-wrap gap-5 text-sm text-slate-500 mt-3">
             {content.contact.linkedin && (
               <a
-                href={content.contact.linkedin}
+                href={normalizeUrl(content.contact.linkedin)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-slate-900 transition-colors font-medium"
@@ -34,7 +34,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
             )}
             {content.contact.github && (
               <a
-                href={content.contact.github}
+                href={normalizeUrl(content.contact.github)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-slate-900 transition-colors font-medium"
@@ -44,7 +44,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
             )}
             {content.contact.website && (
               <a
-                href={content.contact.website}
+                href={normalizeUrl(content.contact.website)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-slate-900 transition-colors font-medium"
@@ -174,7 +174,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                     <span className="text-sm font-normal text-slate-500 ml-3">
                       {project.link && (
                         <a
-                          href={project.link}
+                          href={normalizeUrl(project.link)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-slate-900 transition-colors"
@@ -184,7 +184,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                       )}
                       {project.github && (
                         <a
-                          href={project.github}
+                          href={normalizeUrl(project.github)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-slate-900 ml-2 transition-colors"

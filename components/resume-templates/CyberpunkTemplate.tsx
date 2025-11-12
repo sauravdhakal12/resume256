@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -57,7 +57,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
             {content.contact.phone && <span style={{ color: colors.accent2Dark }}>[{content.contact.phone}]</span>}
             {content.contact.location && <span style={{ color: colors.primaryLight }}>📍 {content.contact.location}</span>}
             {content.contact.linkedin && (
-              <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors"
+              <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="transition-colors"
                 style={{ color: colors.primaryLight }}
                 onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter || ''}
                 onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight || ''}>
@@ -65,7 +65,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
               </a>
             )}
             {content.contact.github && (
-              <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="transition-colors"
+              <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="transition-colors"
                 style={{ color: colors.accent2Dark }}
                 onMouseEnter={(e) => e.currentTarget.style.color = colors.accent2 || ''}
                 onMouseLeave={(e) => e.currentTarget.style.color = colors.accent2Dark || ''}>
@@ -73,7 +73,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
               </a>
             )}
             {content.contact.website && (
-              <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="transition-colors"
+              <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="transition-colors"
                 style={{ color: colors.primaryLight }}
                 onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter || ''}
                 onMouseLeave={(e) => e.currentTarget.style.color = colors.primaryLight || ''}>
@@ -281,7 +281,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                   <h3 className="text-lg font-bold font-mono" style={{ color: colors.primaryLighter }}>&gt; {project.name}</h3>
                   <div className="flex gap-3 text-xs font-mono ml-4">
                     {project.link && (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="transition-colors border px-2 py-1"
+                      <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="transition-colors border px-2 py-1"
                         style={{
                           color: colors.primaryLight,
                           borderColor: `${colors.primary}80`
@@ -292,7 +292,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                       </a>
                     )}
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="transition-colors border px-2 py-1"
+                      <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="transition-colors border px-2 py-1"
                         style={{
                           color: colors.accent2Dark,
                           borderColor: `${colors.accent2}80`

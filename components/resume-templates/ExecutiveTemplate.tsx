@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -58,7 +58,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
               {content.contact.linkedin && (
                 <div>
                   <a
-                    href={content.contact.linkedin}
+                    href={normalizeUrl(content.contact.linkedin)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="transition-colors font-medium"
@@ -73,7 +73,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
               {content.contact.github && (
                 <div>
                   <a
-                    href={content.contact.github}
+                    href={normalizeUrl(content.contact.github)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="transition-colors font-medium"
@@ -88,7 +88,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
               {content.contact.website && (
                 <div>
                   <a
-                    href={content.contact.website}
+                    href={normalizeUrl(content.contact.website)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="transition-colors font-medium"
@@ -296,7 +296,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                     <div className="flex gap-4 text-sm">
                       {project.link && (
                         <a
-                          href={project.link}
+                          href={normalizeUrl(project.link)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-bold transition-colors"
@@ -309,7 +309,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                       )}
                       {project.github && (
                         <a
-                          href={project.github}
+                          href={normalizeUrl(project.github)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-bold transition-colors"

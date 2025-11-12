@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -58,7 +58,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
           {content.contact.location && content.contact.linkedin && <span className="text-slate-400">•</span>}
           {content.contact.linkedin && (
             <a
-              href={content.contact.linkedin}
+              href={normalizeUrl(content.contact.linkedin)}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors"
@@ -72,7 +72,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
           {content.contact.linkedin && content.contact.github && <span className="text-slate-400">•</span>}
           {content.contact.github && (
             <a
-              href={content.contact.github}
+              href={normalizeUrl(content.contact.github)}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors"
@@ -216,7 +216,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                     <div className="text-xs text-slate-600 flex gap-2">
                       {project.link && (
                         <a
-                          href={project.link}
+                          href={normalizeUrl(project.link)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-medium transition-colors"
@@ -229,7 +229,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                       )}
                       {project.github && (
                         <a
-                          href={project.github}
+                          href={normalizeUrl(project.github)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-medium transition-colors"

@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -45,13 +45,13 @@ export default function LeadershipFocusedTemplate({ content }: TemplateProps) {
           {content.contact.location && <span>{content.contact.location}</span>}
           {content.contact.linkedin && <span>•</span>}
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+            <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && <span>•</span>}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
+            <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
@@ -134,12 +134,12 @@ export default function LeadershipFocusedTemplate({ content }: TemplateProps) {
                   {(project.link || project.github) && (
                     <div className="text-xs text-slate-600 flex gap-2">
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-semibold">
+                        <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-semibold">
                           [Demo]
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-semibold">
+                        <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-semibold">
                           [Code]
                         </a>
                       )}

@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -40,7 +40,7 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
           {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
           {content.contact.linkedin && (
             <a
-              href={content.contact.linkedin}
+              href={normalizeUrl(content.contact.linkedin)}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:opacity-80 transition-opacity font-medium"
@@ -50,7 +50,7 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
           )}
           {content.contact.github && (
             <a
-              href={content.contact.github}
+              href={normalizeUrl(content.contact.github)}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:opacity-80 transition-opacity font-medium"
@@ -317,7 +317,7 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
                 <div className="flex gap-4 text-sm">
                   {project.link && (
                     <a
-                      href={project.link}
+                      href={normalizeUrl(project.link)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold transition-colors"
@@ -330,7 +330,7 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
                   )}
                   {project.github && (
                     <a
-                      href={project.github}
+                      href={normalizeUrl(project.github)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold transition-colors"

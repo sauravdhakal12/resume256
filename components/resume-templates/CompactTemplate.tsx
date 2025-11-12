@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -26,17 +26,17 @@ export default function CompactTemplate({ content }: TemplateProps) {
             {content.contact.location && <div className="font-medium">{content.contact.location}</div>}
             <div className="flex gap-2.5 justify-end mt-1.5">
               {content.contact.linkedin && (
-                <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
+                <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
                   {formatUrlForDisplay(content.contact.linkedin)}
                 </a>
               )}
               {content.contact.github && (
-                <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
+                <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
                   {formatUrlForDisplay(content.contact.github)}
                 </a>
               )}
               {content.contact.website && (
-                <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
+                <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
                   {formatUrlForDisplay(content.contact.website)}
                 </a>
               )}
@@ -182,12 +182,12 @@ export default function CompactTemplate({ content }: TemplateProps) {
                       <h3 className="font-bold text-slate-900">{project.name}</h3>
                       <div className="flex gap-2.5 text-xs ml-3">
                         {project.link && (
-                          <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
+                          <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
                             Demo
                           </a>
                         )}
                         {project.github && (
-                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
+                          <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
                             Code
                           </a>
                         )}

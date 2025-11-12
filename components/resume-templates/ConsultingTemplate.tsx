@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -34,7 +34,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
           {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
           {content.contact.linkedin && (
             <a
-              href={content.contact.linkedin}
+              href={normalizeUrl(content.contact.linkedin)}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium transition-colors"
@@ -47,7 +47,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
           )}
           {content.contact.github && (
             <a
-              href={content.contact.github}
+              href={normalizeUrl(content.contact.github)}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium transition-colors"
@@ -60,7 +60,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
           )}
           {content.contact.website && (
             <a
-              href={content.contact.website}
+              href={normalizeUrl(content.contact.website)}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium transition-colors"
@@ -203,7 +203,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                   <div className="flex gap-3 text-xs font-semibold ml-4">
                     {project.link && (
                       <a
-                        href={project.link}
+                        href={normalizeUrl(project.link)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline transition-colors"
@@ -216,7 +216,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                     )}
                     {project.github && (
                       <a
-                        href={project.github}
+                        href={normalizeUrl(project.github)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline transition-colors"

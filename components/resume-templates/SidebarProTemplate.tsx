@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -44,12 +44,12 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
           )}
           {content.contact.phone && <span>{content.contact.phone}</span>}
           {content.contact.linkedin && (
-            <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
+            <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
               {formatUrlForDisplay(content.contact.linkedin)}
             </a>
           )}
           {content.contact.github && (
-            <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
+            <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
               {formatUrlForDisplay(content.contact.github)}
             </a>
           )}
@@ -179,12 +179,12 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
                       {(project.link || project.github) && (
                         <div className="text-xs flex gap-2">
                           {project.link && (
-                            <a href={project.link} target="_blank" rel="noopener noreferrer" style={{ color: colors.accentText }} onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover} onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}>
+                            <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" style={{ color: colors.accentText }} onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover} onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}>
                               Demo
                             </a>
                           )}
                           {project.github && (
-                            <a href={project.github} target="_blank" rel="noopener noreferrer" style={{ color: colors.accentText }} onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover} onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}>
+                            <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" style={{ color: colors.accentText }} onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover} onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}>
                               Code
                             </a>
                           )}

@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -55,7 +55,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             {content.contact.github && (
               <div>
                 <span className="font-semibold" style={{ color: colors.primaryLight }}>github:</span>{' '}
-                <a href={content.contact.github} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
+                <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
                   {formatUrlForDisplay(content.contact.github)}
                 </a>
               </div>
@@ -63,7 +63,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             {content.contact.linkedin && (
               <div>
                 <span className="font-semibold" style={{ color: colors.primaryLight }}>linkedin:</span>{' '}
-                <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
+                <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
                   {formatUrlForDisplay(content.contact.linkedin)}
                 </a>
               </div>
@@ -71,7 +71,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             {content.contact.website && (
               <div>
                 <span className="font-semibold" style={{ color: colors.primaryLight }}>website:</span>{' '}
-                <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
+                <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
                   {formatUrlForDisplay(content.contact.website)}
                 </a>
               </div>
@@ -274,12 +274,12 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                 )}
                 <div className="flex gap-4 text-xs">
                   {project.link && (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-semibold" style={{ color: colors.accent1 }}>
+                    <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-semibold" style={{ color: colors.accent1 }}>
                       🔗 Demo
                     </a>
                   )}
                   {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-semibold" style={{ color: colors.accent1 }}>
+                    <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-semibold" style={{ color: colors.accent1 }}>
                       💻 Repository
                     </a>
                   )}

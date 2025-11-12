@@ -1,5 +1,5 @@
 import { ResumeContent } from '@/lib/types';
-import { formatUrlForDisplay } from '@/lib/utils/format-url';
+import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -40,7 +40,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
         <div className="flex justify-center gap-4 mt-3 text-sm" style={{ fontFamily: 'serif' }}>
           {content.contact.linkedin && (
             <a
-              href={content.contact.linkedin}
+              href={normalizeUrl(content.contact.linkedin)}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors"
@@ -53,7 +53,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
           )}
           {content.contact.github && (
             <a
-              href={content.contact.github}
+              href={normalizeUrl(content.contact.github)}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors"
@@ -66,7 +66,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
           )}
           {content.contact.website && (
             <a
-              href={content.contact.website}
+              href={normalizeUrl(content.contact.website)}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors"
@@ -180,7 +180,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                   <div className="flex gap-3 text-xs ml-4" style={{ fontFamily: 'serif' }}>
                     {project.link && (
                       <a
-                        href={project.link}
+                        href={normalizeUrl(project.link)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline transition-colors"
@@ -193,7 +193,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                     )}
                     {project.github && (
                       <a
-                        href={project.github}
+                        href={normalizeUrl(project.github)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline transition-colors"
