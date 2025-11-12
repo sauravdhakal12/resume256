@@ -1,7 +1,6 @@
 'use client';
 
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import Link from 'next/link';
 import { useToast } from '@/components/ToastContainer';
 import { useSecurityActions } from '@/lib/hooks/dashboard/use-security-actions';
 
@@ -38,28 +37,6 @@ export default function SecuritySettingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="mb-6">
-        <Link
-          href="/dashboard"
-          className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center"
-        >
-          <svg
-            className="w-5 h-5 mr-1"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-          Back to Dashboard
-        </Link>
-      </div>
-
       <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Security Settings</h1>
 
       {/* Export Key */}

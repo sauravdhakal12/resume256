@@ -88,15 +88,6 @@ export default function ImportResumePage() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <div className="mb-6">
-        <Link
-          href="/dashboard"
-          className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-2"
-        >
-          ← Back to Dashboard
-        </Link>
-      </div>
-
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-8">
         <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-gray-100">Import Resume from PDF</h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
