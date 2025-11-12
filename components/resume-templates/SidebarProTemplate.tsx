@@ -10,16 +10,12 @@ interface TemplateProps {
 /**
  * Sidebar Pro Template
  *
- * Inspired by SidebarPro Resume LaTeX template (Apache License 2.0)
- * Source: https://github.com/sidebarpro/SidebarPro-Resume
- * Author: Debarghya Das
- *
  * Design Characteristics:
  * - Two-column asymmetric layout
  * - Minimalist design with clean typography
  * - Left sidebar for skills and education
  * - Main column for experience and projects
- * - Uses Lato and Raleway-inspired fonts
+ * - Modern professional styling
  *
  * Best For: Experienced professionals, creative tech roles, visually appealing resumes
  */

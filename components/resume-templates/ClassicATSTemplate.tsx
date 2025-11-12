@@ -8,17 +8,13 @@ interface TemplateProps {
 /**
  * Classic ATS Template
  *
- * Inspired by ClassicATS's Resume LaTeX template (MIT License)
- * Source: https://www.overleaf.com/latex/templates/classicats-resume/syzfjbzwjncs
- * Author: ClassicATS Gutierrez
- *
  * Design Characteristics:
  * - Single-column layout for maximum ATS compatibility
  * - Clean, minimal design with clear hierarchy
  * - Centered header with contact info in one line
  * - Section headers with underline rule
  * - Right-aligned dates for easy scanning
- * - Highly recommended on r/EngineeringResumes
+ * - Professional, conservative design
  *
  * Best For: Software engineers, technical roles, ATS-heavy application processes
  */

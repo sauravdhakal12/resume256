@@ -100,8 +100,8 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
   },
   {
     value: 'classicats',
-    label: "ClassicATS's Resume",
-    description: 'r/EngineeringResumes favorite',
+    label: 'Classic ATS',
+    description: 'Single-column ATS-optimized design',
     industries: ['Software Engineering', 'IT', 'Computer Science', 'Tech'],
     bestFor: ['Software engineers', 'Entry-mid level developers', 'Technical roles'],
     characteristics: ['ATS-optimized', 'Clean hierarchy', 'Centered header']
