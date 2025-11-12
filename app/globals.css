@@ -282,6 +282,20 @@ body {
   animation: fadeInScale 0.2s ease-out;
 }
 
+/* Glow pulse animation for encryption effect */
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
 /* Hide scrollbar utility */
 .scrollbar-hide {
   -ms-overflow-style: none;
@@ -354,7 +368,8 @@ body {
   .animate-scale-in,
   .animate-shimmer,
   .animate-fadeIn,
-  .animate-fadeInScale {
+  .animate-fadeInScale,
+  .animate-glow-pulse {
     animation: none;
   }
 

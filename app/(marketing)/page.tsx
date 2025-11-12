@@ -1,24 +1,29 @@
 import Link from 'next/link';
 import SignInButton from '@/components/SignInButton';
 import HeroTemplatesShowcase from '@/components/HeroTemplatesShowcase';
-import ComparisonTable from '@/components/ComparisonTable';
+import ScrambleText from '@/components/ScrambleText';
 
 export default function Home() {
+  // Hide registration banner in development (localhost)
+  const isDevelopment = process.env.NODE_ENV === 'development';
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-slate-50 dark:via-blue-50 dark:to-sky-100">
-      {/* Registration Banner */}
-      <div className="sticky top-0 z-50 bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 border-b-4 border-yellow-600 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="text-center">
-            <p className="text-base sm:text-lg font-bold text-black">
-              🚧 Registrations Are Not Open Yet
-            </p>
-            <p className="text-sm sm:text-base text-black/80 mt-1">
-              We're putting the finishing touches on Resume256. Check back soon for early access!
-            </p>
+      {/* Registration Banner - Hidden in development */}
+      {!isDevelopment && (
+        <div className="sticky top-0 z-50 bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 border-b-4 border-yellow-600 shadow-lg">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="text-center">
+              <p className="text-base sm:text-lg font-bold text-black">
+                🚧 Registrations Are Not Open Yet
+              </p>
+              <p className="text-sm sm:text-base text-black/80 mt-1">
+                We're putting the finishing touches on Resume256. Check back soon for early access!
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
@@ -45,9 +50,16 @@ export default function Home() {
                   <div className="text-6xl sm:text-7xl lg:text-8xl font-black mb-3 tracking-tight leading-none">
                     <span className="text-slate-800">Resumes </span>
                     <span className="relative inline-block">
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 animate-gradient">
-                        Encrypted.
-                      </span>
+                      <ScrambleText
+                        text="Encrypted."
+                        className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 animate-gradient"
+                        scrambleSpeed={50}
+                        encryptSpeed={100}
+                        decryptSpeed={120}
+                        encryptedPause={1500}
+                        decryptedPause={3000}
+                        loop={true}
+                      />
                       <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/20 via-sky-400/20 to-teal-400/20 blur-2xl"></div>
                     </span>
                   </div>
@@ -198,9 +210,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Comparison Table Section */}
-      <ComparisonTable />
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-blue-500 via-sky-500 to-teal-500">
