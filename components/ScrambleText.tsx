@@ -19,16 +19,18 @@ export default function ScrambleText({
   decryptSpeed = 80,
   encryptedPause = 800,
 }: ScrambleTextProps) {
-  // Start with actual text to prevent hydration mismatch
-  // Will be replaced with scrambled text after mount
-  const [displayText, setDisplayText] = useState(text);
-  const [phase, setPhase] = useState<'encrypting' | 'encrypted' | 'decrypting' | 'decrypted'>('encrypted');
-  const [mounted, setMounted] = useState(false);
-  const animationRef = useRef<NodeJS.Timeout | null>(null);
-
   // Characters to use for scrambling - heavily weighted towards hex for authenticity
   // AES-256 output is hexadecimal, so we use mostly hex chars with some visual noise
   const scrambleChars = '0123456789ABCDEF0123456789abcdef0123456789!@#$%^&*';
+
+  // Start with scrambled text to show encryption effect immediately
+  // Using lazy initialization to generate scrambled text only once
+  const [displayText, setDisplayText] = useState(() =>
+    text.split('').map(() => scrambleChars[Math.floor(Math.random() * scrambleChars.length)]).join('')
+  );
+  const [phase, setPhase] = useState<'encrypting' | 'encrypted' | 'decrypting' | 'decrypted'>('encrypted');
+  const [mounted, setMounted] = useState(false);
+  const animationRef = useRef<NodeJS.Timeout | null>(null);
 
   const getRandomChar = () => {
     return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];

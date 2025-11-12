@@ -33,10 +33,9 @@ export default function Home() {
                 {/* Massive Heading with Animation */}
                 <h1 className="relative space-y-2">
                   <div className="text-6xl sm:text-7xl lg:text-8xl font-black mb-3 tracking-tight leading-none">
-                    <span className="text-slate-800">Resumes </span>
                     <span className="relative inline-block">
                       <ScrambleText
-                        text="Encrypted."
+                        text="Encrypted"
                         className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 animate-gradient"
                         scrambleSpeed={50}
                         encryptSpeed={100}
@@ -45,6 +44,7 @@ export default function Home() {
                       />
                       <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/20 via-sky-400/20 to-teal-400/20 blur-2xl"></div>
                     </span>
+                    <span className="text-slate-800"> Resumes.</span>
                   </div>
                 </h1>
 
