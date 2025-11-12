@@ -19,6 +19,14 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
     characteristics: ['Clean design', 'Color accents', 'Professional appearance']
   },
   {
+    value: 'executive',
+    label: 'Executive',
+    description: 'Sophisticated sidebar layout',
+    industries: ['C-Suite', 'Senior Management', 'Executive Leadership'],
+    bestFor: ['Directors', 'VPs', 'C-level executives', 'Senior managers'],
+    characteristics: ['Sidebar layout', 'Sophisticated design', 'Leadership focus']
+  },
+  {
     value: 'modern',
     label: 'Modern',
     description: 'Contemporary with gradient accents',
@@ -35,44 +43,12 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
     characteristics: ['Centered design', 'Minimal decoration', 'Content-focused']
   },
   {
-    value: 'creative',
-    label: 'Creative',
-    description: 'Bold and colorful design',
-    industries: ['Advertising', 'Graphic Design', 'Marketing', 'Media', 'Entertainment'],
-    bestFor: ['Creative professionals', 'Designers', 'Content creators'],
-    characteristics: ['Colorful cards', 'Creative badges', 'Visual impact']
-  },
-  {
-    value: 'executive',
-    label: 'Executive',
-    description: 'Sophisticated sidebar layout',
-    industries: ['C-Suite', 'Senior Management', 'Executive Leadership'],
-    bestFor: ['Directors', 'VPs', 'C-level executives', 'Senior managers'],
-    characteristics: ['Sidebar layout', 'Sophisticated design', 'Leadership focus']
-  },
-  {
-    value: 'technical',
-    label: 'Technical',
-    description: 'Terminal-inspired dark theme',
-    industries: ['Software Development', 'DevOps', 'Cybersecurity', 'Systems Engineering'],
-    bestFor: ['Developers', 'Technical roles', 'Tech enthusiasts'],
-    characteristics: ['Dark theme', 'Terminal style', 'Monospace font']
-  },
-  {
     value: 'compact',
     label: 'Compact',
     description: 'Space-efficient layout',
     industries: ['Any industry with extensive experience'],
     bestFor: ['Experienced professionals', '10+ years experience', 'Career changers'],
     characteristics: ['Space-efficient', 'Tight spacing', 'Fits more content']
-  },
-  {
-    value: 'cyberpunk',
-    label: 'Cyberpunk',
-    description: 'Futuristic neon design',
-    industries: ['Gaming', 'Creative Tech', 'Startups', 'Digital Media'],
-    bestFor: ['Game developers', 'Creative technologists', 'Startup culture'],
-    characteristics: ['Neon colors', 'Dark theme', 'Futuristic design']
   },
   {
     value: 'corporate',
@@ -161,7 +137,31 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
     industries: ['Government', 'Public Sector', 'Defense', 'Federal Jobs', 'Conservative'],
     bestFor: ['Government positions', 'Federal jobs', 'Regulated industries'],
     characteristics: ['Ultra-minimal', 'No colors', 'Maximum parsability']
-  }
+  },
+  {
+    value: 'creative',
+    label: 'Creative',
+    description: 'Bold and colorful design',
+    industries: ['Advertising', 'Graphic Design', 'Marketing', 'Media', 'Entertainment'],
+    bestFor: ['Creative professionals', 'Designers', 'Content creators'],
+    characteristics: ['Colorful cards', 'Creative badges', 'Visual impact']
+  },
+  {
+    value: 'technical',
+    label: 'Technical',
+    description: 'Terminal-inspired dark theme',
+    industries: ['Software Development', 'DevOps', 'Cybersecurity', 'Systems Engineering'],
+    bestFor: ['Developers', 'Technical roles', 'Tech enthusiasts'],
+    characteristics: ['Dark theme', 'Terminal style', 'Monospace font']
+  },
+  {
+    value: 'cyberpunk',
+    label: 'Cyberpunk',
+    description: 'Futuristic neon design',
+    industries: ['Gaming', 'Creative Tech', 'Startups', 'Digital Media'],
+    bestFor: ['Game developers', 'Creative technologists', 'Startup culture'],
+    characteristics: ['Neon colors', 'Dark theme', 'Futuristic design']
+  },
 ];
 
 /**
@@ -186,7 +186,7 @@ export function getAllIndustries(): string[] {
  * Filter templates by industry
  */
 export function filterTemplatesByIndustry(industry: string): TemplateMetadata[] {
-  return TEMPLATE_METADATA.filter(template => 
+  return TEMPLATE_METADATA.filter(template =>
     template.industries.some(i => i.toLowerCase().includes(industry.toLowerCase()))
   );
 }
@@ -203,4 +203,3 @@ export function getTemplatesForIndustry(industry: string): TemplateMetadata[] {
     return bMatches - aMatches;
   });
 }
-
