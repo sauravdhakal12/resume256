@@ -35,7 +35,7 @@ export default function Home() {
                   <div className="text-6xl sm:text-7xl lg:text-8xl font-black mb-3 tracking-tight leading-none">
                     <span className="relative inline-block">
                       <ScrambleText
-                        text="Encrypted"
+                        text="Private"
                         className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 animate-gradient"
                         scrambleSpeed={50}
                         encryptSpeed={100}
