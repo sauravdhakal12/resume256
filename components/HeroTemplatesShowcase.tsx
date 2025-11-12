@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import { ResumeTheme } from "@/lib/types";
 import { getTemplateComponent } from "@/lib/template-registry";
-import { generateStableEncryptedContent } from "@/lib/demo-resumes";
+import { demoResumeContent } from "@/lib/demo-resumes";
 
 // Best templates for hero showcase - ordered by relevance and professionalism
 const themes: { value: ResumeTheme; label: string }[] = [
@@ -27,9 +27,6 @@ const themes: { value: ResumeTheme; label: string }[] = [
 ];
 
 function TemplatePreview({ theme }: { theme: ResumeTheme }) {
-  // Generate stable encrypted data based on theme name for SSR/CSR consistency
-  const encryptedContent = useMemo(() => generateStableEncryptedContent(theme), [theme]);
-
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
@@ -39,7 +36,7 @@ function TemplatePreview({ theme }: { theme: ResumeTheme }) {
             {/* Each template renders at its natural width; we scale the whole canvas down */}
             {/* The inner container has a white background to avoid transparency artifacts */}
             <div className="bg-white">
-              {React.createElement(getTemplateComponent(theme), { content: encryptedContent })}
+              {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
             </div>
           </div>
         </div>
