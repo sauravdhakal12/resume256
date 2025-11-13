@@ -4,6 +4,7 @@ import { useParams } from 'next/navigation';
 import ResumeEditor from '@/components/ResumeEditor';
 import LiveResumePreview from '@/components/LiveResumePreview';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
+import TemplateSelector from '@/components/TemplateSelector';
 import Loading from '@/components/Loading';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
@@ -137,7 +138,7 @@ export default function EditResumePage() {
       )}
 
       {/* Premium Header */}
-      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50 px-4 md:px-6 py-4 sticky top-0 z-10 shadow-lg">
+      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50 px-4 md:px-6 py-5 sticky top-0 z-10 shadow-lg">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0 flex-1">
             <button
@@ -151,25 +152,35 @@ export default function EditResumePage() {
               </svg>
               Back
             </button>
-            <input
-              type="text"
-              placeholder="Resume Title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-48 md:w-96 border-2 border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium"
-              required
-            />
+
+            {/* Premium Title Input with Icon */}
+            <div className="relative flex-1 max-w-xl">
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <input
+                type="text"
+                placeholder="Resume Title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent focus:shadow-lg transition-all duration-300 font-medium text-lg"
+                required
+              />
+              {title && (
+                <div className="absolute right-4 top-1/2 -translate-y-1/2">
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                </div>
+              )}
+            </div>
+
+            {/* Premium Template Selector - Desktop */}
             <div className="hidden lg:flex items-center gap-3">
-              <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Template</span>
-              <select
-                value={theme}
-                onChange={(e) => setTheme(e.target.value as ResumeTheme)}
-                className="border-2 border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium cursor-pointer"
-              >
-                {themes.map(t => (
-                  <option key={t.value} value={t.value}>{t.label}</option>
-                ))}
-              </select>
+              <TemplateSelector
+                selectedTheme={theme}
+                onThemeChange={setTheme}
+              />
               {dirty && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-3 py-1.5 rounded-full border border-amber-200 dark:border-amber-800 animate-pulse">
                   <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">

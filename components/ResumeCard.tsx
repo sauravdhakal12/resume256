@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ResumeContent } from '@/lib/types';
 import TemplatePreview from './TemplatePreview';
-import { TEMPLATE_METADATA } from '@/lib/template-metadata';
+import TemplateSelector from './TemplateSelector';
 
 interface ResumeCardProps {
   resume: ResumeListItem;
@@ -82,17 +82,10 @@ export default function ResumeCard({
         {/* Premium theme selector */}
         <div className="mb-4">
           <label className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 block uppercase tracking-wider">Template</label>
-          <select
-            value={resume.theme}
-            onChange={(e) => onThemeChange(resume.id, e.target.value as ResumeTheme)}
-            className="w-full text-sm border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 hover:bg-white dark:hover:bg-gray-700 cursor-pointer font-medium"
-          >
-            {TEMPLATE_METADATA.map((template) => (
-              <option key={template.value} value={template.value}>
-                {template.label}
-              </option>
-            ))}
-          </select>
+          <TemplateSelector
+            selectedTheme={resume.theme}
+            onThemeChange={(theme) => onThemeChange(resume.id, theme)}
+          />
         </div>
 
         {/* Premium status badge */}
