@@ -81,7 +81,6 @@ export default function ResumeCard({
 
         {/* Premium theme selector */}
         <div className="mb-4">
-          <label className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 block uppercase tracking-wider">Template</label>
           <TemplateSelector
             selectedTheme={resume.theme}
             onThemeChange={(theme) => onThemeChange(resume.id, theme)}
