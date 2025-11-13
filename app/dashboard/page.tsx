@@ -174,40 +174,62 @@ export default function AdminDashboard() {
         />
       )}
 
-      {/* Filter Section - Only show when user has encryption key */}
+      {/* Premium Filter Section */}
       {hasKey && (
-        <div className="flex items-center space-x-3 bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md border border-gray-200 dark:border-gray-700">
-          <input
-            type="checkbox"
-            id="includeArchived"
-            checked={includeArchived}
-            onChange={(e) => setIncludeArchived(e.target.checked)}
-            className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 dark:bg-gray-700 cursor-pointer"
-          />
-          <label htmlFor="includeArchived" className="text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer">
-            Show archived resumes
-          </label>
+        <div className="relative group">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div className="relative flex items-center space-x-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl p-5 shadow-lg border border-white/20 dark:border-gray-700/50 hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center space-x-3 flex-1">
+              <div className="relative">
+                <input
+                  type="checkbox"
+                  id="includeArchived"
+                  checked={includeArchived}
+                  onChange={(e) => setIncludeArchived(e.target.checked)}
+                  className="peer w-6 h-6 rounded-lg border-2 border-gray-300 dark:border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 dark:bg-gray-700 cursor-pointer transition-all duration-300 checked:scale-110"
+                />
+                <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 peer-checked:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+              </div>
+              <label htmlFor="includeArchived" className="text-sm font-semibold text-gray-700 dark:text-gray-300 cursor-pointer select-none">
+                Show archived resumes
+              </label>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+              <span className="font-medium">Filter</span>
+            </div>
+          </div>
         </div>
       )}
 
-      {/* Resume Grid */}
+      {/* Premium Resume Grid */}
       {resumes.length === 0 && hasKey ? (
         <EmptyResumeState />
       ) : resumes.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {resumes.map((resume) => (
-            <ResumeCard
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-fade-in">
+          {resumes.map((resume, index) => (
+            <div
               key={resume.id}
-              resume={resume}
-              isUpdating={updatingResumeId === resume.id || updatingShareResumeId === resume.id}
-              isConfirmDelete={confirmDeleteId === resume.id}
-              onPreview={handlePreview}
-              onShare={handleOpenShareModal}
-              onDuplicate={duplicateResume}
-              onArchive={(id, isArchived) => archiveResume(id, isArchived, includeArchived)}
-              onDelete={handleDeleteClick}
-              onThemeChange={updateTheme}
-            />
+              className="animate-fade-in"
+              style={{
+                animationDelay: `${index * 50}ms`,
+                animationFillMode: 'backwards'
+              }}
+            >
+              <ResumeCard
+                resume={resume}
+                isUpdating={updatingResumeId === resume.id || updatingShareResumeId === resume.id}
+                isConfirmDelete={confirmDeleteId === resume.id}
+                onPreview={handlePreview}
+                onShare={handleOpenShareModal}
+                onDuplicate={duplicateResume}
+                onArchive={(id, isArchived) => archiveResume(id, isArchived, includeArchived)}
+                onDelete={handleDeleteClick}
+                onThemeChange={updateTheme}
+              />
+            </div>
           ))}
         </div>
       ) : null}

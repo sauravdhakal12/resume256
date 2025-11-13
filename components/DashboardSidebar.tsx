@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
 import DashboardLogo from './DashboardLogo';
 import { useUser } from '@stackframe/stack';
+import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 
 interface NavItem {
   name: string;
@@ -22,6 +23,8 @@ export default function DashboardSidebar() {
   const { hasKey } = useEncryption();
   const user = useUser();
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const { state, toggleSidebar } = useDashboardState();
+  const isCollapsed = state.sidebarCollapsed;
 
   // Calculate total color issues for debug badge
   const totalColorIssues = useMemo(() => {
@@ -93,13 +96,41 @@ export default function DashboardSidebar() {
   };
 
   return (
-    <aside className="w-64 bg-gradient-to-b from-white via-gray-50/50 to-white dark:from-gray-900 dark:via-gray-800/30 dark:to-gray-900 border-r border-gray-200 dark:border-gray-700 flex flex-col sticky top-0 h-screen relative overflow-hidden">
+    <aside className={`
+      ${isCollapsed ? 'w-20' : 'w-64'}
+      bg-gradient-to-b from-white via-gray-50/50 to-white dark:from-gray-900 dark:via-gray-800/30 dark:to-gray-900
+      border-r border-gray-200 dark:border-gray-700 flex flex-col sticky top-0 h-screen relative overflow-hidden
+      transition-[width] duration-300 ease-in-out
+    `}>
       {/* Subtle gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 opacity-60"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 opacity-60 transition-opacity duration-300"></div>
 
-      {/* Logo at top of sidebar */}
+      {/* Logo and Toggle Button */}
       <div className="flex-shrink-0 px-4 pt-6 pb-4 border-b border-gray-200/50 dark:border-gray-700/50">
-        <DashboardLogo size="md" showText={true} />
+        <div className={`flex items-center transition-all duration-300 ${isCollapsed ? 'flex-col gap-3' : 'justify-between gap-2'}`}>
+          <div className="flex-shrink-0">
+            <DashboardLogo size={isCollapsed ? "sm" : "md"} showText={!isCollapsed} />
+          </div>
+          <button
+            onClick={toggleSidebar}
+            className={`
+              ${isCollapsed
+                ? 'w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl'
+                : 'p-2 hover:bg-gray-100 dark:hover:bg-gray-800'
+              }
+              rounded-lg transition-all duration-300 flex-shrink-0 flex items-center justify-center
+            `}
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            <svg className={`w-5 h-5 transition-all duration-300 ${isCollapsed ? '' : 'text-gray-600 dark:text-gray-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {isCollapsed ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Navigation Items - Start from top */}
@@ -111,7 +142,7 @@ export default function DashboardSidebar() {
               key={item.href}
               href={item.href}
               className={`
-                group relative flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-out
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
                   active
                     ? 'bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 text-blue-700 dark:text-blue-300 shadow-lg shadow-blue-500/10 dark:shadow-blue-500/5 scale-[1.02]'
@@ -121,12 +152,15 @@ export default function DashboardSidebar() {
               title={item.description}
             >
               {/* Active indicator - left border accent */}
-              {active && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 rounded-r-full shadow-lg shadow-blue-500/50"></div>
-              )}
+              <div className={`
+                absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 rounded-r-full shadow-lg shadow-blue-500/50
+                transition-all duration-300
+                ${active && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
+              `}></div>
 
               <span className={`
-                flex-shrink-0 mr-3.5 transition-all duration-300
+                flex-shrink-0 transition-all duration-300
+                ${isCollapsed ? '' : 'mr-3.5'}
                 ${active
                   ? 'text-blue-600 dark:text-blue-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-blue-500 dark:group-hover:text-blue-400 group-hover:scale-105'
@@ -134,11 +168,42 @@ export default function DashboardSidebar() {
               `}>
                 {item.icon}
               </span>
-              <span className="flex-1 font-medium">{item.name}</span>
+
+              {/* Text content - always rendered but with opacity transition */}
+              <span className={`
+                flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                ${isCollapsed
+                  ? 'opacity-0 max-w-0 pointer-events-none'
+                  : 'opacity-100 max-w-[200px] delay-150'
+                }
+              `}>
+                {item.name}
+              </span>
+
+              {/* Badge for expanded state */}
               {item.badge && (
-                <span className="ml-auto flex-shrink-0 w-5 h-5 flex items-center justify-center bg-gradient-to-br from-yellow-400 to-yellow-500 text-black text-xs font-bold rounded-full shadow-lg shadow-yellow-500/30 animate-pulse">
+                <span className={`
+                  ml-auto flex-shrink-0 w-5 h-5 flex items-center justify-center bg-gradient-to-br from-yellow-400 to-yellow-500 text-black text-xs font-bold rounded-full shadow-lg shadow-yellow-500/30 animate-pulse
+                  transition-all duration-300
+                  ${isCollapsed
+                    ? 'opacity-0 scale-0 max-w-0 pointer-events-none'
+                    : 'opacity-100 scale-100 max-w-[20px] delay-150'
+                  }
+                `}>
                   {item.badge}
                 </span>
+              )}
+
+              {/* Badge for collapsed state */}
+              {item.badge && (
+                <span className={`
+                  absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full shadow-lg shadow-yellow-500/30 animate-pulse
+                  transition-all duration-300
+                  ${isCollapsed
+                    ? 'opacity-100 scale-100 delay-150'
+                    : 'opacity-0 scale-0'
+                  }
+                `}></span>
               )}
             </Link>
           );
@@ -147,17 +212,20 @@ export default function DashboardSidebar() {
         {/* Developer Tools - Only in Development */}
         {process.env.NODE_ENV === 'development' && (
           <>
-            <div className="pt-6 pb-2">
+            <div className={`
+              pt-6 pb-2 transition-all duration-300 overflow-hidden
+              ${isCollapsed ? 'opacity-0 max-h-0' : 'opacity-100 max-h-20 delay-150'}
+            `}>
               <div className="px-4 text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider flex items-center gap-2">
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
-                <span>Developer</span>
+                <span className="whitespace-nowrap">Developer</span>
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
               </div>
             </div>
             <Link
               href="/dashboard/color-debug"
               className={`
-                group relative flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-out
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
                   pathname === '/dashboard/color-debug'
                     ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
@@ -167,12 +235,15 @@ export default function DashboardSidebar() {
               title="Debug color schemes"
             >
               {/* Active indicator for debug page */}
-              {pathname === '/dashboard/color-debug' && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50"></div>
-              )}
+              <div className={`
+                absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50
+                transition-all duration-300
+                ${pathname === '/dashboard/color-debug' && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
+              `}></div>
 
               <span className={`
-                flex-shrink-0 mr-3.5 transition-all duration-300
+                flex-shrink-0 transition-all duration-300
+                ${isCollapsed ? '' : 'mr-3.5'}
                 ${pathname === '/dashboard/color-debug'
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
@@ -182,7 +253,15 @@ export default function DashboardSidebar() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
                 </svg>
               </span>
-              <span className="flex-1 font-medium">
+
+              {/* Text content with smooth transition */}
+              <span className={`
+                flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                ${isCollapsed
+                  ? 'opacity-0 max-w-0 pointer-events-none'
+                  : 'opacity-100 max-w-[200px] delay-150'
+                }
+              `}>
                 Color Debug
                 {totalColorIssues > 0 && (
                   <span className="ml-1.5 text-orange-600 dark:text-orange-400 font-bold text-xs">
@@ -190,6 +269,18 @@ export default function DashboardSidebar() {
                   </span>
                 )}
               </span>
+
+              {/* Badge for collapsed state */}
+              {totalColorIssues > 0 && (
+                <span className={`
+                  absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-br from-orange-400 to-orange-500 rounded-full shadow-lg shadow-orange-500/30
+                  transition-all duration-300
+                  ${isCollapsed
+                    ? 'opacity-100 scale-100 delay-150'
+                    : 'opacity-0 scale-0'
+                  }
+                `}></span>
+              )}
             </Link>
           </>
         )}
@@ -200,29 +291,47 @@ export default function DashboardSidebar() {
         <div className="relative">
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'} px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300`}
+            title={isCollapsed ? user?.displayName || 'User' : undefined}
           >
             <div className="flex-shrink-0">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-semibold transition-all duration-300">
                 {user?.displayName?.charAt(0).toUpperCase() || 'U'}
               </div>
             </div>
-            <div className="flex-1 min-w-0 text-left">
-              <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
+
+            {/* User info with smooth transition */}
+            <div className={`
+              flex-1 min-w-0 text-left overflow-hidden transition-all duration-300
+              ${isCollapsed
+                ? 'opacity-0 max-w-0 pointer-events-none'
+                : 'opacity-100 max-w-[200px] delay-150'
+              }
+            `}>
+              <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate whitespace-nowrap">
                 {user?.displayName || 'User'}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+              <p className="text-xs text-gray-500 dark:text-gray-400 truncate whitespace-nowrap">
                 {user?.primaryEmail || 'user@example.com'}
               </p>
             </div>
-            <svg className={`w-4 h-4 text-gray-400 transition-transform ${showUserMenu ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+            {/* Dropdown arrow with smooth transition */}
+            <svg className={`
+              w-4 h-4 text-gray-400 transition-all duration-300
+              ${showUserMenu ? 'rotate-180' : ''}
+              ${isCollapsed
+                ? 'opacity-0 max-w-0 pointer-events-none'
+                : 'opacity-100 max-w-[16px] delay-150'
+              }
+            `} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
           </button>
 
           {/* Dropdown Menu */}
           {showUserMenu && (
-            <div className="absolute bottom-full left-0 right-0 mb-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden z-50">
+            <div className="absolute bottom-full left-0 right-0 mb-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden z-50 animate-fadeInScale">
               <Link
                 href="/dashboard/security"
                 className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"

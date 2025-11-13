@@ -81,19 +81,20 @@ export default function EditResumePage() {
   const themes = TEMPLATE_METADATA;
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
-      {/* Floating Download Button */}
+    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
+      {/* Premium Floating Download Button */}
       {resume?.private_token && (
         <div className="fixed top-20 right-6 z-50">
           <button
             onClick={downloadPdf}
             disabled={downloading}
-            className="group relative bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="group relative bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white p-4 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-110 overflow-hidden"
             aria-label={downloading ? "Generating PDF..." : "Download PDF"}
           >
+            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
             {downloading ? (
               <svg
-                className="w-5 h-5 animate-spin"
+                className="w-6 h-6 animate-spin relative z-10"
                 fill="none"
                 viewBox="0 0 24 24"
               >
@@ -113,7 +114,7 @@ export default function EditResumePage() {
               </svg>
             ) : (
               <svg
-                className="w-5 h-5"
+                className="w-6 h-6 relative z-10 group-hover:scale-110 transition-transform duration-300"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -126,25 +127,26 @@ export default function EditResumePage() {
                 />
               </svg>
             )}
-            {/* Tooltip */}
-            <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 dark:bg-gray-700 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            {/* Premium Tooltip */}
+            <span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-4 py-2 bg-gray-900/95 dark:bg-gray-800/95 backdrop-blur-sm text-white text-sm font-medium rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none shadow-xl border border-white/10">
               {downloading ? "Generating PDF..." : "Download PDF"}
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 w-2 h-2 bg-gray-900/95 dark:bg-gray-800/95 rotate-45 border-r border-t border-white/10"></div>
             </span>
           </button>
         </div>
       )}
 
-      {/* Header */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 md:px-6 py-3 sticky top-0 z-10">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+      {/* Premium Header */}
+      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50 px-4 md:px-6 py-4 sticky top-0 z-10 shadow-lg">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0 flex-1">
             <button
               type="button"
               onClick={handleCancel}
-              className="shrink-0 inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
+              className="group shrink-0 inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors duration-200"
               aria-label="Go back"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
               Back
@@ -154,56 +156,72 @@ export default function EditResumePage() {
               placeholder="Resume Title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-48 md:w-80 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+              className="w-48 md:w-96 border-2 border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium"
               required
             />
-            <div className="hidden md:flex items-center gap-2">
-              <span className="text-xs text-gray-600 dark:text-gray-400">Theme</span>
+            <div className="hidden lg:flex items-center gap-3">
+              <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Template</span>
               <select
                 value={theme}
                 onChange={(e) => setTheme(e.target.value as ResumeTheme)}
-                className="border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+                className="border-2 border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium cursor-pointer"
               >
                 {themes.map(t => (
                   <option key={t.value} value={t.value}>{t.label}</option>
                 ))}
               </select>
               {dirty && (
-                <span className="text-xs text-amber-600 dark:text-amber-400">Unsaved changes</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-3 py-1.5 rounded-full border border-amber-200 dark:border-amber-800 animate-pulse">
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                  </svg>
+                  Unsaved
+                </span>
               )}
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="md:hidden flex rounded border border-gray-300 dark:border-gray-600 overflow-hidden">
+          <div className="flex items-center gap-3">
+            {/* Premium Mobile Tab Switcher */}
+            <div className="md:hidden flex rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700 p-1 border border-gray-200 dark:border-gray-600">
               <button
                 onClick={() => setActiveTab('editor')}
-                className={`px-3 py-1 text-sm ${activeTab === 'editor' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
+                className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 ${
+                  activeTab === 'editor'
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg scale-105'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-gray-600'
+                }`}
               >
                 Editor
               </button>
               <button
                 onClick={() => setActiveTab('preview')}
-                className={`px-3 py-1 text-sm ${activeTab === 'preview' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
+                className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 ${
+                  activeTab === 'preview'
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg scale-105'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-gray-600'
+                }`}
               >
                 Preview
               </button>
             </div>
+            {/* Premium Save Button */}
             <button
               onClick={saveCurrent}
               disabled={saving || !previewContent}
-              className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-60 flex items-center gap-2"
+              className="group relative px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:from-gray-400 disabled:to-gray-500 text-white rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 overflow-hidden hover:scale-105"
             >
+              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               {saving ? (
                 <>
                   <Loading size="xs" color="text-white" />
-                  <span>Saving...</span>
+                  <span className="relative z-10">Saving...</span>
                 </>
               ) : (
                 <>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  Save
+                  <span className="relative z-10">Save</span>
                 </>
               )}
             </button>
@@ -211,27 +229,30 @@ export default function EditResumePage() {
         </div>
       </div>
 
-      {/* Split-screen layout */}
+      {/* Premium Split-screen layout */}
       <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden">
         {/* LEFT: Editor Form */}
         <div className={`w-full md:col-span-5 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
-          {/* Template Info */}
+          {/* Premium Template Info */}
           {(() => {
             const metadata = getTemplateMetadata(theme);
             return metadata ? (
-              <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                <div className="text-xs font-semibold text-blue-900 dark:text-blue-100 mb-1">
-                  {metadata.label}
+              <div className="mb-6 p-5 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 border-2 border-blue-200/50 dark:border-blue-700/50 rounded-2xl shadow-lg backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 animate-pulse"></div>
+                  <div className="text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+                    {metadata.label}
+                  </div>
                 </div>
-                <div className="text-[11px] text-blue-700 dark:text-blue-300 mb-2">
-                  Best for: {metadata.industries.slice(0, 3).join(', ')}
+                <div className="text-xs text-blue-700 dark:text-blue-300 font-medium">
+                  <span className="text-gray-600 dark:text-gray-400">Perfect for:</span> {metadata.industries.slice(0, 3).join(', ')}
                   {metadata.industries.length > 3 && ` +${metadata.industries.length - 3} more`}
                 </div>
               </div>
             ) : null;
           })()}
 
-          {/* Color Scheme Picker */}
+          {/* Premium Color Scheme Picker */}
           <div className="mb-6">
             <ColorSchemePicker
               templateTheme={theme}

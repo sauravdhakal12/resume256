@@ -19,9 +19,13 @@ interface SkillInputProps {
   onAdd: (skill: string) => void;
   onRemove: (index: number) => void;
   colorClass: string;
+  showHelp?: boolean; // Optional prop to show help text
 }
 
-function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass }: SkillInputProps) {
+/**
+ * Premium skill input component with tag-based UI
+ */
+function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass, showHelp = false }: SkillInputProps) {
   const [inputValue, setInputValue] = useState('');
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -48,7 +52,7 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass }:
 
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+      <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">
         {label}
       </label>
       {skills.length > 0 && (
@@ -56,13 +60,13 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass }:
           {skills.map((skill, idx) => (
             <span
               key={idx}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm border ${colorClass}`}
+              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border-2 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-105 ${colorClass}`}
             >
               <span>{skill}</span>
               <button
                 type="button"
                 onClick={() => onRemove(idx)}
-                className="hover:bg-black/10 dark:hover:bg-white/10 rounded-full p-0.5 transition-colors"
+                className="hover:bg-black/20 dark:hover:bg-white/20 rounded-full p-1 transition-all duration-200 hover:scale-110"
                 aria-label={`Remove ${skill}`}
               >
                 <svg
@@ -74,7 +78,7 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass }:
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={2.5}
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
@@ -89,11 +93,16 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass }:
         value={inputValue}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
-        className="border border-gray-300 dark:border-gray-600 rounded px-3 py-2 w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        className="border-2 border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 w-full bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium"
       />
-      <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
-        Press <kbd className="px-1.5 py-0.5 text-xs font-semibold bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded">Enter</kbd> to add, or use commas/semicolons
-      </p>
+      {showHelp && (
+        <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2">
+          <svg className="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Press <kbd className="px-2 py-1 text-xs font-bold bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-700 rounded-lg shadow-sm">Enter</kbd> to add, or use commas/semicolons
+        </p>
+      )}
     </div>
   );
 }
@@ -130,9 +139,10 @@ export default function ResumeEditor({
     }
   );
 
+  // Premium input styling
   const inputClass =
-    'border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400';
-  const textAreaClass = inputClass + ' w-full';
+    'border-2 border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium';
+  const textAreaClass = inputClass + ' w-full resize-none';
 
   const updateContent = (newContent: ResumeContent) => {
     setContent(newContent);
@@ -368,10 +378,17 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
-      {/* Contact Information */}
-      <section className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">Contact Information</h3>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      {/* Premium Contact Information Section */}
+      <section className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300">
+        <div className="flex items-center gap-2 mb-5">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md">
+            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Contact Information</h3>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
             type="text"
@@ -427,11 +444,18 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
         </div>
       </section>
 
-      {/* Summary */}
-      <section className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">Professional Summary</h3>
+      {/* Premium Summary Section */}
+      <section className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300">
+        <div className="flex items-center gap-2 mb-5">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-md">
+            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Professional Summary</h3>
+        </div>
         <textarea
-          placeholder="Write a brief professional summary..."
+          placeholder="Write a brief professional summary that highlights your key strengths and experience..."
           value={content.summary}
           onChange={(e) => updateContent({ ...content, summary: e.target.value })}
           className={`${textAreaClass} h-32`}
@@ -439,9 +463,16 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
         />
       </section>
 
-      {/* Skills */}
-      <section className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">Skills</h3>
+      {/* Premium Skills Section */}
+      <section className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300">
+        <div className="flex items-center gap-2 mb-5">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md">
+            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Skills</h3>
+        </div>
         <div className="space-y-5">
           <SkillInput
             label="Technical Skills"
@@ -449,7 +480,8 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             skills={content.skills.technical || []}
             onAdd={(skill) => addSkill('technical', skill)}
             onRemove={(index) => removeSkill('technical', index)}
-            colorClass="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 border-blue-200 dark:border-blue-700"
+            colorClass="bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border-blue-300 dark:border-blue-700"
+            showHelp={true}
           />
           <SkillInput
             label="Programming Languages"
@@ -457,7 +489,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             skills={content.skills.languages || []}
             onAdd={(skill) => addSkill('languages', skill)}
             onRemove={(index) => removeSkill('languages', index)}
-            colorClass="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 border-green-200 dark:border-green-700"
+            colorClass="bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 border-green-300 dark:border-green-700"
           />
           <SkillInput
             label="Frameworks & Libraries"
@@ -465,7 +497,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             skills={content.skills.frameworks || []}
             onAdd={(skill) => addSkill('frameworks', skill)}
             onRemove={(index) => removeSkill('frameworks', index)}
-            colorClass="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 border-purple-200 dark:border-purple-700"
+            colorClass="bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 border-purple-300 dark:border-purple-700"
           />
           <SkillInput
             label="Tools & Technologies"
@@ -473,26 +505,38 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             skills={content.skills.tools || []}
             onAdd={(skill) => addSkill('tools', skill)}
             onRemove={(index) => removeSkill('tools', index)}
-            colorClass="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 border-orange-200 dark:border-orange-700"
+            colorClass="bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200 border-orange-300 dark:border-orange-700"
           />
         </div>
       </section>
 
-      {/* Experience */}
-      <section className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Work Experience</h3>
+      {/* Premium Experience Section */}
+      <section className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300">
+        <div className="flex justify-between items-center mb-5">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-md">
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Work Experience</h3>
+          </div>
           <button
             type="button"
             onClick={addExperience}
-            className="text-sm bg-green-600 dark:bg-green-700 text-white px-3 py-1 rounded hover:bg-green-700 dark:hover:bg-green-600"
+            className="group relative w-10 h-10 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
+            aria-label="Add Experience"
+            title="Add Experience"
           >
-            + Add Experience
+            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+            <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+            </svg>
           </button>
         </div>
         {content.experience.map((exp, index) => (
-          <div key={exp.id} className="mb-6 p-4 border rounded">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+          <div key={exp.id} className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <input
                 type="text"
                 placeholder="Company *"
@@ -531,14 +575,14 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 className={inputClass}
                 disabled={exp.current}
               />
-              <label className="flex items-center space-x-2">
+              <label className="flex items-center gap-2 md:col-span-2">
                 <input
                   type="checkbox"
                   checked={exp.current}
                   onChange={(e) => updateExperience(index, 'current', e.target.checked)}
-                  className="rounded"
+                  className="w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 transition-all duration-200"
                 />
-                <span className="text-sm">Current Position</span>
+                <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Current Position</span>
               </label>
             </div>
             <textarea
@@ -547,45 +591,62 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
               onChange={(e) =>
                 updateExperience(index, 'description', e.target.value.split('\n'))
               }
-              className={`${textAreaClass} mb-3`}
+              className={`${textAreaClass} mb-4 h-32`}
               rows={4}
             />
-            <div className="mb-3">
+            <div className="mb-4">
               <SkillInput
                 label="Technologies Used"
                 placeholder="Type a technology and press Enter (e.g., React)"
                 skills={exp.technologies || []}
                 onAdd={(tech) => addExperienceTechnology(index, tech)}
                 onRemove={(techIndex) => removeExperienceTechnology(index, techIndex)}
-                colorClass="bg-cyan-100 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200 border-cyan-200 dark:border-cyan-700"
+                colorClass="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-700"
               />
             </div>
             <button
               type="button"
               onClick={() => removeExperience(index)}
-              className="text-sm text-red-600 hover:text-red-800"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
             >
+              <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
               Remove Experience
             </button>
           </div>
         ))}
       </section>
 
-      {/* Education */}
-      <section className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Education</h3>
+      {/* Premium Education Section */}
+      <section className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300">
+        <div className="flex justify-between items-center mb-5">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md">
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Education</h3>
+          </div>
           <button
             type="button"
             onClick={addEducation}
-            className="text-sm bg-green-600 dark:bg-green-700 text-white px-3 py-1 rounded hover:bg-green-700 dark:hover:bg-green-600"
+            className="group relative w-10 h-10 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
+            aria-label="Add Education"
+            title="Add Education"
           >
-            + Add Education
+            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+            <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+            </svg>
           </button>
         </div>
         {content.education.map((edu, index) => (
-          <div key={edu.id} className="mb-6 p-4 border rounded">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+          <div key={edu.id} className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <input
                 type="text"
                 placeholder="Institution *"
@@ -634,29 +695,44 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             <button
               type="button"
               onClick={() => removeEducation(index)}
-              className="text-sm text-red-600 hover:text-red-800"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
             >
+              <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
               Remove Education
             </button>
           </div>
         ))}
       </section>
 
-      {/* Projects */}
-      <section className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Projects</h3>
+      {/* Premium Projects Section */}
+      <section className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300">
+        <div className="flex justify-between items-center mb-5">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center shadow-md">
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Projects</h3>
+          </div>
           <button
             type="button"
             onClick={addProject}
-            className="text-sm bg-green-600 dark:bg-green-700 text-white px-3 py-1 rounded hover:bg-green-700 dark:hover:bg-green-600"
+            className="group relative w-10 h-10 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
+            aria-label="Add Project"
+            title="Add Project"
           >
-            + Add Project
+            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+            <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+            </svg>
           </button>
         </div>
         {content.projects.map((project, index) => (
-          <div key={project.id} className="mb-6 p-4 border rounded">
-            <div className="grid grid-cols-1 gap-3 mb-3">
+          <div key={project.id} className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300">
+            <div className="grid grid-cols-1 gap-4 mb-4">
               <input
                 type="text"
                 placeholder="Project Name *"
@@ -672,26 +748,26 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 className={textAreaClass}
                 rows={3}
               />
-              <div className="md:col-span-2">
+              <div>
                 <SkillInput
                   label="Technologies Used"
                   placeholder="Type a technology and press Enter (e.g., React)"
                   skills={project.technologies || []}
                   onAdd={(tech) => addProjectTechnology(index, tech)}
                   onRemove={(techIndex) => removeProjectTechnology(index, techIndex)}
-                  colorClass="bg-cyan-100 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200 border-cyan-200 dark:border-cyan-700"
+                  colorClass="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-700"
                 />
               </div>
               <input
                 type="url"
-                placeholder="Project Link"
+                placeholder="Project Link (optional)"
                 value={project.link}
                 onChange={(e) => updateProject(index, 'link', e.target.value)}
                 className={inputClass}
               />
               <input
                 type="url"
-                placeholder="GitHub Link"
+                placeholder="GitHub Link (optional)"
                 value={project.github}
                 onChange={(e) => updateProject(index, 'github', e.target.value)}
                 className={inputClass}
@@ -700,8 +776,11 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             <button
               type="button"
               onClick={() => removeProject(index)}
-              className="text-sm text-red-600 hover:text-red-800"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
             >
+              <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
               Remove Project
             </button>
           </div>

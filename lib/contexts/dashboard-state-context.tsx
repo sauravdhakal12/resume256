@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { ResumeContent, ResumeTheme, ResumeListItem } from '@/lib/types';
 
 interface ResumesViewState {
@@ -26,6 +26,7 @@ interface CreateNewViewState {
 interface DashboardState {
   resumesView: ResumesViewState;
   createNewView: CreateNewViewState;
+  sidebarCollapsed: boolean;
 }
 
 interface DashboardStateContextType {
@@ -37,6 +38,8 @@ interface DashboardStateContextType {
   setLoading: (loading: boolean) => void;
   setHasExistingResumes: (hasExisting: boolean) => void;
   setCheckingResumes: (checking: boolean) => void;
+  setSidebarCollapsed: (collapsed: boolean) => void;
+  toggleSidebar: () => void;
 }
 
 const defaultCreateNewState: CreateNewViewState = {
@@ -58,12 +61,26 @@ const defaultState: DashboardState = {
     checkingResumes: true,
   },
   createNewView: defaultCreateNewState,
+  sidebarCollapsed: true, // Default to collapsed for more working space
 };
 
 const DashboardStateContext = createContext<DashboardStateContextType | undefined>(undefined);
 
 export function DashboardStateProvider({ children }: { children: ReactNode }) {
+  // Always start with defaultState to prevent hydration mismatch
+  // localStorage will be read after mount in useEffect
   const [state, setState] = useState<DashboardState>(defaultState);
+
+  // Read localStorage after component mounts to avoid SSR hydration mismatch
+  useEffect(() => {
+    const saved = localStorage.getItem('dashboard-sidebar-collapsed');
+    if (saved !== null) {
+      setState(prev => ({
+        ...prev,
+        sidebarCollapsed: saved === 'true',
+      }));
+    }
+  }, []);
 
   const updateResumesView = (updates: Partial<ResumesViewState>) => {
     setState(prev => ({
@@ -138,6 +155,31 @@ export function DashboardStateProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const setSidebarCollapsed = (collapsed: boolean) => {
+    setState(prev => ({
+      ...prev,
+      sidebarCollapsed: collapsed,
+    }));
+    // Persist to localStorage
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('dashboard-sidebar-collapsed', String(collapsed));
+    }
+  };
+
+  const toggleSidebar = () => {
+    setState(prev => {
+      const newCollapsed = !prev.sidebarCollapsed;
+      // Persist to localStorage
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('dashboard-sidebar-collapsed', String(newCollapsed));
+      }
+      return {
+        ...prev,
+        sidebarCollapsed: newCollapsed,
+      };
+    });
+  };
+
   return (
     <DashboardStateContext.Provider
       value={{
@@ -149,6 +191,8 @@ export function DashboardStateProvider({ children }: { children: ReactNode }) {
         setLoading,
         setHasExistingResumes,
         setCheckingResumes,
+        setSidebarCollapsed,
+        toggleSidebar,
       }}
     >
       {children}
