@@ -152,10 +152,10 @@ export default function NewResumePage() {
   const themes = TEMPLATE_METADATA;
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
       {/* Premium Header */}
-      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50 px-4 md:px-6 py-5 sticky top-0 z-10 shadow-lg">
-        <div className="flex items-center justify-between gap-4">
+      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 pb-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
+        <div className="flex items-center justify-between gap-4 pt-3">
           <div className="flex items-center gap-4 min-w-0 flex-1">
             {/* Premium Title Input with Icon */}
             <div className="relative flex-1 max-w-2xl">
@@ -169,12 +169,12 @@ export default function NewResumePage() {
                 placeholder="Resume Title (e.g., Software Engineer - Tech Company)"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent focus:shadow-lg transition-all duration-300 font-medium text-lg"
+                className="w-full pl-12 pr-4 py-3 border border-gray-200/60 dark:border-gray-600/60 rounded-2xl bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-300 dark:focus:border-purple-600 focus:shadow-xl focus:shadow-purple-500/10 transition-all duration-300 font-medium text-lg hover:border-gray-300 dark:hover:border-gray-500"
                 required
               />
               {title && (
                 <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-lg shadow-green-500/50" />
                 </div>
               )}
             </div>
@@ -189,23 +189,23 @@ export default function NewResumePage() {
           </div>
           <div className="flex items-center gap-3">
             {/* Premium Mobile Tab Switcher */}
-            <div className="md:hidden flex rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700 p-1 border border-gray-200 dark:border-gray-600">
+            <div className="md:hidden flex rounded-2xl overflow-hidden bg-white/70 dark:bg-gray-700/70 backdrop-blur-sm p-1.5 border border-gray-200/60 dark:border-gray-600/60 shadow-sm">
               <button
                 onClick={() => setActiveTab('editor')}
-                className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 ${
+                className={`px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-300 ${
                   activeTab === 'editor'
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg scale-105'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-gray-600'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-white/80 dark:hover:bg-gray-600/80'
                 }`}
               >
                 Editor
               </button>
               <button
                 onClick={() => setActiveTab('preview')}
-                className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 ${
+                className={`px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-300 ${
                   activeTab === 'preview'
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg scale-105'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-gray-600'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-white/80 dark:hover:bg-gray-600/80'
                 }`}
               >
                 Preview
@@ -215,7 +215,7 @@ export default function NewResumePage() {
             <button
               onClick={saveCurrent}
               disabled={saving || !previewContent}
-              className="group relative px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:from-gray-400 disabled:to-gray-500 text-white rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 overflow-hidden hover:scale-105"
+              className="group relative px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:from-gray-400 disabled:to-gray-500 text-white rounded-2xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 overflow-hidden hover:scale-105"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               {saving ? (
@@ -246,7 +246,7 @@ export default function NewResumePage() {
 
       {/* Premium Import Notice */}
       {showImportNotice && (
-        <div className="mx-4 md:mx-6 mt-4 p-5 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 dark:from-emerald-900/30 dark:via-green-900/30 dark:to-teal-900/30 border-2 border-emerald-200 dark:border-emerald-800 rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
+        <div className="mx-4 md:mx-6 mt-8 p-5 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 dark:from-emerald-900/30 dark:via-green-900/30 dark:to-teal-900/30 border-2 border-emerald-200 dark:border-emerald-800 rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
           <div className="flex items-start gap-4">
             <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg">
               <svg
@@ -278,7 +278,7 @@ export default function NewResumePage() {
       )}
 
       {/* Premium Split-screen layout */}
-      <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden">
+      <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden pt-6">
         {/* LEFT: Editor Form */}
         <div className={`w-full md:col-span-5 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
           {/* Premium Template Info */}

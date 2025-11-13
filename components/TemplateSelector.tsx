@@ -71,7 +71,7 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="group relative flex items-center gap-3 px-4 py-2.5 bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/30 dark:to-indigo-900/30 border-2 border-purple-200 dark:border-purple-700 rounded-xl hover:border-purple-400 dark:hover:border-purple-500 transition-all duration-300 hover:shadow-lg hover:scale-105"
+        className="group relative flex items-center gap-3 px-4 py-2.5 bg-gradient-to-r from-purple-50/80 to-indigo-50/80 dark:from-purple-900/30 dark:to-indigo-900/30 backdrop-blur-sm border border-purple-200/60 dark:border-purple-700/60 rounded-2xl hover:border-purple-400 dark:hover:border-purple-500 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10 hover:scale-105"
       >
         <div className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
           {selectedTemplate && getTemplateIcon(selectedTemplate)}
