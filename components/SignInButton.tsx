@@ -8,6 +8,7 @@ interface SignInButtonProps {
   className?: string;
   children?: React.ReactNode;
   disabled?: boolean;
+  disabledMessage?: string;
 }
 
 export default function SignInButton({
@@ -15,7 +16,8 @@ export default function SignInButton({
   size = 'lg',
   className = '',
   children,
-  disabled = false
+  disabled = false,
+  disabledMessage
 }: SignInButtonProps) {
   const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-300';
   const enabledStyles = 'shadow-xl hover:shadow-2xl transform hover:-translate-y-1 hover:scale-105';
@@ -62,7 +64,7 @@ export default function SignInButton({
   );
 
   if (disabled) {
-    return (
+    const button = (
       <button
         disabled
         className={`group w-full sm:w-auto ${baseStyles} ${disabledStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
@@ -70,6 +72,25 @@ export default function SignInButton({
         {content}
       </button>
     );
+
+    // If there's a disabled message, wrap in tooltip
+    if (disabledMessage) {
+      return (
+        <div className="relative inline-block w-full sm:w-auto group/tooltip">
+          {button}
+          {/* Tooltip */}
+          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded-lg shadow-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 whitespace-nowrap pointer-events-none z-50">
+            {disabledMessage}
+            {/* Tooltip arrow */}
+            <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px">
+              <div className="border-8 border-transparent border-t-slate-800"></div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return button;
   }
 
   return (

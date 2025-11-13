@@ -55,7 +55,12 @@ export default function Home() {
 
                 {/* Prominent CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <SignInButton variant="primary" size="lg" disabled={!isDevelopment} />
+                  <SignInButton
+                    variant="primary"
+                    size="lg"
+                    disabled={!isDevelopment}
+                    disabledMessage={!isDevelopment ? "Registrations opening soon" : undefined}
+                  />
                   <Link
                     href="/demo"
                     className="hidden sm:inline-flex group relative items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 bg-white rounded-xl hover:bg-slate-50 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-slate-200 hover:border-blue-300 transform hover:-translate-y-1 hover:scale-105"
