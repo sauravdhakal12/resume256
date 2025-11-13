@@ -36,235 +36,294 @@ export default function SecuritySettingsPage() {
   });
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Security Settings</h1>
+    <div className="relative min-h-screen -m-10 p-10">
+      {/* Premium animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-400/10 dark:bg-blue-500/5 rounded-full blur-3xl animate-blob"></div>
+        <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-400/10 dark:bg-purple-500/5 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-pink-400/10 dark:bg-pink-500/5 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
+      </div>
 
-      {/* Export Key */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
-          Export Encryption Keys
-        </h2>
-        <p className="text-gray-600 dark:text-gray-400 mb-4">
-          Export all your encryption keys (master key + keys for shareable resumes) to back them up or use them on another device.
-          Store them securely in a password manager.
-        </p>
+      <div className="relative max-w-4xl mx-auto">
+        {/* Premium heading with gradient */}
+        <div className="mb-10">
+          <h1 className="text-4xl sm:text-5xl font-black mb-3 tracking-tight">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500">
+              Security
+            </span>
+            <span className="text-slate-800 dark:text-slate-100"> Settings</span>
+          </h1>
+          <p className="text-slate-600 dark:text-slate-400 text-lg">
+            Manage your encryption keys and account security
+          </p>
+        </div>
 
-        {!showKey ? (
-          <button
-            onClick={handleExportKey}
-            className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors"
-          >
-            Export Keys
-          </button>
-        ) : (
-          <div>
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-4">
-              <div className="flex">
-                <svg
-                  className="w-5 h-5 text-yellow-600 dark:text-yellow-500 mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                  />
-                </svg>
-                <div>
-                  <p className="text-sm font-medium text-yellow-800 dark:text-yellow-300">
-                    Keep this key secure!
-                  </p>
-                  <p className="text-sm text-yellow-700 dark:text-yellow-400">
-                    Anyone with this key can decrypt your resume data.
-                  </p>
+        {/* Export Key */}
+        <div className="relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-blue-100 dark:border-gray-700 p-8 mb-8 overflow-hidden">
+          {/* Decorative corner accent */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-sky-500/10 rounded-bl-full"></div>
+          <h2 className="relative text-2xl font-bold text-slate-800 dark:text-slate-100 mb-3">
+            Export Encryption Keys
+          </h2>
+          <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+            Export all your encryption keys (master key + keys for shareable resumes) to back them up or use them on another device.
+            Store them securely in a password manager.
+          </p>
+
+          {!showKey ? (
+            <button
+              onClick={handleExportKey}
+              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 rounded-xl hover:from-blue-700 hover:to-sky-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            >
+              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              Export Keys
+            </button>
+          ) : (
+            <div>
+              <div className="bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-900/20 dark:to-amber-900/20 border-2 border-yellow-300 dark:border-yellow-700 rounded-xl p-5 mb-6 backdrop-blur-sm shadow-lg">
+                <div className="flex">
+                  <svg
+                    className="w-6 h-6 text-yellow-600 dark:text-yellow-400 mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
+                  </svg>
+                  <div>
+                    <p className="text-base font-bold text-yellow-900 dark:text-yellow-200">
+                      Keep this key secure!
+                    </p>
+                    <p className="text-sm text-yellow-800 dark:text-yellow-300 mt-1">
+                      Anyone with this key can decrypt your resume data.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="relative">
-              <textarea
-                value={exportedKey}
-                readOnly
-                rows={4}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg font-mono text-sm bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100"
-              />
+              <div className="relative">
+                <textarea
+                  value={exportedKey}
+                  readOnly
+                  rows={4}
+                  className="w-full px-4 py-3 border-2 border-slate-300 dark:border-slate-600 rounded-xl font-mono text-sm bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-inner"
+                />
+                <button
+                  onClick={handleCopyKey}
+                  className="absolute top-3 right-3 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg border-2 border-slate-300 dark:border-slate-600 text-sm font-semibold transition-all duration-200 shadow-md hover:shadow-lg"
+                >
+                  {copied ? '✓ Copied!' : 'Copy'}
+                </button>
+              </div>
+
               <button
-                onClick={handleCopyKey}
-                className="absolute top-2 right-2 bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-3 py-1 rounded border border-gray-300 dark:border-gray-600 text-sm transition-colors"
+                onClick={() => {
+                  setShowKey(false);
+                  setExportedKey('');
+                }}
+                className="mt-5 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold transition-colors"
               >
-                {copied ? 'Copied!' : 'Copy'}
+                Hide Key
               </button>
             </div>
+          )}
+        </div>
 
-            <button
-              onClick={() => {
-                setShowKey(false);
-                setExportedKey('');
-              }}
-              className="mt-4 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-medium"
-            >
-              Hide Key
-            </button>
+        {/* Danger Zone - Delete Key & Account */}
+        <div className="relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-red-200 dark:border-red-700 p-8 overflow-hidden">
+          {/* Decorative corner accent */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-red-500/10 to-pink-500/10 rounded-bl-full"></div>
+
+          <h2 className="relative text-2xl font-bold text-red-900 dark:text-red-400 mb-4">Danger Zone</h2>
+
+          <div className="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 border-2 border-red-300 dark:border-red-700 rounded-xl p-5 mb-8 backdrop-blur-sm shadow-lg">
+            <p className="text-sm font-semibold text-red-800 dark:text-red-300">
+              These actions cannot be undone. Make sure you have exported any data you want to keep before proceeding.
+            </p>
           </div>
-        )}
-      </div>
 
-      {/* Danger Zone - Delete Key & Account */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-red-200 dark:border-red-800 p-6">
-        <h2 className="text-xl font-semibold text-red-900 dark:text-red-400 mb-4">Danger Zone</h2>
+          {/* Delete Encryption Key Section */}
+          <div className="mb-8 pb-8 border-b-2 border-slate-200 dark:border-slate-700">
+            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">Delete Encryption Key</h3>
+            <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+              Deleting your encryption key will prevent you from accessing your encrypted
+              resume data. This action cannot be undone.
+            </p>
 
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
-          <p className="text-sm text-red-700 dark:text-red-400">
-            These actions cannot be undone. Make sure you have exported any data you want to keep before proceeding.
-          </p>
+            {!showDeleteConfirm ? (
+              <button
+                onClick={() => setShowDeleteConfirm(true)}
+                className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                Delete Encryption Key
+              </button>
+            ) : (
+              <div className="space-y-5">
+                <div className="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 border-2 border-red-300 dark:border-red-700 rounded-xl p-5 backdrop-blur-sm shadow-lg">
+                  <p className="text-base font-bold text-red-900 dark:text-red-200 mb-2">
+                    ⚠️ Warning: This will permanently delete your encryption key!
+                  </p>
+                  <p className="text-sm text-red-800 dark:text-red-300">
+                    You will lose access to all encrypted resume data. Make sure you have
+                    exported your key before proceeding.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
+                    Type <span className="font-mono font-bold text-red-600 dark:text-red-400">DELETE</span> to confirm
+                  </label>
+                  <input
+                    type="text"
+                    value={deleteConfirmText}
+                    onChange={(e) => setDeleteConfirmText(e.target.value)}
+                    className="w-full px-4 py-3 border-2 border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono shadow-inner"
+                    placeholder="DELETE"
+                  />
+                </div>
+
+                <div className="flex space-x-3">
+                  <button
+                    onClick={handleDeleteKey}
+                    disabled={deleteConfirmText !== 'DELETE'}
+                    className="px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
+                  >
+                    Confirm Delete
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShowDeleteConfirm(false);
+                      setDeleteConfirmText('');
+                    }}
+                    className="px-6 py-3 text-base font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Delete Account Section */}
+          <div>
+            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">Delete Account</h3>
+            <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+              Permanently delete your account and all associated data. This will delete:
+            </p>
+            <ul className="text-slate-600 dark:text-slate-400 mb-6 list-disc list-inside space-y-2 ml-2">
+              <li>All your resumes and their content</li>
+              <li>All share links</li>
+              <li>Your encryption keys</li>
+              <li>All other account data</li>
+            </ul>
+
+            {!showDeleteAccountConfirm ? (
+              <button
+                onClick={() => setShowDeleteAccountConfirm(true)}
+                className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6" />
+                </svg>
+                Delete Account
+              </button>
+            ) : (
+              <div className="space-y-5">
+                <div className="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 border-2 border-red-300 dark:border-red-700 rounded-xl p-5 backdrop-blur-sm shadow-lg">
+                  <p className="text-base font-bold text-red-900 dark:text-red-200 mb-2">
+                    ⚠️ Warning: This will permanently delete your account and all data!
+                  </p>
+                  <p className="text-sm text-red-800 dark:text-red-300">
+                    This action is irreversible. All your resumes, share links, and encryption keys will be permanently deleted.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
+                    Type <span className="font-mono font-bold text-red-600 dark:text-red-400">DELETE MY ACCOUNT</span> to confirm
+                  </label>
+                  <input
+                    type="text"
+                    value={deleteAccountConfirmText}
+                    onChange={(e) => setDeleteAccountConfirmText(e.target.value)}
+                    className="w-full px-4 py-3 border-2 border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono shadow-inner"
+                    placeholder="DELETE MY ACCOUNT"
+                    disabled={isDeleting}
+                  />
+                </div>
+
+                <div className="flex space-x-3">
+                  <button
+                    onClick={handleDeleteAccount}
+                    disabled={deleteAccountConfirmText !== 'DELETE MY ACCOUNT' || isDeleting}
+                    className="px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
+                  >
+                    {isDeleting ? 'Deleting...' : 'Confirm Delete Account'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShowDeleteAccountConfirm(false);
+                      setDeleteAccountConfirmText('');
+                    }}
+                    disabled={isDeleting}
+                    className="px-6 py-3 text-base font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Delete Encryption Key Section */}
-        <div className="mb-8 pb-8 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">Delete Encryption Key</h3>
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            Deleting your encryption key will prevent you from accessing your encrypted
-            resume data. This action cannot be undone.
-          </p>
+        {/* Information */}
+        <div className="mt-8 relative bg-gradient-to-r from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 border-2 border-blue-200 dark:border-blue-700 rounded-2xl p-6 backdrop-blur-sm shadow-lg overflow-hidden">
+          {/* Decorative corner accent */}
+          <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-blue-500/10 to-sky-500/10 rounded-tr-full"></div>
 
-          {!showDeleteConfirm ? (
-            <button
-              onClick={() => setShowDeleteConfirm(true)}
-              className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors"
-            >
-              Delete Encryption Key
-            </button>
-          ) : (
-            <div className="space-y-4">
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-                <p className="text-sm font-medium text-red-800 dark:text-red-300 mb-2">
-                  ⚠️ Warning: This will permanently delete your encryption key!
-                </p>
-                <p className="text-sm text-red-700 dark:text-red-400">
-                  You will lose access to all encrypted resume data. Make sure you have
-                  exported your key before proceeding.
-                </p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Type <span className="font-mono font-bold">DELETE</span> to confirm
-                </label>
-                <input
-                  type="text"
-                  value={deleteConfirmText}
-                  onChange={(e) => setDeleteConfirmText(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
-                  placeholder="DELETE"
-                />
-              </div>
-
-              <div className="flex space-x-3">
-                <button
-                  onClick={handleDeleteKey}
-                  disabled={deleteConfirmText !== 'DELETE'}
-                  className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Confirm Delete
-                </button>
-                <button
-                  onClick={() => {
-                    setShowDeleteConfirm(false);
-                    setDeleteConfirmText('');
-                  }}
-                  className="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-medium py-2 px-4 rounded-lg transition-colors"
-                >
-                  Cancel
-                </button>
-              </div>
+          <div className="relative">
+            <div className="flex items-center mb-4">
+              <svg className="w-6 h-6 text-blue-600 dark:text-blue-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h3 className="text-lg font-bold text-blue-900 dark:text-blue-300">
+                About Encryption
+              </h3>
             </div>
-          )}
+            <ul className="text-sm text-blue-800 dark:text-blue-400 space-y-2.5 ml-9">
+              <li className="flex items-start">
+                <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
+                <span>Your data is encrypted using AES-256-GCM encryption</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
+                <span>The encryption key is stored only in your browser</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
+                <span>The server never has access to your unencrypted data</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
+                <span>You must import your key on each device you use</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
+                <span>Keep your encryption key backed up in a secure location</span>
+              </li>
+            </ul>
+          </div>
         </div>
-
-        {/* Delete Account Section */}
-        <div>
-          <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">Delete Account</h3>
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            Permanently delete your account and all associated data. This will delete:
-          </p>
-          <ul className="text-gray-600 dark:text-gray-400 mb-4 list-disc list-inside space-y-1">
-            <li>All your resumes and their content</li>
-            <li>All share links</li>
-            <li>Your encryption keys</li>
-            <li>All other account data</li>
-          </ul>
-
-          {!showDeleteAccountConfirm ? (
-            <button
-              onClick={() => setShowDeleteAccountConfirm(true)}
-              className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors"
-            >
-              Delete Account
-            </button>
-          ) : (
-            <div className="space-y-4">
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-                <p className="text-sm font-medium text-red-800 dark:text-red-300 mb-2">
-                  ⚠️ Warning: This will permanently delete your account and all data!
-                </p>
-                <p className="text-sm text-red-700 dark:text-red-400">
-                  This action is irreversible. All your resumes, share links, and encryption keys will be permanently deleted.
-                </p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Type <span className="font-mono font-bold">DELETE MY ACCOUNT</span> to confirm
-                </label>
-                <input
-                  type="text"
-                  value={deleteAccountConfirmText}
-                  onChange={(e) => setDeleteAccountConfirmText(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
-                  placeholder="DELETE MY ACCOUNT"
-                  disabled={isDeleting}
-                />
-              </div>
-
-              <div className="flex space-x-3">
-                <button
-                  onClick={handleDeleteAccount}
-                  disabled={deleteAccountConfirmText !== 'DELETE MY ACCOUNT' || isDeleting}
-                  className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isDeleting ? 'Deleting...' : 'Confirm Delete Account'}
-                </button>
-                <button
-                  onClick={() => {
-                    setShowDeleteAccountConfirm(false);
-                    setDeleteAccountConfirmText('');
-                  }}
-                  disabled={isDeleting}
-                  className="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Cancel
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Information */}
-      <div className="mt-6 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-        <h3 className="text-sm font-medium text-blue-900 dark:text-blue-300 mb-2">
-          About Encryption
-        </h3>
-        <ul className="text-sm text-blue-800 dark:text-blue-400 space-y-1">
-          <li>• Your data is encrypted using AES-256-GCM encryption</li>
-          <li>• The encryption key is stored only in your browser</li>
-          <li>• The server never has access to your unencrypted data</li>
-          <li>• You must import your key on each device you use</li>
-          <li>• Keep your encryption key backed up in a secure location</li>
-        </ul>
       </div>
     </div>
   );
