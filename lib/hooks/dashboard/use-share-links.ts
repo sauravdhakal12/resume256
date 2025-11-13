@@ -99,7 +99,6 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
             link.id === linkId ? updatedLink : link
           ),
         }));
-        showToast('Alias updated successfully!', 'success');
       } else if (response.status === 429) {
         const errorData = await response.json();
         const retryAfter = errorData.retryAfter || 0;
@@ -128,7 +127,6 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           ...prev,
           [resumeId]: (prev[resumeId] || []).filter(link => link.id !== linkId),
         }));
-        showToast('Share link deleted', 'success');
       } else if (response.status === 429) {
         const errorData = await response.json();
         const retryAfter = errorData.retryAfter || 0;
@@ -220,8 +218,6 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           await createShareLink(resumeId, 'Default');
           // No need to fetch - createShareLink already updates local state
         }
-
-        showToast('Resume is now shareable!', 'success');
       } catch (error) {
         console.error('Error making resume shareable:', error);
         showToast('Failed to make resume shareable: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');

@@ -159,7 +159,6 @@ export function useResumeEditor({
       setSaving(true);
       try {
         await updateEncryptedResume(resumeId, title, content, { theme, colorScheme });
-        showToast('Resume updated successfully!', 'success');
         setDirty(false);
         initialContentRef.current = JSON.stringify(content);
       } catch (error) {

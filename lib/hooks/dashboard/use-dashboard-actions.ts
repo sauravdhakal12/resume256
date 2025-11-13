@@ -70,7 +70,6 @@ export function useDashboardActions({
 
       // Add the new resume to the list with decrypted title
       setResumes(prevResumes => [{...newResume, title: decryptedTitle}, ...prevResumes]);
-      showToast('Demo resume added successfully', 'success');
     } catch (error) {
       console.error('Error adding demo resume:', error);
       showToast('Failed to add demo resume', 'error');
@@ -103,7 +102,6 @@ export function useDashboardActions({
 
         // Add the new resume to the list with decrypted title
         setResumes(prevResumes => [{...newResume, title: decryptedTitle}, ...prevResumes]);
-        showToast('Resume duplicated successfully', 'success');
       } else if (response.status === 429) {
         const errorData = await response.json();
         const retryAfter = errorData.retryAfter || 0;
@@ -139,7 +137,6 @@ export function useDashboardActions({
             r.id === id ? { ...r, is_archived: !isArchived } : r
           )
         );
-        showToast(isArchived ? 'Resume unarchived' : 'Resume archived', 'success');
       } else if (response.status === 429) {
         const errorData = await response.json();
         const retryAfter = errorData.retryAfter || 0;
@@ -205,7 +202,6 @@ export function useDashboardActions({
 
         // Remove the resume from the local state instead of refetching
         setResumes(prevResumes => prevResumes.filter(r => r.id !== id));
-        showToast('Resume deleted successfully', 'success');
       } else if (response.status === 429) {
         const errorData = await response.json();
         const retryAfter = errorData.retryAfter || 0;

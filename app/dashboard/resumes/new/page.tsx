@@ -126,7 +126,6 @@ export default function NewResumePage() {
     setSaving(true);
     try {
       await createEncryptedResume(title, content, theme, false, colorScheme);
-      showToast('Resume created successfully!', 'success');
       // Reset the form state in context after successful save
       resetCreateNewView();
       router.push('/dashboard');
