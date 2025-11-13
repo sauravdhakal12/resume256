@@ -133,16 +133,12 @@ export function useDashboardActions({
 
       if (response.ok) {
         // Update the resume in the local state instead of refetching
-        setResumes(prevResumes => {
-          // If we're not showing archived and we just archived it, remove it from the list
-          if (!includeArchived && !isArchived) {
-            return prevResumes.filter(r => r.id !== id);
-          }
-          // Otherwise, update the is_archived flag
-          return prevResumes.map(r =>
+        // Always keep all resumes in state - filtering is done client-side
+        setResumes(prevResumes =>
+          prevResumes.map(r =>
             r.id === id ? { ...r, is_archived: !isArchived } : r
-          );
-        });
+          )
+        );
         showToast(isArchived ? 'Resume unarchived' : 'Resume archived', 'success');
       } else if (response.status === 429) {
         const errorData = await response.json();

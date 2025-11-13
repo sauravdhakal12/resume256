@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { ResumeListItem } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
@@ -39,10 +39,11 @@ export default function AdminDashboard() {
   };
 
   // Define fetchResumes before hooks that depend on it
+  // Always fetch ALL resumes (including archived) and filter client-side
   const fetchResumes = async () => {
     try {
       setLoading(true);
-      const data = await fetchEncryptedResumes(includeArchived);
+      const data = await fetchEncryptedResumes(true); // Always fetch all resumes
       setResumes(data);
     } catch (error) {
       console.error('Error fetching resumes:', error);
@@ -117,17 +118,30 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     // Generate a key for this fetch to track if we need to refetch
-    const fetchKey = `${includeArchived}-${hasKey}`;
+    const fetchKey = `${hasKey}`;
     const lastFetchKey = state.resumesView.lastFetchKey;
 
     // Only fetch if we have a key and either:
     // 1. We haven't fetched yet (no resumes and not loading)
-    // 2. The fetch parameters changed (includeArchived or hasKey changed)
+    // 2. hasKey changed (user just set up encryption)
     if (hasKey && (fetchKey !== lastFetchKey || (resumes.length === 0 && !loading))) {
       updateResumesView({ lastFetchKey: fetchKey });
       fetchResumes();
     }
-  }, [includeArchived, hasKey]);
+  }, [hasKey]); // Removed includeArchived - we filter client-side now
+
+  // Calculate archived count
+  const archivedCount = useMemo(() => {
+    return resumes.filter(r => r.is_archived).length;
+  }, [resumes]);
+
+  // Filter resumes based on includeArchived toggle (client-side filtering)
+  const displayedResumes = useMemo(() => {
+    if (includeArchived) {
+      return resumes; // Show all resumes
+    }
+    return resumes.filter(r => !r.is_archived); // Show only non-archived
+  }, [resumes, includeArchived]);
 
   // Show unified loading spinner
   const isLoading = checkingResumes || (loading && hasKey);
@@ -144,7 +158,7 @@ export default function AdminDashboard() {
     <div className="space-y-8">
       {/* Header Section with Stats */}
       <DashboardHeader
-        resumeCount={resumes.length}
+        resumeCount={displayedResumes.length}
         totalViews={resumes.reduce((sum, r) => sum + (r.view_count || 0), 0)}
         hasKey={hasKey}
         isAdding={isAdding}
@@ -174,42 +188,90 @@ export default function AdminDashboard() {
         />
       )}
 
-      {/* Premium Filter Section */}
+      {/* Luxury Archive Filter Toggle */}
       {hasKey && (
         <div className="relative group">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          <div className="relative flex items-center space-x-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl p-5 shadow-lg border border-white/20 dark:border-gray-700/50 hover:shadow-xl transition-all duration-300">
-            <div className="flex items-center space-x-3 flex-1">
-              <div className="relative">
-                <input
-                  type="checkbox"
-                  id="includeArchived"
-                  checked={includeArchived}
-                  onChange={(e) => setIncludeArchived(e.target.checked)}
-                  className="peer w-6 h-6 rounded-lg border-2 border-gray-300 dark:border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 dark:bg-gray-700 cursor-pointer transition-all duration-300 checked:scale-110"
-                />
-                <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 peer-checked:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+          {/* Premium glow effect on hover */}
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-pink-500/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+          <div className="relative flex items-center justify-between bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-purple-200/30 dark:border-purple-700/30 hover:shadow-2xl transition-all duration-500 hover:scale-[1.01]">
+            {/* Left side: Icon and Label */}
+            <div className="flex items-center gap-4">
+              {/* Archive Icon with pulse animation when archived items exist */}
+              <div className={`relative ${archivedCount > 0 && includeArchived ? 'animate-pulse' : ''}`}>
+                <div className={`p-3 rounded-2xl transition-all duration-300 ${
+                  includeArchived
+                    ? 'bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 shadow-lg'
+                    : 'bg-gray-100 dark:bg-gray-700'
+                }`}>
+                  <svg
+                    className={`w-5 h-5 transition-all duration-300 ${
+                      includeArchived
+                        ? 'text-white rotate-0'
+                        : 'text-gray-600 dark:text-gray-400 -rotate-12'
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                  </svg>
+                </div>
+                {/* Glow effect when active */}
+                {includeArchived && (
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 blur-md opacity-50 animate-glow-pulse pointer-events-none"></div>
+                )}
               </div>
-              <label htmlFor="includeArchived" className="text-sm font-semibold text-gray-700 dark:text-gray-300 cursor-pointer select-none">
-                Show archived resumes
-              </label>
+
+              {/* Label and Count */}
+              <div className="flex flex-col">
+                <span className="text-base font-bold text-gray-900 dark:text-gray-100">
+                  Show Archived Resumes
+                </span>
+                {includeArchived && archivedCount > 0 && (
+                  <span className="text-xs font-medium text-purple-600 dark:text-purple-400 mt-0.5 animate-fade-in">
+                    {archivedCount} archived {archivedCount === 1 ? 'resume' : 'resumes'} visible
+                  </span>
+                )}
+              </div>
             </div>
-            <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-              </svg>
-              <span className="font-medium">Filter</span>
-            </div>
+
+            {/* Right side: Luxury Toggle Switch */}
+            <button
+              onClick={() => setIncludeArchived(!includeArchived)}
+              className="relative flex items-center focus:outline-none focus:ring-4 focus:ring-purple-500/30 rounded-full transition-all duration-300"
+              aria-label={includeArchived ? 'Hide archived resumes' : 'Show archived resumes'}
+              aria-pressed={includeArchived}
+            >
+              {/* Toggle Track */}
+              <div className={`relative w-16 h-8 rounded-full transition-all duration-300 ${
+                includeArchived
+                  ? 'bg-gradient-to-r from-purple-500 via-blue-500 to-pink-500 shadow-lg'
+                  : 'bg-gray-300 dark:bg-gray-600'
+              }`}>
+                {/* Toggle Thumb */}
+                <div className={`absolute top-1 left-1 w-6 h-6 bg-white rounded-full shadow-md transition-all duration-300 transform ${
+                  includeArchived ? 'translate-x-8' : 'translate-x-0'
+                } flex items-center justify-center`}>
+                  {/* Checkmark icon when active */}
+                  {includeArchived && (
+                    <svg className="w-3 h-3 text-purple-600 animate-scale-in" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                  )}
+                </div>
+              </div>
+            </button>
           </div>
         </div>
       )}
 
       {/* Premium Resume Grid */}
-      {resumes.length === 0 && hasKey ? (
+      {displayedResumes.length === 0 && hasKey ? (
         <EmptyResumeState />
-      ) : resumes.length > 0 ? (
+      ) : displayedResumes.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-fade-in">
-          {resumes.map((resume, index) => (
+          {displayedResumes.map((resume, index) => (
             <div
               key={resume.id}
               className="animate-fade-in"
