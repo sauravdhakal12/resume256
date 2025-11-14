@@ -135,11 +135,7 @@ export default function SecuritySettingsPage() {
 
         <h2 className="relative text-2xl font-bold text-red-900 dark:text-red-400 mb-4">Danger Zone</h2>
 
-        <div className="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 border-2 border-red-300 dark:border-red-700 rounded-xl p-5 mb-8 backdrop-blur-sm shadow-lg">
-          <p className="text-sm font-semibold text-red-800 dark:text-red-300">
-            These actions cannot be undone. Make sure you have exported any data you want to keep before proceeding.
-          </p>
-        </div>
+
 
         {/* Delete Encryption Key Section */}
         <div className="mb-8 pb-8 border-b-2 border-slate-200 dark:border-slate-700">
@@ -278,44 +274,7 @@ export default function SecuritySettingsPage() {
         </div>
       </div>
 
-      {/* Information */}
-      <div className="mt-8 relative bg-gradient-to-r from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 border-2 border-blue-200 dark:border-blue-700 rounded-2xl p-6 backdrop-blur-sm shadow-lg overflow-hidden">
-        {/* Decorative corner accent */}
-        <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-blue-500/10 to-sky-500/10 rounded-tr-full"></div>
 
-        <div className="relative">
-          <div className="flex items-center mb-4">
-            <svg className="w-6 h-6 text-blue-600 dark:text-blue-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <h3 className="text-lg font-bold text-blue-900 dark:text-blue-300">
-              About Encryption
-            </h3>
-          </div>
-          <ul className="text-sm text-blue-800 dark:text-blue-400 space-y-2.5 ml-9">
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-              <span>Your data is encrypted using AES-256-GCM encryption</span>
-            </li>
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-              <span>The encryption key is stored only in your browser</span>
-            </li>
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-              <span>The server never has access to your unencrypted data</span>
-            </li>
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-              <span>You must import your key on each device you use</span>
-            </li>
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-              <span>Keep your encryption key backed up in a secure location</span>
-            </li>
-          </ul>
-        </div>
-      </div>
     </div>
   );
 }
