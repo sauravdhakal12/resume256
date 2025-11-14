@@ -19,12 +19,12 @@ interface UseSecurityActionsReturn {
   copied: boolean;
   showDeleteConfirm: boolean;
   setShowDeleteConfirm: (show: boolean) => void;
-  deleteConfirmText: string;
-  setDeleteConfirmText: (text: string) => void;
+  deleteConfirmChecked: boolean;
+  setDeleteConfirmChecked: (checked: boolean) => void;
   showDeleteAccountConfirm: boolean;
   setShowDeleteAccountConfirm: (show: boolean) => void;
-  deleteAccountConfirmText: string;
-  setDeleteAccountConfirmText: (text: string) => void;
+  deleteAccountConfirmChecked: boolean;
+  setDeleteAccountConfirmChecked: (checked: boolean) => void;
   isDeleting: boolean;
   handleExportKey: () => Promise<void>;
   handleCopyKey: () => void;
@@ -48,9 +48,9 @@ export function useSecurityActions({
   const [showKey, setShowKey] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleteConfirmChecked, setDeleteConfirmChecked] = useState(false);
   const [showDeleteAccountConfirm, setShowDeleteAccountConfirm] = useState(false);
-  const [deleteAccountConfirmText, setDeleteAccountConfirmText] = useState('');
+  const [deleteAccountConfirmChecked, setDeleteAccountConfirmChecked] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleExportKey = async () => {
@@ -104,8 +104,8 @@ export function useSecurityActions({
   };
 
   const handleDeleteKey = async () => {
-    if (deleteConfirmText !== 'DELETE') {
-      showToast('Please type DELETE to confirm', 'error');
+    if (!deleteConfirmChecked) {
+      showToast('Please confirm by checking the checkbox', 'error');
       return;
     }
 
@@ -131,8 +131,8 @@ export function useSecurityActions({
   };
 
   const handleDeleteAccount = async () => {
-    if (deleteAccountConfirmText !== 'DELETE MY ACCOUNT') {
-      showToast('Please type DELETE MY ACCOUNT to confirm', 'error');
+    if (!deleteAccountConfirmChecked) {
+      showToast('Please confirm by checking the checkbox', 'error');
       return;
     }
 
@@ -178,12 +178,12 @@ export function useSecurityActions({
     copied,
     showDeleteConfirm,
     setShowDeleteConfirm,
-    deleteConfirmText,
-    setDeleteConfirmText,
+    deleteConfirmChecked,
+    setDeleteConfirmChecked,
     showDeleteAccountConfirm,
     setShowDeleteAccountConfirm,
-    deleteAccountConfirmText,
-    setDeleteAccountConfirmText,
+    deleteAccountConfirmChecked,
+    setDeleteAccountConfirmChecked,
     isDeleting,
     handleExportKey,
     handleCopyKey,

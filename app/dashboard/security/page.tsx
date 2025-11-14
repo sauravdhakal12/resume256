@@ -16,12 +16,12 @@ export default function SecuritySettingsPage() {
     copied,
     showDeleteConfirm,
     setShowDeleteConfirm,
-    deleteConfirmText,
-    setDeleteConfirmText,
+    deleteConfirmChecked,
+    setDeleteConfirmChecked,
     showDeleteAccountConfirm,
     setShowDeleteAccountConfirm,
-    deleteAccountConfirmText,
-    setDeleteAccountConfirmText,
+    deleteAccountConfirmChecked,
+    setDeleteAccountConfirmChecked,
     isDeleting,
     handleExportKey,
     handleCopyKey,
@@ -167,23 +167,23 @@ export default function SecuritySettingsPage() {
                 </p>
               </div>
 
-              <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
-                  Type <span className="font-mono font-bold text-red-600 dark:text-red-400">DELETE</span> to confirm
-                </label>
+              <div className="flex items-center space-x-3">
                 <input
-                  type="text"
-                  value={deleteConfirmText}
-                  onChange={(e) => setDeleteConfirmText(e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono shadow-inner"
-                  placeholder="DELETE"
+                  type="checkbox"
+                  id="deleteKeyConfirm"
+                  checked={deleteConfirmChecked}
+                  onChange={(e) => setDeleteConfirmChecked(e.target.checked)}
+                  className="w-5 h-5 rounded border-2 border-slate-300 dark:border-slate-600 text-red-600 focus:ring-2 focus:ring-red-500 cursor-pointer"
                 />
+                <label htmlFor="deleteKeyConfirm" className="text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                  I understand this will permanently delete my encryption key and I cannot recover my encrypted resume data
+                </label>
               </div>
 
-              <div className="flex space-x-3">
+              <div className="flex space-x-3 mt-5">
                 <button
                   onClick={handleDeleteKey}
-                  disabled={deleteConfirmText !== 'DELETE'}
+                  disabled={!deleteConfirmChecked}
                   className="px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
                 >
                   Confirm Delete
@@ -191,7 +191,7 @@ export default function SecuritySettingsPage() {
                 <button
                   onClick={() => {
                     setShowDeleteConfirm(false);
-                    setDeleteConfirmText('');
+                    setDeleteConfirmChecked(false);
                   }}
                   className="px-6 py-3 text-base font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg"
                 >
@@ -236,24 +236,24 @@ export default function SecuritySettingsPage() {
                 </p>
               </div>
 
-              <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
-                  Type <span className="font-mono font-bold text-red-600 dark:text-red-400">DELETE MY ACCOUNT</span> to confirm
-                </label>
+              <div className="flex items-center space-x-3">
                 <input
-                  type="text"
-                  value={deleteAccountConfirmText}
-                  onChange={(e) => setDeleteAccountConfirmText(e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono shadow-inner"
-                  placeholder="DELETE MY ACCOUNT"
+                  type="checkbox"
+                  id="deleteAccountConfirm"
+                  checked={deleteAccountConfirmChecked}
+                  onChange={(e) => setDeleteAccountConfirmChecked(e.target.checked)}
                   disabled={isDeleting}
+                  className="w-5 h-5 rounded border-2 border-slate-300 dark:border-slate-600 text-red-600 focus:ring-2 focus:ring-red-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                 />
+                <label htmlFor="deleteAccountConfirm" className="text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                  I understand this will permanently delete my account and all associated data
+                </label>
               </div>
 
-              <div className="flex space-x-3">
+              <div className="flex space-x-3 mt-5">
                 <button
                   onClick={handleDeleteAccount}
-                  disabled={deleteAccountConfirmText !== 'DELETE MY ACCOUNT' || isDeleting}
+                  disabled={!deleteAccountConfirmChecked || isDeleting}
                   className="px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
                 >
                   {isDeleting ? 'Deleting...' : 'Confirm Delete Account'}
@@ -261,7 +261,7 @@ export default function SecuritySettingsPage() {
                 <button
                   onClick={() => {
                     setShowDeleteAccountConfirm(false);
-                    setDeleteAccountConfirmText('');
+                    setDeleteAccountConfirmChecked(false);
                   }}
                   disabled={isDeleting}
                   className="px-6 py-3 text-base font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
