@@ -154,8 +154,8 @@ export default function NewResumePage() {
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
       {/* Premium Header */}
-      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 pb-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
-        <div className="flex items-center justify-between gap-4 pt-3">
+      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 py-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
+        <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0 flex-1">
             {/* Premium Title Input with Icon */}
             <div className="relative flex-1 max-w-2xl">
@@ -165,6 +165,7 @@ export default function NewResumePage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
+                fullWidth
                 iconBefore={
                   <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -214,7 +215,7 @@ export default function NewResumePage() {
             {/* Premium Create Button */}
             <Button
               variant="secondary"
-              size="md"
+              size="sm"
               onClick={saveCurrent}
               disabled={saving || !previewContent}
               loading={saving}

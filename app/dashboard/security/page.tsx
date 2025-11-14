@@ -47,7 +47,7 @@ export default function SecuritySettingsPage() {
       <div className="relative max-w-4xl mx-auto">
         {/* Premium heading with gradient */}
         <div className="mb-10">
-          <h1 className="text-4xl sm:text-5xl font-black mb-3 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500">
               Security
             </span>

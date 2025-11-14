@@ -25,7 +25,7 @@ export default function EmptyResumeState() {
         </div>
 
         <div className="space-y-3 max-w-md">
-          <h3 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
+          <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
             Your Canvas Awaits
           </h3>
           <p className="text-gray-600 dark:text-gray-400 text-lg font-light leading-relaxed">
@@ -47,11 +47,6 @@ export default function EmptyResumeState() {
         >
           Create Your First Resume
         </Button>
-
-        {/* Subtle hint text */}
-        <p className="text-xs text-gray-500 dark:text-gray-500 mt-4 font-light">
-          ✨ Encrypted • Professional • Beautiful
-        </p>
       </div>
     </div>
   );

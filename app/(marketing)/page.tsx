@@ -32,7 +32,7 @@ export default function Home() {
               <div className="space-y-8">
                 {/* Massive Heading with Animation */}
                 <h1 className="relative space-y-2">
-                  <div className="text-6xl sm:text-7xl lg:text-8xl font-black mb-3 tracking-tight leading-none">
+                  <div className="text-5xl sm:text-6xl lg:text-7xl font-black mb-3 tracking-tight leading-none">
                     <span className="relative inline-block">
                       <ScrambleText
                         text="Private"
@@ -49,7 +49,7 @@ export default function Home() {
                 </h1>
 
                 {/* Enhanced Subheading */}
-                <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 leading-relaxed font-medium max-w-xl">
+                <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium max-w-xl">
                   Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500 font-bold hover:from-blue-700 hover:to-teal-600 transition-all duration-300 cursor-pointer underline decoration-2 decoration-blue-400/50 hover:decoration-blue-600">Privately.</Link>
                 </p>
 

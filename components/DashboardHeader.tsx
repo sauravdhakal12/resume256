@@ -23,10 +23,10 @@ export default function DashboardHeader({
       {/* Decorative gradient background */}
       <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5 rounded-3xl blur-3xl -z-10 pointer-events-none"></div>
 
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-6 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl p-8 border border-white/20 dark:border-gray-700/50 shadow-xl">
+      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-6 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl px-8 py-6 border border-white/20 dark:border-gray-700/50 shadow-xl">
         <div className="flex-1">
-          <div className="flex items-center gap-4 mb-3">
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
+          <div className="flex items-center gap-4">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
               Your Resumes
             </h2>
             {/* Premium Stats Pills */}
@@ -39,10 +39,7 @@ export default function DashboardHeader({
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                     </div>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">{resumeCount}</span>
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">resumes</span>
-                    </div>
+                    <span className="text-lg font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">{resumeCount}</span>
                   </div>
                 </div>
 
@@ -54,18 +51,12 @@ export default function DashboardHeader({
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                       </svg>
                     </div>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">{totalViews}</span>
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">views</span>
-                    </div>
+                    <span className="text-lg font-bold bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">{totalViews}</span>
                   </div>
                 </div>
               </div>
             )}
           </div>
-          <p className="text-gray-600 dark:text-gray-400 text-lg font-light">
-            Craft exceptional resumes with military-grade encryption
-          </p>
         </div>
 
         {/* Premium Action Buttons */}
