@@ -75,7 +75,10 @@ export default function ResumeCard({
       {/* Resume Info */}
       <div className="relative p-5 flex-1 flex flex-col">
         {/* Title with gradient on hover */}
-        <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 line-clamp-2 group-hover/card:bg-gradient-to-r group-hover/card:from-blue-600 group-hover/card:to-purple-600 group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300">
+        <h3
+          className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 line-clamp-1 group-hover/card:bg-gradient-to-r group-hover/card:from-blue-600 group-hover/card:to-purple-600 group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300"
+          title={resume.title}
+        >
           {resume.title}
         </h3>
 
