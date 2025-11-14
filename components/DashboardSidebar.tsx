@@ -102,16 +102,10 @@ export default function DashboardSidebar() {
           </div>
           <button
             onClick={toggleSidebar}
-            className={`
-              ${isCollapsed
-                ? 'w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl'
-                : 'p-2 hover:bg-gray-100 dark:hover:bg-gray-800'
-              }
-              rounded-lg transition-all duration-300 flex-shrink-0 flex items-center justify-center
-            `}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-lg transition-all duration-300 flex-shrink-0 flex items-center justify-center"
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            <svg className={`w-5 h-5 transition-all duration-300 ${isCollapsed ? '' : 'text-gray-600 dark:text-gray-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isCollapsed ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
               ) : (
