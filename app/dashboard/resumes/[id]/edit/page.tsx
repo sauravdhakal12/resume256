@@ -210,7 +210,7 @@ export default function EditResumePage() {
       {/* Premium Split-screen layout */}
       <div className="flex-1 md:grid md:grid-cols-12 md:gap-6 overflow-hidden pt-6">
         {/* LEFT: Editor Form */}
-        <div className={`w-full md:col-span-5 overflow-y-auto p-4 md:p-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
+        <div className={`w-full md:col-span-5 overflow-y-auto pl-4 sm:pl-6 lg:pl-8 pr-4 md:pr-6 py-4 md:py-6 ${activeTab === 'preview' ? 'hidden md:block' : 'block'}`}>
           {/* Premium Template Info */}
           {(() => {
             const metadata = getTemplateMetadata(theme);

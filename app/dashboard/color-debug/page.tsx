@@ -188,86 +188,78 @@ export default function ColorDebugPage() {
   );
 
   return (
-    <div className="relative min-h-screen -m-10 p-10">
-      {/* Premium animated background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-400/10 dark:bg-blue-500/5 rounded-full blur-3xl animate-blob"></div>
-        <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-400/10 dark:bg-purple-500/5 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
-        <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-pink-400/10 dark:bg-pink-500/5 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="mb-10">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
+                Color Contrast
+              </span>
+              <span className="text-slate-800 dark:text-slate-100"> Debug</span>
+            </h1>
+            <p className="text-slate-600 dark:text-slate-400 text-lg">
+              {totalSchemes} color scheme{totalSchemes !== 1 ? 's' : ''} across {ALL_TEMPLATES.length} templates •
+              {' '}{totalFailed > 0 ? (
+                <span className="font-semibold text-yellow-600 dark:text-yellow-400">{totalFailed} with issues</span>
+              ) : (
+                <span className="font-semibold text-green-600 dark:text-green-400">All passing ✓</span>
+              )}
+            </p>
+          </div>
+
+          {/* Copy Debug Button */}
+          <button
+            onClick={handleCopyDebug}
+            className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-slate-700 to-slate-900 dark:from-slate-600 dark:to-slate-800 rounded-xl hover:from-slate-800 hover:to-black dark:hover:from-slate-700 dark:hover:to-slate-900 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+          >
+            {copySuccess ? (
+              <>
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                Copied!
+              </>
+            ) : (
+              <>
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Debug Info
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
-      <div className="relative max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="mb-10">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
-                  Color Contrast
-                </span>
-                <span className="text-slate-800 dark:text-slate-100"> Debug</span>
-              </h1>
-              <p className="text-slate-600 dark:text-slate-400 text-lg">
-                {totalSchemes} color scheme{totalSchemes !== 1 ? 's' : ''} across {ALL_TEMPLATES.length} templates •
-                {' '}{totalFailed > 0 ? (
-                  <span className="font-semibold text-yellow-600 dark:text-yellow-400">{totalFailed} with issues</span>
-                ) : (
-                  <span className="font-semibold text-green-600 dark:text-green-400">All passing ✓</span>
-                )}
-              </p>
-            </div>
+      {/* WCAG Standards Info */}
+      <div className="relative bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border-2 border-blue-200 dark:border-blue-700 rounded-2xl p-6 backdrop-blur-sm shadow-lg mb-8 overflow-hidden">
+        {/* Decorative corner accent */}
+        <div className="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl from-blue-500/10 to-indigo-500/10 rounded-tl-full"></div>
 
-            {/* Copy Debug Button */}
-            <button
-              onClick={handleCopyDebug}
-              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-slate-700 to-slate-900 dark:from-slate-600 dark:to-slate-800 rounded-xl hover:from-slate-800 hover:to-black dark:hover:from-slate-700 dark:hover:to-slate-900 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-            >
-              {copySuccess ? (
-                <>
-                  <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  Copied!
-                </>
-              ) : (
-                <>
-                  <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  Copy Debug Info
-                </>
-              )}
-            </button>
+        <div className="relative flex items-center mb-3">
+          <svg className="w-6 h-6 text-blue-600 dark:text-blue-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3 className="text-lg font-bold text-blue-900 dark:text-blue-300">
+            WCAG Contrast Standards
+          </h3>
+        </div>
+        <div className="text-sm text-blue-800 dark:text-blue-400 space-y-2 ml-9">
+          <div className="flex items-start">
+            <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
+            <span><strong>AA (Minimum):</strong> 4.5:1 for normal text, 3:1 for large text (18pt+)</span>
+          </div>
+          <div className="flex items-start">
+            <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
+            <span><strong>AAA (Enhanced):</strong> 7:1 for normal text, 4.5:1 for large text</span>
           </div>
         </div>
+      </div>
 
-        {/* WCAG Standards Info */}
-        <div className="relative bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border-2 border-blue-200 dark:border-blue-700 rounded-2xl p-6 backdrop-blur-sm shadow-lg mb-8 overflow-hidden">
-          {/* Decorative corner accent */}
-          <div className="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl from-blue-500/10 to-indigo-500/10 rounded-tl-full"></div>
-
-          <div className="relative flex items-center mb-3">
-            <svg className="w-6 h-6 text-blue-600 dark:text-blue-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <h3 className="text-lg font-bold text-blue-900 dark:text-blue-300">
-              WCAG Contrast Standards
-            </h3>
-          </div>
-          <div className="text-sm text-blue-800 dark:text-blue-400 space-y-2 ml-9">
-            <div className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-              <span><strong>AA (Minimum):</strong> 4.5:1 for normal text, 3:1 for large text (18pt+)</span>
-            </div>
-            <div className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-              <span><strong>AAA (Enhanced):</strong> 7:1 for normal text, 4.5:1 for large text</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Template Sections */}
-        {allValidations.map(({ template, validations }) => {
+      {/* Template Sections */}
+      {allValidations.map(({ template, validations }) => {
           const isTemplateExpanded = expandedTemplates.has(template);
           const templateFailedCount = validations.filter(v => !v.isValid).length;
 
@@ -469,7 +461,6 @@ export default function ColorDebugPage() {
             </div>
           );
         })}
-      </div>
     </div>
   );
 }
