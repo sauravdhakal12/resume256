@@ -50,7 +50,7 @@ export default function DashboardLogo({
   return (
     <Link
       href="/dashboard"
-      className={`flex items-center gap-3 group ${className}`}
+      className={`flex items-center gap-1 group ${className}`}
       aria-label="Resume256 Dashboard Home"
     >
       {/* Logo Icon Container - Simple and Clean */}
