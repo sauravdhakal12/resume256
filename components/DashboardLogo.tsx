@@ -184,7 +184,7 @@ export default function DashboardLogo({
       {/* Text Logo */}
       {showText && (
         <h1 className={`
-          ${config.text} font-black leading-none
+          ${config.text} font-black leading-none whitespace-nowrap
           bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
           dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400
           bg-clip-text text-transparent
