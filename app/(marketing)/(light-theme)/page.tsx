@@ -32,7 +32,7 @@ export default function Home() {
               <div className="space-y-8">
                 {/* Massive Heading with Animation */}
                 <h1 className="relative space-y-2">
-                  <div className="text-5xl sm:text-6xl lg:text-7xl font-black mb-3 tracking-tight leading-none">
+                  <div className="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-3 tracking-tight leading-none">
                     <span className="relative inline-block">
                       <ScrambleText
                         text="Private"
