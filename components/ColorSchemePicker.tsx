@@ -87,14 +87,6 @@ export default function ColorSchemePicker({
           );
         })}
       </div>
-      {/* Selected scheme name */}
-      {selectedScheme && (
-        <div className="text-xs text-gray-600 dark:text-gray-400 font-medium">
-          Selected: <span className="text-purple-600 dark:text-purple-400 font-semibold">
-            {availableSchemes.find(s => s.id === selectedScheme)?.name}
-          </span>
-        </div>
-      )}
     </div>
   );
 }
