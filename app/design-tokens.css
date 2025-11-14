@@ -102,10 +102,10 @@
      TYPOGRAPHY
      Font families, sizes, weights, and spacing
      ============================================ */
-  
+
   /* Font Families */
-  --font-primary: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), 'Courier New', monospace;
+  --font-primary: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', monospace;
   --font-serif: Georgia, 'Times New Roman', serif;
   
   /* Type Scale (1.250 - Major Third) */
