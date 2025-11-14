@@ -194,7 +194,12 @@ export default function AdminDashboard() {
           {/* Premium glow effect on hover */}
           <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-pink-500/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-          <div className="relative flex items-center justify-between bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-3 shadow-lg border border-purple-200/30 dark:border-purple-700/30 hover:shadow-xl transition-all duration-300">
+          <button
+            onClick={() => setIncludeArchived(!includeArchived)}
+            className="relative flex items-center justify-between bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-3 shadow-lg border border-purple-200/30 dark:border-purple-700/30 hover:shadow-xl transition-all duration-300 w-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+            aria-label={includeArchived ? 'Hide archived resumes' : 'Show archived resumes'}
+            aria-pressed={includeArchived}
+          >
             {/* Left side: Icon and Label */}
             <div className="flex items-center gap-2.5">
               {/* Archive Icon with pulse animation when archived items exist */}
@@ -224,7 +229,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Label and Count */}
-              <div className="flex flex-col">
+              <div className="flex flex-col text-left">
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                   Show Archived Resumes
                 </span>
@@ -236,13 +241,8 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            {/* Right side: Compact Toggle Switch */}
-            <button
-              onClick={() => setIncludeArchived(!includeArchived)}
-              className="relative flex items-center focus:outline-none focus:ring-2 focus:ring-purple-500/30 rounded-full transition-all duration-300"
-              aria-label={includeArchived ? 'Hide archived resumes' : 'Show archived resumes'}
-              aria-pressed={includeArchived}
-            >
+            {/* Right side: Compact Toggle Switch (Visual Only) */}
+            <div className="relative flex items-center">
               {/* Toggle Track */}
               <div className={`relative w-11 h-6 rounded-full transition-all duration-300 ${
                 includeArchived
@@ -261,8 +261,8 @@ export default function AdminDashboard() {
                   )}
                 </div>
               </div>
-            </button>
-          </div>
+            </div>
+          </button>
         </div>
       )}
 
