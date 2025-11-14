@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ResumeContent, Experience, Education, Project } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
+import DatePicker from './DatePicker';
 
 interface ResumeEditorProps {
   initialContent?: ResumeContent;
@@ -553,29 +554,39 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 className={inputClass}
                 required
               />
+            </div>
+            <div className="mb-4">
               <input
                 type="text"
                 placeholder="Location"
                 value={exp.location}
                 onChange={(e) => updateExperience(index, 'location', e.target.value)}
-                className={inputClass}
+                className={`${inputClass} w-full`}
               />
-              <input
-                type="text"
-                placeholder="Start Date (e.g., Jan 2020)"
+            </div>
+            <div className="mb-4">
+              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                Start Date
+              </label>
+              <DatePicker
                 value={exp.startDate}
-                onChange={(e) => updateExperience(index, 'startDate', e.target.value)}
-                className={inputClass}
+                onChange={(value) => updateExperience(index, 'startDate', value)}
+                placeholder="Start Date"
               />
-              <input
-                type="text"
-                placeholder="End Date (e.g., Dec 2022)"
-                value={exp.endDate}
-                onChange={(e) => updateExperience(index, 'endDate', e.target.value)}
-                className={inputClass}
+            </div>
+            <div className="mb-4">
+              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                End Date
+              </label>
+              <DatePicker
+                value={exp.endDate || ''}
+                onChange={(value) => updateExperience(index, 'endDate', value)}
+                placeholder="End Date"
                 disabled={exp.current}
               />
-              <label className="flex items-center gap-2 md:col-span-2">
+            </div>
+            <div className="mb-4">
+              <label className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={exp.current}
@@ -677,20 +688,26 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 onChange={(e) => updateEducation(index, 'location', e.target.value)}
                 className={inputClass}
               />
-              <input
-                type="text"
-                placeholder="Start Date"
-                value={edu.startDate}
-                onChange={(e) => updateEducation(index, 'startDate', e.target.value)}
-                className={inputClass}
-              />
-              <input
-                type="text"
-                placeholder="End Date"
-                value={edu.endDate}
-                onChange={(e) => updateEducation(index, 'endDate', e.target.value)}
-                className={inputClass}
-              />
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                  Start Date
+                </label>
+                <DatePicker
+                  value={edu.startDate}
+                  onChange={(value) => updateEducation(index, 'startDate', value)}
+                  placeholder="Start Date"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                  End Date
+                </label>
+                <DatePicker
+                  value={edu.endDate || ''}
+                  onChange={(value) => updateEducation(index, 'endDate', value)}
+                  placeholder="End Date"
+                />
+              </div>
             </div>
             <button
               type="button"
