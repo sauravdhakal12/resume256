@@ -49,7 +49,7 @@ export default function Home() {
                 </h1>
 
                 {/* Enhanced Subheading */}
-                <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium max-w-xl">
+                <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed font-medium max-w-xl">
                   Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500 font-bold hover:from-blue-700 hover:to-teal-600 transition-all duration-300 cursor-pointer underline decoration-2 decoration-blue-400/50 hover:decoration-blue-600">Privately.</Link>
                 </p>
 
@@ -73,7 +73,7 @@ export default function Home() {
                       </svg>
                     }
                   >
-                    Create Your Resume
+                    Get Started
                   </Button>
                   <Button
                     variant="outline"
@@ -92,7 +92,7 @@ export default function Home() {
                       </svg>
                     }
                   >
-                    View Demo
+                    Demo
                   </Button>
                 </div>
               </div>
