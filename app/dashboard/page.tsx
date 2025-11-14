@@ -194,18 +194,18 @@ export default function AdminDashboard() {
           {/* Premium glow effect on hover */}
           <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-pink-500/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-          <div className="relative flex items-center justify-between bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-purple-200/30 dark:border-purple-700/30 hover:shadow-2xl transition-all duration-500 hover:scale-[1.01]">
+          <div className="relative flex items-center justify-between bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-3 shadow-lg border border-purple-200/30 dark:border-purple-700/30 hover:shadow-xl transition-all duration-300">
             {/* Left side: Icon and Label */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2.5">
               {/* Archive Icon with pulse animation when archived items exist */}
               <div className={`relative ${archivedCount > 0 && includeArchived ? 'animate-pulse' : ''}`}>
-                <div className={`p-3 rounded-2xl transition-all duration-300 ${
+                <div className={`p-2 rounded-xl transition-all duration-300 ${
                   includeArchived
-                    ? 'bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 shadow-lg'
+                    ? 'bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 shadow-md'
                     : 'bg-gray-100 dark:bg-gray-700'
                 }`}>
                   <svg
-                    className={`w-5 h-5 transition-all duration-300 ${
+                    className={`w-4 h-4 transition-all duration-300 ${
                       includeArchived
                         ? 'text-white rotate-0'
                         : 'text-gray-600 dark:text-gray-400 -rotate-12'
@@ -219,43 +219,43 @@ export default function AdminDashboard() {
                 </div>
                 {/* Glow effect when active */}
                 {includeArchived && (
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 blur-md opacity-50 animate-glow-pulse pointer-events-none"></div>
+                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 blur-sm opacity-40 animate-glow-pulse pointer-events-none"></div>
                 )}
               </div>
 
               {/* Label and Count */}
               <div className="flex flex-col">
-                <span className="text-base font-bold text-gray-900 dark:text-gray-100">
+                <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                   Show Archived Resumes
                 </span>
                 {includeArchived && archivedCount > 0 && (
-                  <span className="text-xs font-medium text-purple-600 dark:text-purple-400 mt-0.5 animate-fade-in">
+                  <span className="text-xs font-medium text-purple-600 dark:text-purple-400 animate-fade-in">
                     {archivedCount} archived {archivedCount === 1 ? 'resume' : 'resumes'} visible
                   </span>
                 )}
               </div>
             </div>
 
-            {/* Right side: Luxury Toggle Switch */}
+            {/* Right side: Compact Toggle Switch */}
             <button
               onClick={() => setIncludeArchived(!includeArchived)}
-              className="relative flex items-center focus:outline-none focus:ring-4 focus:ring-purple-500/30 rounded-full transition-all duration-300"
+              className="relative flex items-center focus:outline-none focus:ring-2 focus:ring-purple-500/30 rounded-full transition-all duration-300"
               aria-label={includeArchived ? 'Hide archived resumes' : 'Show archived resumes'}
               aria-pressed={includeArchived}
             >
               {/* Toggle Track */}
-              <div className={`relative w-16 h-8 rounded-full transition-all duration-300 ${
+              <div className={`relative w-11 h-6 rounded-full transition-all duration-300 ${
                 includeArchived
-                  ? 'bg-gradient-to-r from-purple-500 via-blue-500 to-pink-500 shadow-lg'
+                  ? 'bg-gradient-to-r from-purple-500 via-blue-500 to-pink-500 shadow-md'
                   : 'bg-gray-300 dark:bg-gray-600'
               }`}>
                 {/* Toggle Thumb */}
-                <div className={`absolute top-1 left-1 w-6 h-6 bg-white rounded-full shadow-md transition-all duration-300 transform ${
-                  includeArchived ? 'translate-x-8' : 'translate-x-0'
+                <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-all duration-300 transform ${
+                  includeArchived ? 'translate-x-5' : 'translate-x-0'
                 } flex items-center justify-center`}>
                   {/* Checkmark icon when active */}
                   {includeArchived && (
-                    <svg className="w-3 h-3 text-purple-600 animate-scale-in" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="w-2.5 h-2.5 text-purple-600 animate-scale-in" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   )}
