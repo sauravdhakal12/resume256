@@ -13,6 +13,7 @@ import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
+import { Button, Input } from '@/components/ui';
 
 export default function NewResumePage() {
   const router = useRouter();
@@ -158,24 +159,24 @@ export default function NewResumePage() {
           <div className="flex items-center gap-4 min-w-0 flex-1">
             {/* Premium Title Input with Icon */}
             <div className="relative flex-1 max-w-2xl">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <input
+              <Input
                 type="text"
                 placeholder="Resume Title (e.g., Software Engineer - Tech Company)"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 border border-gray-200/60 dark:border-gray-600/60 rounded-2xl bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-300 dark:focus:border-purple-600 focus:shadow-xl focus:shadow-purple-500/10 transition-all duration-300 font-medium text-lg hover:border-gray-300 dark:hover:border-gray-500"
                 required
+                iconBefore={
+                  <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                }
+                iconAfter={
+                  title ? (
+                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-lg shadow-green-500/50" />
+                  ) : undefined
+                }
+                className="text-lg font-medium"
               />
-              {title && (
-                <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-lg shadow-green-500/50" />
-                </div>
-              )}
             </div>
 
             {/* Premium Template Selector - Desktop */}
@@ -211,26 +212,23 @@ export default function NewResumePage() {
               </button>
             </div>
             {/* Premium Create Button */}
-            <button
+            <Button
+              variant="secondary"
+              size="md"
               onClick={saveCurrent}
               disabled={saving || !previewContent}
-              className="group relative px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:from-gray-400 disabled:to-gray-500 text-white rounded-2xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 overflow-hidden hover:scale-105"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-              {saving ? (
-                <>
-                  <Loading size="xs" color="text-white" />
-                  <span className="relative z-10">Creating...</span>
-                </>
-              ) : (
-                <>
-                  <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              loading={saving}
+              className="hover:scale-105"
+              icon={
+                !saving && (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                   </svg>
-                  <span className="relative z-10">Create</span>
-                </>
-              )}
-            </button>
+                )
+              }
+            >
+              {saving ? 'Creating...' : 'Create'}
+            </Button>
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Button } from '@/components/ui';
 
 /**
  * Premium empty state with elegant design
@@ -34,16 +34,19 @@ export default function EmptyResumeState() {
           </p>
         </div>
 
-        <Link
+        <Button
+          variant="accent"
+          size="lg"
           href="/dashboard/resumes/new"
-          className="group relative bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-2xl text-base font-semibold transition-all duration-300 shadow-2xl hover:shadow-3xl hover:scale-105 flex items-center gap-3 overflow-hidden mt-4"
+          className="mt-4"
+          icon={
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+          }
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/30 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-          <svg className="w-6 h-6 relative z-10 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-          </svg>
-          <span className="relative z-10">Create Your First Resume</span>
-        </Link>
+          Create Your First Resume
+        </Button>
 
         {/* Subtle hint text */}
         <p className="text-xs text-gray-500 dark:text-gray-500 mt-4 font-light">

@@ -31,7 +31,7 @@ export default function ResumeCard({
 }: ResumeCardProps) {
   return (
     <div
-      className={`group/card relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl shadow-xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden hover:shadow-2xl transition-all duration-500 flex flex-col hover:scale-[1.02] hover:-translate-y-1 ${
+      className={`group/card relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-xl shadow-xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden hover:shadow-2xl transition-all duration-500 flex flex-col hover:scale-[1.02] hover:-translate-y-1 ${
         isUpdating ? 'opacity-50' : 'opacity-100'
       }`}
     >

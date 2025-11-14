@@ -16,6 +16,7 @@ import {
 } from '@/lib/crypto/secure-key-storage';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import Loading from '@/components/Loading';
+import { Textarea } from '@/components/ui';
 
 interface EncryptionKeySetupProps {
   onComplete: () => void;
@@ -404,15 +405,14 @@ export default function EncryptionKeySetup({
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Your Encryption Key
-            </label>
             <div className="relative">
-              <textarea
+              <Textarea
+                label="Your Encryption Key"
                 value={generatedKey}
                 readOnly
                 rows={4}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg font-mono text-sm bg-gray-50 dark:bg-gray-700 dark:text-gray-200"
+                fullWidth
+                className="font-mono text-sm bg-gray-50 dark:bg-gray-700"
               />
               <button
                 onClick={handleCopyKey}
@@ -482,15 +482,14 @@ export default function EncryptionKeySetup({
           </p>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Encryption Key
-            </label>
-            <textarea
+            <Textarea
+              label="Encryption Key"
               value={importKeyValue}
               onChange={(e) => setImportKeyValue(e.target.value)}
               rows={4}
               placeholder="Paste your encryption key here..."
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg font-mono text-sm bg-white dark:bg-gray-700 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              fullWidth
+              className="font-mono text-sm"
             />
           </div>
 

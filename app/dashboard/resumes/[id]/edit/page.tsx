@@ -14,6 +14,7 @@ import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata'
 import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
+import { Button, Input } from '@/components/ui';
 
 export default function EditResumePage() {
   const params = useParams();
@@ -86,54 +87,23 @@ export default function EditResumePage() {
       {/* Premium Floating Download Button */}
       {resume?.private_token && (
         <div className="fixed top-20 right-6 z-50">
-          <button
+          <Button
+            variant="primary"
+            size="lg"
             onClick={downloadPdf}
             disabled={downloading}
-            className="group relative bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white p-4 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-110 overflow-hidden"
-            aria-label={downloading ? "Generating PDF..." : "Download PDF"}
+            loading={downloading}
+            title={downloading ? "Generating PDF..." : "Download PDF"}
+            icon={
+              !downloading && (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+              )
+            }
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-            {downloading ? (
-              <svg
-                className="w-6 h-6 animate-spin relative z-10"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                />
-              </svg>
-            ) : (
-              <svg
-                className="w-6 h-6 relative z-10 group-hover:scale-110 transition-transform duration-300"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                />
-              </svg>
-            )}
-            {/* Premium Tooltip */}
-            <span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-4 py-2 bg-gray-900/95 dark:bg-gray-800/95 backdrop-blur-sm text-white text-sm font-medium rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none shadow-xl border border-white/10">
-              {downloading ? "Generating PDF..." : "Download PDF"}
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 w-2 h-2 bg-gray-900/95 dark:bg-gray-800/95 rotate-45 border-r border-t border-white/10"></div>
-            </span>
-          </button>
+            {/* Icon-only button - no text */}
+          </Button>
         </div>
       )}
 
@@ -154,24 +124,24 @@ export default function EditResumePage() {
 
             {/* Premium Title Input with Icon */}
             <div className="relative flex-1 max-w-xl">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <input
+              <Input
                 type="text"
                 placeholder="Resume Title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 border border-gray-200/60 dark:border-gray-600/60 rounded-2xl bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-300 dark:focus:border-purple-600 focus:shadow-xl focus:shadow-purple-500/10 transition-all duration-300 font-medium text-lg hover:border-gray-300 dark:hover:border-gray-500"
                 required
+                iconBefore={
+                  <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                }
+                iconAfter={
+                  title ? (
+                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-lg shadow-green-500/50" />
+                  ) : undefined
+                }
+                className="text-lg font-medium"
               />
-              {title && (
-                <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-lg shadow-green-500/50" />
-                </div>
-              )}
             </div>
 
             {/* Premium Template Selector - Desktop */}
@@ -215,26 +185,23 @@ export default function EditResumePage() {
               </button>
             </div>
             {/* Premium Save Button */}
-            <button
+            <Button
+              variant="primary"
+              size="md"
               onClick={saveCurrent}
               disabled={saving || !previewContent}
-              className="group relative px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:from-gray-400 disabled:to-gray-500 text-white rounded-2xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 overflow-hidden hover:scale-105"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-              {saving ? (
-                <>
-                  <Loading size="xs" color="text-white" />
-                  <span className="relative z-10">Saving...</span>
-                </>
-              ) : (
-                <>
-                  <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              loading={saving}
+              className="hover:scale-105"
+              icon={
+                !saving && (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="relative z-10">Save</span>
-                </>
-              )}
-            </button>
+                )
+              }
+            >
+              {saving ? 'Saving...' : 'Save'}
+            </Button>
           </div>
         </div>
       </div>

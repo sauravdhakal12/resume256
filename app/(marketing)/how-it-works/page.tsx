@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import NavigationHeader from '@/components/NavigationHeader';
+import { Button } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'How Encryption Works - Resume256',
@@ -191,15 +192,18 @@ export default function HowItWorksPage() {
         <p className="text-lg text-slate-700 mb-6">
           Create your private resume today.
         </p>
-        <Link
+        <Button
+          variant="primary"
+          size="lg"
           href="/"
-          className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+          iconAfter={
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          }
         >
           Get Started
-          <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </Link>
+        </Button>
       </section>
 
       {/* Footer */}

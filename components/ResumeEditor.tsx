@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ResumeContent, Experience, Education, Project } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 import DatePicker from './DatePicker';
+import { Input, Textarea } from './ui';
 
 interface ResumeEditorProps {
   initialContent?: ResumeContent;
@@ -88,13 +89,13 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass, s
           ))}
         </div>
       )}
-      <input
+      <Input
         type="text"
         placeholder={placeholder}
         value={inputValue}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
-        className="border-2 border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 w-full bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium"
+        fullWidth
       />
       {showHelp && (
         <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2">
@@ -140,10 +141,7 @@ export default function ResumeEditor({
     }
   );
 
-  // Premium input styling
-  const inputClass =
-    'border-2 border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300 font-medium';
-  const textAreaClass = inputClass + ' w-full resize-none';
+  // Note: Using Input and Textarea components from ui library for consistent styling
 
   const updateContent = (newContent: ResumeContent) => {
     setContent(newContent);
@@ -391,56 +389,57 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Contact Information</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input
+          <Input
             type="text"
             placeholder="Full Name *"
             value={content.contact.name}
             onChange={(e) => updateContact('name', e.target.value)}
-            className={inputClass}
+            fullWidth
             required
           />
-          <input
+          <Input
             type="email"
             placeholder="your.email@example.com"
             value={content.contact.email}
             onChange={(e) => updateContact('email', e.target.value)}
-            className={inputClass}
+            fullWidth
             required
           />
-          <input
+          <Input
             type="tel"
             placeholder="+1 (555) 123-4567"
             value={content.contact.phone}
             onChange={(e) => updateContact('phone', e.target.value)}
-            className={inputClass}
+            fullWidth
           />
-          <input
+          <Input
             type="text"
             placeholder="Location"
             value={content.contact.location}
             onChange={(e) => updateContact('location', e.target.value)}
-            className={inputClass}
+            fullWidth
           />
-          <input
+          <Input
             type="url"
             placeholder="linkedin.com/in/yourname"
             value={content.contact.linkedin}
             onChange={(e) => updateContact('linkedin', e.target.value)}
-            className={inputClass}
+            fullWidth
           />
-          <input
+          <Input
             type="url"
             placeholder="github.com/yourname"
             value={content.contact.github}
             onChange={(e) => updateContact('github', e.target.value)}
-            className={inputClass}
+            fullWidth
           />
-          <input
+          <Input
             type="url"
             placeholder="yourwebsite.com"
             value={content.contact.website}
             onChange={(e) => updateContact('website', e.target.value)}
-            className={`${inputClass} md:col-span-2`}
+            fullWidth
+            className="md:col-span-2"
           />
         </div>
       </section>
@@ -455,12 +454,12 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           </div>
           <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Professional Summary</h3>
         </div>
-        <textarea
+        <Textarea
           placeholder="Write a brief professional summary that highlights your key strengths and experience..."
           value={content.summary}
           onChange={(e) => updateContent({ ...content, summary: e.target.value })}
-          className={`${textAreaClass} h-32`}
           rows={4}
+          fullWidth
         />
       </section>
 
@@ -538,30 +537,30 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
         {content.experience.map((exp, index) => (
           <div key={exp.id} className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <input
+              <Input
                 type="text"
                 placeholder="Company *"
                 value={exp.company}
                 onChange={(e) => updateExperience(index, 'company', e.target.value)}
-                className={inputClass}
+                fullWidth
                 required
               />
-              <input
+              <Input
                 type="text"
                 placeholder="Position *"
                 value={exp.position}
                 onChange={(e) => updateExperience(index, 'position', e.target.value)}
-                className={inputClass}
+                fullWidth
                 required
               />
             </div>
             <div className="mb-4">
-              <input
+              <Input
                 type="text"
                 placeholder="Location"
                 value={exp.location}
                 onChange={(e) => updateExperience(index, 'location', e.target.value)}
-                className={`${inputClass} w-full`}
+                fullWidth
               />
             </div>
             <div className="mb-4">
@@ -596,14 +595,15 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Current Position</span>
               </label>
             </div>
-            <textarea
+            <Textarea
               placeholder="Description (one bullet point per line)"
               value={exp.description.join('\n')}
               onChange={(e) =>
                 updateExperience(index, 'description', e.target.value.split('\n'))
               }
-              className={`${textAreaClass} mb-4 h-32`}
               rows={4}
+              fullWidth
+              className="mb-4"
             />
             <div className="mb-4">
               <SkillInput
@@ -658,35 +658,35 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
         {content.education.map((edu, index) => (
           <div key={edu.id} className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <input
+              <Input
                 type="text"
                 placeholder="Institution *"
                 value={edu.institution}
                 onChange={(e) => updateEducation(index, 'institution', e.target.value)}
-                className={inputClass}
+                fullWidth
                 required
               />
-              <input
+              <Input
                 type="text"
                 placeholder="Degree *"
                 value={edu.degree}
                 onChange={(e) => updateEducation(index, 'degree', e.target.value)}
-                className={inputClass}
+                fullWidth
                 required
               />
-              <input
+              <Input
                 type="text"
                 placeholder="Field of Study"
                 value={edu.field}
                 onChange={(e) => updateEducation(index, 'field', e.target.value)}
-                className={inputClass}
+                fullWidth
               />
-              <input
+              <Input
                 type="text"
                 placeholder="Location"
                 value={edu.location}
                 onChange={(e) => updateEducation(index, 'location', e.target.value)}
-                className={inputClass}
+                fullWidth
               />
               <div>
                 <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
@@ -750,20 +750,20 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
         {content.projects.map((project, index) => (
           <div key={project.id} className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300">
             <div className="grid grid-cols-1 gap-4 mb-4">
-              <input
+              <Input
                 type="text"
                 placeholder="Project Name *"
                 value={project.name}
                 onChange={(e) => updateProject(index, 'name', e.target.value)}
-                className={inputClass}
+                fullWidth
                 required
               />
-              <textarea
+              <Textarea
                 placeholder="Project Description"
                 value={project.description}
                 onChange={(e) => updateProject(index, 'description', e.target.value)}
-                className={textAreaClass}
                 rows={3}
+                fullWidth
               />
               <div>
                 <SkillInput
@@ -775,19 +775,19 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                   colorClass="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-700"
                 />
               </div>
-              <input
+              <Input
                 type="url"
                 placeholder="Project Link (optional)"
                 value={project.link}
                 onChange={(e) => updateProject(index, 'link', e.target.value)}
-                className={inputClass}
+                fullWidth
               />
-              <input
+              <Input
                 type="url"
                 placeholder="GitHub Link (optional)"
                 value={project.github}
                 onChange={(e) => updateProject(index, 'github', e.target.value)}
-                className={inputClass}
+                fullWidth
               />
             </div>
             <button

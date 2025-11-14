@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Button } from '@/components/ui';
 
 interface DashboardHeaderProps {
   resumeCount: number;
@@ -70,54 +70,38 @@ export default function DashboardHeader({
 
         {/* Premium Action Buttons */}
         <div className="flex flex-wrap gap-3">
-          {hasKey ? (
-            <Link
-              href="/dashboard/resumes/import"
-              className="group relative bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 shadow-lg hover:shadow-2xl hover:scale-105 flex items-center gap-2 overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-              <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-              </svg>
-              <span className="relative z-10">Import PDF</span>
-            </Link>
-          ) : (
-            <button
-              disabled
-              title="Set up encryption key first"
-              className="bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-500 px-6 py-3 rounded-xl text-sm font-semibold cursor-not-allowed flex items-center gap-2 opacity-50"
-            >
+          <Button
+            variant="secondary"
+            size="sm"
+            href={hasKey ? "/dashboard/resumes/import" : undefined}
+            disabled={!hasKey}
+            title={!hasKey ? "Set up encryption key first" : undefined}
+            icon={
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
               </svg>
-              Import PDF
-            </button>
-          )}
+            }
+          >
+            Import PDF
+          </Button>
 
-          <button
+          <Button
+            variant="primary"
+            size="sm"
             onClick={onAddDemo}
             disabled={isAdding || !hasKey}
+            loading={isAdding}
             title={!hasKey ? "Set up encryption key first" : ""}
-            className="group relative bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed text-white px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 shadow-lg hover:shadow-2xl hover:scale-105 flex items-center gap-2 overflow-hidden disabled:opacity-50 disabled:hover:scale-100"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-            {isAdding ? (
-              <>
-                <svg className="animate-spin h-5 w-5 relative z-10" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span className="relative z-10">Adding...</span>
-              </>
-            ) : (
-              <>
-                <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            icon={
+              !isAdding && (
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>
-                <span className="relative z-10">Add Demo</span>
-              </>
-            )}
-          </button>
+              )
+            }
+          >
+            {isAdding ? 'Adding...' : 'Add Demo'}
+          </Button>
         </div>
       </div>
     </div>

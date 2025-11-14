@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Button } from '@/components/ui';
 
 export default function UnauthorizedPage() {
   return (
@@ -32,19 +32,23 @@ export default function UnauthorizedPage() {
         </p>
         
         <div className="space-y-3">
-          <Link
+          <Button
+            variant="primary"
+            size="md"
             href="/"
-            className="block w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+            fullWidth
           >
             Go to Home Page
-          </Link>
-          
-          <Link
+          </Button>
+
+          <Button
+            variant="outline"
+            size="md"
             href="/auth/signin"
-            className="block w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors"
+            fullWidth
           >
             Try Different Account
-          </Link>
+          </Button>
         </div>
         
         <p className="mt-6 text-sm text-gray-500">

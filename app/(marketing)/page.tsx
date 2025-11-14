@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import SignInButton from '@/components/SignInButton';
+import { Button } from '@/components/ui';
 import HeroTemplatesShowcase from '@/components/HeroTemplatesShowcase';
 import ScrambleText from '@/components/ScrambleText';
 
@@ -55,26 +55,45 @@ export default function Home() {
 
                 {/* Prominent CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <SignInButton
+                  <Button
                     variant="primary"
                     size="lg"
+                    href={isDevelopment ? "/handler/signin" : undefined}
                     disabled={!isDevelopment}
-                    disabledMessage={!isDevelopment ? "Registrations opening soon" : undefined}
-                  />
-                  <Link
-                    href="/demo"
-                    className="hidden sm:inline-flex group relative items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 bg-white rounded-xl hover:bg-slate-50 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-slate-200 hover:border-blue-300 transform hover:-translate-y-1 hover:scale-105"
+                    title={!isDevelopment ? "Registrations opening soon" : undefined}
+                    className="w-full sm:w-auto"
+                    icon={
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    }
+                    iconAfter={
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      </svg>
+                    }
                   >
-                    <svg className="w-6 h-6 mr-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
+                    Create Your Resume
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    href="/demo"
+                    className="hidden sm:inline-flex"
+                    icon={
+                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    }
+                    iconAfter={
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      </svg>
+                    }
+                  >
                     View Demo
-                    <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-500/0 via-sky-500/0 to-teal-500/0 group-hover:from-blue-500/10 group-hover:via-sky-500/10 group-hover:to-teal-500/10 transition-all duration-300"></div>
-                  </Link>
+                  </Button>
                 </div>
               </div>
             </div>
