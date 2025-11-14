@@ -400,7 +400,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           />
           <input
             type="email"
-            placeholder="Email *"
+            placeholder="your.email@example.com"
             value={content.contact.email}
             onChange={(e) => updateContact('email', e.target.value)}
             className={inputClass}
@@ -408,7 +408,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           />
           <input
             type="tel"
-            placeholder="Phone"
+            placeholder="+1 (555) 123-4567"
             value={content.contact.phone}
             onChange={(e) => updateContact('phone', e.target.value)}
             className={inputClass}
@@ -422,21 +422,21 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           />
           <input
             type="url"
-            placeholder="LinkedIn URL"
+            placeholder="linkedin.com/in/yourname"
             value={content.contact.linkedin}
             onChange={(e) => updateContact('linkedin', e.target.value)}
             className={inputClass}
           />
           <input
             type="url"
-            placeholder="GitHub URL"
+            placeholder="github.com/yourname"
             value={content.contact.github}
             onChange={(e) => updateContact('github', e.target.value)}
             className={inputClass}
           />
           <input
             type="url"
-            placeholder="Website URL"
+            placeholder="yourwebsite.com"
             value={content.contact.website}
             onChange={(e) => updateContact('website', e.target.value)}
             className={`${inputClass} md:col-span-2`}
