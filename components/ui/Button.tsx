@@ -89,19 +89,19 @@ export function Button({
   const variantStyles = {
     primary: disabled || loading
       ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-700 hover:to-sky-600 text-white shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-0.5 focus:ring-blue-500',
+      : 'bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-700 hover:to-sky-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-blue-500',
 
     secondary: disabled || loading
       ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-0.5 focus:ring-emerald-500',
+      : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-emerald-500',
 
     accent: disabled || loading
       ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-0.5 focus:ring-purple-500',
+      : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-purple-500',
 
     outline: disabled || loading
       ? 'bg-white dark:bg-gray-800 border-2 border-gray-200 text-slate-700 dark:text-gray-300 opacity-60 cursor-not-allowed'
-      : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 border-2 border-slate-200 hover:border-blue-300 text-slate-700 dark:text-gray-300 shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-1 focus:ring-blue-500',
+      : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 border-2 border-slate-200 hover:border-blue-300 text-slate-700 dark:text-gray-300 shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-blue-500',
 
     ghost: disabled || loading
       ? 'bg-transparent text-gray-500 cursor-not-allowed'
@@ -109,11 +109,11 @@ export function Button({
 
     danger: disabled || loading
       ? 'bg-red-500 text-white opacity-60 cursor-not-allowed'
-      : 'bg-red-500 hover:bg-red-600 text-white shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-0.5 focus:ring-red-500',
+      : 'bg-red-500 hover:bg-red-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-red-500',
 
     neutral: disabled || loading
       ? 'bg-gray-600 dark:bg-gray-700 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gray-600 hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600 text-white shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-0.5 focus:ring-gray-500',
+      : 'bg-gray-600 hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-gray-500',
   };
 
   // Size styles - increased padding for better height

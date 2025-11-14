@@ -8,52 +8,51 @@ export default function Home() {
   const isDevelopment = process.env.NODE_ENV === 'development';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-slate-50 dark:via-blue-50 dark:to-sky-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50 dark:from-slate-50 dark:via-blue-50 dark:to-sky-100">
 
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
-        {/* Enhanced Decorative Background */}
+        {/* Elegant Decorative Background - Luxury with Depth */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Professional animated gradient orbs - much lighter */}
-          <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200 to-sky-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-sky-200 to-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob animation-delay-2000"></div>
-          <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-gradient-to-br from-blue-300 to-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob animation-delay-4000"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-teal-200 to-sky-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-6000"></div>
+          {/* Refined gradient orbs - subtle and sophisticated */}
+          <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-sky-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-sky-200/25 to-blue-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-teal-200/20 to-sky-300/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
 
           {/* Subtle grid pattern overlay */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#0ea5e908_1px,transparent_1px),linear-gradient(to_bottom,#0ea5e908_1px,transparent_1px)] bg-[size:32px_32px]"></div>
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
             {/* Left Column - Text Content */}
             <div className="relative">
               <div className="space-y-8">
-                {/* Massive Heading with Animation */}
-                <h1 className="relative space-y-2">
-                  <div className="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-3 tracking-tight leading-none">
+                {/* Heading with Signature Animation */}
+                <h1 className="relative">
+                  <div className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none">
                     <span className="relative inline-block">
                       <ScrambleText
                         text="Private"
-                        className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 animate-gradient"
+                        className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-600"
                         scrambleSpeed={50}
                         encryptSpeed={100}
                         decryptSpeed={120}
                         encryptedPause={1500}
                       />
-                      <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/20 via-sky-400/20 to-teal-400/20 blur-2xl"></div>
+                      <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/15 to-sky-400/15 blur-xl"></div>
                     </span>
-                    <span className="text-slate-800"> Resumes.</span>
+                    <span className="text-slate-900"> Resumes.</span>
                   </div>
                 </h1>
 
-                {/* Enhanced Subheading */}
-                <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed font-medium max-w-xl">
-                  Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500 font-bold hover:from-blue-700 hover:to-teal-600 transition-all duration-300 cursor-pointer underline decoration-2 decoration-blue-400/50 hover:decoration-blue-600">Privately.</Link>
+                {/* Elegant Subheading with Inline Link */}
+                <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">
+                  Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-600 font-semibold hover:from-blue-700 hover:to-sky-700 transition-all duration-300 cursor-pointer">Privately.</Link>
                 </p>
 
-                {/* Prominent CTA Buttons */}
+                {/* Streamlined CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button
                     variant="primary"
@@ -62,11 +61,6 @@ export default function Home() {
                     disabled={!isDevelopment}
                     title={!isDevelopment ? "Registrations opening soon" : undefined}
                     className="w-full sm:w-auto"
-                    icon={
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                      </svg>
-                    }
                     iconAfter={
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -79,39 +73,28 @@ export default function Home() {
                     variant="outline"
                     size="lg"
                     href="/demo"
-                    className="hidden sm:inline-flex"
-                    icon={
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                      </svg>
-                    }
-                    iconAfter={
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                      </svg>
-                    }
+                    className="hidden sm:flex w-full sm:w-auto"
                   >
-                    Demo
+                    View Demo
                   </Button>
                 </div>
               </div>
             </div>
 
-            {/* Right Column - Live Templates Showcase with Premium Frame */}
+            {/* Right Column - Premium Template Showcase */}
             <div className="relative flex items-center justify-center lg:justify-end">
-              {/* Multi-layer glow effect */}
-              <div className="absolute -inset-8 bg-gradient-to-r from-blue-500/15 via-sky-500/15 to-teal-500/15 rounded-3xl blur-3xl animate-pulse"></div>
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-400/8 via-sky-400/8 to-teal-400/8 rounded-3xl blur-2xl"></div>
+              {/* Refined glow effect - balanced */}
+              <div className="absolute -inset-8 bg-gradient-to-r from-blue-500/12 via-sky-500/12 to-teal-500/10 rounded-3xl blur-3xl"></div>
+              <div className="absolute -inset-4 bg-gradient-to-br from-blue-400/8 to-sky-400/8 rounded-3xl blur-2xl"></div>
 
-              {/* Glass frame container */}
+              {/* Clean glass frame */}
               <div className="relative w-full flex justify-center lg:justify-end">
-                <div className="relative p-6 bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-blue-100 shadow-xl">
+                <div className="relative p-8 bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200/60 shadow-2xl shadow-slate-200/50">
                   <HeroTemplatesShowcase />
 
-                  {/* Decorative corner accents */}
-                  <div className="absolute top-0 left-0 w-20 h-20 border-t-4 border-l-4 border-blue-400 rounded-tl-3xl"></div>
-                  <div className="absolute bottom-0 right-0 w-20 h-20 border-b-4 border-r-4 border-teal-400 rounded-br-3xl"></div>
+                  {/* Refined corner accents - luxury style */}
+                  <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-blue-400/60 rounded-tl-2xl"></div>
+                  <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-sky-400/60 rounded-br-2xl"></div>
                 </div>
               </div>
             </div>
