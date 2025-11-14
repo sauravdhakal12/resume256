@@ -88,7 +88,7 @@ export default function DashboardSidebar() {
     <aside className={`
       ${isCollapsed ? 'w-20' : 'w-64'}
       bg-gradient-to-b from-white via-gray-50/50 to-white dark:from-gray-900 dark:via-gray-800/30 dark:to-gray-900
-      border-r border-gray-200 dark:border-gray-700 flex flex-col sticky top-0 h-screen relative overflow-hidden
+      border-r border-gray-200 dark:border-gray-700 flex flex-col h-screen relative overflow-hidden
       transition-[width] duration-300 ease-in-out
     `}>
       {/* Subtle gradient accent on left edge */}
