@@ -194,7 +194,7 @@ function DemoPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40">
+    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
       {/* Header */}
       <NavigationHeader
         title="Resume256 Demo"
@@ -215,7 +215,7 @@ function DemoPageContent() {
       {/* Main Content - Vertical Layout */}
       <div className="flex h-[calc(100vh-120px)]">
         {/* Left Sidebar - Vertical Template Scroller */}
-        <div className="w-72 flex-shrink-0 border-r border-gray-200 bg-white/50 backdrop-blur-sm">
+        <div className="w-72 flex-shrink-0 border-r border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
           <TemplatePreviewGrid
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
@@ -224,7 +224,7 @@ function DemoPageContent() {
         </div>
 
         {/* Right Side - Template Preview */}
-        <div className="flex-1 overflow-auto bg-gray-100">
+        <div className="flex-1 overflow-auto bg-gray-100 dark:bg-gray-800">
           <div className="p-8">
             {/* Template Info Panel */}
             <div className="max-w-4xl mx-auto mb-6">
