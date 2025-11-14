@@ -450,7 +450,7 @@ export default function UIShowcasePage() {
           {/* Complex Example */}
           <Card variant="glass" padding="lg">
             <h2 className="text-3xl font-bold mb-6">Complex Example</h2>
-            
+
             <Card variant="elevated">
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -458,7 +458,7 @@ export default function UIShowcasePage() {
                   <StatusBadge variant="success">Active</StatusBadge>
                 </div>
               </CardHeader>
-              
+
               <CardBody>
                 <div className="space-y-4">
                   <Input
@@ -466,14 +466,14 @@ export default function UIShowcasePage() {
                     placeholder="John Doe"
                     fullWidth
                   />
-                  
+
                   <Input
                     label="Email"
                     type="email"
                     placeholder="john@example.com"
                     fullWidth
                   />
-                  
+
                   <Select
                     label="Role"
                     options={[
@@ -483,7 +483,7 @@ export default function UIShowcasePage() {
                     ]}
                     fullWidth
                   />
-                  
+
                   <div>
                     <label className="block text-sm font-semibold mb-2">Skills</label>
                     <BadgeGroup>
@@ -495,7 +495,7 @@ export default function UIShowcasePage() {
                   </div>
                 </div>
               </CardBody>
-              
+
               <CardFooter>
                 <ButtonGroup>
                   <Button variant="primary">Save Changes</Button>
@@ -510,4 +510,5 @@ export default function UIShowcasePage() {
     </div>
   );
 }
+
 
