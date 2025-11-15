@@ -322,46 +322,47 @@ export default function NewResumePage() {
         </div>
       )}
 
-      {/* Full-width wizard layout */}
-      <div className="flex-1 overflow-y-auto pt-6 pb-6">
-        <div className="flex flex-col items-center px-4 sm:px-6 lg:px-8 min-h-full">
-          {/* Centered container with max-width */}
-          <div className="w-full max-w-4xl flex flex-col flex-1">
-            {/* Premium Template Info */}
-            {(() => {
-              const metadata = getTemplateMetadata(theme);
-              return metadata ? (
-                <div className="mb-6 p-5 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 border-2 border-blue-200/50 dark:border-blue-700/50 rounded-2xl shadow-lg backdrop-blur-sm">
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 animate-pulse"></div>
-                    <div className="text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                      {metadata.label}
-                    </div>
+      {/* Vertical wizard layout with sidebar */}
+      <div className="flex-1 overflow-hidden pt-6 pb-6">
+        <div className="h-full px-4 sm:px-6 lg:px-8">
+          {/* Full height container */}
+          <div className="h-full flex flex-col">
+            {/* Compact Template Info & Color Picker */}
+            <div className="mb-4 flex flex-col sm:flex-row sm:items-center gap-3">
+              {/* Compact Template Info */}
+              {(() => {
+                const metadata = getTemplateMetadata(theme);
+                return metadata ? (
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg">
+                      <span className="font-semibold text-blue-700 dark:text-blue-300">{metadata.label}</span>
+                    </span>
+                    <span className="text-gray-500 dark:text-gray-400">
+                      Perfect for: {metadata.industries.slice(0, 2).join(', ')}
+                      {metadata.industries.length > 2 && ` +${metadata.industries.length - 2}`}
+                    </span>
                   </div>
-                  <div className="text-xs text-blue-700 dark:text-blue-300 font-medium">
-                    <span className="text-gray-600 dark:text-gray-400">Perfect for:</span> {metadata.industries.slice(0, 3).join(', ')}
-                    {metadata.industries.length > 3 && ` +${metadata.industries.length - 3} more`}
-                  </div>
-                </div>
-              ) : null;
-            })()}
+                ) : null;
+              })()}
 
-            {/* Premium Color Scheme Picker */}
-            <div className="mb-6">
-              <ColorSchemePicker
-                templateTheme={theme}
-                selectedScheme={colorScheme}
-                onSchemeChange={setColorScheme}
-              />
+              {/* Compact Color Scheme Picker */}
+              <div className="flex-shrink-0">
+                <ColorSchemePicker
+                  templateTheme={theme}
+                  selectedScheme={colorScheme}
+                  onSchemeChange={setColorScheme}
+                />
+              </div>
             </div>
 
-            {/* Wizard - natural height, no overflow constraints */}
-            <div className="flex-1 min-h-0">
+            {/* Resume Wizard with Vertical Layout */}
+            <div className="flex-1 min-h-0 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
               <ResumeWizard
                 key={editorKey}
                 initialContent={getInitialContent() || importedContent || undefined}
                 onChange={handleContentChange}
                 onComplete={handleWizardComplete}
+                layout="vertical"
               />
             </div>
           </div>

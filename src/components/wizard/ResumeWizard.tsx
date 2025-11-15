@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { ResumeContent } from '@/lib/types';
 import { WizardStep, StepId } from './types';
 import ProgressTracker from './ProgressTracker';
+import VerticalProgressTracker from './VerticalProgressTracker';
 import ContactStep from './steps/ContactStep';
 import SummaryStep from './steps/SummaryStep';
 import SkillsStep from './steps/SkillsStep';
@@ -15,6 +16,7 @@ interface ResumeWizardProps {
   initialContent?: ResumeContent;
   onChange?: (content: ResumeContent) => void;
   onComplete?: (content: ResumeContent) => void;
+  layout?: 'horizontal' | 'vertical';
 }
 
 const WIZARD_STEPS: WizardStep[] = [
@@ -62,6 +64,7 @@ export default function ResumeWizard({
   initialContent,
   onChange,
   onComplete,
+  layout = 'horizontal',
 }: ResumeWizardProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
@@ -153,9 +156,40 @@ export default function ResumeWizard({
     }
   };
 
+  if (layout === 'vertical') {
+    return (
+      <div className="flex h-full gap-6">
+        {/* Vertical Progress Tracker - Left Sidebar */}
+        <div className="hidden lg:block w-64 flex-shrink-0 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 rounded-l-xl">
+          <VerticalProgressTracker
+            steps={WIZARD_STEPS}
+            currentStepIndex={currentStepIndex}
+            completedSteps={completedSteps}
+            onStepClick={handleStepClick}
+          />
+        </div>
+
+        {/* Mobile: Compact Horizontal Tracker */}
+        <div className="lg:hidden w-full">
+          <ProgressTracker
+            steps={WIZARD_STEPS}
+            currentStepIndex={currentStepIndex}
+            completedSteps={completedSteps}
+            onStepClick={handleStepClick}
+          />
+        </div>
+
+        {/* Current Step Content */}
+        <div className="flex-1 overflow-hidden">
+          {renderStep()}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col h-full">
-      {/* Progress Tracker */}
+      {/* Horizontal Progress Tracker */}
       <ProgressTracker
         steps={WIZARD_STEPS}
         currentStepIndex={currentStepIndex}

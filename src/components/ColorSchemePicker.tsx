@@ -26,7 +26,7 @@ export default function ColorSchemePicker({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-wrap gap-2">
         {availableSchemes.map((scheme) => {
           const isSelected = selectedScheme === scheme.id;
 
@@ -36,18 +36,18 @@ export default function ColorSchemePicker({
               type="button"
               onClick={() => onSchemeChange(scheme.id)}
               className={`
-                group relative rounded-2xl transition-all duration-300 hover:scale-105
+                group relative rounded-xl transition-all duration-300 hover:scale-105
                 ${isSelected
-                  ? 'ring-4 ring-black dark:ring-white scale-105 shadow-2xl'
-                  : 'ring-2 ring-gray-200 dark:ring-gray-700 hover:ring-gray-300 dark:hover:ring-gray-600 hover:shadow-xl'
+                  ? 'ring-3 ring-black dark:ring-white scale-105 shadow-xl'
+                  : 'ring-2 ring-gray-200 dark:ring-gray-700 hover:ring-gray-300 dark:hover:ring-gray-600 hover:shadow-lg'
                 }
               `}
               title={`${scheme.name} - ${scheme.description}`}
             >
-              {/* Premium color circle with gradient and glow */}
+              {/* Compact color circle with gradient */}
               <div className="relative">
                 <div
-                  className="w-14 h-14 rounded-2xl shadow-lg transition-transform duration-300 group-hover:rotate-6"
+                  className="w-10 h-10 rounded-xl shadow-md transition-transform duration-300 group-hover:rotate-6"
                   style={{
                     background: `linear-gradient(135deg, ${scheme.primary} 0%, ${scheme.primaryLight} 100%)`
                   }}
@@ -55,7 +55,7 @@ export default function ColorSchemePicker({
                 {/* Subtle glow effect on selected */}
                 {isSelected && (
                   <div
-                    className="absolute inset-0 rounded-2xl blur-lg opacity-30 pointer-events-none"
+                    className="absolute inset-0 rounded-xl blur-md opacity-30 pointer-events-none"
                     style={{
                       background: `linear-gradient(135deg, ${scheme.primary} 0%, ${scheme.primaryLight} 100%)`
                     }}
@@ -63,10 +63,10 @@ export default function ColorSchemePicker({
                 )}
 
               </div>
-              {/* Tooltip on hover */}
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-gray-900/95 dark:bg-gray-800/95 backdrop-blur-sm text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow-xl">
+              {/* Compact tooltip on hover */}
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 bg-gray-900/95 dark:bg-gray-800/95 backdrop-blur-sm text-white text-xs font-medium rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow-lg">
                 {scheme.name}
-                <div className="absolute top-full left-1/2 -translate-x-1/2 -translate-y-1 w-2 h-2 bg-gray-900/95 dark:bg-gray-800/95 rotate-45"></div>
+                <div className="absolute top-full left-1/2 -translate-x-1/2 -translate-y-0.5 w-1.5 h-1.5 bg-gray-900/95 dark:bg-gray-800/95 rotate-45"></div>
               </div>
             </button>
           );

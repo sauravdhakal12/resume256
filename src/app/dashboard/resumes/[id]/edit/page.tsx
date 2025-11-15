@@ -268,27 +268,24 @@ export default function EditResumePage() {
         <div className="flex flex-col items-center px-4 sm:px-6 lg:px-8 min-h-full">
           {/* Centered container with max-width */}
           <div className="w-full max-w-4xl flex flex-col flex-1">
-            {/* Premium Template Info */}
+            {/* Compact Template Info */}
             {(() => {
               const metadata = getTemplateMetadata(theme);
               return metadata ? (
-                <div className="mb-6 p-5 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 border-2 border-blue-200/50 dark:border-blue-700/50 rounded-2xl shadow-lg backdrop-blur-sm">
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 animate-pulse"></div>
-                    <div className="text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                      {metadata.label}
-                    </div>
-                  </div>
-                  <div className="text-xs text-blue-700 dark:text-blue-300 font-medium">
-                    <span className="text-gray-600 dark:text-gray-400">Perfect for:</span> {metadata.industries.slice(0, 3).join(', ')}
-                    {metadata.industries.length > 3 && ` +${metadata.industries.length - 3} more`}
-                  </div>
+                <div className="mb-3 flex items-center gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg">
+                    <span className="font-semibold text-blue-700 dark:text-blue-300">{metadata.label}</span>
+                  </span>
+                  <span className="text-gray-500 dark:text-gray-400">
+                    Perfect for: {metadata.industries.slice(0, 2).join(', ')}
+                    {metadata.industries.length > 2 && ` +${metadata.industries.length - 2}`}
+                  </span>
                 </div>
               ) : null;
             })()}
 
-            {/* Premium Color Scheme Picker */}
-            <div className="mb-6">
+            {/* Compact Color Scheme Picker */}
+            <div className="mb-4">
               <ColorSchemePicker
                 templateTheme={theme}
                 selectedScheme={colorScheme}
