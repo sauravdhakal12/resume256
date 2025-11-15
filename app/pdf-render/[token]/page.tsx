@@ -147,7 +147,7 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{resume.title || 'Resume'}</title>
-        <script src="https://cdn.tailwindcss.com" suppressHydrationWarning></script>
+        <link rel="stylesheet" href="/pdf-render-styles.css" />
         <style suppressHydrationWarning dangerouslySetInnerHTML={{
           __html: `
             * {
