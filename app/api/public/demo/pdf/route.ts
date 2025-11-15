@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
     if (isProduction) {
       // In production (Vercel), use puppeteer-core with chromium
       const puppeteerCore = (await import('puppeteer-core')).default;
-      const chromium = (await import('@sparticuz/chromium-min')).default;
+      const chromium = (await import('@sparticuz/chromium')).default;
 
       browser = await puppeteerCore.launch({
         args: [
@@ -62,9 +62,8 @@ export async function GET(request: NextRequest) {
           '--single-process',
           '--no-zygote',
         ],
-        // Call without URL to avoid GitHub rate limits - the package handles download internally
         executablePath: await chromium.executablePath(),
-        headless: true,
+        headless: chromium.headless,
       });
     } else {
       // In development, use regular puppeteer with bundled Chrome
