@@ -4,9 +4,6 @@ import HeroTemplatesShowcase from '@/components/HeroTemplatesShowcase';
 import ScrambleText from '@/components/ScrambleText';
 
 export default function Home() {
-  // Disable CTA buttons in production
-  const isDevelopment = process.env.NODE_ENV === 'development';
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50 dark:from-slate-50 dark:via-blue-50 dark:to-sky-100">
 
@@ -57,9 +54,7 @@ export default function Home() {
                   <Button
                     variant="primary"
                     size="lg"
-                    href={isDevelopment ? "/handler/signin" : undefined}
-                    disabled={!isDevelopment}
-                    title={!isDevelopment ? "Registrations opening soon" : undefined}
+                    href="/handler/signin"
                     className="w-full sm:w-auto"
                     iconAfter={
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
