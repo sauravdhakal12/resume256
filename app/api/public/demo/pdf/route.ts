@@ -63,7 +63,7 @@ export async function GET(request: NextRequest) {
           '--no-zygote',
         ],
         executablePath: await chromium.executablePath(),
-        headless: chromium.headless,
+        headless: 'shell',
       });
     } else {
       // In development, use regular puppeteer with bundled Chrome
