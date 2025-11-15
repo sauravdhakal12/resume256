@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation';
 import { Resume, ResumeContent, ResumeTheme } from '@/lib/types';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
+import { getColorScheme } from '@/lib/resume-colors';
 
 interface UseResumeEditorOptions {
   resumeId: string;
@@ -95,8 +96,13 @@ export function useResumeEditor({
 
       setResume(data as Resume);
       setTitle(data.title);
-      setTheme((data.theme as ResumeTheme) || 'professional');
-      setColorScheme((data as Resume).color_scheme || 'amber');
+
+      // Validate color scheme is available for the template
+      const resumeTheme = (data.theme as ResumeTheme) || 'professional';
+      const validColorScheme = getColorScheme(resumeTheme, (data as Resume).color_scheme);
+
+      setTheme(resumeTheme);
+      setColorScheme(validColorScheme.id);
       setPreviewContent(data.content as ResumeContent);
       initialContentRef.current = JSON.stringify(data.content);
 
