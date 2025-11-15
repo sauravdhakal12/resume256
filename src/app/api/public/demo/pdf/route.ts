@@ -6,7 +6,16 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 // GET /api/public/demo/pdf?theme=modern - Generate and download PDF for demo content
+// NOTE: This endpoint is disabled in production to save resources. Only available in development for testing.
 export async function GET(request: NextRequest) {
+  // Block production access - demo PDFs are for development/testing only
+  if (process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production') {
+    return NextResponse.json(
+      { error: 'Demo PDF downloads are not available' },
+      { status: 404 }
+    );
+  }
+
   try {
     // RATE LIMITING: 5 requests per minute per IP (PDF generation is expensive!)
     const identifier = getClientIdentifier(request);

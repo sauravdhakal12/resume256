@@ -199,7 +199,7 @@ function DemoPageContent() {
       <NavigationHeader
         title="Resume256 Demo"
         backHref={fromDashboard ? "/dashboard" : "/"}
-        subtitle={`Choose from ${TEMPLATE_METADATA.length} professional templates • Click to preview • Download as PDF`}
+        subtitle={`Choose from ${TEMPLATE_METADATA.length} professional templates • Click to preview`}
         rightContent={
           <div className="text-white/80 text-sm">
             <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
@@ -209,8 +209,10 @@ function DemoPageContent() {
         }
       />
 
-      {/* Floating Download Button */}
-      <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
+      {/* Floating Download Button - Development Only */}
+      {process.env.NODE_ENV !== 'production' && (
+        <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
+      )}
 
       {/* Main Content - Vertical Layout */}
       <div className="flex h-[calc(100vh-120px)]">
