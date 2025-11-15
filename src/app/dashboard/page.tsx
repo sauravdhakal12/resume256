@@ -189,7 +189,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Luxury Archive Filter Toggle */}
-      {hasKey && (
+      {hasKey && archivedCount > 0 && (
         <div className="relative group">
           {/* Premium glow effect on hover */}
           <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-pink-500/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
