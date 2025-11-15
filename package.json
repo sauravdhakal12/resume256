@@ -11,6 +11,7 @@
     "audit:security": "bash scripts/run-security-audit.sh"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@react-pdf/renderer": "^4.3.1",
     "@sparticuz/chromium": "^141.0.0",
     "@stackframe/stack": "^2.8.51",

@@ -16,6 +16,7 @@ const redis = new Redis({
  * - Public API: 1000 requests per hour per IP (dev), 100 requests per hour (production)
  * - Share Link Creation: 10 per hour per user
  * - View Tracking: 20 requests per minute per IP (prevent view count inflation)
+ * - AI Enhancement: 30 requests per hour per user (Gemini API calls)
  *
  * Analytics:
  * - Enabled only for PDF generation (to monitor abuse patterns)
@@ -69,6 +70,15 @@ export const viewTrackingRateLimit = new Ratelimit({
   limiter: Ratelimit.slidingWindow(20, '1 m'),
   analytics: false,
   prefix: 'ratelimit:view',
+});
+
+// AI enhancement rate limiter: 30 requests per hour
+// Analytics disabled to reduce Redis storage costs
+export const aiRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(30, '1 h'),
+  analytics: false,
+  prefix: 'ratelimit:ai',
 });
 
 /**
