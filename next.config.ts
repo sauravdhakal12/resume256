@@ -2,15 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Exclude Puppeteer packages from Next.js bundling for serverless environments
-  serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
+  serverExternalPackages: ['@sparticuz/chromium-min', 'puppeteer-core'],
 
   // Include Chromium binary files in serverless function deployment
   outputFileTracingIncludes: {
     '/api/public/demo/pdf': [
-      './node_modules/@sparticuz/chromium/bin/**/*',
+      './node_modules/@sparticuz/chromium-min/bin/**/*',
     ],
     '/api/public/resume/[token]/pdf': [
-      './node_modules/@sparticuz/chromium/bin/**/*',
+      './node_modules/@sparticuz/chromium-min/bin/**/*',
     ],
   },
 

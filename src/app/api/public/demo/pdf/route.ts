@@ -48,9 +48,9 @@ export async function GET(request: NextRequest) {
 
     let browser: any;
     if (isProduction) {
-      // In production (Vercel), use puppeteer-core with chromium
+      // In production (Vercel), use puppeteer-core with chromium-min
       const puppeteerCore = (await import('puppeteer-core')).default;
-      const chromium = (await import('@sparticuz/chromium')).default;
+      const chromium = (await import('@sparticuz/chromium-min')).default;
 
       browser = await puppeteerCore.launch({
         args: [
