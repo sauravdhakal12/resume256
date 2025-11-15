@@ -68,23 +68,15 @@ export async function GET(
 
     let browser: any;
     if (isProduction) {
-      // In production (Vercel), use puppeteer-core with chromium
+      // In production (Vercel), use puppeteer-core with chromium-min
       const puppeteerCore = (await import('puppeteer-core')).default;
-      const chromium = (await import('@sparticuz/chromium')).default;
+      const chromium = (await import('@sparticuz/chromium-min')).default;
 
       browser = await puppeteerCore.launch({
-        args: [
-          ...chromium.args,
-          '--disable-gpu',
-          '--disable-dev-shm-usage',
-          '--disable-setuid-sandbox',
-          '--no-sandbox',
-          '--single-process',
-          '--no-zygote',
-        ],
-        // Call without URL to avoid GitHub rate limits - the package handles download internally
+        args: chromium.args,
+        defaultViewport: chromium.defaultViewport,
         executablePath: await chromium.executablePath(),
-        headless: true,
+        headless: chromium.headless,
       });
     } else {
       // In development, use regular puppeteer with bundled Chrome
