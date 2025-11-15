@@ -12,28 +12,37 @@ const middlewareStackApp = new StackServerApp({
 });
 
 export async function middleware(req: NextRequest) {
-  const user = await middlewareStackApp.getUser();
-  const isLoggedIn = !!user;
   const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');
   const isOnAPI = req.nextUrl.pathname.startsWith('/api');
 
-  // Define public API routes that don't require authentication
-  const publicAPIRoutes = [
+  // Define public routes that don't require authentication checks
+  const publicRoutes = [
+    '/r/', // Shared resume viewer (public access)
+    '/pdf-render/', // PDF rendering pages (used by Puppeteer)
     '/api/public/', // Public resume viewing
     '/handler/', // Stack Auth handler
   ];
 
-  const isPublicAPI = publicAPIRoutes.some(route =>
+  const isPublicRoute = publicRoutes.some(route =>
     req.nextUrl.pathname.startsWith(route)
   );
+
+  // Skip authentication for public routes (no Stack Auth API call)
+  if (isPublicRoute) {
+    return NextResponse.next();
+  }
+
+  // Only call Stack Auth for routes that need authentication
+  const user = await middlewareStackApp.getUser();
+  const isLoggedIn = !!user;
 
   // Protect dashboard routes
   if (isOnDashboard && !isLoggedIn) {
     return NextResponse.redirect(new URL('/handler/signin', req.nextUrl));
   }
 
-  // Protect private API routes (except public endpoints)
-  if (isOnAPI && !isPublicAPI && !isLoggedIn) {
+  // Protect private API routes
+  if (isOnAPI && !isLoggedIn) {
     return new NextResponse(
       JSON.stringify({ error: 'Unauthorized' }),
       {
