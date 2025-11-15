@@ -1,4 +1,4 @@
-import { stackServerApp } from '@/src/stack';
+import { stackServerApp } from '@/stack';
 
 /**
  * Get the authenticated user from Stack Auth

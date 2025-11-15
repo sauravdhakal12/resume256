@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { StackHandler } from "@stackframe/stack";
-import { stackServerApp } from "@/src/stack";
+import { stackServerApp } from "@/stack";
 import Loading from "@/components/Loading";
 
 interface HandlerProps {

@@ -1,4 +1,4 @@
-import { stackServerApp } from '@/src/stack';
+import { stackServerApp } from '@/stack';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 import AdminLayoutClient from '@/components/AdminLayoutClient';

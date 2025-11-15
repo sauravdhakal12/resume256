@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { StackProvider, StackTheme } from "@stackframe/stack";
-import { stackServerApp } from "@/src/stack";
+import { stackServerApp } from "@/stack";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
