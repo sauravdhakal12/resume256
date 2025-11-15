@@ -59,4 +59,3 @@ export function generateShortToken(): string {
 
   return generate();
 }
-

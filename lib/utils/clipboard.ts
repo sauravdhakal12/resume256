@@ -34,4 +34,3 @@ export function copyToClipboard(text: string): boolean {
     return false;
   }
 }
-
