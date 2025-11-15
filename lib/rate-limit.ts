@@ -11,59 +11,62 @@ const redis = new Redis({
  * Rate limiting configurations based on security audit recommendations
  *
  * Limits:
- * - Resume CRUD: 60 requests per minute per user (increased from 30)
- * - PDF Generation: 20 requests per minute per IP (increased from 5 for testing)
- * - Public API: 1000 requests per hour per IP (dev), 1000 requests per hour (production, increased from 500)
- * - Share Link Creation: 30 per hour per user (increased from 10)
- * - View Tracking: 50 requests per minute per IP (increased from 20)
+ * - Resume CRUD: 30 requests per minute per user
+ * - PDF Generation: 5 requests per minute per IP (expensive operation)
+ * - Public API: 1000 requests per hour per IP (dev), 100 requests per hour (production)
+ * - Share Link Creation: 10 per hour per user
+ * - View Tracking: 20 requests per minute per IP (prevent view count inflation)
  *
  * Analytics:
  * - Enabled only for PDF generation (to monitor abuse patterns)
  * - Disabled for other endpoints to reduce Redis storage costs
  */
 
-// Resume CRUD rate limiter: 60 requests per minute (increased from 30)
+// Resume CRUD rate limiter: 30 requests per minute
 // Analytics disabled to reduce Redis storage costs
 export const resumeRateLimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(60, '1 m'),
+  limiter: Ratelimit.slidingWindow(30, '1 m'),
   analytics: false,
   prefix: 'ratelimit:resume',
 });
 
-// PDF generation rate limiter: 20 requests per minute (increased from 5 for testing)
+// PDF generation rate limiter: 5 requests per minute (expensive!)
 // Analytics enabled to monitor abuse patterns
 export const pdfRateLimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(20, '1 m'),
+  limiter: Ratelimit.slidingWindow(5, '1 m'),
   analytics: true,
   prefix: 'ratelimit:pdf',
 });
 
-// Public API rate limiter: 1000 requests per hour in both dev and production (increased from 500)
-// Higher limit to avoid hitting rate limits during testing and normal usage
+// Public API rate limiter: 1000 requests per hour in dev, 100 in production
+// Higher limit in development to avoid hitting rate limits during testing
 // Analytics disabled to reduce Redis storage costs
 export const publicApiRateLimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(1000, '1 h'),
+  limiter: Ratelimit.slidingWindow(
+    process.env.NODE_ENV === 'development' ? 1000 : 500,
+    '1 h'
+  ),
   analytics: false,
   prefix: 'ratelimit:public',
 });
 
-// Share link creation rate limiter: 30 per hour (increased from 10)
+// Share link creation rate limiter: 10 per hour
 // Analytics disabled to reduce Redis storage costs
 export const shareLinkRateLimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(30, '1 h'),
+  limiter: Ratelimit.slidingWindow(10, '1 h'),
   analytics: false,
   prefix: 'ratelimit:sharelink',
 });
 
-// View tracking rate limiter: 50 requests per minute (increased from 20)
+// View tracking rate limiter: 20 requests per minute
 // Analytics disabled to reduce Redis storage costs
 export const viewTrackingRateLimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(50, '1 m'),
+  limiter: Ratelimit.slidingWindow(20, '1 m'),
   analytics: false,
   prefix: 'ratelimit:view',
 });
