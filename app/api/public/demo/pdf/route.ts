@@ -81,6 +81,14 @@ export async function GET(request: NextRequest) {
 
     const response = await page.goto(renderUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
     if (!response || response.status() !== 200) {
+      // Log more details about the failure
+      console.error('Page load failed', {
+        url: renderUrl,
+        status: response?.status(),
+        statusText: response?.statusText(),
+        headers: response?.headers(),
+        timestamp: new Date().toISOString(),
+      });
       await browser.close();
       throw new Error(`Failed to load page: ${response?.status()}`);
     }
