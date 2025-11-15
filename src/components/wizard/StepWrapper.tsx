@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, useRef, useState, useEffect } from 'react';
 
 interface StepWrapperProps {
   children: ReactNode;
@@ -27,12 +27,109 @@ export default function StepWrapper({
   showSkip = false,
   onSkip,
 }: StepWrapperProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [showBottomShadow, setShowBottomShadow] = useState(false);
+  const [showScrollHint, setShowScrollHint] = useState(false);
+
+  // Check scroll position and update shadow visibility
+  const checkScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const { scrollTop, scrollHeight, clientHeight } = container;
+    const isScrollable = scrollHeight > clientHeight;
+    const isAtBottom = scrollHeight - scrollTop - clientHeight < 10; // 10px threshold
+
+    setShowBottomShadow(isScrollable && !isAtBottom);
+
+    // Hide scroll hint once user starts scrolling
+    if (scrollTop > 20) {
+      setShowScrollHint(false);
+    }
+  };
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    // Check on mount and when content changes
+    checkScroll();
+
+    // Show scroll hint after a brief delay if content is scrollable
+    const hintTimer = setTimeout(() => {
+      const { scrollHeight, clientHeight } = container;
+      if (scrollHeight > clientHeight) {
+        setShowScrollHint(true);
+      }
+    }, 800);
+
+    // Auto-hide scroll hint after 4 seconds
+    const hideTimer = setTimeout(() => {
+      setShowScrollHint(false);
+    }, 4800);
+
+    // Add scroll listener
+    container.addEventListener('scroll', checkScroll);
+
+    // Check on resize
+    const resizeObserver = new ResizeObserver(checkScroll);
+    resizeObserver.observe(container);
+
+    return () => {
+      clearTimeout(hintTimer);
+      clearTimeout(hideTimer);
+      container.removeEventListener('scroll', checkScroll);
+      resizeObserver.disconnect();
+    };
+  }, [children]); // Re-check when children change
+
   return (
     <div className="flex flex-col h-full">
-      {/* Content Area - Scrollable with better visibility */}
-      <div className="flex-1 overflow-y-auto px-6 py-8 min-h-0">
-        <div className="max-w-3xl mx-auto pb-8">
-          {children}
+      {/* Content Area - Scrollable with scroll indicator */}
+      <div className="relative flex-1 min-h-0">
+        <div
+          ref={scrollContainerRef}
+          className="h-full overflow-y-auto px-6 py-8"
+        >
+          <div className="max-w-3xl mx-auto pb-8">
+            {children}
+          </div>
+        </div>
+
+        {/* Bottom Scroll Shadow Indicator */}
+        <div
+          className={`
+            absolute bottom-0 left-0 right-0 h-24 pointer-events-none
+            bg-gradient-to-t from-white/95 via-white/60 to-transparent
+            dark:from-gray-800/95 dark:via-gray-800/60 dark:to-transparent
+            transition-opacity duration-300
+            ${showBottomShadow ? 'opacity-100' : 'opacity-0'}
+          `}
+          aria-hidden="true"
+        />
+
+        {/* Scroll Hint - Animated indicator */}
+        <div
+          className={`
+            absolute bottom-20 left-1/2 -translate-x-1/2 pointer-events-none
+            transition-all duration-500
+            ${showScrollHint ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
+          `}
+          aria-hidden="true"
+        >
+          <div className="flex flex-col items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border border-gray-200 dark:border-gray-700">
+            <span className="text-xs font-medium text-gray-600 dark:text-gray-400">
+              Scroll for more
+            </span>
+            <svg
+              className="w-4 h-4 text-brand-primary animate-bounce"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
         </div>
       </div>
 
