@@ -234,10 +234,16 @@ export default function NewResumePage() {
             </div>
 
             {/* Premium Template Selector - Desktop */}
-            <div className="hidden lg:block">
+            <div className="hidden lg:flex lg:items-center lg:gap-3">
               <TemplateSelector
                 selectedTheme={theme}
                 onThemeChange={setTheme}
+              />
+              {/* Color Scheme Picker */}
+              <ColorSchemePicker
+                templateTheme={theme}
+                selectedScheme={colorScheme}
+                onSchemeChange={setColorScheme}
               />
             </div>
           </div>
@@ -280,11 +286,17 @@ export default function NewResumePage() {
           </div>
         </div>
 
-        {/* Mobile Template Selector */}
-        <div className="lg:hidden mt-4">
+        {/* Mobile Template Selector & Color Picker */}
+        <div className="lg:hidden mt-4 space-y-3">
           <TemplateSelector
             selectedTheme={theme}
             onThemeChange={setTheme}
+          />
+          {/* Color Scheme Picker */}
+          <ColorSchemePicker
+            templateTheme={theme}
+            selectedScheme={colorScheme}
+            onSchemeChange={setColorScheme}
           />
         </div>
       </div>
@@ -327,15 +339,6 @@ export default function NewResumePage() {
         <div className="h-full px-4 sm:px-6 lg:px-8">
           {/* Full height container */}
           <div className="h-full flex flex-col">
-            {/* Compact Color Scheme Picker */}
-            <div className="mb-4">
-              <ColorSchemePicker
-                templateTheme={theme}
-                selectedScheme={colorScheme}
-                onSchemeChange={setColorScheme}
-              />
-            </div>
-
             {/* Resume Wizard with Vertical Layout */}
             <div className="flex-1 min-h-0 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
               <ResumeWizard

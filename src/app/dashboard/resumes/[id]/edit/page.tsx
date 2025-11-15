@@ -213,6 +213,12 @@ export default function EditResumePage() {
                 selectedTheme={theme}
                 onThemeChange={setTheme}
               />
+              {/* Color Scheme Picker */}
+              <ColorSchemePicker
+                templateTheme={theme}
+                selectedScheme={colorScheme}
+                onSchemeChange={setColorScheme}
+              />
               {dirty && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-3 py-1.5 rounded-full border border-amber-200 dark:border-amber-800 animate-pulse">
                   <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
@@ -268,31 +274,6 @@ export default function EditResumePage() {
         <div className="flex flex-col items-center px-4 sm:px-6 lg:px-8 min-h-full">
           {/* Centered container with max-width */}
           <div className="w-full max-w-4xl flex flex-col flex-1">
-            {/* Compact Template Info */}
-            {(() => {
-              const metadata = getTemplateMetadata(theme);
-              return metadata ? (
-                <div className="mb-3 flex items-center gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg">
-                    <span className="font-semibold text-blue-700 dark:text-blue-300">{metadata.label}</span>
-                  </span>
-                  <span className="text-gray-500 dark:text-gray-400">
-                    Perfect for: {metadata.industries.slice(0, 2).join(', ')}
-                    {metadata.industries.length > 2 && ` +${metadata.industries.length - 2}`}
-                  </span>
-                </div>
-              ) : null;
-            })()}
-
-            {/* Compact Color Scheme Picker */}
-            <div className="mb-4">
-              <ColorSchemePicker
-                templateTheme={theme}
-                selectedScheme={colorScheme}
-                onSchemeChange={setColorScheme}
-              />
-            </div>
-
             {/* Editor - natural height */}
             <div className="flex-1 min-h-0">
               <ResumeEditor
