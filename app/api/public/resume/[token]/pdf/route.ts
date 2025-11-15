@@ -74,9 +74,8 @@ export async function GET(
 
       browser = await puppeteerCore.launch({
         args: chromium.args,
-        defaultViewport: chromium.defaultViewport,
         executablePath: await chromium.executablePath(),
-        headless: chromium.headless,
+        headless: true,
       });
     } else {
       // In development, use regular puppeteer with bundled Chrome
