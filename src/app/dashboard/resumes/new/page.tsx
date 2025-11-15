@@ -327,32 +327,13 @@ export default function NewResumePage() {
         <div className="h-full px-4 sm:px-6 lg:px-8">
           {/* Full height container */}
           <div className="h-full flex flex-col">
-            {/* Compact Template Info & Color Picker */}
-            <div className="mb-4 flex flex-col sm:flex-row sm:items-center gap-3">
-              {/* Compact Template Info */}
-              {(() => {
-                const metadata = getTemplateMetadata(theme);
-                return metadata ? (
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg">
-                      <span className="font-semibold text-blue-700 dark:text-blue-300">{metadata.label}</span>
-                    </span>
-                    <span className="text-gray-500 dark:text-gray-400">
-                      Perfect for: {metadata.industries.slice(0, 2).join(', ')}
-                      {metadata.industries.length > 2 && ` +${metadata.industries.length - 2}`}
-                    </span>
-                  </div>
-                ) : null;
-              })()}
-
-              {/* Compact Color Scheme Picker */}
-              <div className="flex-shrink-0">
-                <ColorSchemePicker
-                  templateTheme={theme}
-                  selectedScheme={colorScheme}
-                  onSchemeChange={setColorScheme}
-                />
-              </div>
+            {/* Compact Color Scheme Picker */}
+            <div className="mb-4">
+              <ColorSchemePicker
+                templateTheme={theme}
+                selectedScheme={colorScheme}
+                onSchemeChange={setColorScheme}
+              />
             </div>
 
             {/* Resume Wizard with Vertical Layout */}
