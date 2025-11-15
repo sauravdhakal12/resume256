@@ -1,0 +1,21 @@
+import { ResumeContent } from '@/lib/types';
+
+export interface WizardStep {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  optional?: boolean;
+}
+
+export interface StepComponentProps {
+  content: ResumeContent;
+  onUpdate: (content: ResumeContent) => void;
+  onNext: () => void;
+  onBack: () => void;
+  isFirst: boolean;
+  isLast: boolean;
+}
+
+export type StepId = 'contact' | 'summary' | 'skills' | 'experience' | 'education' | 'projects' | 'review';
+

@@ -14,7 +14,7 @@ export default function PreviewRenderPage() {
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
-    // Listen for messages from parent window
+    // Listen for messages from parent window or opener
     const handleMessage = (event: MessageEvent) => {
       // SECURITY: Validate origin to prevent malicious sites from sending data
       const allowedOrigins = [
@@ -36,10 +36,15 @@ export default function PreviewRenderPage() {
 
     window.addEventListener('message', handleMessage);
 
-    // Notify parent that iframe is ready (only if we have a parent)
+    // Notify parent/opener that preview is ready
+    // For iframe: window.parent !== window
+    // For popup: window.opener exists
     if (window.parent !== window) {
       // SECURITY: Send to same origin only, not wildcard
       window.parent.postMessage({ type: 'PREVIEW_READY' }, window.location.origin);
+    } else if (window.opener) {
+      // For popup windows, notify the opener
+      window.opener.postMessage({ type: 'PREVIEW_READY' }, window.location.origin);
     }
 
     return () => {
