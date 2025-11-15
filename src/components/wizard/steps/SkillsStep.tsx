@@ -133,6 +133,7 @@ export default function SkillsStep({
       isFirst={isFirst}
       isLast={isLast}
       nextDisabled={!hasMinimumSkills}
+      stepId="skills"
     >
       <div className="space-y-6">
         {/* Header */}
@@ -149,17 +150,6 @@ export default function SkillsStep({
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Add at least 3 skills. Press Enter or use commas to add multiple at once.
             </p>
-          </div>
-        </div>
-
-        {/* Quick Tip - Moved to top for better visibility */}
-        <div className="flex items-start gap-3 p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl">
-          <svg className="w-5 h-5 text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <div className="text-sm text-emerald-800 dark:text-emerald-300">
-            <p className="font-semibold mb-1">💡 Quick Tip</p>
-            <p>Press <kbd className="px-2 py-1 text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 rounded">Enter</kbd> to add a skill, or type multiple skills separated by commas.</p>
           </div>
         </div>
 

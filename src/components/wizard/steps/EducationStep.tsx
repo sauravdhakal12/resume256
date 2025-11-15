@@ -66,6 +66,7 @@ export default function EducationStep({
       nextDisabled={!hasValidEducation}
       showSkip={content.education.length === 0}
       onSkip={onNext}
+      stepId="education"
     >
       <div className="space-y-6">
         {/* Header */}

@@ -147,6 +147,7 @@ export default function ExperienceStep({
       nextDisabled={!hasValidExperience}
       showSkip={content.experience.length === 0}
       onSkip={onNext}
+      stepId="experience"
     >
       <div className="space-y-6">
         {/* Header */}

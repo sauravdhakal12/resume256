@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useRef, useState, useEffect } from 'react';
+import TipPanel from './TipPanel';
 
 interface StepWrapperProps {
   children: ReactNode;
@@ -13,6 +14,7 @@ interface StepWrapperProps {
   nextDisabled?: boolean;
   showSkip?: boolean;
   onSkip?: () => void;
+  stepId?: string;
 }
 
 export default function StepWrapper({
@@ -26,6 +28,7 @@ export default function StepWrapper({
   nextDisabled = false,
   showSkip = false,
   onSkip,
+  stepId,
 }: StepWrapperProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [showBottomShadow, setShowBottomShadow] = useState(false);
@@ -85,6 +88,9 @@ export default function StepWrapper({
 
   return (
     <div className="flex flex-col h-full">
+      {/* Tip Panel */}
+      {stepId && <TipPanel stepId={stepId} />}
+
       {/* Content Area - Scrollable with scroll indicator */}
       <div className="relative flex-1 min-h-0">
         <div

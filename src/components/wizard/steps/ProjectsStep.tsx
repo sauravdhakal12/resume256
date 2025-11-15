@@ -139,6 +139,7 @@ export default function ProjectsStep({
       isLast={isLast}
       showSkip={true}
       onSkip={onNext}
+      stepId="projects"
     >
       <div className="space-y-6">
         {/* Header */}
