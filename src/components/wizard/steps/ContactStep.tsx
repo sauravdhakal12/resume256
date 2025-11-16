@@ -53,12 +53,9 @@ export default function ContactStep({
           <div className="space-y-5">
             {/* Required Fields */}
             <div>
-              <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                Full Name <span className="text-red-500">*</span>
-              </label>
               <Input
                 type="text"
-                placeholder="e.g., Sarah Chen"
+                placeholder="Full Name"
                 value={content.contact.name}
                 onChange={(e) => updateContact('name', e.target.value)}
                 fullWidth
@@ -68,12 +65,9 @@ export default function ContactStep({
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                Email Address <span className="text-red-500">*</span>
-              </label>
               <Input
                 type="email"
-                placeholder="your.email@example.com"
+                placeholder="Email Address"
                 value={content.contact.email}
                 onChange={(e) => updateContact('email', e.target.value)}
                 fullWidth
