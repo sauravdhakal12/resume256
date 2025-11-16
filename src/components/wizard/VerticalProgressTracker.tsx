@@ -40,7 +40,7 @@ export default function VerticalProgressTracker({
               <div key={step.id} className="relative">
                 {/* Connector Line */}
                 {index < steps.length - 1 && (
-                  <div className="absolute left-4 top-10 bottom-0 w-0.5 -mb-1">
+                  <div className="absolute left-4 top-10 w-0.5 h-[calc(100%-2.5rem)]">
                     <div
                       className={`h-full transition-all duration-500 ${
                         isCompleted
