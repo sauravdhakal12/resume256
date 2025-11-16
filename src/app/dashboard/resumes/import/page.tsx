@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ResumeContent } from '@/lib/types';
 
 export default function ImportResumePage() {
   const router = useRouter();
@@ -91,7 +90,7 @@ export default function ImportResumePage() {
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-8">
         <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-gray-100">Import Resume from PDF</h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
-          Upload a PDF resume and we'll automatically extract the information for you.
+          Upload a PDF resume and we{"'"}ll automatically extract the information for you.
           You can review and edit the data before saving.
         </p>
 

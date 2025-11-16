@@ -15,7 +15,7 @@ export function SecurityNotice() {
             🔐 Encryption Key Security Notice
           </h3>
           <p className="text-yellow-800 text-sm mb-4">
-            Your encryption key is stored in your browser's IndexedDB. While this provides
+            Your encryption key is stored in your browser{"'"}s IndexedDB. While this provides
             zero-knowledge security (the server never sees your key), you must protect your
             device to keep your data secure.
           </p>

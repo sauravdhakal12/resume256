@@ -40,10 +40,10 @@ export default function ContactStep({
           </div>
           <div className="flex-1 pt-1">
             <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-              Let's start with your contact information
+              Let{"'"}s start with your contact information
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              This helps employers reach you. We'll keep it professional and clean.
+              This helps employers reach you. We{"'"}ll keep it professional and clean.
             </p>
           </div>
         </div>

@@ -61,7 +61,7 @@ export default function HowItWorksPage() {
               <h3 className="text-lg font-semibold text-slate-900 mb-2">Automatic Encryption</h3>
               <p className="text-slate-700">
                 Your data is encrypted with AES-256-GCM in your browser before transmission.
-                The encryption happens automatically—you don't need to do anything.
+                The encryption happens automatically—you don{"'"}t need to do anything.
               </p>
             </div>
           </div>
@@ -91,12 +91,12 @@ export default function HowItWorksPage() {
             <h3 className="text-lg font-semibold text-slate-900 mb-2">AES-256-GCM Encryption</h3>
             <p className="text-slate-700 leading-relaxed mb-2">
               We use Advanced Encryption Standard (AES) with 256-bit keys in Galois/Counter Mode (GCM).
-              This is a widely-adopted encryption standard that's been extensively tested and reviewed by
+              This is a widely-adopted encryption standard that{"'"}s been extensively tested and reviewed by
               security experts worldwide.
             </p>
             <p className="text-slate-600 text-sm leading-relaxed">
               <strong>What this means:</strong> Your data is scrambled using a very strong method that would take
-              billions of years to crack with current technology. The "256-bit" refers to the key length—longer
+              billions of years to crack with current technology. The {"\"256-bit\""} refers to the key length—longer
               keys are harder to break. GCM mode ensures that not only is your data encrypted, but any tampering
               with it can be detected.
             </p>
@@ -106,12 +106,12 @@ export default function HowItWorksPage() {
           <div className="border-l-4 border-blue-600 pl-4">
             <h3 className="text-lg font-semibold text-slate-900 mb-2">Web Crypto API</h3>
             <p className="text-slate-700 leading-relaxed mb-2">
-              All encryption operations use the browser's native Web Crypto API, which provides
+              All encryption operations use the browser{"'"}s native Web Crypto API, which provides
               cryptographically secure operations. Encryption happens at the hardware level when possible,
-              and keys are stored securely in your browser's IndexedDB.
+              and keys are stored securely in your browser{"'"}s IndexedDB.
             </p>
             <p className="text-slate-600 text-sm leading-relaxed">
-              <strong>What this means:</strong> We use your browser's built-in security features rather than
+              <strong>What this means:</strong> We use your browser{"'"}s built-in security features rather than
               custom code. This is safer because browser security is maintained by large teams of security
               experts. Your encryption keys are stored locally on your device in a secure database that only
               your browser can access.
@@ -129,7 +129,7 @@ export default function HowItWorksPage() {
             <p className="text-slate-600 text-sm leading-relaxed">
               <strong>What this means:</strong> We literally cannot read your resume, even if we wanted to.
               The encryption happens on your computer before anything is sent to us. If someone hacked our
-              servers, they would only find encrypted gibberish that's useless without your keys, which never
+              servers, they would only find encrypted gibberish that{"'"}s useless without your keys, which never
               leave your device.
             </p>
           </div>
@@ -148,8 +148,8 @@ export default function HowItWorksPage() {
             </h3>
             <p className="text-slate-700 leading-relaxed">
               We cannot recover your data if you lose your encryption key. This is the tradeoff of zero-knowledge
-              encryption—we can't help you because we never had access to your unencrypted data in the first place.
-              Your keys are stored in your browser's local storage. We recommend exporting and backing up your keys
+              encryption—we can{"'"}t help you because we never had access to your unencrypted data in the first place.
+              Your keys are stored in your browser{"'"}s local storage. We recommend exporting and backing up your keys
               in a secure location (like a password manager or encrypted USB drive).
             </p>
           </div>
@@ -162,7 +162,7 @@ export default function HowItWorksPage() {
             <p className="text-slate-700 leading-relaxed">
               No. Your resume is encrypted in your browser before it reaches our servers. We only store encrypted
               data that we cannot decrypt. Even our system administrators cannot read your resume. This is a
-              fundamental design principle of our system—we built it so that we can't access your data, even if
+              fundamental design principle of our system—we built it so that we can{"'"}t access your data, even if
               we wanted to.
             </p>
           </div>
@@ -174,7 +174,7 @@ export default function HowItWorksPage() {
             </h3>
             <p className="text-slate-700 leading-relaxed">
               When you create a shareable link, a unique decryption key is embedded in the URL after the # symbol.
-              This part of the URL never gets sent to our servers—it stays in the recipient's browser and is used
+              This part of the URL never gets sent to our servers—it stays in the recipient{"'"}s browser and is used
               to decrypt the resume on their device. Think of it like sending someone a locked box along with the
               key to open it, but the key is invisible to anyone in between.
             </p>

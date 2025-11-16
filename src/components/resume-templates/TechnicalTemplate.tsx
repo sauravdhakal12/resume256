@@ -302,33 +302,33 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                 <div className="text-slate-500 font-semibold">{'{'}</div>
                 <div className="ml-4">
                   <div>
-                    <span className="font-semibold" style={{ color: colors.accent1 }}>"degree"</span>: <span style={{ color: colors.primaryLight }}>"{edu.degree}{edu.field && ` in ${edu.field}`}"</span>,
+                    <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"degree\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.degree}{edu.field && ` in ${edu.field}`}{"\""}</span>,
                   </div>
                   <div>
-                    <span className="font-semibold" style={{ color: colors.accent1 }}>"institution"</span>: <span style={{ color: colors.primaryLight }}>"{edu.institution}"</span>,
+                    <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"institution\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.institution}{"\""}</span>,
                   </div>
                   <div>
-                    <span className="font-semibold" style={{ color: colors.accent1 }}>"period"</span>: <span style={{ color: colors.primaryLight }}>"{edu.startDate} - {edu.endDate}"</span>
+                    <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"period\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.startDate} - {edu.endDate}{"\""}</span>
                     {(edu.location || edu.gpa) && ','}
                   </div>
                   {edu.location && (
                     <div>
-                      <span className="font-semibold" style={{ color: colors.accent1 }}>"location"</span>: <span style={{ color: colors.primaryLight }}>"{edu.location}"</span>
+                      <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"location\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.location}{"\""}</span>
                       {edu.gpa && ','}
                     </div>
                   )}
                   {edu.gpa && (
                     <div>
-                      <span className="font-semibold" style={{ color: colors.accent1 }}>"gpa"</span>: <span style={{ color: colors.primaryLight }}>"{edu.gpa}"</span>
+                      <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"gpa\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.gpa}{"\""}</span>
                     </div>
                   )}
                   {edu.achievements && edu.achievements.length > 0 && (
                     <div>
-                      <span className="font-semibold" style={{ color: colors.accent1 }}>"achievements"</span>: [
+                      <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"achievements\""}</span>: [
                       <div className="ml-4">
                         {edu.achievements.map((achievement, i) => (
                           <div key={i}>
-                            <span style={{ color: colors.primaryLight }}>"{achievement}"</span>
+                            <span style={{ color: colors.primaryLight }}>{"\""}{achievement}{"\""}</span>
                             {i < edu.achievements!.length - 1 && ','}
                           </div>
                         ))}
