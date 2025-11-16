@@ -1,12 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { 
   Feature,
   FeatureState, 
   getAllFeaturesHealth,
   isLocalEnvironment,
   isProductionEnvironment,
+  isFeatureEnabled,
+  getFeatureStatusMessage,
   type FeatureHealth 
 } from '@/lib/config/features';
 import { AlertCircle, CheckCircle, XCircle, RefreshCw, Server, Code, Zap } from 'lucide-react';
@@ -15,17 +18,27 @@ import { AlertCircle, CheckCircle, XCircle, RefreshCw, Server, Code, Zap } from 
  * Developer Feature Dashboard
  * 
  * Displays all feature flags, their states, dependencies, and health status.
- * Only accessible in development environments.
+ * Only accessible when DEV_PANEL feature is enabled.
  */
 export default function DevDashboardPage() {
+  const router = useRouter();
   const [features, setFeatures] = useState<FeatureHealth[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [environment, setEnvironment] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
 
+  // Check if DEV_PANEL feature is enabled
   useEffect(() => {
-    loadFeatureStatus();
-    detectEnvironment();
+    if (!isFeatureEnabled(Feature.DEV_PANEL)) {
+      router.push('/dashboard');
+    }
+  }, [router]);
+
+  useEffect(() => {
+    if (isFeatureEnabled(Feature.DEV_PANEL)) {
+      loadFeatureStatus();
+      detectEnvironment();
+    }
   }, []);
 
   const loadFeatureStatus = async () => {
@@ -88,6 +101,23 @@ export default function DevDashboardPage() {
 
   const healthyCount = features.filter(f => f.healthy).length;
   const enabledCount = features.filter(f => f.enabled).length;
+
+  // Show disabled state if feature is not enabled
+  if (!isFeatureEnabled(Feature.DEV_PANEL)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
+          <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+            Developer Panel Unavailable
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400">
+            {getFeatureStatusMessage(Feature.DEV_PANEL)}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

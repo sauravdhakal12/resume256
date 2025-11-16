@@ -1,16 +1,27 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { validateAllColorSchemes, type ContrastCheck } from '@/lib/resume-colors';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
+import { Feature, isFeatureEnabled, getFeatureStatusMessage } from '@/lib/config/features';
+import { AlertCircle } from 'lucide-react';
 
 export default function ColorDebugPage() {
+  const router = useRouter();
   const [copySuccess, setCopySuccess] = useState(false);
   const [copiedScheme, setCopiedScheme] = useState<string | null>(null);
   const [copiedTemplate, setCopiedTemplate] = useState<string | null>(null);
   const [expandedTemplates, setExpandedTemplates] = useState<Set<string>>(new Set());
   const [expandedSchemes, setExpandedSchemes] = useState<Set<string>>(new Set());
+
+  // Check if COLOR_DEBUG feature is enabled
+  useEffect(() => {
+    if (!isFeatureEnabled(Feature.COLOR_DEBUG)) {
+      router.push('/dashboard');
+    }
+  }, [router]);
 
   // Validate all templates
   const allValidations = useMemo(() => {
@@ -19,6 +30,23 @@ export default function ColorDebugPage() {
       validations: validateAllColorSchemes(template)
     }));
   }, []);
+
+  // Show disabled state if feature is not enabled
+  if (!isFeatureEnabled(Feature.COLOR_DEBUG)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
+          <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+            Color Debug Unavailable
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400">
+            {getFeatureStatusMessage(Feature.COLOR_DEBUG)}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // Generate AI-friendly debug text for all templates
   const generateDebugText = () => {
