@@ -17,10 +17,34 @@ interface TemplatePreviewThumbnailProps {
   onClick: () => void;
 }
 
-function TemplatePreviewThumbnail({ theme, label, description, industries, isSelected, onClick }: TemplatePreviewThumbnailProps) {
-  // Render template using React.createElement to avoid "component created during render" error
+// Memoize thumbnail to prevent re-renders when siblings change
+const TemplatePreviewThumbnail = React.memo(({ theme, label, description, industries, isSelected, onClick }: TemplatePreviewThumbnailProps) => {
+  const [isVisible, setIsVisible] = React.useState(false);
+  const thumbnailRef = React.useRef<HTMLButtonElement>(null);
+
+  // Only render template when visible in viewport
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          // Once visible, stay rendered (no flickering on scroll)
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '50px' } // Load slightly before entering viewport
+    );
+
+    if (thumbnailRef.current) {
+      observer.observe(thumbnailRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <button
+      ref={thumbnailRef}
       onClick={onClick}
       className={`group relative flex flex-col rounded-lg overflow-hidden transition-all duration-200 w-full text-left ${
         isSelected
@@ -32,23 +56,29 @@ function TemplatePreviewThumbnail({ theme, label, description, industries, isSel
       <div className="relative bg-white overflow-hidden" style={{ width: '100%', paddingBottom: '100%' }}>
         <div className="absolute inset-0 overflow-hidden">
           {/* Zoom container - scales content to fill width consistently */}
-          <Suspense fallback={
+          {isVisible ? (
+            <Suspense fallback={
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
+                <div className="animate-pulse text-xs text-gray-400">Loading...</div>
+              </div>
+            }>
+              <div
+                className="absolute left-1/2 top-0"
+                style={{
+                  width: '800px',
+                  marginLeft: '-400px',
+                  transform: 'scale(0.33)',
+                  transformOrigin: 'top center'
+                }}
+              >
+                {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
+              </div>
+            </Suspense>
+          ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
               <div className="animate-pulse text-xs text-gray-400">Loading...</div>
             </div>
-          }>
-            <div
-              className="absolute left-1/2 top-0"
-              style={{
-                width: '800px',
-                marginLeft: '-400px',
-                transform: 'scale(0.33)',
-                transformOrigin: 'top center'
-              }}
-            >
-              {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
-            </div>
-          </Suspense>
+          )}
         </div>
         {/* Gradient overlay for depth */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/5 pointer-events-none" />
@@ -110,7 +140,13 @@ function TemplatePreviewThumbnail({ theme, label, description, industries, isSel
       )}
     </button>
   );
-}
+}, (prevProps, nextProps) => {
+  // Only re-render if these specific props change
+  return prevProps.theme === nextProps.theme &&
+         prevProps.isSelected === nextProps.isSelected;
+});
+
+TemplatePreviewThumbnail.displayName = 'TemplatePreviewThumbnail';
 
 interface TemplatePreviewGridProps {
   selectedTheme: ResumeTheme;

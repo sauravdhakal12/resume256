@@ -1,13 +1,31 @@
 "use client";
 
-import React, { useEffect, useState, useRef, useMemo, Suspense } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import { ResumeTheme } from "@/lib/types";
-import { getTemplateComponent } from "@/lib/template-registry";
 import { demoResumeContent } from "@/lib/demo-resumes";
+
+// Eagerly import all templates for hero showcase - predictable cycling, better UX
+import ExecutiveTemplate from "@/components/resume-templates/ExecutiveTemplate";
+import ProfessionalTemplate from "@/components/resume-templates/ProfessionalTemplate";
+import ClassicATSTemplate from "@/components/resume-templates/ClassicATSTemplate";
+import SidebarProTemplate from "@/components/resume-templates/SidebarProTemplate";
+import ATSOptimizedTemplate from "@/components/resume-templates/ATSOptimizedTemplate";
+import MinimalTemplate from "@/components/resume-templates/MinimalTemplate";
+import CorporateTemplate from "@/components/resume-templates/CorporateTemplate";
+import ConsultingTemplate from "@/components/resume-templates/ConsultingTemplate";
+import AcademicTemplate from "@/components/resume-templates/AcademicTemplate";
+import FAANGSWETemplate from "@/components/resume-templates/FAANGSWETemplate";
+import LeadershipFocusedTemplate from "@/components/resume-templates/LeadershipFocusedTemplate";
+import HybridATSTemplate from "@/components/resume-templates/HybridATSTemplate";
+import SimpleATSTemplate from "@/components/resume-templates/SimpleATSTemplate";
+import MetricsTemplate from "@/components/resume-templates/MetricsTemplate";
+import CompactTemplate from "@/components/resume-templates/CompactTemplate";
+import CreativeTemplate from "@/components/resume-templates/CreativeTemplate";
+import ModernTemplate from "@/components/resume-templates/ModernTemplate";
 
 // Best templates for hero showcase - ordered by relevance and professionalism
 const themes: { value: ResumeTheme; label: string }[] = [
-    { value: "executive", label: "Executive" },
+  { value: "executive", label: "Executive" },
   { value: "professional", label: "Professional" },
   { value: "classicats", label: "Classic ATS" },
   { value: "sidebarpro", label: "Sidebar Pro" },
@@ -26,41 +44,64 @@ const themes: { value: ResumeTheme; label: string }[] = [
   { value: "modern", label: "Modern" },
 ];
 
+// Template component map
+const templateComponents: Record<ResumeTheme, React.ComponentType<any>> = {
+  executive: ExecutiveTemplate,
+  professional: ProfessionalTemplate,
+  classicats: ClassicATSTemplate,
+  sidebarpro: SidebarProTemplate,
+  atsoptimized: ATSOptimizedTemplate,
+  minimal: MinimalTemplate,
+  corporate: CorporateTemplate,
+  consulting: ConsultingTemplate,
+  academic: AcademicTemplate,
+  faaangswe: FAANGSWETemplate,
+  leadership: LeadershipFocusedTemplate,
+  hybridats: HybridATSTemplate,
+  simpleats: SimpleATSTemplate,
+  metrics: MetricsTemplate,
+  compact: CompactTemplate,
+  creative: CreativeTemplate,
+  modern: ModernTemplate,
+  // Fallback for templates not in hero showcase
+  technical: ProfessionalTemplate,
+  cyberpunk: ProfessionalTemplate,
+};
+
 // Memoize TemplatePreview to prevent unnecessary re-renders
 const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
+  const TemplateComponent = templateComponents[theme] || ProfessionalTemplate;
+  
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
       <div className="w-full max-w-[360px] h-[464px] sm:max-w-[400px] sm:h-[512px] overflow-hidden">
-        <Suspense fallback={
-          <div className="w-full h-full flex items-center justify-center bg-white">
-            <div className="animate-pulse text-gray-400">Loading...</div>
-          </div>
-        }>
-          <div className="origin-top-left scale-[0.462] sm:scale-[0.513]">
-            <div className="w-[780px] max-w-none">
-              {/* Each template renders at its natural width; we scale the whole canvas down */}
-              {/* The inner container has a white background to avoid transparency artifacts */}
-              <div className="bg-white">
-                {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
-              </div>
+        <div className="origin-top-left scale-[0.462] sm:scale-[0.513]">
+          <div className="w-[780px] max-w-none">
+            {/* Each template renders at its natural width; we scale the whole canvas down */}
+            {/* The inner container has a white background to avoid transparency artifacts */}
+            <div className="bg-white">
+              <TemplateComponent content={demoResumeContent} />
             </div>
           </div>
-        </Suspense>
+        </div>
       </div>
     </div>
   );
+}, (prevProps, nextProps) => {
+  // Only re-render when theme actually changes
+  return prevProps.theme === nextProps.theme;
 });
 
 TemplatePreview.displayName = 'TemplatePreview';
 
 export default function HeroTemplatesShowcase() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true); // Start visible for immediate render
   const containerRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Use Intersection Observer to only animate when visible
+  // Use Intersection Observer to pause when off-screen (performance optimization)
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -111,7 +152,7 @@ export default function HeroTemplatesShowcase() {
         key={currentIndex}
         className="animate-fadeInScale"
       >
-        {isVisible && <TemplatePreview theme={currentTheme.value} />}
+        <TemplatePreview theme={currentTheme.value} />
       </div>
     </div>
   );

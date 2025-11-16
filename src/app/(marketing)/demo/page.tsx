@@ -7,25 +7,7 @@ import Loading from '@/components/Loading';
 import HorizontalColorSchemePicker from '@/components/HorizontalColorSchemePicker';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
-import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
-import ModernTemplate from '@/components/resume-templates/ModernTemplate';
-import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
-import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
-import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
-import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
-import CompactTemplate from '@/components/resume-templates/CompactTemplate';
-import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
-import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
-import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
-import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
-import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
-import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
-import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
-import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
-import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
-import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
+import { getTemplateComponent } from '@/lib/template-registry';
 import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
 import NavigationHeader from '@/components/NavigationHeader';
@@ -126,70 +108,19 @@ function DemoPageContent() {
     }
   }, [selectedTheme]);
 
-  const themes: { value: ResumeTheme; label: string; description: string }[] = [
-    { value: 'professional', label: 'Professional', description: 'Classic and timeless' },
-    { value: 'modern', label: 'Modern', description: 'Contemporary design' },
-    { value: 'minimal', label: 'Minimal', description: 'Clean and simple' },
-    { value: 'creative', label: 'Creative', description: 'Bold and colorful' },
-    { value: 'executive', label: 'Executive', description: 'Elegant sidebar layout' },
-    { value: 'technical', label: 'Technical', description: 'Terminal-style for developers' },
-    { value: 'compact', label: 'Compact', description: 'Space-efficient' },
-    { value: 'cyberpunk', label: 'Cyberpunk', description: 'Futuristic tech aesthetic' },
-    { value: 'corporate', label: 'Corporate', description: 'Fortune 500 style' },
-    { value: 'consulting', label: 'Consulting', description: 'McKinsey/BCG style' },
-    { value: 'academic', label: 'Academic', description: 'Scholarly design' },
-    { value: 'classicats', label: 'Classic ATS', description: 'ATS-optimized, r/EngineeringResumes favorite' },
-    { value: 'sidebarpro', label: 'Sidebar Pro', description: 'Two-column minimalist design' },
-    { value: 'leadership', label: 'Leadership Focused', description: 'Leadership principles & metrics focused' },
-    { value: 'faaangswe', label: 'FAANG SWE', description: 'Clean, accomplishment-focused' },
-    { value: 'atsoptimized', label: 'ATS Optimized', description: 'Maximum ATS compatibility' },
-    { value: 'hybridats', label: 'Hybrid ATS', description: 'ATS-friendly + visually appealing' },
-    { value: 'metrics', label: 'Metrics Focused', description: 'Emphasizes numbers & impact' },
-    { value: 'simpleats', label: 'Simple ATS', description: 'Ultra-simple, highest parse rate' },
-  ];
+  // Themes array removed - using TEMPLATE_METADATA imported at top
 
   const renderTemplate = (theme: ResumeTheme) => {
-    switch (theme) {
-      case 'modern':
-        return <ModernTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'minimal':
-        return <MinimalTemplate content={demoResumeContent} />;
-      case 'creative':
-        return <CreativeTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'executive':
-        return <ExecutiveTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'technical':
-        return <TechnicalTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'compact':
-        return <CompactTemplate content={demoResumeContent} />;
-      case 'cyberpunk':
-        return <CyberpunkTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'corporate':
-        return <CorporateTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'consulting':
-        return <ConsultingTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'academic':
-        return <AcademicTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'classicats':
-        return <ClassicATSTemplate content={demoResumeContent} />;
-      case 'sidebarpro':
-        return <SidebarProTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'leadership':
-        return <LeadershipFocusedTemplate content={demoResumeContent} />;
-      case 'faaangswe':
-        return <FAANGSWETemplate content={demoResumeContent} />;
-      case 'atsoptimized':
-        return <ATSOptimizedTemplate content={demoResumeContent} />;
-      case 'hybridats':
-        return <HybridATSTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'metrics':
-        return <MetricsTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-      case 'simpleats':
-        return <SimpleATSTemplate content={demoResumeContent} />;
-      case 'professional':
-      default:
-        return <ProfessionalTemplate content={demoResumeContent} colorScheme={colorScheme} />;
-    }
+    const TemplateComponent = getTemplateComponent(theme);
+    return (
+      <Suspense fallback={
+        <div className="w-full h-[1056px] flex items-center justify-center bg-white rounded-lg shadow-sm">
+          <Loading size="lg" color="text-blue-600" />
+        </div>
+      }>
+        <TemplateComponent content={demoResumeContent} colorScheme={colorScheme} />
+      </Suspense>
+    );
   };
 
   return (
