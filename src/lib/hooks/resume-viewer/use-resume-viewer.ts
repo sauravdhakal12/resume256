@@ -59,7 +59,6 @@ export function useResumeViewer({
   const fetchResume = useCallback(async () => {
     // Prevent multiple fetches
     if (hasFetched) {
-      console.log('Already fetched, skipping...');
       return;
     }
 
@@ -68,27 +67,13 @@ export function useResumeViewer({
     try {
       const url = `/api/public/resume/${token}${isPreview ? '?preview=true' : ''}`;
 
-      console.log('Fetching resume:', { url, isPreview });
-
       const response = await fetch(url);
-      console.log('Response status:', response.status);
 
       if (response.ok) {
         const data = await response.json();
-        console.log('Resume data:', {
-          has_title_iv: !!data.title_iv,
-          has_content_iv: !!data.content_iv,
-          has_title: !!data.title,
-          has_content: !!data.content,
-        });
 
         // All resumes are encrypted - check for encryption IVs
         if (data.title_iv && data.content_iv) {
-          console.log('Resume is encrypted:', {
-            is_shareable: data.is_shareable,
-            isPreview,
-          });
-
           // Get the appropriate encryption key
           const { key: keyToUse, error: keyError } = await getEncryptionKey(
             data.is_shareable
@@ -110,14 +95,12 @@ export function useResumeViewer({
           }
 
           try {
-            console.log('Attempting to decrypt resume...');
             const { title, content } = await decryptResume(
               { ciphertext: data.title, iv: data.title_iv },
               { ciphertext: data.content, iv: data.content_iv },
               keyToUse
             );
 
-            console.log('Decryption successful');
             setResume({
               ...data,
               title,
@@ -171,13 +154,11 @@ export function useResumeViewer({
   useEffect(() => {
     // Wait for URL key extraction to complete
     if (!urlKeyReady) {
-      console.log('Waiting for URL key extraction...');
       return;
     }
 
     // For preview mode, wait for encryption key to load
     if (isPreview && keyLoading) {
-      console.log('Waiting for encryption key to load...');
       return;
     }
 
