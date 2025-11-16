@@ -38,8 +38,8 @@ export default function HorizontalColorSchemePicker({
               className={`
                 flex-shrink-0 group relative p-2 rounded-xl transition-all duration-200
                 ${isSelected
-                  ? 'ring-2 ring-emerald-500 dark:ring-emerald-400 bg-emerald-50 dark:bg-emerald-900/20'
-                  : 'ring-1 ring-gray-200 dark:ring-gray-600 hover:ring-emerald-300 dark:hover:ring-emerald-600 bg-white dark:bg-gray-900/50'
+                  ? 'ring-2 ring-brand-accent dark:ring-brand-accent-light bg-brand-accent/10 dark:bg-brand-accent/20'
+                  : 'ring-1 ring-gray-200 dark:ring-gray-600 hover:ring-brand-accent/50 dark:hover:ring-brand-accent/60 bg-white dark:bg-gray-900/50'
                 }
               `}
             >
@@ -50,14 +50,6 @@ export default function HorizontalColorSchemePicker({
                   background: `linear-gradient(135deg, ${scheme.primary} 0%, ${scheme.primaryLight} 100%)`
                 }}
               />
-              {/* Selected indicator */}
-              {isSelected && (
-                <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 rounded-full flex items-center justify-center">
-                  <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                </div>
-              )}
             </button>
           );
         })}
