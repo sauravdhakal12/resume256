@@ -53,10 +53,10 @@ export default function ProgressTracker({
                   ${isCurrent
                     ? 'border-brand-primary bg-brand-primary text-white scale-110 shadow-md'
                     : isCompleted
-                    ? 'border-success bg-success text-white hover:scale-105'
-                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500'
+                    ? 'border-success bg-success text-white hover:scale-110 hover:shadow-lg cursor-pointer'
+                    : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 hover:border-brand-primary hover:text-brand-primary hover:scale-110 hover:shadow-md cursor-pointer'
                   }
-                  ${!isCurrent ? 'cursor-pointer hover:border-brand-primary' : ''}
+                  group
                 `}
                 title={step.title}
               >

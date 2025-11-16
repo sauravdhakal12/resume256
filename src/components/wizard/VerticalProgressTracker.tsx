@@ -21,14 +21,6 @@ export default function VerticalProgressTracker({
     <div className="w-full h-full flex flex-col">
       {/* Progress Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-            Progress
-          </span>
-          <span className="text-xs font-semibold text-brand-primary">
-            {Math.round(progress)}%
-          </span>
-        </div>
         <div className="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-brand-primary to-brand-accent transition-all duration-500 ease-out"
@@ -63,14 +55,13 @@ export default function VerticalProgressTracker({
                 <button
                   onClick={() => onStepClick?.(index)}
                   className={`
-                    relative w-full flex items-start gap-3 p-3 rounded-lg transition-all duration-300 text-left
+                    relative w-full flex items-start gap-3 p-3 rounded-lg transition-all duration-300 text-left group
                     ${isCurrent
                       ? 'bg-brand-primary/10 dark:bg-brand-primary/20 border-2 border-brand-primary'
                       : isCompleted
-                      ? 'hover:bg-gray-100 dark:hover:bg-gray-700 border-2 border-transparent'
-                      : 'border-2 border-transparent'
+                      ? 'hover:bg-success/10 dark:hover:bg-success/20 hover:border-success/50 border-2 border-transparent cursor-pointer hover:scale-[1.02] hover:shadow-md'
+                      : 'border-2 border-transparent cursor-pointer hover:bg-brand-primary/5 dark:hover:bg-brand-primary/10 hover:border-brand-primary/30 hover:scale-[1.02] hover:shadow-md'
                     }
-                    ${!isCurrent ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800' : ''}
                   `}
                   title={step.title}
                 >
@@ -81,8 +72,8 @@ export default function VerticalProgressTracker({
                       ${isCurrent
                         ? 'border-brand-primary bg-brand-primary text-white shadow-md'
                         : isCompleted
-                        ? 'border-success bg-success text-white'
-                        : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500'
+                        ? 'border-success bg-success text-white group-hover:scale-110 group-hover:shadow-lg'
+                        : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 group-hover:border-brand-primary group-hover:text-brand-primary group-hover:scale-110'
                       }
                     `}
                   >
@@ -97,12 +88,12 @@ export default function VerticalProgressTracker({
 
                   {/* Step Info */}
                   <div className="flex-1 min-w-0 pt-0.5">
-                    <div className={`text-sm font-semibold ${
+                    <div className={`text-sm font-semibold transition-colors duration-300 ${
                       isCurrent
                         ? 'text-brand-primary'
                         : isCompleted
-                        ? 'text-gray-900 dark:text-gray-100'
-                        : 'text-gray-500 dark:text-gray-400'
+                        ? 'text-gray-900 dark:text-gray-100 group-hover:text-success'
+                        : 'text-gray-500 dark:text-gray-400 group-hover:text-brand-primary'
                     }`}>
                       {step.title}
                       {step.optional && (
