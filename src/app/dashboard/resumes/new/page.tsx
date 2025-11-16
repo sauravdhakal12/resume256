@@ -1,15 +1,13 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ResumeWizard from '@/components/wizard/ResumeWizard';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useToast } from '@/components/ToastContainer';
-import { demoResumeContent } from '@/lib/demo-resumes';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
-import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 export default function NewResumePage() {
   const router = useRouter();
@@ -18,52 +16,20 @@ export default function NewResumePage() {
   const { showToast } = useToast();
   const { state, updateCreateNewView, resetCreateNewView } = useDashboardState();
 
-  // Use a ref to track if we've initialized from context
-  // This ensures we only restore state once when the component first mounts
-  const initializedFromContext = useRef(false);
-
-  // Determine initial content: use context if available and has actual data
-  // This function checks if we have saved content in context (not demo data)
-  const getInitialContent = () => {
-    if (state.createNewView.previewContent &&
-        state.createNewView.previewContent !== demoResumeContent) {
-      return state.createNewView.previewContent;
-    }
-    return null;
-  };
-
-  // Use state from context
-  const [title, setTitle] = useState(state.createNewView.title);
-  const [theme, setTheme] = useState<ResumeTheme>(state.createNewView.theme);
-  const [colorScheme, setColorScheme] = useState<string>(state.createNewView.colorScheme);
+  // Initialize state from context (this runs on every mount/remount)
+  const [title, setTitle] = useState(() => state.createNewView.title);
+  const [theme, setTheme] = useState<ResumeTheme>(() => state.createNewView.theme);
+  const [colorScheme, setColorScheme] = useState<string>(() => state.createNewView.colorScheme);
   const [saving, setSaving] = useState(false);
-  const [importedContent, setImportedContent] = useState<ResumeContent | null>(state.createNewView.importedContent);
-  const [showImportNotice, setShowImportNotice] = useState(state.createNewView.showImportNotice);
+  const [importedContent, setImportedContent] = useState<ResumeContent | null>(() => state.createNewView.importedContent);
+  const [showImportNotice, setShowImportNotice] = useState(() => state.createNewView.showImportNotice);
   const [previewContent, setPreviewContent] = useState<ResumeContent | null>(
-    state.createNewView.previewContent || demoResumeContent
+    () => state.createNewView.previewContent
   );
-  const [editorKey, setEditorKey] = useState(0);
+  // Use a key that changes when content is reset to force wizard remount
+  const [editorKey, setEditorKey] = useState(() => Date.now());
   const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
   const [currentWizardStep, setCurrentWizardStep] = useState(0);
-
-  // Restore state from context when component mounts
-  useEffect(() => {
-    if (!initializedFromContext.current) {
-      setTitle(state.createNewView.title);
-      setTheme(state.createNewView.theme);
-      setColorScheme(state.createNewView.colorScheme);
-      setImportedContent(state.createNewView.importedContent);
-      setShowImportNotice(state.createNewView.showImportNotice);
-      setPreviewContent(state.createNewView.previewContent || demoResumeContent);
-
-      // Force ResumeEditor to remount with restored content
-      if (state.createNewView.previewContent) {
-        setEditorKey(prev => prev + 1);
-      }
-
-      initializedFromContext.current = true;
-    }
-  }, []); // Only run on mount
 
   // Sync local state to context whenever it changes
   useEffect(() => {
@@ -100,11 +66,6 @@ export default function NewResumePage() {
           setImportedContent(content);
           setPreviewContent(content);
           setShowImportNotice(true);
-
-          // Auto-fill title from name if available
-          if (content.contact?.name) {
-            setTitle(`${content.contact.name} - Resume`);
-          }
 
           // Clear from sessionStorage
           sessionStorage.removeItem('importedResumeContent');
@@ -201,17 +162,6 @@ export default function NewResumePage() {
     router.push('/dashboard');
   };
 
-  const handleAutoFill = () => {
-    // Auto-fill with Alex Johnson demo data
-    setTitle('Alex Johnson - Resume');
-    setPreviewContent(demoResumeContent);
-    setImportedContent(null);
-    setShowImportNotice(false);
-    // Force editor to remount with new content
-    setEditorKey(prev => prev + 1);
-    showToast('Form auto-filled with demo data', 'success');
-  };
-
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
       {/* Premium Header */}
@@ -242,23 +192,6 @@ export default function NewResumePage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            {/* Auto Fill Button (Local Dev Only) */}
-            {isFeatureEnabled(Feature.AUTO_FILL) && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleAutoFill}
-                className="hover:scale-105"
-                icon={
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                }
-              >
-                Auto Fill
-              </Button>
-            )}
-
             {/* Preview Button */}
             <Button
               variant="outline"
@@ -340,7 +273,7 @@ export default function NewResumePage() {
             <div className="flex-1 min-h-0 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
               <ResumeWizard
                 key={editorKey}
-                initialContent={previewContent || undefined}
+                initialContent={previewContent ?? undefined}
                 initialTheme={theme}
                 initialColorScheme={colorScheme}
                 onChange={handleContentChange}
