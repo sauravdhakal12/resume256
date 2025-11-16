@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { ResumeTheme } from '@/lib/types';
 import { TEMPLATE_METADATA, TemplateMetadata } from '@/lib/template-metadata';
@@ -161,17 +161,23 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
                         <div className="relative bg-white overflow-hidden" style={{ width: '100%', paddingBottom: '70%' }}>
                           <div className="absolute inset-0 overflow-hidden">
                             {/* Zoom container - scales content to show preview */}
-                            <div
-                              className="absolute left-1/2 top-0"
-                              style={{
-                                width: '800px',
-                                marginLeft: '-400px',
-                                transform: 'scale(0.28)',
-                                transformOrigin: 'top center'
-                              }}
-                            >
-                              {React.createElement(getTemplateComponent(template.value), { content: demoResumeContent })}
-                            </div>
+                            <Suspense fallback={
+                              <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
+                                <div className="animate-pulse text-sm text-gray-400">Loading...</div>
+                              </div>
+                            }>
+                              <div
+                                className="absolute left-1/2 top-0"
+                                style={{
+                                  width: '800px',
+                                  marginLeft: '-400px',
+                                  transform: 'scale(0.28)',
+                                  transformOrigin: 'top center'
+                                }}
+                              >
+                                {React.createElement(getTemplateComponent(template.value), { content: demoResumeContent })}
+                              </div>
+                            </Suspense>
                           </div>
                           {/* Gradient overlay for depth */}
                           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10 pointer-events-none" />

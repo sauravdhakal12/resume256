@@ -44,19 +44,14 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
 
       // Check if secure key exists for this user
       const keyExists = await hasMasterKeySecurely(userId);
-      console.log('[EncryptionContext] Key exists in storage:', keyExists);
 
       if (keyExists) {
         // Derive password from user ID + device UUID
         const password = await deriveUserPassword(userId);
-        console.log('[EncryptionContext] Derived password for user', {
-          timestamp: new Date().toISOString()
-        });
         setUserPassword(password);
 
         // Try to retrieve and unwrap the key
         const key = await getMasterKeySecurely(password, userId);
-        console.log('[EncryptionContext] Key retrieved successfully:', !!key);
 
         if (key) {
           // Successfully retrieved and unwrapped the key
@@ -64,7 +59,6 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
           setHasKey(true);
         } else {
           // Key exists in storage but couldn't be unwrapped (wrong password or corrupted)
-          console.error('[EncryptionContext] Key exists but could not be unwrapped');
           setEncryptionKey(null);
           setHasKey(false);
         }

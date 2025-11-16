@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { ResumeListItem } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
@@ -40,7 +40,7 @@ export default function AdminDashboard() {
 
   // Define fetchResumes before hooks that depend on it
   // Always fetch ALL resumes (including archived) and filter client-side
-  const fetchResumes = async () => {
+  const fetchResumes = useCallback(async () => {
     try {
       setLoading(true);
       const data = await fetchEncryptedResumes(true); // Always fetch all resumes
@@ -50,7 +50,7 @@ export default function AdminDashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [fetchEncryptedResumes, setLoading, setResumes]);
 
   // Initialize dashboard actions hook
   const {

@@ -1,53 +1,41 @@
 import { ResumeTheme, ResumeContent } from './types';
-import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
-import ModernTemplate from '@/components/resume-templates/ModernTemplate';
-import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
-import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
-import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
-import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
-import CompactTemplate from '@/components/resume-templates/CompactTemplate';
-import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
-import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
-import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
-import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
-import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
-import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
-import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
-import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
-import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
-import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
+import { lazy, ComponentType } from 'react';
 
-type TemplateComponent = React.ComponentType<{
+type TemplateComponent = ComponentType<{
   content: ResumeContent;
   colorScheme?: string;
 }>;
 
 /**
- * Registry mapping theme names to their corresponding template components
+ * Lazy-loaded template components for code splitting
+ * Each template is loaded on-demand to reduce initial bundle size
  */
-export const TEMPLATE_REGISTRY: Record<ResumeTheme, TemplateComponent> = {
-  professional: ProfessionalTemplate,
-  modern: ModernTemplate,
-  minimal: MinimalTemplate,
-  creative: CreativeTemplate,
-  executive: ExecutiveTemplate,
-  technical: TechnicalTemplate,
-  compact: CompactTemplate,
-  cyberpunk: CyberpunkTemplate,
-  corporate: CorporateTemplate,
-  consulting: ConsultingTemplate,
-  academic: AcademicTemplate,
-  classicats: ClassicATSTemplate,
-  sidebarpro: SidebarProTemplate,
-  leadership: LeadershipFocusedTemplate,
-  faaangswe: FAANGSWETemplate,
-  atsoptimized: ATSOptimizedTemplate,
-  hybridats: HybridATSTemplate,
-  metrics: MetricsTemplate,
-  simpleats: SimpleATSTemplate,
-};
+const templates = {
+  professional: lazy(() => import('@/components/resume-templates/ProfessionalTemplate')),
+  modern: lazy(() => import('@/components/resume-templates/ModernTemplate')),
+  minimal: lazy(() => import('@/components/resume-templates/MinimalTemplate')),
+  creative: lazy(() => import('@/components/resume-templates/CreativeTemplate')),
+  executive: lazy(() => import('@/components/resume-templates/ExecutiveTemplate')),
+  technical: lazy(() => import('@/components/resume-templates/TechnicalTemplate')),
+  compact: lazy(() => import('@/components/resume-templates/CompactTemplate')),
+  cyberpunk: lazy(() => import('@/components/resume-templates/CyberpunkTemplate')),
+  corporate: lazy(() => import('@/components/resume-templates/CorporateTemplate')),
+  consulting: lazy(() => import('@/components/resume-templates/ConsultingTemplate')),
+  academic: lazy(() => import('@/components/resume-templates/AcademicTemplate')),
+  classicats: lazy(() => import('@/components/resume-templates/ClassicATSTemplate')),
+  sidebarpro: lazy(() => import('@/components/resume-templates/SidebarProTemplate')),
+  leadership: lazy(() => import('@/components/resume-templates/LeadershipFocusedTemplate')),
+  faaangswe: lazy(() => import('@/components/resume-templates/FAANGSWETemplate')),
+  atsoptimized: lazy(() => import('@/components/resume-templates/ATSOptimizedTemplate')),
+  hybridats: lazy(() => import('@/components/resume-templates/HybridATSTemplate')),
+  metrics: lazy(() => import('@/components/resume-templates/MetricsTemplate')),
+  simpleats: lazy(() => import('@/components/resume-templates/SimpleATSTemplate')),
+} as const;
+
+/**
+ * Registry mapping theme names to their corresponding lazy-loaded template components
+ */
+export const TEMPLATE_REGISTRY: Record<ResumeTheme, TemplateComponent> = templates;
 
 /**
  * Array of all available template themes
@@ -56,10 +44,10 @@ export const TEMPLATE_REGISTRY: Record<ResumeTheme, TemplateComponent> = {
 export const ALL_TEMPLATES = Object.keys(TEMPLATE_REGISTRY) as ResumeTheme[];
 
 /**
- * Get the template component for a given theme
+ * Get the lazy-loaded template component for a given theme
  * Falls back to ProfessionalTemplate if theme not found
  */
 export function getTemplateComponent(theme: ResumeTheme): TemplateComponent {
-  return TEMPLATE_REGISTRY[theme] || TEMPLATE_REGISTRY.professional;
+  return templates[theme] || templates.professional;
 }
 

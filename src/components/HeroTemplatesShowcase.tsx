@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef, useMemo, Suspense } from "react";
 import { ResumeTheme } from "@/lib/types";
 import { getTemplateComponent } from "@/lib/template-registry";
 import { demoResumeContent } from "@/lib/demo-resumes";
@@ -26,52 +26,92 @@ const themes: { value: ResumeTheme; label: string }[] = [
   { value: "modern", label: "Modern" },
 ];
 
-function TemplatePreview({ theme }: { theme: ResumeTheme }) {
+// Memoize TemplatePreview to prevent unnecessary re-renders
+const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
       <div className="w-full max-w-[360px] h-[464px] sm:max-w-[400px] sm:h-[512px] overflow-hidden">
-        <div className="origin-top-left scale-[0.462] sm:scale-[0.513]">
-          <div className="w-[780px] max-w-none">
-            {/* Each template renders at its natural width; we scale the whole canvas down */}
-            {/* The inner container has a white background to avoid transparency artifacts */}
-            <div className="bg-white">
-              {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
+        <Suspense fallback={
+          <div className="w-full h-full flex items-center justify-center bg-white">
+            <div className="animate-pulse text-gray-400">Loading...</div>
+          </div>
+        }>
+          <div className="origin-top-left scale-[0.462] sm:scale-[0.513]">
+            <div className="w-[780px] max-w-none">
+              {/* Each template renders at its natural width; we scale the whole canvas down */}
+              {/* The inner container has a white background to avoid transparency artifacts */}
+              <div className="bg-white">
+                {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
+              </div>
             </div>
           </div>
-        </div>
+        </Suspense>
       </div>
     </div>
   );
-}
+});
+
+TemplatePreview.displayName = 'TemplatePreview';
 
 export default function HeroTemplatesShowcase() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Auto-cycle through templates
+  // Use Intersection Observer to only animate when visible
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % themes.length);
-        setIsAnimating(false);
-      }, 300); // Duration of fade-out
-    }, 3000); // Change every 3 seconds
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 } // Trigger when 10% visible
+    );
 
-    return () => clearInterval(interval);
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      if (containerRef.current) {
+        observer.unobserve(containerRef.current);
+      }
+    };
   }, []);
 
-  const currentTheme = themes[currentIndex];
+  // Auto-cycle through templates only when visible
+  useEffect(() => {
+    if (!isVisible) {
+      // Clear interval when not visible to save resources
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      return;
+    }
+
+    intervalRef.current = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % themes.length);
+    }, 4000); // Increased from 3s to 4s to reduce render frequency
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isVisible]);
+
+  const currentTheme = useMemo(() => themes[currentIndex], [currentIndex]);
 
   return (
-    <div className="relative">
+    <div ref={containerRef} className="relative">
       {/* Animated wrapper with key to trigger re-mount animation */}
       <div
         key={currentIndex}
         className="animate-fadeInScale"
       >
-        <TemplatePreview theme={currentTheme.value} />
+        {isVisible && <TemplatePreview theme={currentTheme.value} />}
       </div>
     </div>
   );

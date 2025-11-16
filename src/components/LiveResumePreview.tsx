@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
+import Loading from './Loading';
 
 interface LiveResumePreviewProps {
   content: ResumeContent;
@@ -23,22 +24,34 @@ export default function LiveResumePreview({
 }: LiveResumePreviewProps) {
   const [isReady, setIsReady] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Send resume data to iframe whenever content, theme, or colorScheme changes
+  // Memoize message payload to avoid object recreation on every render
+  const messagePayload = useMemo(() => ({
+    type: 'SET_RESUME' as const,
+    payload: { content, theme, colorScheme },
+  }), [content, theme, colorScheme]);
+
+  // Send resume data to iframe whenever content, theme, or colorScheme changes (debounced)
   useEffect(() => {
     if (!iframeRef.current || !content || !isReady) return;
 
-    const message = {
-      type: 'SET_RESUME',
-      payload: {
-        content,
-        theme,
-        colorScheme,
-      },
-    };
+    // Clear existing timer
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
 
-    iframeRef.current.contentWindow?.postMessage(message, '*');
-  }, [content, theme, colorScheme, isReady]);
+    // Debounce updates to reduce postMessage frequency during rapid changes
+    debounceTimerRef.current = setTimeout(() => {
+      iframeRef.current?.contentWindow?.postMessage(messagePayload, '*');
+    }, 150); // 150ms debounce for smooth typing without lag
+
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, [messagePayload, isReady]);
 
   // Listen for iframe ready message
   useEffect(() => {

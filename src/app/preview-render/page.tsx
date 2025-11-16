@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
 import Loading from '@/components/Loading';
@@ -81,18 +81,24 @@ export default function PreviewRenderPage() {
       <div className="w-full flex justify-center">
         {/* Outer wrapper uses the scaled width so layout matches the visual size (prevents clipping) */}
         <div style={{ width: PAGE_WIDTH_PX * scale }}>
-          <div
-            style={{
-              width: PAGE_WIDTH_PX,
-              transform: `scale(${scale})`,
-              transformOrigin: 'top left',
-            }}
-          >
-            {React.createElement(getTemplateComponent(theme as ResumeTheme), {
-              content: resumeData,
-              colorScheme: colorScheme || undefined
-            })}
-          </div>
+          <Suspense fallback={
+            <div className="flex items-center justify-center" style={{ width: PAGE_WIDTH_PX * scale, minHeight: '100vh' }}>
+              <Loading size="md" />
+            </div>
+          }>
+            <div
+              style={{
+                width: PAGE_WIDTH_PX,
+                transform: `scale(${scale})`,
+                transformOrigin: 'top left',
+              }}
+            >
+              {React.createElement(getTemplateComponent(theme as ResumeTheme), {
+                content: resumeData,
+                colorScheme: colorScheme || undefined
+              })}
+            </div>
+          </Suspense>
         </div>
       </div>
     </div>

@@ -2,30 +2,11 @@
 
 import { useParams, useSearchParams } from 'next/navigation';
 import { ResumeTheme, ResumeContent } from '@/lib/types';
-import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
-import ModernTemplate from '@/components/resume-templates/ModernTemplate';
-import MinimalTemplate from '@/components/resume-templates/MinimalTemplate';
-import CreativeTemplate from '@/components/resume-templates/CreativeTemplate';
-import ExecutiveTemplate from '@/components/resume-templates/ExecutiveTemplate';
-import TechnicalTemplate from '@/components/resume-templates/TechnicalTemplate';
-import CompactTemplate from '@/components/resume-templates/CompactTemplate';
-import CyberpunkTemplate from '@/components/resume-templates/CyberpunkTemplate';
-import CorporateTemplate from '@/components/resume-templates/CorporateTemplate';
-import ConsultingTemplate from '@/components/resume-templates/ConsultingTemplate';
-import AcademicTemplate from '@/components/resume-templates/AcademicTemplate';
-import ClassicATSTemplate from '@/components/resume-templates/ClassicATSTemplate';
-import SidebarProTemplate from '@/components/resume-templates/SidebarProTemplate';
-import LeadershipFocusedTemplate from '@/components/resume-templates/LeadershipFocusedTemplate';
-import FAANGSWETemplate from '@/components/resume-templates/FAANGSWETemplate';
-import ATSOptimizedTemplate from '@/components/resume-templates/ATSOptimizedTemplate';
-import HybridATSTemplate from '@/components/resume-templates/HybridATSTemplate';
-import MetricsTemplate from '@/components/resume-templates/MetricsTemplate';
-import SimpleATSTemplate from '@/components/resume-templates/SimpleATSTemplate';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useResumeEncryption } from '@/lib/hooks/resume-viewer/use-resume-encryption';
 import { useResumeViewer } from '@/lib/hooks/resume-viewer/use-resume-viewer';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import React from 'react';
 import { getTemplateComponent } from '@/lib/template-registry';
 
@@ -99,10 +80,18 @@ export default function PublicResumePage() {
     const content = resume.content as unknown as ResumeContent;
     const colorScheme = resume?.color_scheme || undefined;
 
-    return React.createElement(getTemplateComponent(theme), {
-      content,
-      colorScheme
-    });
+    return (
+      <Suspense fallback={
+        <div className="flex items-center justify-center min-h-[80vh]">
+          <div className="animate-pulse text-gray-400">Loading template...</div>
+        </div>
+      }>
+        {React.createElement(getTemplateComponent(theme), {
+          content,
+          colorScheme
+        })}
+      </Suspense>
+    );
   };
 
   return (

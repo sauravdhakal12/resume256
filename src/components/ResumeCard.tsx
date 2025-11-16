@@ -1,3 +1,4 @@
+import React from 'react';
 import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ResumeContent } from '@/lib/types';
 import TemplatePreview from './TemplatePreview';
@@ -17,8 +18,9 @@ interface ResumeCardProps {
 
 /**
  * Premium resume card with glassmorphism and elegant interactions
+ * Memoized to prevent unnecessary re-renders
  */
-export default function ResumeCard({
+function ResumeCard({
   resume,
   isUpdating,
   isConfirmDelete,
@@ -173,4 +175,19 @@ export default function ResumeCard({
     </div>
   );
 }
+
+// Memoize component to prevent re-renders when other cards update
+export default React.memo(ResumeCard, (prevProps, nextProps) => {
+  // Only re-render if props for THIS specific card changed
+  return (
+    prevProps.resume.id === nextProps.resume.id &&
+    prevProps.resume.title === nextProps.resume.title &&
+    prevProps.resume.theme === nextProps.resume.theme &&
+    prevProps.resume.color_scheme === nextProps.resume.color_scheme &&
+    prevProps.resume.is_archived === nextProps.resume.is_archived &&
+    prevProps.resume.view_count === nextProps.resume.view_count &&
+    prevProps.isUpdating === nextProps.isUpdating &&
+    prevProps.isConfirmDelete === nextProps.isConfirmDelete
+  );
+});
 

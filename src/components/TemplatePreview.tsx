@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { ResumeTheme, ResumeContent } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { demoResumeContent } from '@/lib/demo-resumes';
@@ -28,12 +28,18 @@ export default function TemplatePreview({
   // Render template using React.createElement to avoid "component created during render" error
   return (
     <div className="w-full h-full overflow-hidden bg-white relative">
-      <div className="origin-top-left" style={{ transform: 'scale(0.35)', width: '286%' }}>
-        {React.createElement(getTemplateComponent(theme), {
-          content: contentToRender,
-          colorScheme: colorSchemeValue
-        })}
-      </div>
+      <Suspense fallback={
+        <div className="w-full h-full flex items-center justify-center bg-gray-50">
+          <div className="animate-pulse text-gray-400">Loading template...</div>
+        </div>
+      }>
+        <div className="origin-top-left" style={{ transform: 'scale(0.35)', width: '286%' }}>
+          {React.createElement(getTemplateComponent(theme), {
+            content: contentToRender,
+            colorScheme: colorSchemeValue
+          })}
+        </div>
+      </Suspense>
     </div>
   );
 }

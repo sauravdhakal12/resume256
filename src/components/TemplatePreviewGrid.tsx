@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, Suspense } from 'react';
 import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
@@ -32,17 +32,23 @@ function TemplatePreviewThumbnail({ theme, label, description, industries, isSel
       <div className="relative bg-white overflow-hidden" style={{ width: '100%', paddingBottom: '100%' }}>
         <div className="absolute inset-0 overflow-hidden">
           {/* Zoom container - scales content to fill width consistently */}
-          <div
-            className="absolute left-1/2 top-0"
-            style={{
-              width: '800px',
-              marginLeft: '-400px',
-              transform: 'scale(0.33)',
-              transformOrigin: 'top center'
-            }}
-          >
-            {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
-          </div>
+          <Suspense fallback={
+            <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
+              <div className="animate-pulse text-xs text-gray-400">Loading...</div>
+            </div>
+          }>
+            <div
+              className="absolute left-1/2 top-0"
+              style={{
+                width: '800px',
+                marginLeft: '-400px',
+                transform: 'scale(0.33)',
+                transformOrigin: 'top center'
+              }}
+            >
+              {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
+            </div>
+          </Suspense>
         </div>
         {/* Gradient overlay for depth */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/5 pointer-events-none" />
