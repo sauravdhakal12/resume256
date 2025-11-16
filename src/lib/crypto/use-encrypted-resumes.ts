@@ -1,7 +1,7 @@
 'use client';
 
 import { useEncryption } from './encryption-context';
-import { encryptResume, decryptResume, importKeyFromBase64 } from './encryption';
+import { encryptResume, decryptResume, decryptResumeTitle, importKeyFromBase64 } from './encryption';
 import { ResumeContent, ResumeListItem, Resume } from '../types';
 import { storeResumeKeySecurely, getResumeKeySecurely } from './secure-key-storage';
 import { handleRateLimitError } from '../utils/rate-limit-error';
@@ -40,22 +40,19 @@ export function useEncryptedResumes() {
               return {
                 ...resume,
                 title: '[Key Not Found]',
-                content: '[Key Not Found]',
               } as ResumeListItem;
             }
           }
 
-          // Decrypt both title and content
-          const { title, content } = await decryptResume(
+          // Decrypt only the title for the list view
+          const title = await decryptResumeTitle(
             { ciphertext: resume.title, iv: resume.title_iv || '' },
-            { ciphertext: resume.content, iv: resume.content_iv || '' },
             keyToUse
           );
 
           return {
             ...resume,
             title,
-            content,
             is_encrypted: true,
           } as ResumeListItem;
         } catch (_error) {
@@ -63,7 +60,6 @@ export function useEncryptedResumes() {
           return {
             ...resume,
             title: '[Decryption Failed]',
-            content: '[Decryption Failed]',
             is_encrypted: true,
           } as ResumeListItem;
         }
@@ -140,7 +136,7 @@ export function useEncryptedResumes() {
   /**
    * Fetch and decrypt a single resume
    */
-  const fetchEncryptedResume = async (id: string) => {
+  const fetchEncryptedResume = async (id: string): Promise<Omit<Resume, 'content'> & { content: ResumeContent }> => {
     if (!encryptionKey) {
       throw new Error('Encryption key not available');
     }

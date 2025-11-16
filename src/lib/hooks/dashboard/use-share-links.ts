@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ShareLink } from '@/lib/types';
+import { ShareLink, Resume } from '@/lib/types';
 import { useToast } from '@/components/ToastContainer';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
@@ -11,8 +11,8 @@ import { handleRateLimitError } from '@/lib/utils/rate-limit-error';
 interface UseShareLinksProps {
   userPassword: string | null;
   userId: string | null;
-  resumes: any[];
-  setResumes: (updater: (prev: any[]) => any[]) => void;
+  resumes: Resume[];
+  setResumes: (updater: (prev: Resume[]) => Resume[]) => void;
 }
 
 /**

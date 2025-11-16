@@ -79,7 +79,7 @@ export default function DashboardLogo({
             className="w-full h-full p-1"
             viewBox="-2 -2 28 28"
             preserveAspectRatio="xMidYMid meet"
-            style={{ ["--shine-delay" as any]: shineDelay }}
+            style={{ "--shine-delay": shineDelay } as React.CSSProperties}
           >
             <defs>
               {/* Drop shadow filter (expanded region to prevent clipping) */}

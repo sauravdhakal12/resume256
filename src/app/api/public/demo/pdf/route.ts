@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
     // Use chromium binary for serverless environments (Vercel)
     const isProduction = process.env.VERCEL_ENV === 'production';
 
-    let browser: any;
+    let browser: import('puppeteer').Browser;
     if (isProduction) {
       // In production (Vercel), use puppeteer-core with chromium
       const puppeteerCore = (await import('puppeteer-core')).default;

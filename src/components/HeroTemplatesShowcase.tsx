@@ -22,6 +22,7 @@ import MetricsTemplate from "@/components/resume-templates/MetricsTemplate";
 import CompactTemplate from "@/components/resume-templates/CompactTemplate";
 import CreativeTemplate from "@/components/resume-templates/CreativeTemplate";
 import ModernTemplate from "@/components/resume-templates/ModernTemplate";
+import { ResumeContent } from "@/lib/types";
 
 // Best templates for hero showcase - ordered by relevance and professionalism
 const themes: { value: ResumeTheme; label: string }[] = [
@@ -45,7 +46,7 @@ const themes: { value: ResumeTheme; label: string }[] = [
 ];
 
 // Template component map
-const templateComponents: Record<ResumeTheme, React.ComponentType<any>> = {
+const templateComponents: Record<ResumeTheme, React.ComponentType<{ content: ResumeContent; colorScheme?: string }>> = {
   executive: ExecutiveTemplate,
   professional: ProfessionalTemplate,
   classicats: ClassicATSTemplate,

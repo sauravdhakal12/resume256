@@ -7,6 +7,8 @@
  * 2. Per-resume key mode: Unique key per resume, shared via URL fragment for public sharing
  */
 
+import { ResumeContent } from '../types';
+
 export interface EncryptedData {
   ciphertext: string; // base64 encoded encrypted data
   iv: string; // base64 encoded initialization vector
@@ -270,10 +272,10 @@ export async function decryptResume(
   encryptedTitle: EncryptedData,
   encryptedContent: EncryptedData,
   key: CryptoKey
-): Promise<{ title: string; content: unknown }> {
+): Promise<{ title: string; content: ResumeContent }> {
   const title = await decryptData(encryptedTitle, key);
   const contentStr = await decryptData(encryptedContent, key);
-  const content = JSON.parse(contentStr);
+  const content = JSON.parse(contentStr) as ResumeContent;
 
   return { title, content };
 }

@@ -5,9 +5,11 @@ import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { getColorScheme } from '@/lib/resume-colors';
 
+type ResumeWithContent = Omit<Resume, "content"> & { content: string | ResumeContent };
+
 interface UseResumeEditorOptions {
   resumeId: string;
-  fetchEncryptedResume: (id: string) => Promise<any>;
+  fetchEncryptedResume: (id: string) => Promise<ResumeWithContent>;
   updateEncryptedResume: (
     id: string,
     title: string,
@@ -22,7 +24,7 @@ interface UseResumeEditorOptions {
 }
 
 interface UseResumeEditorReturn {
-  resume: Resume | null;
+  resume: ResumeWithContent | null;
   title: string;
   setTitle: (title: string) => void;
   theme: ResumeTheme;
@@ -57,7 +59,7 @@ export function useResumeEditor({
   showToast,
 }: UseResumeEditorOptions): UseResumeEditorReturn {
   const router = useRouter();
-  const [resume, setResume] = useState<Resume | null>(null);
+  const [resume, setResume] = useState<ResumeWithContent | null>(null);
   const [title, setTitle] = useState('');
   const [theme, setTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('amber');
