@@ -56,6 +56,8 @@ export default function StepWrapper({
     if (!container) return;
 
     // Check on mount and when content changes
+    // Note: Multiple setState calls in checkScroll() are automatically batched by React 18+
+    // This synchronous execution is necessary to measure DOM dimensions immediately after mount
     checkScroll();
 
     // Show scroll hint after a brief delay if content is scrollable
