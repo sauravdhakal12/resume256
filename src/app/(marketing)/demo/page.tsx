@@ -3,8 +3,8 @@
 import React, { useCallback, useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
-import ColorSchemePicker from '@/components/ColorSchemePicker';
 import Loading from '@/components/Loading';
+import HorizontalColorSchemePicker from '@/components/HorizontalColorSchemePicker';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import ProfessionalTemplate from '@/components/resume-templates/ProfessionalTemplate';
@@ -114,19 +114,17 @@ function DemoPageContent() {
   const searchParams = useSearchParams();
   const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
+  const [colorScheme, setColorScheme] = useState<string>('');
   
-  // Derive color scheme from selected theme - no useEffect needed
-  const colorScheme = useMemo(() => {
+  // Update color scheme when theme changes
+  useEffect(() => {
     const config = TEMPLATE_COLOR_CONFIGS[selectedTheme];
-    return config.supportsCustomColors && config.defaultScheme 
-      ? config.defaultScheme 
-      : TEMPLATE_COLOR_CONFIGS['professional'].defaultScheme;
+    if (config.supportsCustomColors && config.defaultScheme) {
+      setColorScheme(config.defaultScheme);
+    } else {
+      setColorScheme(TEMPLATE_COLOR_CONFIGS['professional'].defaultScheme || '');
+    }
   }, [selectedTheme]);
-  
-  const setColorScheme = (scheme: string) => {
-    // Allow manual color scheme override if needed
-    // This keeps the API compatible but uses derived state by default
-  };
 
   const themes: { value: ResumeTheme; label: string; description: string }[] = [
     { value: 'professional', label: 'Professional', description: 'Classic and timeless' },
@@ -234,9 +232,9 @@ function DemoPageContent() {
               <TemplateInfoPanel theme={selectedTheme} />
             </div>
 
-            {/* Color Scheme Picker */}
+            {/* Horizontal Color Scheme Selector - Demo Only */}
             <div className="mb-6 max-w-4xl mx-auto">
-              <ColorSchemePicker
+              <HorizontalColorSchemePicker
                 templateTheme={selectedTheme}
                 selectedScheme={colorScheme}
                 onSchemeChange={setColorScheme}
