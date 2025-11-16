@@ -5,11 +5,11 @@ import { useState, useEffect } from 'react';
 import ResumeEditor from '@/components/ResumeEditor';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
 import TemplateSelector from '@/components/TemplateSelector';
-import { ResumeContent, ResumeTheme } from '@/lib/types';
+import { ResumeContent } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useToast } from '@/components/ToastContainer';
-import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata';
+import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
@@ -37,8 +37,6 @@ export default function EditResumePage() {
     saving,
     previewContent,
     encryptionKeyBase64,
-    activeTab,
-    setActiveTab,
     dirty,
     handleContentChange: originalHandleContentChange,
     handleSave,

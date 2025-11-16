@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState, useEffect, useMemo, Suspense } from 'react';
+import React, { useCallback, useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import Loading from '@/components/Loading';
@@ -8,7 +8,6 @@ import HorizontalColorSchemePicker from '@/components/HorizontalColorSchemePicke
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
-import Link from 'next/link';
 import { ResumeTheme } from '@/lib/types';
 import NavigationHeader from '@/components/NavigationHeader';
 import TemplatePreviewGrid from '@/components/TemplatePreviewGrid';
