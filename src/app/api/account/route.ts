@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getAuthenticatedUser } from '@/lib/auth-helper';
 import { ResumeDatabase } from '@/lib/db/client';
 
@@ -14,7 +14,7 @@ export async function GET() {
 }
 
 // DELETE /api/account - Delete application data and mark Stack Auth account for deletion
-export async function DELETE(_request: NextRequest) {
+export async function DELETE() {
   const user = await getAuthenticatedUser();
 
   if (!user?.id) {
