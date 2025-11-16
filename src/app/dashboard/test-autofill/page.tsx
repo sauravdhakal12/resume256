@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import ResumeWizard from '@/components/wizard/ResumeWizard';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
@@ -9,14 +9,20 @@ import { Feature, isFeatureEnabled, getFeatureStatusMessage } from '@/lib/config
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { AlertCircle } from 'lucide-react';
+import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
+import { useToast } from '@/components/ToastContainer';
 
 export default function AutofillTestPage() {
   const router = useRouter();
+  const { createEncryptedResume, hasKey } = useEncryptedResumes();
+  const { showToast } = useToast();
   const [title, setTitle] = useState('Test Resume - Autofilled');
   const [theme, setTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('blue');
   const [previewContent, setPreviewContent] = useState<ResumeContent | null>(null);
   const [isAutofilled, setIsAutofilled] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
 
   // Feature gate
   useEffect(() => {
@@ -50,6 +56,86 @@ export default function AutofillTestPage() {
   const handleClear = () => {
     setPreviewContent(null);
     setIsAutofilled(false);
+  };
+
+  // Update preview window when content, theme or colorScheme changes
+  useEffect(() => {
+    if (previewWindow && !previewWindow.closed && previewContent) {
+      previewWindow.postMessage({
+        type: 'SET_RESUME',
+        payload: { content: previewContent, theme, colorScheme }
+      }, '*');
+    }
+  }, [previewContent, theme, colorScheme, previewWindow]);
+
+  // Listen for PREVIEW_READY message from popup
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      // Validate origin
+      if (event.origin !== window.location.origin) {
+        return;
+      }
+
+      if (event.data.type === 'PREVIEW_READY' && previewWindow && !previewWindow.closed && previewContent) {
+        // Send initial content when preview is ready
+        previewWindow.postMessage({
+          type: 'SET_RESUME',
+          payload: { content: previewContent, theme, colorScheme }
+        }, '*');
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [previewWindow, previewContent, theme, colorScheme]);
+
+  const handleContentChange = useCallback((content: ResumeContent) => {
+    setPreviewContent(content);
+  }, []);
+
+  const handleOpenPreview = () => {
+    if (!previewContent) {
+      showToast('Please add some content first', 'info');
+      return;
+    }
+
+    // Open preview in new tab
+    const newWindow = window.open('/preview-render', '_blank');
+
+    if (newWindow) {
+      setPreviewWindow(newWindow);
+    } else {
+      showToast('Please allow pop-ups to preview your resume', 'error');
+    }
+  };
+
+  const handleCreate = async () => {
+    if (!title.trim()) {
+      showToast('Please enter a resume title', 'error');
+      return;
+    }
+
+    if (!previewContent) {
+      showToast('Please add some content first', 'error');
+      return;
+    }
+
+    if (!hasKey) {
+      showToast('Encryption key not found. Please refresh the page.', 'error');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await createEncryptedResume(title, previewContent, theme, false, colorScheme);
+      showToast('Test resume created successfully!', 'success');
+      router.push('/dashboard');
+    } catch (error) {
+      console.error('Error creating resume:', error);
+      showToast('Failed to create resume: ' + (error instanceof Error ? error.message : 'Unknown error'), 'error');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -107,12 +193,40 @@ export default function AutofillTestPage() {
               </Button>
             )}
             
+            {/* Preview Button */}
             <Button
-              variant="primary"
+              variant="outline"
               size="sm"
-              onClick={() => router.push('/dashboard')}
+              onClick={handleOpenPreview}
+              disabled={!previewContent}
+              className="hover:scale-105"
+              icon={
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              }
             >
-              Back to Dashboard
+              Preview
+            </Button>
+            
+            {/* Create Button */}
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleCreate}
+              disabled={saving || !previewContent}
+              loading={saving}
+              className="hover:scale-105"
+              icon={
+                !saving && (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                )
+              }
+            >
+              {saving ? 'Creating...' : 'Create'}
             </Button>
           </div>
         </div>
@@ -146,7 +260,7 @@ export default function AutofillTestPage() {
                 initialContent={previewContent ?? undefined}
                 initialTheme={theme}
                 initialColorScheme={colorScheme}
-                onChange={setPreviewContent}
+                onChange={handleContentChange}
                 onThemeChange={setTheme}
                 onColorSchemeChange={setColorScheme}
                 onComplete={(content) => {
