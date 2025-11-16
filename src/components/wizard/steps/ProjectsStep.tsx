@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input, Textarea } from '@/components/ui';
+import BulletPointEditor from '@/components/BulletPointEditor';
 import { Project } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -131,6 +132,10 @@ export default function ProjectsStep({
     updateProject(projIndex, 'technologies', currentTechs.filter((_, i) => i !== techIndex));
   };
 
+  const updateProjectHighlights = (projIndex: number, highlights: string[]) => {
+    updateProject(projIndex, 'highlights', highlights);
+  };
+
   return (
     <StepWrapper
       onNext={onNext}
@@ -237,6 +242,14 @@ export default function ProjectsStep({
                       skills={project.technologies || []}
                       onAdd={(tech) => addTechnology(index, tech)}
                       onRemove={(techIndex) => removeTechnology(index, techIndex)}
+                    />
+
+                    <BulletPointEditor
+                      label="Key Highlights & Impact"
+                      placeholder="Add key features, results, or impact of this project..."
+                      bullets={project.highlights || []}
+                      onChange={(highlights) => updateProjectHighlights(index, highlights)}
+                      maxBullets={5}
                     />
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
-import { Input, Textarea } from '@/components/ui';
+import { Input } from '@/components/ui';
 import DatePicker from '@/components/DatePicker';
+import BulletPointEditor from '@/components/BulletPointEditor';
 import { Experience } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -287,18 +288,13 @@ export default function ExperienceStep({
                       </span>
                     </label>
 
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                        Description (one bullet point per line)
-                      </label>
-                      <Textarea
-                        placeholder="• Led development of microservices architecture&#10;• Improved system performance by 40%&#10;• Mentored team of 5 engineers"
-                        value={exp.description.join('\n')}
-                        onChange={(e) => updateExperience(index, 'description', e.target.value.split('\n'))}
-                        rows={4}
-                        fullWidth
-                      />
-                    </div>
+                    <BulletPointEditor
+                      label="Key Achievements & Responsibilities"
+                      placeholder="Led development of microservices architecture..."
+                      bullets={exp.description.filter(d => d.trim())}
+                      onChange={(bullets) => updateExperience(index, 'description', bullets)}
+                      maxBullets={8}
+                    />
 
                     <TechnologyInput
                       skills={exp.technologies || []}

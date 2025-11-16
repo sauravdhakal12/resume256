@@ -5,6 +5,7 @@ import { ResumeContent, Experience, Education, Project } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 import DatePicker from './DatePicker';
 import { Input, Textarea } from './ui';
+import BulletPointEditor from './BulletPointEditor';
 
 interface ResumeEditorProps {
   initialContent?: ResumeContent;
@@ -228,6 +229,36 @@ const updateEducation = <K extends keyof Education>(index: number, field: K, val
     updateContent(newContent);
   };
 
+  const addEducationAchievement = (eduIndex: number, achievement: string) => {
+    const trimmedAchievement = achievement.trim();
+    if (!trimmedAchievement) return;
+
+    const education = content.education[eduIndex];
+    const currentAchievements = education.achievements || [];
+
+    const newContent = {
+      ...content,
+      education: content.education.map((edu, i) =>
+        i === eduIndex
+          ? { ...edu, achievements: [...currentAchievements, trimmedAchievement] }
+          : edu
+      ),
+    };
+    updateContent(newContent);
+  };
+
+  const updateEducationAchievements = (eduIndex: number, achievements: string[]) => {
+    const newContent = {
+      ...content,
+      education: content.education.map((edu, i) =>
+        i === eduIndex
+          ? { ...edu, achievements }
+          : edu
+      ),
+    };
+    updateContent(newContent);
+  };
+
   const addProject = () => {
     const newContent = {
       ...content,
@@ -258,6 +289,18 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
     const newContent = {
       ...content,
       projects: content.projects.filter((_, i) => i !== index),
+    };
+    updateContent(newContent);
+  };
+
+  const updateProjectHighlights = (projIndex: number, highlights: string[]) => {
+    const newContent = {
+      ...content,
+      projects: content.projects.map((proj, i) =>
+        i === projIndex
+          ? { ...proj, highlights }
+          : proj
+      ),
     };
     updateContent(newContent);
   };
@@ -595,15 +638,12 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Current Position</span>
               </label>
             </div>
-            <Textarea
-              placeholder="Description (one bullet point per line)"
-              value={exp.description.join('\n')}
-              onChange={(e) =>
-                updateExperience(index, 'description', e.target.value.split('\n'))
-              }
-              rows={4}
-              fullWidth
-              className="mb-4"
+            <BulletPointEditor
+              label="Key Achievements & Responsibilities"
+              placeholder="Describe your accomplishments, responsibilities, and impact in this role..."
+              bullets={exp.description.filter(d => d.trim())}
+              onChange={(bullets) => updateExperience(index, 'description', bullets)}
+              maxBullets={8}
             />
             <div className="mb-4">
               <SkillInput
@@ -709,6 +749,24 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 />
               </div>
             </div>
+            <div className="mb-4">
+              <Input
+                type="text"
+                placeholder="GPA (optional)"
+                value={edu.gpa || ''}
+                onChange={(e) => updateEducation(index, 'gpa', e.target.value)}
+                fullWidth
+              />
+            </div>
+            <div className="mb-4">
+              <BulletPointEditor
+                label="Key Achievements & Honors"
+                placeholder="Add relevant coursework, honors, awards, or achievements..."
+                bullets={edu.achievements || []}
+                onChange={(achievements) => updateEducationAchievements(index, achievements)}
+                maxBullets={6}
+              />
+            </div>
             <button
               type="button"
               onClick={() => removeEducation(index)}
@@ -773,6 +831,15 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                   onAdd={(tech) => addProjectTechnology(index, tech)}
                   onRemove={(techIndex) => removeProjectTechnology(index, techIndex)}
                   colorClass="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-700"
+                />
+              </div>
+              <div>
+                <BulletPointEditor
+                  label="Key Highlights & Impact"
+                  placeholder="Add key features, results, or impact of this project..."
+                  bullets={project.highlights || []}
+                  onChange={(highlights) => updateProjectHighlights(index, highlights)}
+                  maxBullets={5}
                 />
               </div>
               <Input

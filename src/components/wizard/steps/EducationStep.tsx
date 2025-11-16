@@ -5,6 +5,7 @@ import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input } from '@/components/ui';
 import DatePicker from '@/components/DatePicker';
+import BulletPointEditor from '@/components/BulletPointEditor';
 import { Education } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -51,6 +52,10 @@ export default function EducationStep({
     if (expandedIndex >= content.education.length - 1) {
       setExpandedIndex(Math.max(0, content.education.length - 2));
     }
+  };
+
+  const updateEducationAchievements = (eduIndex: number, achievements: string[]) => {
+    updateEducation(eduIndex, 'achievements', achievements);
   };
 
   const hasValidEducation = content.education.some(
@@ -210,6 +215,14 @@ export default function EducationStep({
                       value={edu.gpa || ''}
                       onChange={(e) => updateEducation(index, 'gpa', e.target.value)}
                       fullWidth
+                    />
+
+                    <BulletPointEditor
+                      label="Key Achievements & Honors"
+                      placeholder="Add relevant coursework, honors, awards, or achievements..."
+                      bullets={edu.achievements || []}
+                      onChange={(achievements) => updateEducationAchievements(index, achievements)}
+                      maxBullets={6}
                     />
 
                     <button
