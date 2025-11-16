@@ -86,7 +86,7 @@ function ResumeCard({
       <div className="relative p-5 flex-1 flex flex-col">
         {/* Title with gradient on hover */}
         <h3
-          className="text-base font-bold text-gray-900 dark:text-gray-100 mb-4 line-clamp-1 group-hover/card:bg-gradient-to-r group-hover/card:from-blue-600 group-hover/card:to-purple-600 group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300"
+          className="text-base font-bold text-gray-900 dark:text-gray-100 mb-4 line-clamp-1 group-hover/card:bg-gradient-to-r group-hover/card:from-blue-600 group-hover/card:to-purple-600 group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300 dark:group-hover/card:from-blue-300 dark:group-hover/card:to-purple-300"
           title={resume.title}
         >
           {resume.title}
