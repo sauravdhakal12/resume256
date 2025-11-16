@@ -7,7 +7,6 @@ import { useMemo, useState } from 'react';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
 import DashboardLogo from './DashboardLogo';
-import { useUser } from '@stackframe/stack';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
@@ -19,10 +18,16 @@ interface NavItem {
   badge?: string;
 }
 
-export default function DashboardSidebar() {
+interface DashboardSidebarProps {
+  user: {
+    displayName: string | null;
+    primaryEmail: string | null;
+  };
+}
+
+export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   const pathname = usePathname();
   const { hasKey } = useEncryption();
-  const user = useUser();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { state, toggleSidebar } = useDashboardState();
   const isCollapsed = state.sidebarCollapsed;

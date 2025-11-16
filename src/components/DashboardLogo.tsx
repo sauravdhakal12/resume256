@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface DashboardLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -19,9 +19,12 @@ export default function DashboardLogo({
   className = ''
 }: DashboardLogoProps) {
   // Randomize the shine delay per instance to avoid perfect sync in grids
-  const [shineDelay] = useState<string>(() => {
-    return `${(Math.random() * 0.6 + 0.05).toFixed(2)}s`;
-  });
+  // Set on client only to avoid hydration mismatch
+  const [shineDelay, setShineDelay] = useState<string>('0.15s');
+  
+  useEffect(() => {
+    setShineDelay(`${(Math.random() * 0.6 + 0.05).toFixed(2)}s`);
+  }, []);
 
   // Size configurations
   const sizeConfig = {

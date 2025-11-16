@@ -1,10 +1,8 @@
 import { stackServerApp } from '@/stack';
 import { redirect } from 'next/navigation';
-import { Suspense } from 'react';
 import AdminLayoutClient from '@/components/AdminLayoutClient';
 import AdminContent from '@/components/AdminContent';
 import DashboardSidebar from '@/components/DashboardSidebar';
-import DashboardSidebarSkeleton from '@/components/DashboardSidebarSkeleton';
 
 export default async function AdminLayout({
   children,
@@ -35,9 +33,10 @@ export default async function AdminLayout({
         </div>
 
         {/* Sidebar */}
-        <Suspense fallback={<DashboardSidebarSkeleton />}>
-          <DashboardSidebar />
-        </Suspense>
+        <DashboardSidebar user={{
+          displayName: user.displayName,
+          primaryEmail: user.primaryEmail,
+        }} />
 
         {/* Main Content */}
         <main className="relative flex-1 overflow-y-auto">
