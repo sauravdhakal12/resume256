@@ -293,7 +293,7 @@ export default function ExperienceStep({
                       placeholder="Led development of microservices architecture..."
                       bullets={exp.description.filter(d => d.trim())}
                       onChange={(bullets) => updateExperience(index, 'description', bullets)}
-                      maxBullets={8}
+                      maxBullets={5}
                     />
 
                     <TechnologyInput

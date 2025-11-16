@@ -643,7 +643,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
               placeholder="Describe your accomplishments, responsibilities, and impact in this role..."
               bullets={exp.description.filter(d => d.trim())}
               onChange={(bullets) => updateExperience(index, 'description', bullets)}
-              maxBullets={8}
+              maxBullets={5}
             />
             <div className="mb-4">
               <SkillInput
@@ -764,7 +764,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 placeholder="Add relevant coursework, honors, awards, or achievements..."
                 bullets={edu.achievements || []}
                 onChange={(achievements) => updateEducationAchievements(index, achievements)}
-                maxBullets={6}
+                maxBullets={5}
               />
             </div>
             <button

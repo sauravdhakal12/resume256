@@ -222,7 +222,7 @@ export default function EducationStep({
                       placeholder="Add relevant coursework, honors, awards, or achievements..."
                       bullets={edu.achievements || []}
                       onChange={(achievements) => updateEducationAchievements(index, achievements)}
-                      maxBullets={6}
+                      maxBullets={5}
                     />
 
                     <button

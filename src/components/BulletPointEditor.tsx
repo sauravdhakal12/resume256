@@ -16,7 +16,7 @@ export default function BulletPointEditor({
   onChange,
   placeholder = 'Add a bullet point...',
   label = 'Description',
-  maxBullets = 10,
+  maxBullets = 5,
 }: BulletPointEditorProps) {
   const [newBullet, setNewBullet] = useState('');
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
