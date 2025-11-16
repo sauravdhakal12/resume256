@@ -42,14 +42,12 @@ export default function ProgressTracker({
         {steps.map((step, index) => {
           const isCompleted = completedSteps.has(index);
           const isCurrent = index === currentStepIndex;
-          const isAccessible = index <= currentStepIndex || isCompleted;
 
           return (
             <div key={step.id} className="flex items-center flex-1">
               {/* Compact Step Circle */}
               <button
-                onClick={() => isAccessible && onStepClick?.(index)}
-                disabled={!isAccessible}
+                onClick={() => onStepClick?.(index)}
                 className={`
                   relative flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all duration-300
                   ${isCurrent
@@ -58,8 +56,7 @@ export default function ProgressTracker({
                     ? 'border-success bg-success text-white hover:scale-105'
                     : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500'
                   }
-                  ${isAccessible && !isCurrent ? 'cursor-pointer hover:border-brand-primary' : ''}
-                  ${!isAccessible ? 'cursor-not-allowed opacity-50' : ''}
+                  ${!isCurrent ? 'cursor-pointer hover:border-brand-primary' : ''}
                 `}
                 title={step.title}
               >

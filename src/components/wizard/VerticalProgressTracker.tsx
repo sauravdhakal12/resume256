@@ -43,7 +43,6 @@ export default function VerticalProgressTracker({
           {steps.map((step, index) => {
             const isCompleted = completedSteps.has(index);
             const isCurrent = index === currentStepIndex;
-            const isAccessible = index <= currentStepIndex || isCompleted;
 
             return (
               <div key={step.id} className="relative">
@@ -62,8 +61,7 @@ export default function VerticalProgressTracker({
 
                 {/* Step Button */}
                 <button
-                  onClick={() => isAccessible && onStepClick?.(index)}
-                  disabled={!isAccessible}
+                  onClick={() => onStepClick?.(index)}
                   className={`
                     relative w-full flex items-start gap-3 p-3 rounded-lg transition-all duration-300 text-left
                     ${isCurrent
@@ -72,8 +70,7 @@ export default function VerticalProgressTracker({
                       ? 'hover:bg-gray-100 dark:hover:bg-gray-700 border-2 border-transparent'
                       : 'border-2 border-transparent'
                     }
-                    ${isAccessible && !isCurrent ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800' : ''}
-                    ${!isAccessible ? 'cursor-not-allowed opacity-50' : ''}
+                    ${!isCurrent ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800' : ''}
                   `}
                   title={step.title}
                 >
