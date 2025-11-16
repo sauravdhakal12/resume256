@@ -6,6 +6,7 @@ import { ResumeTheme } from '@/lib/types';
 import { TEMPLATE_METADATA, TemplateMetadata } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { demoResumeContent } from '@/lib/demo-resumes';
+import Loading from './Loading';
 
 interface TemplateSelectorProps {
   selectedTheme: ResumeTheme;
@@ -163,7 +164,7 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
                             {/* Zoom container - scales content to show preview */}
                             <Suspense fallback={
                               <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
-                                <div className="animate-pulse text-sm text-gray-400">Loading...</div>
+                                <Loading size="sm" />
                               </div>
                             }>
                               <div

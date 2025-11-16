@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { ResumeTheme, ResumeContent } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { demoResumeContent } from '@/lib/demo-resumes';
+import Loading from './Loading';
 
 interface TemplatePreviewProps {
   theme: ResumeTheme;
@@ -30,7 +31,7 @@ export default function TemplatePreview({
     <div className="w-full h-full overflow-hidden bg-white relative">
       <Suspense fallback={
         <div className="w-full h-full flex items-center justify-center bg-gray-50">
-          <div className="animate-pulse text-gray-400">Loading template...</div>
+          <Loading size="sm" />
         </div>
       }>
         <div className="origin-top-left" style={{ transform: 'scale(0.35)', width: '286%' }}>

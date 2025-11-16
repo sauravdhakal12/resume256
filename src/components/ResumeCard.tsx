@@ -1,4 +1,5 @@
 import React from 'react';
+import Loading from './Loading';
 import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ResumeContent } from '@/lib/types';
 import TemplatePreview from './TemplatePreview';
@@ -37,6 +38,13 @@ function ResumeCard({
         isUpdating ? 'opacity-50' : 'opacity-100'
       }`}
     >
+      {/* Loader overlay when updating */}
+      {isUpdating && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/60 dark:bg-gray-900/60 backdrop-blur-sm rounded-xl">
+          <Loading size="md" />
+        </div>
+      )}
+      
       {/* Subtle gradient overlay on card */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 

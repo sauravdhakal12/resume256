@@ -5,6 +5,7 @@ import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
+import Loading from './Loading';
 
 const templates = TEMPLATE_METADATA;
 
@@ -59,7 +60,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
           {isVisible ? (
             <Suspense fallback={
               <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
-                <div className="animate-pulse text-xs text-gray-400">Loading...</div>
+                <Loading size="xs" />
               </div>
             }>
               <div
@@ -76,7 +77,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
             </Suspense>
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
-              <div className="animate-pulse text-xs text-gray-400">Loading...</div>
+              <Loading size="xs" />
             </div>
           )}
         </div>
