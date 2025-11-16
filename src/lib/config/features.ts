@@ -33,6 +33,7 @@ export enum Feature {
   DEV_PANEL = 'dev_panel',
   PDF_IMPORT = 'pdf_import',
   COLOR_DEBUG = 'color_debug',
+  AUTO_FILL = 'auto_fill',
 }
 
 /**
@@ -99,6 +100,14 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     description: 'WCAG color contrast validation and debugging',
     defaultState: FeatureState.FALSE,
     envVar: 'NEXT_PUBLIC_FEATURE_COLOR_DEBUG',
+    dependencies: [],
+  },
+  [Feature.AUTO_FILL]: {
+    id: Feature.AUTO_FILL,
+    name: 'Auto Fill',
+    description: 'Auto-fill resume form with demo data for testing',
+    defaultState: FeatureState.FALSE,
+    envVar: 'NEXT_PUBLIC_FEATURE_AUTO_FILL',
     dependencies: [],
   },
 };

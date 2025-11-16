@@ -9,6 +9,7 @@ import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 export default function NewResumePage() {
   const router = useRouter();
@@ -200,6 +201,17 @@ export default function NewResumePage() {
     router.push('/dashboard');
   };
 
+  const handleAutoFill = () => {
+    // Auto-fill with Alex Johnson demo data
+    setTitle('Alex Johnson - Resume');
+    setPreviewContent(demoResumeContent);
+    setImportedContent(null);
+    setShowImportNotice(false);
+    // Force editor to remount with new content
+    setEditorKey(prev => prev + 1);
+    showToast('Form auto-filled with demo data', 'success');
+  };
+
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
       {/* Premium Header */}
@@ -230,6 +242,23 @@ export default function NewResumePage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            {/* Auto Fill Button (Local Dev Only) */}
+            {isFeatureEnabled(Feature.AUTO_FILL) && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleAutoFill}
+                className="hover:scale-105"
+                icon={
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                }
+              >
+                Auto Fill
+              </Button>
+            )}
+
             {/* Preview Button */}
             <Button
               variant="outline"
@@ -311,7 +340,7 @@ export default function NewResumePage() {
             <div className="flex-1 min-h-0 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
               <ResumeWizard
                 key={editorKey}
-                initialContent={getInitialContent() || importedContent || undefined}
+                initialContent={previewContent || undefined}
                 initialTheme={theme}
                 initialColorScheme={colorScheme}
                 onChange={handleContentChange}

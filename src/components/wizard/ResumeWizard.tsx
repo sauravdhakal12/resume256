@@ -110,6 +110,13 @@ export default function ResumeWizard({
     }
   );
 
+  // Update content when initialContent changes (e.g., from auto-fill or import)
+  useEffect(() => {
+    if (initialContent) {
+      setContent(initialContent);
+    }
+  }, [initialContent]);
+
   // Auto-save to parent component
   useEffect(() => {
     onChange?.(content);
