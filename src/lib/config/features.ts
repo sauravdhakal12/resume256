@@ -73,7 +73,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.PDF_DEMO,
     name: 'Demo PDF Generation',
     description: 'PDF generation endpoint for demo/testing purposes',
-    defaultState: FeatureState.TRUE, // Local only by default
+    defaultState: FeatureState.TRUE,
     envVar: 'NEXT_PUBLIC_FEATURE_PDF_DEMO',
     dependencies: [],
   },
@@ -81,7 +81,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.DEV_PANEL,
     name: 'Developer Panel',
     description: 'Feature flag dashboard and development tools',
-    defaultState: FeatureState.FALSE, // Local only by default
+    defaultState: FeatureState.FALSE,
     envVar: 'NEXT_PUBLIC_FEATURE_DEV_PANEL',
     dependencies: [],
   },
@@ -97,7 +97,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.COLOR_DEBUG,
     name: 'Color Debug Tools',
     description: 'WCAG color contrast validation and debugging',
-    defaultState: FeatureState.FALSE, // Local only by default
+    defaultState: FeatureState.FALSE,
     envVar: 'NEXT_PUBLIC_FEATURE_COLOR_DEBUG',
     dependencies: [],
   },
@@ -111,23 +111,25 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
  * Detect if running in local/development environment
  */
 export function isLocalEnvironment(): boolean {
-  // Check Node environment
+  // Check Node environment first - most reliable
   if (typeof process !== 'undefined' && process.env.NODE_ENV === 'development') {
     return true;
   }
 
-  // Check Vercel environment
-  if (typeof process !== 'undefined' && process.env.VERCEL_ENV !== 'production') {
+  // Check Vercel environment - only consider 'development' as local
+  // Preview deployments are NOT local, they're staging/preview
+  if (typeof process !== 'undefined' && process.env.VERCEL_ENV === 'development') {
     return true;
   }
 
-  // Client-side check (less reliable)
+  // Client-side check (less reliable, but catches localhost)
   if (typeof window !== 'undefined') {
     return window.location.hostname === 'localhost' || 
            window.location.hostname === '127.0.0.1' ||
            window.location.hostname.endsWith('.local');
   }
 
+  // Default to false (assume production if we can't determine)
   return false;
 }
 
@@ -217,16 +219,21 @@ export function getFeatureState(feature: Feature): FeatureState {
 export function isFeatureEnabled(feature: Feature): boolean {
   const state = getFeatureState(feature);
   const config = FEATURE_CONFIGS[feature];
+  const isLocal = isLocalEnvironment();
 
-  // Debug logging in development
+  // Debug logging
   if (typeof process !== 'undefined' && process.env.NODE_ENV === 'development') {
     const envValue = process.env[config.envVar];
-    if (!envValue) {
-      console.debug(`[Feature Flag] ${config.name} (${feature}): No env var set, using default: ${state}`);
-    }
+    const vercelEnv = process.env.VERCEL_ENV || 'undefined';
+    console.debug(
+      `[Feature Flag] ${config.name}:`,
+      `state=${state}`,
+      `isLocal=${isLocal}`,
+      `envVar=${envValue || 'not set'}`,
+      `VERCEL_ENV=${vercelEnv}`,
+      `enabled=${state === FeatureState.TRUE || (state === FeatureState.FALSE && isLocal)}`
+    );
   }
-
-  const isLocal = isLocalEnvironment();
 
   if (state === FeatureState.TRUE) {
     // True: Available everywhere (production + local)
