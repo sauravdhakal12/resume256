@@ -30,16 +30,17 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
   const [displayYear, setDisplayYear] = useState<number>(new Date().getFullYear());
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Parse the value string (e.g., "Jan 2020") into month and year
+  // Parse initial value - derive state from props
   useEffect(() => {
     if (value) {
       const parts = value.trim().split(' ');
       if (parts.length >= 2) {
         const monthIndex = MONTHS.indexOf(parts[0]);
         if (monthIndex !== -1) {
-          setSelectedMonth(monthIndex);
           const year = parseInt(parts[1]);
           if (!isNaN(year)) {
+            // Batch all state updates together
+            setSelectedMonth(monthIndex);
             setSelectedYear(year);
             setDisplayYear(year);
           }

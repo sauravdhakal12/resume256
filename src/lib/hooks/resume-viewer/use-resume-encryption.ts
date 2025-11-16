@@ -27,12 +27,13 @@ export function useResumeEncryption({
   keyLoading,
 }: UseResumeEncryptionOptions): UseResumeEncryptionReturn {
   const [urlKey, setUrlKey] = useState<string | null>(null);
+  // Extract encryption key from URL fragment on initialization
   const [urlKeyReady, setUrlKeyReady] = useState(false);
-
-  // Extract encryption key from URL fragment (for shareable resumes)
+  
   useEffect(() => {
     const hash = window.location.hash.substring(1); // Remove the '#'
     console.log('URL hash extracted:', hash ? 'present' : 'not present');
+    // Batch state updates together
     if (hash) {
       setUrlKey(hash);
     }

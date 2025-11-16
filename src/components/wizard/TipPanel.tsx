@@ -11,7 +11,7 @@ export default function TipPanel({ stepId }: TipPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
   const tips = wizardTips[stepId] || [];
 
-  // Close panel when step changes
+  // Close panel when step changes - intentional reset side effect
   useEffect(() => {
     setIsOpen(false);
   }, [stepId]);

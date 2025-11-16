@@ -72,6 +72,7 @@ export function DashboardStateProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<DashboardState>(defaultState);
 
   // Read localStorage after component mounts to avoid SSR hydration mismatch
+  // Initialize from localStorage - only runs once on mount
   useEffect(() => {
     const saved = localStorage.getItem('dashboard-sidebar-collapsed');
     if (saved !== null) {

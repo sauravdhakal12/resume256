@@ -39,9 +39,10 @@ export default function ShareLinksModal({
   const [fullUrls, setFullUrls] = useState<Record<string, string>>({});
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
-  // Reset state when modal closes
+  // Reset state when modal closes - intentional cleanup side effect
   useEffect(() => {
     if (!isOpen) {
+      // Batch all state resets together on modal close
       setShowAliasInput(false);
       setAliasValue('');
       setEditingLinkId(null);

@@ -18,13 +18,10 @@ export default function DashboardLogo({
   showText = true,
   className = ''
 }: DashboardLogoProps) {
-  const [shineDelay, setShineDelay] = useState<string>('0.15s');
-
   // Randomize the shine delay per instance to avoid perfect sync in grids
-  useEffect(() => {
-    const d = `${(Math.random() * 0.6 + 0.05).toFixed(2)}s`;
-    setShineDelay(d);
-  }, []);
+  const [shineDelay] = useState<string>(() => {
+    return `${(Math.random() * 0.6 + 0.05).toFixed(2)}s`;
+  });
 
   // Size configurations
   const sizeConfig = {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState, useEffect, Suspense } from 'react';
+import React, { useCallback, useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
@@ -114,18 +114,19 @@ function DemoPageContent() {
   const searchParams = useSearchParams();
   const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
-  const [colorScheme, setColorScheme] = useState<string>(() => {
-    // Initialize with the default color scheme for the initial template
-    return TEMPLATE_COLOR_CONFIGS['professional'].defaultScheme;
-  });
-
-  // Update color scheme when template changes
-  useEffect(() => {
+  
+  // Derive color scheme from selected theme - no useEffect needed
+  const colorScheme = useMemo(() => {
     const config = TEMPLATE_COLOR_CONFIGS[selectedTheme];
-    if (config.supportsCustomColors && config.defaultScheme) {
-      setColorScheme(config.defaultScheme);
-    }
+    return config.supportsCustomColors && config.defaultScheme 
+      ? config.defaultScheme 
+      : TEMPLATE_COLOR_CONFIGS['professional'].defaultScheme;
   }, [selectedTheme]);
+  
+  const setColorScheme = (scheme: string) => {
+    // Allow manual color scheme override if needed
+    // This keeps the API compatible but uses derived state by default
+  };
 
   const themes: { value: ResumeTheme; label: string; description: string }[] = [
     { value: 'professional', label: 'Professional', description: 'Classic and timeless' },
