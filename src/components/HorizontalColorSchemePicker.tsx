@@ -26,7 +26,7 @@ export default function HorizontalColorSchemePicker({
   const availableSchemes = getAvailableColorSchemes(templateTheme);
 
   return (
-    <div className="flex gap-3 overflow-x-auto pb-2">
+    <div className="flex gap-3 overflow-x-auto py-2 px-2">
       {availableSchemes.map((scheme) => {
           const isSelected = selectedScheme === scheme.id;
           return (
@@ -38,7 +38,7 @@ export default function HorizontalColorSchemePicker({
               className={`
                 flex-shrink-0 group relative p-2 rounded-xl transition-all duration-200
                 ${isSelected
-                  ? 'ring-2 ring-emerald-500 dark:ring-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 scale-105'
+                  ? 'ring-2 ring-emerald-500 dark:ring-emerald-400 bg-emerald-50 dark:bg-emerald-900/20'
                   : 'ring-1 ring-gray-200 dark:ring-gray-600 hover:ring-emerald-300 dark:hover:ring-emerald-600 bg-white dark:bg-gray-900/50'
                 }
               `}
