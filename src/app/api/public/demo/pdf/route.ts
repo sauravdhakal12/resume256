@@ -1,17 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pdfRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
+import { Feature, isFeatureEnabled, checkFeatureAccess } from '@/lib/config/features';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 // GET /api/public/demo/pdf?theme=modern - Generate and download PDF for demo content
-// NOTE: This endpoint is disabled in production to save resources. Only available in development for testing.
+// NOTE: This endpoint is controlled by the PDF_DEMO feature flag
 export async function GET(request: NextRequest) {
-  // Block production access - demo PDFs are for development/testing only
-  if (process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production') {
+  // FEATURE FLAG: Check if demo PDF generation is enabled
+  if (!isFeatureEnabled(Feature.PDF_DEMO)) {
+    const check = checkFeatureAccess(Feature.PDF_DEMO);
     return NextResponse.json(
-      { error: 'Demo PDF downloads are not available' },
+      { error: 'Not Found', message: check.reason },
       { status: 404 }
     );
   }

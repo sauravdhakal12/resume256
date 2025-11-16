@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 interface DashboardHeaderProps {
   resumeCount: number;
@@ -76,21 +77,23 @@ export default function DashboardHeader({
             Import PDF
           </Button>
 
-          <Button
-            variant="secondary"
-            size="sm"
-            href={hasKey ? "/dashboard/resumes/new-ai" : undefined}
-            disabled={!hasKey}
-            title={!hasKey ? "Set up encryption key first" : undefined}
-            className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0"
-            icon={
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            }
-          >
-            AI Assistant
-          </Button>
+          {isFeatureEnabled(Feature.AI) && (
+            <Button
+              variant="secondary"
+              size="sm"
+              href={hasKey ? "/dashboard/resumes/new-ai" : undefined}
+              disabled={!hasKey}
+              title={!hasKey ? "Set up encryption key first" : undefined}
+              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0"
+              icon={
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              }
+            >
+              AI Assistant
+            </Button>
+          )}
 
           <Button
             variant="primary"

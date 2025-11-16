@@ -9,6 +9,7 @@ import { ALL_TEMPLATES } from '@/lib/template-registry';
 import DashboardLogo from './DashboardLogo';
 import { useUser } from '@stackframe/stack';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 interface NavItem {
   name: string;
@@ -176,7 +177,7 @@ export default function DashboardSidebar() {
         })}
 
         {/* Developer Tools - Only in Development */}
-        {process.env.NODE_ENV === 'development' && (
+        {isFeatureEnabled(Feature.DEV_PANEL) && (
           <>
             <div className={`
               pt-6 pb-2 transition-all duration-300 overflow-hidden
@@ -189,7 +190,51 @@ export default function DashboardSidebar() {
               </div>
             </div>
             <Link
-              href="/dashboard/color-debug"
+              href="/dashboard/dev"
+              className={`
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
+                ${
+                  pathname === '/dashboard/dev'
+                    ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
+                }
+              `}
+              title="Feature flag dashboard"
+            >
+              {/* Active indicator */}
+              <div className={`
+                absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50
+                transition-all duration-300
+                ${pathname === '/dashboard/dev' && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
+              `}></div>
+
+              <span className={`
+                flex-shrink-0 transition-all duration-300
+                ${isCollapsed ? '' : 'mr-3.5'}
+                ${pathname === '/dashboard/dev'
+                  ? 'text-purple-600 dark:text-purple-400 scale-110'
+                  : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                }
+              `}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </span>
+
+              {/* Text content with smooth transition */}
+              <span className={`
+                flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                ${isCollapsed
+                  ? 'opacity-0 max-w-0 pointer-events-none'
+                  : 'opacity-100 max-w-[200px] delay-150'
+                }
+              `}>
+                Feature Flags
+              </span>
+            </Link>
+            {isFeatureEnabled(Feature.COLOR_DEBUG) && (
+              <Link
+                href="/dashboard/color-debug"
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
@@ -248,6 +293,7 @@ export default function DashboardSidebar() {
                 `}></span>
               )}
             </Link>
+            )}
             <Link
               href="/dashboard/ui-showcase"
               className={`
