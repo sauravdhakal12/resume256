@@ -1,4 +1,4 @@
-import { ResumeContent } from '@/lib/types';
+import { ResumeContent, ResumeTheme } from '@/lib/types';
 
 export interface WizardStep {
   id: string;
@@ -15,7 +15,11 @@ export interface StepComponentProps {
   onBack: () => void;
   isFirst: boolean;
   isLast: boolean;
+  theme?: ResumeTheme;
+  colorScheme?: string;
+  onThemeChange?: (theme: ResumeTheme) => void;
+  onColorSchemeChange?: (colorScheme: string) => void;
 }
 
-export type StepId = 'contact' | 'summary' | 'skills' | 'experience' | 'education' | 'projects' | 'review';
+export type StepId = 'contact' | 'summary' | 'skills' | 'experience' | 'education' | 'projects' | 'style';
 

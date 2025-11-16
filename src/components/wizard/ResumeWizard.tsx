@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { ResumeContent } from '@/lib/types';
+import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { WizardStep, StepId } from './types';
 import ProgressTracker from './ProgressTracker';
 import VerticalProgressTracker from './VerticalProgressTracker';
@@ -11,11 +11,17 @@ import SkillsStep from './steps/SkillsStep';
 import ExperienceStep from './steps/ExperienceStep';
 import EducationStep from './steps/EducationStep';
 import ProjectsStep from './steps/ProjectsStep';
+import StyleStep from './steps/StyleStep';
 
 interface ResumeWizardProps {
   initialContent?: ResumeContent;
+  initialTheme?: ResumeTheme;
+  initialColorScheme?: string;
   onChange?: (content: ResumeContent) => void;
-  onComplete?: (content: ResumeContent) => void;
+  onThemeChange?: (theme: ResumeTheme) => void;
+  onColorSchemeChange?: (colorScheme: string) => void;
+  onStepChange?: (stepIndex: number) => void;
+  onComplete?: (content: ResumeContent, theme: ResumeTheme, colorScheme: string) => void;
   layout?: 'horizontal' | 'vertical';
 }
 
@@ -56,16 +62,29 @@ const WIZARD_STEPS: WizardStep[] = [
     description: 'Highlight your personal or portfolio projects',
     icon: null,
   },
+  {
+    id: 'style',
+    title: 'Style',
+    description: 'Choose a template and customize your resume style',
+    icon: null,
+  },
 ];
 
 export default function ResumeWizard({
   initialContent,
+  initialTheme = 'professional',
+  initialColorScheme = 'default',
   onChange,
+  onThemeChange,
+  onColorSchemeChange,
+  onStepChange,
   onComplete,
   layout = 'horizontal',
 }: ResumeWizardProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
+  const [theme, setTheme] = useState<ResumeTheme>(initialTheme);
+  const [colorScheme, setColorScheme] = useState<string>(initialColorScheme);
   const [content, setContent] = useState<ResumeContent>(
     initialContent || {
       contact: {
@@ -96,8 +115,31 @@ export default function ResumeWizard({
     onChange?.(content);
   }, [content, onChange]);
 
+  // Notify parent of theme changes
+  useEffect(() => {
+    onThemeChange?.(theme);
+  }, [theme, onThemeChange]);
+
+  // Notify parent of color scheme changes
+  useEffect(() => {
+    onColorSchemeChange?.(colorScheme);
+  }, [colorScheme, onColorSchemeChange]);
+
+  // Notify parent of step changes
+  useEffect(() => {
+    onStepChange?.(currentStepIndex);
+  }, [currentStepIndex, onStepChange]);
+
   const handleUpdate = useCallback((newContent: ResumeContent) => {
     setContent(newContent);
+  }, []);
+
+  const handleThemeChange = useCallback((newTheme: ResumeTheme) => {
+    setTheme(newTheme);
+  }, []);
+
+  const handleColorSchemeChange = useCallback((newColorScheme: string) => {
+    setColorScheme(newColorScheme);
   }, []);
 
   const handleNext = useCallback(() => {
@@ -107,10 +149,10 @@ export default function ResumeWizard({
     if (currentStepIndex < WIZARD_STEPS.length - 1) {
       setCurrentStepIndex(prev => prev + 1);
     } else {
-      // Wizard complete
-      onComplete?.(content);
+      // Wizard complete - pass content, theme, and colorScheme
+      onComplete?.(content, theme, colorScheme);
     }
-  }, [currentStepIndex, content, onComplete]);
+  }, [currentStepIndex, content, theme, colorScheme, onComplete]);
 
   const handleBack = useCallback(() => {
     if (currentStepIndex > 0) {
@@ -134,6 +176,10 @@ export default function ResumeWizard({
       onBack: handleBack,
       isFirst,
       isLast,
+      theme,
+      colorScheme,
+      onThemeChange: handleThemeChange,
+      onColorSchemeChange: handleColorSchemeChange,
     };
 
     switch (stepId) {
@@ -149,6 +195,8 @@ export default function ResumeWizard({
         return <EducationStep {...stepProps} />;
       case 'projects':
         return <ProjectsStep {...stepProps} />;
+      case 'style':
+        return <StyleStep {...stepProps} />;
       default:
         return null;
     }

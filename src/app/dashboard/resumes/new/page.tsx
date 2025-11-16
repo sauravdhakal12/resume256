@@ -3,14 +3,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ResumeWizard from '@/components/wizard/ResumeWizard';
-import ColorSchemePicker from '@/components/ColorSchemePicker';
-import TemplateSelector from '@/components/TemplateSelector';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
-import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata';
-import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
 
@@ -24,8 +20,6 @@ export default function NewResumePage() {
   // Use a ref to track if we've initialized from context
   // This ensures we only restore state once when the component first mounts
   const initializedFromContext = useRef(false);
-  // Track previous theme to detect actual theme changes (not just re-renders)
-  const prevThemeRef = useRef<ResumeTheme>(state.createNewView.theme);
 
   // Determine initial content: use context if available and has actual data
   // This function checks if we have saved content in context (not demo data)
@@ -49,21 +43,7 @@ export default function NewResumePage() {
   );
   const [editorKey, setEditorKey] = useState(0);
   const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
-
-  // Update color scheme when theme changes (but only when user actually changes it)
-  useEffect(() => {
-    // Skip on initial mount or when theme hasn't actually changed
-    if (!initializedFromContext.current || prevThemeRef.current === theme) {
-      prevThemeRef.current = theme;
-      return;
-    }
-
-    const config = TEMPLATE_COLOR_CONFIGS[theme];
-    if (config.supportsCustomColors && config.defaultScheme) {
-      setColorScheme(config.defaultScheme);
-    }
-    prevThemeRef.current = theme;
-  }, [theme]);
+  const [currentWizardStep, setCurrentWizardStep] = useState(0);
 
   // Restore state from context when component mounts
   useEffect(() => {
@@ -183,7 +163,7 @@ export default function NewResumePage() {
     }
   };
 
-  const handleWizardComplete = async (content: ResumeContent) => {
+  const handleWizardComplete = async (content: ResumeContent, finalTheme: ResumeTheme, finalColorScheme: string) => {
     if (!title.trim()) {
       showToast('Please enter a resume title', 'error');
       return;
@@ -196,7 +176,7 @@ export default function NewResumePage() {
 
     setSaving(true);
     try {
-      await createEncryptedResume(title, content, theme, false, colorScheme);
+      await createEncryptedResume(title, content, finalTheme, false, finalColorScheme);
       // Reset the form state in context after successful save
       resetCreateNewView();
       showToast('Resume created successfully!', 'success');
@@ -211,7 +191,7 @@ export default function NewResumePage() {
 
   const saveCurrent = () => {
     if (previewContent) {
-      handleWizardComplete(previewContent);
+      handleWizardComplete(previewContent, theme, colorScheme);
     }
   };
 
@@ -219,8 +199,6 @@ export default function NewResumePage() {
     // Don't reset state on cancel - preserve it for when user comes back
     router.push('/dashboard');
   };
-
-  const themes = TEMPLATE_METADATA;
 
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
@@ -248,20 +226,6 @@ export default function NewResumePage() {
                   ) : undefined
                 }
                 className="text-lg font-medium"
-              />
-            </div>
-
-            {/* Premium Template Selector - Desktop */}
-            <div className="hidden lg:flex lg:items-center lg:gap-3">
-              <TemplateSelector
-                selectedTheme={theme}
-                onThemeChange={setTheme}
-              />
-              {/* Color Scheme Picker */}
-              <ColorSchemePicker
-                templateTheme={theme}
-                selectedScheme={colorScheme}
-                onSchemeChange={setColorScheme}
               />
             </div>
           </div>
@@ -302,20 +266,6 @@ export default function NewResumePage() {
               {saving ? 'Creating...' : 'Create'}
             </Button>
           </div>
-        </div>
-
-        {/* Mobile Template Selector & Color Picker */}
-        <div className="lg:hidden mt-4 space-y-3">
-          <TemplateSelector
-            selectedTheme={theme}
-            onThemeChange={setTheme}
-          />
-          {/* Color Scheme Picker */}
-          <ColorSchemePicker
-            templateTheme={theme}
-            selectedScheme={colorScheme}
-            onSchemeChange={setColorScheme}
-          />
         </div>
       </div>
 
@@ -362,7 +312,12 @@ export default function NewResumePage() {
               <ResumeWizard
                 key={editorKey}
                 initialContent={getInitialContent() || importedContent || undefined}
+                initialTheme={theme}
+                initialColorScheme={colorScheme}
                 onChange={handleContentChange}
+                onThemeChange={setTheme}
+                onColorSchemeChange={setColorScheme}
+                onStepChange={setCurrentWizardStep}
                 onComplete={handleWizardComplete}
                 layout="vertical"
               />
