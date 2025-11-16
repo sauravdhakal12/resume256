@@ -31,7 +31,6 @@ const WIZARD_STEPS: WizardStep[] = [
     title: 'Professional Summary',
     description: 'Tell your professional story in a few sentences',
     icon: null,
-    optional: true,
   },
   {
     id: 'skills',
@@ -56,7 +55,6 @@ const WIZARD_STEPS: WizardStep[] = [
     title: 'Projects',
     description: 'Highlight your personal or portfolio projects',
     icon: null,
-    optional: true,
   },
 ];
 
