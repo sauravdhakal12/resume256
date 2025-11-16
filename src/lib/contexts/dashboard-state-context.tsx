@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { ResumeContent, ResumeTheme, ResumeListItem } from '@/lib/types';
+import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 
 interface ResumesViewState {
   includeArchived: boolean;
@@ -42,10 +43,11 @@ interface DashboardStateContextType {
   toggleSidebar: () => void;
 }
 
+const DEFAULT_THEME: ResumeTheme = 'professional';
 const defaultCreateNewState: CreateNewViewState = {
   title: '',
-  theme: 'professional',
-  colorScheme: 'amber',
+  theme: DEFAULT_THEME,
+  colorScheme: TEMPLATE_COLOR_CONFIGS[DEFAULT_THEME].defaultScheme,
   previewContent: null,
   importedContent: null,
   showImportNotice: false,

@@ -10,6 +10,7 @@ import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useToast } from '@/components/ToastContainer';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { getTemplateMetadata, TEMPLATE_METADATA } from '@/lib/template-metadata';
+import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
 
@@ -23,6 +24,8 @@ export default function NewResumePage() {
   // Use a ref to track if we've initialized from context
   // This ensures we only restore state once when the component first mounts
   const initializedFromContext = useRef(false);
+  // Track previous theme to detect actual theme changes (not just re-renders)
+  const prevThemeRef = useRef<ResumeTheme>(state.createNewView.theme);
 
   // Determine initial content: use context if available and has actual data
   // This function checks if we have saved content in context (not demo data)
@@ -46,6 +49,21 @@ export default function NewResumePage() {
   );
   const [editorKey, setEditorKey] = useState(0);
   const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
+
+  // Update color scheme when theme changes (but only when user actually changes it)
+  useEffect(() => {
+    // Skip on initial mount or when theme hasn't actually changed
+    if (!initializedFromContext.current || prevThemeRef.current === theme) {
+      prevThemeRef.current = theme;
+      return;
+    }
+
+    const config = TEMPLATE_COLOR_CONFIGS[theme];
+    if (config.supportsCustomColors && config.defaultScheme) {
+      setColorScheme(config.defaultScheme);
+    }
+    prevThemeRef.current = theme;
+  }, [theme]);
 
   // Restore state from context when component mounts
   useEffect(() => {
