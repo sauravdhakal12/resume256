@@ -1,5 +1,5 @@
 import { sql } from '@vercel/postgres';
-import { Resume, ResumeContent, ResumeListItem, ResumeTheme, EncryptedData, ShareLink } from '../types';
+import { Resume, ResumeListItem, ResumeTheme, EncryptedData, ShareLink } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 import { generateShortToken, isValidAlias, sanitizeAlias } from '../utils/token-generator';
 

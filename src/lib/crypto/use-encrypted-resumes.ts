@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useEncryption } from './encryption-context';
-import { encryptResume, decryptResume, decryptResumeTitle, EncryptedData, importKeyFromBase64 } from './encryption';
+import { encryptResume, decryptResume, importKeyFromBase64 } from './encryption';
 import { ResumeContent, ResumeListItem, Resume } from '../types';
 import { storeResumeKeySecurely, getResumeKeySecurely } from './secure-key-storage';
+import { handleRateLimitError } from '../utils/rate-limit-error';
 
 export function useEncryptedResumes() {
   const { encryptionKey, hasKey, userPassword, userId } = useEncryption();
@@ -58,7 +58,7 @@ export function useEncryptedResumes() {
             content,
             is_encrypted: true,
           } as ResumeListItem;
-        } catch (error) {
+        } catch (_error) {
           // SECURITY: Don't log error details - user will see UI error message
           return {
             ...resume,
@@ -113,13 +113,9 @@ export function useEncryptedResumes() {
     });
 
     if (!response.ok) {
-      if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      const rateLimitError = await handleRateLimitError(response);
+      if (rateLimitError) {
+        throw new Error(rateLimitError);
       }
       throw new Error('Failed to create resume');
     }
@@ -131,7 +127,7 @@ export function useEncryptedResumes() {
       try {
         const cryptoKey = await importKeyFromBase64(key);
         await storeResumeKeySecurely(resume.id, cryptoKey, userPassword, userId);
-      } catch (error) {
+      } catch (_error) {
         // SECURITY: Don't log error details - key storage failure is non-critical
         // Resume is still created successfully, key just won't be cached locally
       }
@@ -151,13 +147,9 @@ export function useEncryptedResumes() {
 
     const response = await fetch(`/api/resumes/${id}`);
     if (!response.ok) {
-      if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      const rateLimitError = await handleRateLimitError(response);
+      if (rateLimitError) {
+        throw new Error(rateLimitError);
       }
       throw new Error('Failed to fetch resume');
     }
@@ -236,13 +228,9 @@ export function useEncryptedResumes() {
     });
 
     if (!response.ok) {
-      if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      const rateLimitError = await handleRateLimitError(response);
+      if (rateLimitError) {
+        throw new Error(rateLimitError);
       }
       throw new Error('Failed to update resume');
     }
@@ -286,13 +274,9 @@ export function useEncryptedResumes() {
     });
 
     if (!response.ok) {
-      if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        throw new Error(`Too many requests. Please wait ${waitTime} before trying again.`);
+      const rateLimitError = await handleRateLimitError(response);
+      if (rateLimitError) {
+        throw new Error(rateLimitError);
       }
       throw new Error('Failed to toggle shareable');
     }
@@ -304,7 +288,7 @@ export function useEncryptedResumes() {
       try {
         const cryptoKey = await importKeyFromBase64(key);
         await storeResumeKeySecurely(id, cryptoKey, userPassword, userId);
-      } catch (error) {
+      } catch (_error) {
         // SECURITY: Don't log error details - key storage failure is non-critical
       }
     }

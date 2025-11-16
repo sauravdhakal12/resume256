@@ -4,7 +4,6 @@ import { useState, useMemo } from 'react';
 import { validateAllColorSchemes, type ContrastCheck } from '@/lib/resume-colors';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
-import { ResumeTheme } from '@/lib/types';
 
 export default function ColorDebugPage() {
   const [copySuccess, setCopySuccess] = useState(false);

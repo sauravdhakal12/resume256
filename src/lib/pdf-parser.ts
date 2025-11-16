@@ -1,4 +1,4 @@
-import { ResumeContent, Experience, Education, Project } from './types';
+import { ResumeContent } from './types';
 import { v4 as uuidv4 } from 'uuid';
 import PDFParser from 'pdf2json';
 

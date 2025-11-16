@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Resume, ResumeContent } from '@/lib/types';
 import { decryptResume } from '@/lib/crypto/encryption';
+import { createRateLimitErrorMessage } from '@/lib/utils/rate-limit-error';
 
 interface UseResumeViewerOptions {
   token: string;
@@ -137,26 +138,24 @@ export function useResumeViewer({
         // Track view after successfully loading the resume
         trackView();
       } else {
-        const errorData = await response.json();
-        console.error('API error:', errorData);
-
         // Handle rate limiting specifically
         if (response.status === 429) {
+          const errorData = await response.json();
           const retryAfter = errorData.retryAfter || 0;
-          const waitTime = retryAfter < 60
-            ? `${retryAfter} seconds`
-            : `${Math.ceil(retryAfter / 60)} minutes`;
-          setErrorMessage(
-            `Too many requests. Please wait ${waitTime} before trying again.`
-          );
-        } else if (response.status === 404) {
-          setErrorMessage('Resume not found or has been removed.');
-        } else if (response.status === 401) {
-          setErrorMessage('You need to be logged in to view this resume.');
-        } else if (response.status === 403) {
-          setErrorMessage('This resume is encrypted and cannot be viewed publicly.');
+          setErrorMessage(createRateLimitErrorMessage(retryAfter));
         } else {
-          setErrorMessage('Failed to load resume. Please try again later.');
+          const errorData = await response.json();
+          console.error('API error:', errorData);
+
+          if (response.status === 404) {
+            setErrorMessage('Resume not found or has been removed.');
+          } else if (response.status === 401) {
+            setErrorMessage('You need to be logged in to view this resume.');
+          } else if (response.status === 403) {
+            setErrorMessage('This resume is encrypted and cannot be viewed publicly.');
+          } else {
+            setErrorMessage('Failed to load resume. Please try again later.');
+          }
         }
         setError(true);
       }

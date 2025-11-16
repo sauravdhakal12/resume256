@@ -6,6 +6,7 @@ import { useToast } from '@/components/ToastContainer';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
+import { handleRateLimitError } from '@/lib/utils/rate-limit-error';
 
 interface UseShareLinksProps {
   userPassword: string | null;
@@ -34,15 +35,13 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
       if (response.ok) {
         const links = await response.json();
         setShareLinks(prev => ({ ...prev, [resumeId]: links }));
-      } else if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
-        showToast('Failed to load share links', 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
+        } else {
+          showToast('Failed to load share links', 'error');
+        }
       }
     } catch (error) {
       console.error('Error fetching share links:', error);
@@ -66,16 +65,14 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           ...prev,
           [resumeId]: [newLink, ...(prev[resumeId] || [])],
         }));
-      } else if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
-        const error = await response.json();
-        showToast(error.error || 'Failed to create share link', 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
+        } else {
+          const error = await response.json();
+          showToast(error.error || 'Failed to create share link', 'error');
+        }
       }
     } catch (error) {
       console.error('Error creating share link:', error);
@@ -99,16 +96,14 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
             link.id === linkId ? updatedLink : link
           ),
         }));
-      } else if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
-        const error = await response.json();
-        showToast(error.error || 'Failed to update alias', 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
+        } else {
+          const error = await response.json();
+          showToast(error.error || 'Failed to update alias', 'error');
+        }
       }
     } catch (error) {
       console.error('Error updating share link:', error);
@@ -127,15 +122,13 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           ...prev,
           [resumeId]: (prev[resumeId] || []).filter(link => link.id !== linkId),
         }));
-      } else if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
-        showToast('Failed to delete share link', 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
+        } else {
+          showToast('Failed to delete share link', 'error');
+        }
       }
     } catch (error) {
       console.error('Error deleting share link:', error);

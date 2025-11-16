@@ -260,7 +260,7 @@ async function getWrappedKey(keyId: string): Promise<WrappedKeyData | null> {
       
       transaction.oncomplete = () => db.close();
     });
-  } catch (error) {
+  } catch (_error) {
     return null;
   }
 }
@@ -293,14 +293,14 @@ export async function getMasterKeySecurely(
 
   try {
     return await unwrapKey(wrappedData, password);
-  } catch (error) {
+  } catch (_error) {
     // Invalid password or corrupted data
     return null;
   }
 }
 
 /**
- * Store per-resume encryption key securely
+ * Store a resume-specific encryption key
  */
 export async function storeResumeKeySecurely(
   resumeId: string,
@@ -329,7 +329,7 @@ export async function getResumeKeySecurely(
 
   try {
     return await unwrapKey(wrappedData, password);
-  } catch (error) {
+  } catch (_error) {
     // Invalid password or corrupted data
     return null;
   }

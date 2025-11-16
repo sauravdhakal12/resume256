@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo, useCallback } from 'react';
-import { ResumeListItem } from '@/lib/types';
+import React, { useEffect, useMemo, useCallback } from 'react';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import ShareLinksModal from '@/components/ShareLinksModal';
@@ -78,12 +77,10 @@ export default function AdminDashboard() {
     shareLinks,
     loadingShareLinks,
     updatingShareResumeId,
-    fetchShareLinks,
     createShareLink,
     updateShareLink,
     deleteShareLink,
     getFullShareUrl,
-    handleToggleShareable,
     handleOpenShareModal,
     handleCloseShareModal,
   } = useShareLinks({

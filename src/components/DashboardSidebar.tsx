@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
 import DashboardLogo from './DashboardLogo';

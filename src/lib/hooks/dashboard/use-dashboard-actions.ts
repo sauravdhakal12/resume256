@@ -8,6 +8,7 @@ import { demoResumeContent } from '@/lib/demo-resumes';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getResumeKeySecurely, deleteResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64, decryptResumeTitle } from '@/lib/crypto/encryption';
+import { handleRateLimitError } from '@/lib/utils/rate-limit-error';
 
 interface UseDashboardActionsProps {
   resumes: ResumeListItem[];
@@ -102,15 +103,13 @@ export function useDashboardActions({
 
         // Add the new resume to the list with decrypted title
         setResumes(prevResumes => [{...newResume, title: decryptedTitle}, ...prevResumes]);
-      } else if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
-        showToast('Failed to duplicate resume', 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
+        } else {
+          showToast('Failed to duplicate resume', 'error');
+        }
       }
     } catch (error) {
       console.error('Error duplicating resume:', error);
@@ -137,15 +136,13 @@ export function useDashboardActions({
             r.id === id ? { ...r, is_archived: !isArchived } : r
           )
         );
-      } else if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
-        showToast('Failed to archive resume', 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
+        } else {
+          showToast('Failed to archive resume', 'error');
+        }
       }
     } catch (error) {
       console.error('Error archiving resume:', error);
@@ -202,15 +199,13 @@ export function useDashboardActions({
 
         // Remove the resume from the local state instead of refetching
         setResumes(prevResumes => prevResumes.filter(r => r.id !== id));
-      } else if (response.status === 429) {
-        const errorData = await response.json();
-        const retryAfter = errorData.retryAfter || 0;
-        const waitTime = retryAfter < 60
-          ? `${retryAfter} seconds`
-          : `${Math.ceil(retryAfter / 60)} minutes`;
-        showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
       } else {
-        showToast('Failed to delete resume', 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
+        } else {
+          showToast('Failed to delete resume', 'error');
+        }
       }
     } catch (error) {
       console.error('Error deleting resume:', error);
@@ -237,13 +232,9 @@ export function useDashboardActions({
 
       if (!response.ok) {
         // Revert on error
-        if (response.status === 429) {
-          const errorData = await response.json();
-          const retryAfter = errorData.retryAfter || 0;
-          const waitTime = retryAfter < 60
-            ? `${retryAfter} seconds`
-            : `${Math.ceil(retryAfter / 60)} minutes`;
-          showToast(`Too many requests. Please wait ${waitTime} before trying again.`, 'error');
+        const rateLimitError = await handleRateLimitError(response);
+        if (rateLimitError) {
+          showToast(rateLimitError, 'error');
         } else {
           showToast('Failed to update theme', 'error');
         }

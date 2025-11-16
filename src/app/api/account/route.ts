@@ -14,7 +14,7 @@ export async function GET() {
 }
 
 // DELETE /api/account - Delete application data and mark Stack Auth account for deletion
-export async function DELETE(request: NextRequest) {
+export async function DELETE(_request: NextRequest) {
   const user = await getAuthenticatedUser();
 
   if (!user?.id) {

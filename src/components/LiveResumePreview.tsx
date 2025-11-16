@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useRef, useMemo } from 'react';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
-import Loading from './Loading';
 
 interface LiveResumePreviewProps {
   content: ResumeContent;
