@@ -23,6 +23,7 @@ import { AlertCircle, CheckCircle, XCircle, RefreshCw, Server, Code, Zap } from 
 export default function DevDashboardPage() {
   const router = useRouter();
   const [features, setFeatures] = useState<FeatureHealth[]>([]);
+  const [expandedFeatures, setExpandedFeatures] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(true);
   const [environment, setEnvironment] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
@@ -172,151 +173,140 @@ export default function DevDashboardPage() {
 
         {/* Feature List */}
         <div className="space-y-3">
-          {features.map((feature) => (
-            <div
-              key={feature.feature}
-              className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700"
-            >
-              <div className="p-5">
-                {/* Feature Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-1">
-                      {getStateIcon(feature.enabled, feature.state)}
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                        {feature.name}
-                        </h3>
-                    </div>
-                    <p className="text-gray-500 dark:text-gray-400 text-xs ml-8">
-                      {feature.feature}
-                    </p>
-                  </div>
-
-                  {/* Status Badge */}
-                  <div className={`px-3 py-1 rounded text-xs font-medium ${
+          {features.map((feature) => {
+            const isExpanded = expandedFeatures.has(feature.feature);
+            const toggleFeature = () => {
+              setExpandedFeatures(prev => {
+                const next = new Set(prev);
+                if (next.has(feature.feature)) {
+                  next.delete(feature.feature);
+                } else {
+                  next.add(feature.feature);
+                }
+                return next;
+              });
+            };
+            return (
+              <div
+                key={feature.feature}
+                className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700"
+              >
+                <button
+                  className="w-full text-left p-5 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  onClick={toggleFeature}
+                  aria-expanded={isExpanded}
+                  aria-controls={`feature-panel-${feature.feature}`}
+                >
+                  <svg
+                    className={`w-5 h-5 text-gray-500 dark:text-gray-400 transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                  {getStateIcon(feature.enabled, feature.state)}
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    {feature.name}
+                  </h3>
+                  <span className={`ml-auto px-3 py-1 rounded text-xs font-medium ${
                     feature.healthy
                       ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
                       : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
                   }`}>
                     {feature.healthy ? '✓ Healthy' : '✗ Unhealthy'}
-                  </div>
-                </div>
-
-                {/* Feature Status */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-                  <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                    <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
-                      Current Status
-                    </p>
-                    <div className="flex items-center gap-2">
-                      {feature.enabled ? (
-                        <span className="text-green-600 dark:text-green-400 font-medium">
-                          ✓ Active
-                        </span>
-                      ) : (
-                        <span className="text-gray-500 dark:text-gray-400 font-medium">
-                          ✗ Disabled
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                    <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
-                      Production
-                    </p>
-                    <div className="flex items-center gap-2">
-                      {feature.state === FeatureState.TRUE ? (
-                        <span className="text-green-600 dark:text-green-400 font-medium">
-                          ✓ Enabled
-                        </span>
-                      ) : (
-                        <span className="text-orange-600 dark:text-orange-400 font-medium">
-                          ✗ Disabled
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                    <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
-                      Environment Variable
-                    </p>
-                    <code className="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-gray-700 dark:text-gray-300">
-                      {feature.feature === Feature.AI ? 'NEXT_PUBLIC_FEATURE_AI' :
-                       feature.feature === Feature.PDF_DEMO ? 'NEXT_PUBLIC_FEATURE_PDF_DEMO' :
-                       feature.feature === Feature.DEV_PANEL ? 'NEXT_PUBLIC_FEATURE_DEV_PANEL' :
-                       feature.feature === Feature.PDF_IMPORT ? 'NEXT_PUBLIC_FEATURE_PDF_IMPORT' :
-                       feature.feature === Feature.COLOR_DEBUG ? 'NEXT_PUBLIC_FEATURE_COLOR_DEBUG' :
-                       'UNKNOWN'}
-                    </code>
-                  </div>
-                </div>
-
-                {/* Dependencies */}
-                {feature.dependencies.length > 0 && (
-                  <div className="mt-3 bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                    <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">
-                      Dependencies
-                    </p>
-                    <div className="space-y-1.5">
-                      {feature.dependencies.map((dep) => (
-                        <div
-                          key={dep.name}
-                          className="flex items-center justify-between p-2 bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700"
-                        >
-                          <code className="text-xs text-gray-700 dark:text-gray-300">
-                            {dep.name}
-                          </code>
-                          {dep.satisfied ? (
-                            <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-medium">
-                              <CheckCircle className="w-3 h-3" />
-                              Present
+                  </span>
+                </button>
+                {isExpanded && (
+                  <div id={`feature-panel-${feature.feature}`} className="p-5 border-t border-gray-100 dark:border-gray-700">
+                    {/* Feature Status */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                      <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
+                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+                          Current Status
+                        </p>
+                        <div className="flex items-center gap-2">
+                          {feature.enabled ? (
+                            <span className="text-green-600 dark:text-green-400 font-medium">
+                              ✓ Active
                             </span>
                           ) : (
-                            <span className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400 font-medium">
-                              <XCircle className="w-3 h-3" />
-                              Missing
+                            <span className="text-gray-500 dark:text-gray-400 font-medium">
+                              ✗ Disabled
                             </span>
                           )}
                         </div>
-                      ))}
+                      </div>
+                      <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
+                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+                          Production
+                        </p>
+                        <div className="flex items-center gap-2">
+                          {feature.state === FeatureState.TRUE ? (
+                            <span className="text-green-600 dark:text-green-400 font-medium">
+                              ✓ Enabled
+                            </span>
+                          ) : (
+                            <span className="text-orange-600 dark:text-orange-400 font-medium">
+                              ✗ Disabled
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
+                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+                          Environment Variable
+                        </p>
+                        <code className="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-gray-700 dark:text-gray-300">
+                          {feature.feature === Feature.AI ? 'NEXT_PUBLIC_FEATURE_AI' :
+                           feature.feature === Feature.PDF_DEMO ? 'NEXT_PUBLIC_FEATURE_PDF_DEMO' :
+                           feature.feature === Feature.DEV_PANEL ? 'NEXT_PUBLIC_FEATURE_DEV_PANEL' :
+                           feature.feature === Feature.PDF_IMPORT ? 'NEXT_PUBLIC_FEATURE_PDF_IMPORT' :
+                           feature.feature === Feature.COLOR_DEBUG ? 'NEXT_PUBLIC_FEATURE_COLOR_DEBUG' :
+                           'UNKNOWN'}
+                        </code>
+                      </div>
                     </div>
+                    {/* Dependencies */}
+                    {feature.dependencies.length > 0 && (
+                      <div className="mt-3 bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
+                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">
+                          Dependencies
+                        </p>
+                        <div className="space-y-1.5">
+                          {feature.dependencies.map((dep) => (
+                            <div
+                              key={dep.name}
+                              className="flex items-center justify-between p-2 bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700"
+                            >
+                              <code className="text-xs text-gray-700 dark:text-gray-300">
+                                {dep.name}
+                              </code>
+                              {dep.satisfied ? (
+                                <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-medium">
+                                  <CheckCircle className="w-3 h-3" />
+                                  Present
+                                </span>
+                              ) : (
+                                <span className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400 font-medium">
+                                  <XCircle className="w-3 h-3" />
+                                  Missing
+                                </span>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Configuration Guide */}
-        <div className="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-lg p-5">
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4" />
-            Configuration Guide
-          </h3>
-          <div className="space-y-3 text-sm text-gray-700 dark:text-gray-300">
-            <div>
-              <p className="font-medium mb-1">Feature States:</p>
-              <ul className="list-disc list-inside ml-2 space-y-0.5 text-gray-600 dark:text-gray-400">
-                <li><code className="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">enabled</code> - Available in all environments</li>
-                <li><code className="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">disabled</code> - Completely disabled everywhere</li>
-                <li><code className="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">local</code> - Only available in development/preview</li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-medium mb-2">Set feature flags in <code className="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">.env.local</code>:</p>
-              <pre className="bg-gray-100 dark:bg-gray-800 p-3 rounded text-xs overflow-x-auto text-gray-800 dark:text-gray-200">
-{`NEXT_PUBLIC_FEATURE_AI=enabled
-NEXT_PUBLIC_FEATURE_PDF_DEMO=local
-NEXT_PUBLIC_FEATURE_DEV_PANEL=local
-NEXT_PUBLIC_FEATURE_PDF_IMPORT=enabled
-NEXT_PUBLIC_FEATURE_COLOR_DEBUG=local`}
-              </pre>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>
   );
 }
+
+
