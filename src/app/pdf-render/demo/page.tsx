@@ -106,7 +106,8 @@ function PDFRenderDemoContent() {
             html, body { margin: 0; padding: 0; background: white; font-family: system-ui, -apple-system, sans-serif; }
             body { width: fit-content; height: fit-content; }
             #resume-content { width: 210mm !important; max-width: 210mm !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
-            @media print { html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+            #resume-content a { color: inherit; text-decoration: underline; }
+            @media print { html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } #resume-content a { color: inherit !important; text-decoration: underline !important; } }
           `
         }} />
       </head>

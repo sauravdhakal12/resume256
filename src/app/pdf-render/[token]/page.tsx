@@ -175,11 +175,22 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
               overflow: visible !important;
             }
 
+            /* Link styles for clickable URLs in achievements */
+            #resume-content a {
+              color: inherit;
+              text-decoration: underline;
+            }
+
             /* Print-specific styles */
             @media print {
               html, body {
                 print-color-adjust: exact;
                 -webkit-print-color-adjust: exact;
+              }
+              
+              #resume-content a {
+                color: inherit !important;
+                text-decoration: underline !important;
               }
             }
           `

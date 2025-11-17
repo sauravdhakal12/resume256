@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
@@ -87,7 +88,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                       item && (
                         <li key={idx} className="flex">
                           <span className="mr-3 text-slate-400">—</span>
-                          <span>{item}</span>
+                          <span>{renderTextWithLinks(item)}</span>
                         </li>
                       )
                     ))}

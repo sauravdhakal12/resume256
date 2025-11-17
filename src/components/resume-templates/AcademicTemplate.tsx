@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 
@@ -151,7 +152,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                 {exp.description && exp.description.length > 0 && (
                   <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif', listStyleType: 'disc' }}>
                     {exp.description.map((item, i) => (
-                      <li key={i}>{item}</li>
+                      <li key={i}>{renderTextWithLinks(item)}</li>
                     ))}
                   </ul>
                 )}

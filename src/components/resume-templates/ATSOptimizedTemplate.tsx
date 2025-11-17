@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
@@ -106,7 +107,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
               <ul className="list-disc ml-5 space-y-1">
                 {exp.description.map((item, idx) => (
                   <li key={idx} className="text-sm text-black leading-relaxed">
-                    {item}
+                    {renderTextWithLinks(item)}
                   </li>
                 ))}
               </ul>

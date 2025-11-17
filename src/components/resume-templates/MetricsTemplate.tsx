@@ -1,5 +1,6 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -29,7 +30,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
   // Get the color scheme (defaults to slate if not specified)
   const colors = getColorScheme('metrics', colorScheme);
 
-  // Helper function to highlight numbers in text
+  // Helper function to highlight numbers in text and render links
   const highlightMetrics = (text: string) => {
     const parts = text.split(/(\d+[%+]?|\$\d+[KMB]?|\d+x|\d+\.\d+[%+]?)/g);
     return parts.map((part, i) => {
@@ -40,7 +41,8 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
           </span>
         );
       }
-      return <span key={i}>{part}</span>;
+      // Apply link rendering to non-metric text parts
+      return <span key={i}>{renderTextWithLinks(part)}</span>;
     });
   };
 

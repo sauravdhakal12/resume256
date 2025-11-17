@@ -1,5 +1,6 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -234,7 +235,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                     {exp.description.map((item, i) => (
                       <li key={i} className="flex">
                         <span className="mr-3 mt-0.5 flex-shrink-0 font-mono" style={{ color: colors.primary }}>&gt;&gt;</span>
-                        <span>{item}</span>
+                        <span>{renderTextWithLinks(item)}</span>
                       </li>
                     ))}
                   </ul>

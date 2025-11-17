@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
@@ -86,7 +87,7 @@ export default function LeadershipFocusedTemplate({ content }: TemplateProps) {
                 {exp.location && <p className="text-sm text-slate-600 mb-2">{exp.location}</p>}
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="text-sm">{desc}</li>
+                    <li key={idx} className="text-sm">{renderTextWithLinks(desc)}</li>
                   ))}
                 </ul>
               </div>

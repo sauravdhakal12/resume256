@@ -1,5 +1,6 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -216,7 +217,7 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
                 {exp.description && exp.description.length > 0 && (
                   <ul className="list-disc list-inside space-y-1 text-gray-800 mb-2">
                     {exp.description.map((item, i) => (
-                      <li key={i}>{item}</li>
+                      <li key={i}>{renderTextWithLinks(item)}</li>
                     ))}
                   </ul>
                 )}

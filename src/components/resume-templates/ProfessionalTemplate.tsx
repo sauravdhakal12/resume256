@@ -1,5 +1,6 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -148,7 +149,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
                       item && (
                         <li key={idx} className="flex">
                           <span className="mr-2 mt-1.5 flex-shrink-0" style={{ color: colors.bulletColor }}>•</span>
-                          <span>{item}</span>
+                          <span>{renderTextWithLinks(item)}</span>
                         </li>
                       )
                     ))}

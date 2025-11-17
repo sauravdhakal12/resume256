@@ -1,5 +1,6 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -119,7 +120,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
               <ul className="ml-5 space-y-1.5 mt-2" style={{ listStyleType: 'disc', color: colors.accentText }}>
                 {exp.description.map((item, idx) => (
                   <li key={idx} className="text-sm text-slate-700 leading-relaxed">
-                    {item}
+                    {renderTextWithLinks(item)}
                   </li>
                 ))}
               </ul>

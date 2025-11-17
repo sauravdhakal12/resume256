@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
@@ -100,7 +101,7 @@ export default function ClassicATSTemplate({ content }: TemplateProps) {
                 {exp.description.map((item, idx) => (
                   <li key={idx} className="text-sm text-black relative pl-3">
                     <span className="absolute left-0">•</span>
-                    {item}
+                    {renderTextWithLinks(item)}
                   </li>
                 ))}
               </ul>

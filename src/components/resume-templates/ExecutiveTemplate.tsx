@@ -1,6 +1,7 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -232,7 +233,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                         {exp.description.map((item, i) => (
                           <li key={i} className="flex">
                             <span className="mr-2 mt-0.5 flex-shrink-0" style={{ color: colors.primaryDark }}>▸</span>
-                            <span>{item}</span>
+                            <span>{renderTextWithLinks(item)}</span>
                           </li>
                         ))}
                       </ul>

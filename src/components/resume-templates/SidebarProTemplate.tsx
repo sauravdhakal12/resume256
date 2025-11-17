@@ -1,5 +1,6 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
@@ -147,7 +148,7 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
                     {exp.description.map((item, idx) => (
                       <li key={idx} className="text-sm text-slate-700 relative pl-4">
                         <span className="absolute left-0" style={{ color: colors.bulletColor }}>▸</span>
-                        {item}
+                        {renderTextWithLinks(item)}
                       </li>
                     ))}
                   </ul>

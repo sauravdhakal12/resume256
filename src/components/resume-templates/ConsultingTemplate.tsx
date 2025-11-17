@@ -1,6 +1,7 @@
 import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -169,7 +170,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                     {exp.description.map((item, i) => (
                       <li key={i} className="flex">
                         <span className="mr-3 mt-0.5 flex-shrink-0 font-bold" style={{ color: colors.bulletColor }}>▪</span>
-                        <span>{item}</span>
+                        <span>{renderTextWithLinks(item)}</span>
                       </li>
                     ))}
                   </ul>

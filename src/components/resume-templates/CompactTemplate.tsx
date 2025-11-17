@@ -1,4 +1,5 @@
 import { ResumeContent } from '@/lib/types';
+import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 
 interface TemplateProps {
@@ -153,7 +154,7 @@ export default function CompactTemplate({ content }: TemplateProps) {
                         {exp.description.map((item, i) => (
                           <li key={i} className="flex">
                             <span className="mr-2 text-slate-500">•</span>
-                            <span>{item}</span>
+                            <span>{renderTextWithLinks(item)}</span>
                           </li>
                         ))}
                       </ul>
