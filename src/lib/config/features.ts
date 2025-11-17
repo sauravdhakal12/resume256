@@ -16,12 +16,12 @@
 
 /**
  * Feature flag states
- * - TRUE: Available in production and local
- * - FALSE: Only available in local development
+ * - PROD: Available in production and local
+ * - DEV: Only available in local development
  */
 export enum FeatureState {
-  TRUE = 'true',
-  FALSE = 'false',
+  PROD = 'true',
+  DEV = 'false',
 }
 
 /**
@@ -66,7 +66,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.AI,
     name: 'AI Assistant',
     description: 'Gemini-powered conversational resume builder and content enhancement',
-    defaultState: FeatureState.FALSE,
+    defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_AI',
     dependencies: ['GEMINI_API_KEY', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN'],
   },
@@ -74,7 +74,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.PDF_DEMO,
     name: 'Demo PDF Generation',
     description: 'PDF generation endpoint for demo/testing purposes',
-    defaultState: FeatureState.TRUE,
+    defaultState: FeatureState.PROD,
     envVar: 'NEXT_PUBLIC_FEATURE_PDF_DEMO',
     dependencies: [],
   },
@@ -82,7 +82,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.DEV_PANEL,
     name: 'Developer Panel',
     description: 'Feature flag dashboard and development tools',
-    defaultState: FeatureState.FALSE,
+    defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_DEV_PANEL',
     dependencies: [],
   },
@@ -90,7 +90,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.PDF_IMPORT,
     name: 'PDF Import',
     description: 'Import resume data from PDF files',
-    defaultState: FeatureState.FALSE,
+    defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_PDF_IMPORT',
     dependencies: [],
   },
@@ -98,7 +98,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.COLOR_DEBUG,
     name: 'Color Debug Tools',
     description: 'WCAG color contrast validation and debugging',
-    defaultState: FeatureState.FALSE,
+    defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_COLOR_DEBUG',
     dependencies: [],
   },
@@ -106,7 +106,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.AUTO_FILL,
     name: 'Auto Fill',
     description: 'Auto-fill resume form with demo data for testing',
-    defaultState: FeatureState.FALSE,
+    defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_AUTO_FILL',
     dependencies: [],
   },
@@ -190,12 +190,12 @@ function getFeatureStateFromEnv(feature: Feature): FeatureState | null {
     case '1':
     case 'yes':
     case 'enabled':
-      return FeatureState.TRUE;
+      return FeatureState.PROD;
     case 'false':
     case '0':
     case 'no':
     case 'disabled':
-      return FeatureState.FALSE;
+      return FeatureState.DEV;
     default:
       console.warn(`Invalid feature flag value for ${config.envVar}: ${envValue}. Use 'true' or 'false'.`);
       return null;
@@ -222,8 +222,8 @@ export function getFeatureState(feature: Feature): FeatureState {
  * Check if a feature is enabled in the current environment
  * 
  * Logic:
- * - TRUE: Available in production AND local
- * - FALSE: Only available in local development (NOT in production)
+ * - PROD: Available in production AND local
+ * - DEV: Only available in local development (NOT in production)
  */
 export function isFeatureEnabled(feature: Feature): boolean {
   const state = getFeatureState(feature);
@@ -240,15 +240,15 @@ export function isFeatureEnabled(feature: Feature): boolean {
       `isLocal=${isLocal}`,
       `envVar=${envValue || 'not set'}`,
       `VERCEL_ENV=${vercelEnv}`,
-      `enabled=${state === FeatureState.TRUE || (state === FeatureState.FALSE && isLocal)}`
+      `enabled=${state === FeatureState.PROD || (state === FeatureState.DEV && isLocal)}`
     );
   }
 
-  if (state === FeatureState.TRUE) {
-    // True: Available everywhere (production + local)
+  if (state === FeatureState.PROD) {
+    // Prod: Available everywhere (production + local)
     return true;
   } else {
-    // False: Only available in local development
+    // Dev: Only available in local development
     return isLocal;
   }
 }
@@ -262,14 +262,14 @@ export function checkFeatureAccess(feature: Feature): FeatureCheckResult {
   const config = FEATURE_CONFIGS[feature];
   const isLocal = isLocalEnvironment();
 
-  if (state === FeatureState.TRUE) {
-    // True: Available everywhere
+  if (state === FeatureState.PROD) {
+    // Prod: Available everywhere
     return {
       enabled: true,
       state,
     };
   } else {
-    // False: Only available locally
+    // Dev: Only available locally
     return {
       enabled: isLocal,
       state,

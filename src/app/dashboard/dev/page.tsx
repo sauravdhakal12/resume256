@@ -82,9 +82,9 @@ export default function DevDashboardPage() {
 
   const getStateColor = (state: FeatureState) => {
     switch (state) {
-      case FeatureState.TRUE:
+      case FeatureState.PROD:
         return 'text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-700';
-      case FeatureState.FALSE:
+      case FeatureState.DEV:
         return 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-700';
       default:
         return 'text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-600';
@@ -93,7 +93,7 @@ export default function DevDashboardPage() {
 
   const getStateIcon = (enabled: boolean, state: FeatureState) => {
     // Show icon based on the actual state, not current environment availability
-    if (state === FeatureState.TRUE) {
+    if (state === FeatureState.PROD) {
       return <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />;
     } else {
       return <AlertCircle className="w-5 h-5 text-orange-600 dark:text-orange-400" />;
@@ -206,10 +206,19 @@ export default function DevDashboardPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                   {getStateIcon(feature.enabled, feature.state)}
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                    {feature.name}
-                  </h3>
-                  <span className={`ml-auto px-3 py-1 rounded text-xs font-medium ${
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                      {feature.name}
+                    </h3>
+                    <p className="text-xs mt-0.5">
+                      {feature.state === FeatureState.PROD ? (
+                        <span className="text-green-600 dark:text-green-400 font-medium">Production</span>
+                      ) : (
+                        <span className="text-orange-600 dark:text-orange-400 font-medium">Dev Only</span>
+                      )}
+                    </p>
+                  </div>
+                  <span className={`px-3 py-1 rounded text-xs font-medium ${
                     feature.healthy
                       ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
                       : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
@@ -220,35 +229,19 @@ export default function DevDashboardPage() {
                 {isExpanded && (
                   <div id={`feature-panel-${feature.feature}`} className="p-5 border-t border-gray-100 dark:border-gray-700">
                     {/* Feature Status */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                       <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
                         <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
-                          Current Status
+                          Availability
                         </p>
                         <div className="flex items-center gap-2">
-                          {feature.enabled ? (
+                          {feature.state === FeatureState.PROD ? (
                             <span className="text-green-600 dark:text-green-400 font-medium">
-                              ✓ Active
-                            </span>
-                          ) : (
-                            <span className="text-gray-500 dark:text-gray-400 font-medium">
-                              ✗ Disabled
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
-                          Production
-                        </p>
-                        <div className="flex items-center gap-2">
-                          {feature.state === FeatureState.TRUE ? (
-                            <span className="text-green-600 dark:text-green-400 font-medium">
-                              ✓ Enabled
+                              ✓ Production
                             </span>
                           ) : (
                             <span className="text-orange-600 dark:text-orange-400 font-medium">
-                              ✗ Disabled
+                              ✗ Dev Only
                             </span>
                           )}
                         </div>
