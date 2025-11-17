@@ -12,6 +12,7 @@ import { ResumeTheme } from '@/lib/types';
 import NavigationHeader from '@/components/NavigationHeader';
 import TemplatePreviewGrid from '@/components/TemplatePreviewGrid';
 import TemplateInfoPanel from '@/components/TemplateInfoPanel';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: ResumeTheme; colorScheme: string }) {
   const [downloading, setDownloading] = useState(false);
@@ -138,8 +139,8 @@ function DemoPageContent() {
         }
       />
 
-      {/* Floating Download Button - Development Only */}
-      {process.env.NODE_ENV !== 'production' && (
+      {/* Floating Download Button - DEV mode only (controlled by PDF_DEMO feature flag) */}
+      {isFeatureEnabled(Feature.PDF_DEMO) && (
         <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
       )}
 
