@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input } from '@/components/ui';
@@ -8,6 +8,9 @@ import DatePicker from '@/components/DatePicker';
 import BulletPointEditor from '@/components/BulletPointEditor';
 import { Experience } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
+import { DndContext, closestCenter, DragEndEvent, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import SortableExperienceListItem from './SortableExperienceListItem';
 
 interface SkillInputProps {
   skills: string[];
@@ -85,7 +88,39 @@ export default function ExperienceStep({
   isFirst,
   isLast,
 }: StepComponentProps) {
-  const [expandedIndex, setExpandedIndex] = useState<number>(0);
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+
+  const sensors = useSensors(
+    useSensor(MouseSensor, {
+      activationConstraint: {
+        distance: 0,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 100,
+        tolerance: 5,
+      },
+    })
+  );
+
+  // Keyboard shortcuts for reordering
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && content.experience.length > 1) {
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          moveExperience(selectedIndex, 'up');
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          moveExperience(selectedIndex, 'down');
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedIndex, content.experience.length]);
 
   const addExperience = () => {
     const newExp: Experience = {
@@ -103,7 +138,7 @@ export default function ExperienceStep({
       ...content,
       experience: [...content.experience, newExp],
     });
-    setExpandedIndex(content.experience.length);
+    setSelectedIndex(content.experience.length);
   };
 
   const updateExperience = <K extends keyof Experience>(index: number, field: K, value: Experience[K]) => {
@@ -117,8 +152,50 @@ export default function ExperienceStep({
       ...content,
       experience: content.experience.filter((_, i) => i !== index),
     });
-    if (expandedIndex >= content.experience.length - 1) {
-      setExpandedIndex(Math.max(0, content.experience.length - 2));
+    if (selectedIndex >= content.experience.length - 1) {
+      setSelectedIndex(Math.max(0, content.experience.length - 2));
+    }
+  };
+
+  const moveExperience = (index: number, direction: 'up' | 'down') => {
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    
+    if (targetIndex < 0 || targetIndex >= content.experience.length) return;
+    
+    const updated = [...content.experience];
+    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
+    
+    onUpdate({ ...content, experience: updated });
+    
+    // Update selected index to follow the moved item
+    if (selectedIndex === index) {
+      setSelectedIndex(targetIndex);
+    } else if (selectedIndex === targetIndex) {
+      setSelectedIndex(index);
+    }
+  };
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    
+    if (over && active.id !== over.id) {
+      const oldIndex = content.experience.findIndex(exp => exp.id === active.id);
+      const newIndex = content.experience.findIndex(exp => exp.id === over.id);
+      
+      const reordered = arrayMove(content.experience, oldIndex, newIndex);
+      onUpdate({ ...content, experience: reordered });
+      
+      // Update selected index to follow the moved item
+      if (selectedIndex === oldIndex) {
+        setSelectedIndex(newIndex);
+      } else if (selectedIndex >= Math.min(oldIndex, newIndex) && selectedIndex <= Math.max(oldIndex, newIndex)) {
+        // Adjust indices for items in between
+        if (oldIndex < newIndex && selectedIndex > oldIndex && selectedIndex <= newIndex) {
+          setSelectedIndex(selectedIndex - 1);
+        } else if (oldIndex > newIndex && selectedIndex >= newIndex && selectedIndex < oldIndex) {
+          setSelectedIndex(selectedIndex + 1);
+        }
+      }
     }
   };
 
@@ -163,12 +240,12 @@ export default function ExperienceStep({
               Your work experience
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Add your most recent or relevant positions. Start with your current or most recent job.
+              Add your most recent or relevant positions. Drag to reorder or use the arrow buttons.
             </p>
           </div>
         </div>
 
-        {/* Experience List */}
+        {/* Experience Content */}
         {content.experience.length === 0 ? (
           <div className="text-center py-12 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
             <svg className="w-16 h-16 mx-auto text-gray-400 dark:text-gray-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -187,58 +264,94 @@ export default function ExperienceStep({
             </button>
           </div>
         ) : (
-          <div className="space-y-4">
-            {content.experience.map((exp, index) => (
-              <div
-                key={exp.id}
-                className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 overflow-hidden"
-              >
-                {/* Experience Header - Always Visible */}
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              {/* Left Sidebar - Experience List */}
+              <div className="lg:col-span-4 space-y-3">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="text-sm font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wide">
+                    Positions ({content.experience.length})
+                  </h4>
+                </div>
+                
+                <div className="space-y-2 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+                  <SortableContext
+                    items={content.experience.map(exp => exp.id)}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    {content.experience.map((exp, index) => (
+                      <SortableExperienceListItem
+                        key={exp.id}
+                        experience={exp}
+                        index={index}
+                        isSelected={selectedIndex === index}
+                        onSelect={() => setSelectedIndex(index)}
+                        onMoveUp={() => moveExperience(index, 'up')}
+                        onMoveDown={() => moveExperience(index, 'down')}
+                        canMoveUp={index > 0}
+                        canMoveDown={index < content.experience.length - 1}
+                        totalCount={content.experience.length}
+                      />
+                    ))}
+                  </SortableContext>
+                </div>
+
+                {/* Add Another Button */}
                 <button
                   type="button"
-                  onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
-                  className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                  onClick={addExperience}
+                  className="w-full py-3 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition-all duration-200 flex items-center justify-center gap-2 font-semibold"
                 >
-                  <div className="flex items-center gap-4 text-left">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-bold">
-                      {index + 1}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-gray-900 dark:text-gray-100">
-                        {exp.position || 'Position'} {exp.company && `at ${exp.company}`}
-                      </h4>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {exp.startDate || 'Start date'} - {exp.current ? 'Present' : exp.endDate || 'End date'}
-                      </p>
-                    </div>
-                  </div>
-                  <svg
-                    className={`w-5 h-5 text-gray-400 transition-transform ${expandedIndex === index ? 'rotate-180' : ''}`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
                   </svg>
+                  Add Position
                 </button>
+              </div>
 
-                {/* Experience Form - Expandable */}
-                {expandedIndex === index && (
-                  <div className="px-6 pb-6 space-y-4 border-t border-gray-200 dark:border-gray-700 pt-4">
+              {/* Right Panel - Selected Experience Form */}
+              <div className="lg:col-span-8">
+                {content.experience[selectedIndex] && (
+                  <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 p-6 space-y-4">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-bold">
+                          {selectedIndex + 1}
+                        </div>
+                        <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                          Edit Position
+                        </h4>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeExperience(selectedIndex)}
+                        className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        Remove
+                      </button>
+                    </div>
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <Input
                         type="text"
                         placeholder="Company *"
-                        value={exp.company}
-                        onChange={(e) => updateExperience(index, 'company', e.target.value)}
+                        value={content.experience[selectedIndex].company}
+                        onChange={(e) => updateExperience(selectedIndex, 'company', e.target.value)}
                         fullWidth
                         required
                       />
                       <Input
                         type="text"
                         placeholder="Position *"
-                        value={exp.position}
-                        onChange={(e) => updateExperience(index, 'position', e.target.value)}
+                        value={content.experience[selectedIndex].position}
+                        onChange={(e) => updateExperience(selectedIndex, 'position', e.target.value)}
                         fullWidth
                         required
                       />
@@ -247,8 +360,8 @@ export default function ExperienceStep({
                     <Input
                       type="text"
                       placeholder="Location (optional)"
-                      value={exp.location}
-                      onChange={(e) => updateExperience(index, 'location', e.target.value)}
+                      value={content.experience[selectedIndex].location}
+                      onChange={(e) => updateExperience(selectedIndex, 'location', e.target.value)}
                       fullWidth
                     />
 
@@ -258,8 +371,8 @@ export default function ExperienceStep({
                           Start Date
                         </label>
                         <DatePicker
-                          value={exp.startDate}
-                          onChange={(value) => updateExperience(index, 'startDate', value)}
+                          value={content.experience[selectedIndex].startDate}
+                          onChange={(value) => updateExperience(selectedIndex, 'startDate', value)}
                           placeholder="Start Date"
                         />
                       </div>
@@ -268,10 +381,10 @@ export default function ExperienceStep({
                           End Date
                         </label>
                         <DatePicker
-                          value={exp.endDate || ''}
-                          onChange={(value) => updateExperience(index, 'endDate', value)}
+                          value={content.experience[selectedIndex].endDate || ''}
+                          onChange={(value) => updateExperience(selectedIndex, 'endDate', value)}
                           placeholder="End Date"
-                          disabled={exp.current}
+                          disabled={content.experience[selectedIndex].current}
                         />
                       </div>
                     </div>
@@ -279,8 +392,8 @@ export default function ExperienceStep({
                     <label className="flex items-center gap-2">
                       <input
                         type="checkbox"
-                        checked={exp.current}
-                        onChange={(e) => updateExperience(index, 'current', e.target.checked)}
+                        checked={content.experience[selectedIndex].current}
+                        onChange={(e) => updateExperience(selectedIndex, 'current', e.target.checked)}
                         className="w-5 h-5 rounded border-2 border-gray-300 dark:border-gray-600 text-orange-600 focus:ring-2 focus:ring-orange-500"
                       />
                       <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
@@ -291,44 +404,21 @@ export default function ExperienceStep({
                     <BulletPointEditor
                       label="Key Achievements & Responsibilities"
                       placeholder="Led development of microservices architecture..."
-                      bullets={exp.description.filter(d => d.trim())}
-                      onChange={(bullets) => updateExperience(index, 'description', bullets)}
+                      bullets={content.experience[selectedIndex].description.filter(d => d.trim())}
+                      onChange={(bullets) => updateExperience(selectedIndex, 'description', bullets)}
                       maxBullets={5}
                     />
 
                     <TechnologyInput
-                      skills={exp.technologies || []}
-                      onAdd={(tech) => addTechnology(index, tech)}
-                      onRemove={(techIndex) => removeTechnology(index, techIndex)}
+                      skills={content.experience[selectedIndex].technologies || []}
+                      onAdd={(tech) => addTechnology(selectedIndex, tech)}
+                      onRemove={(techIndex) => removeTechnology(selectedIndex, techIndex)}
                     />
-
-                    <button
-                      type="button"
-                      onClick={() => removeExperience(index)}
-                      className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
-                      Remove this position
-                    </button>
                   </div>
                 )}
               </div>
-            ))}
-
-            {/* Add Another Button */}
-            <button
-              type="button"
-              onClick={addExperience}
-              className="w-full py-4 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl text-gray-600 dark:text-gray-400 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition-all duration-200 flex items-center justify-center gap-2 font-semibold"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
-              </svg>
-              Add Another Position
-            </button>
-          </div>
+            </div>
+          </DndContext>
         )}
       </div>
     </StepWrapper>
