@@ -77,9 +77,6 @@ export default function ContactStep({
 
             {/* Optional Fields */}
             <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-              <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-4">
-                Optional (but recommended)
-              </p>
 
               <div className="space-y-4">
                 <Input
