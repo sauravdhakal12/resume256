@@ -34,7 +34,7 @@ const WIZARD_STEPS: WizardStep[] = [
   },
   {
     id: 'summary',
-    title: 'Professional Summary',
+    title: 'Summary',
     description: 'Tell your professional story in a few sentences',
     icon: null,
   },
