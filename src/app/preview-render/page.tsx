@@ -66,17 +66,19 @@ export default function PreviewRenderPage() {
 
   if (!resumeData) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-transparent" style={{ background: 'transparent' }}>
-        <Loading size="lg" color="text-gray-900" />
+      <div className="min-h-screen bg-white" style={{ background: 'white' }}>
+        <style jsx global>{`
+          html, body, #__next { background: white !important; margin: 0; height: 100%; }
+        `}</style>
       </div>
     );
   }
 
   // Render template using React.createElement to avoid "component created during render" error
   return (
-    <div className="min-h-screen bg-transparent" style={{ background: 'transparent' }}>
+    <div className="min-h-screen bg-white" style={{ background: 'white' }}>
       <style jsx global>{`
-        html, body, #__next { background: transparent !important; margin: 0; height: 100%; }
+        html, body, #__next { background: white !important; margin: 0; height: 100%; }
       `}</style>
       <div className="w-full flex justify-center">
         {/* Outer wrapper uses the scaled width so layout matches the visual size (prevents clipping) */}

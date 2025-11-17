@@ -92,8 +92,8 @@ export default function StyleStep({
                   Updates in real-time as you customize
                 </p>
               </div>
-              <div className="p-4 bg-gray-50 dark:bg-gray-900">
-                <div className="aspect-[8.5/11] bg-white rounded-lg shadow-xl overflow-hidden">
+              <div className="bg-gray-50 dark:bg-gray-900">
+                <div className="aspect-[8.5/11] bg-white overflow-hidden">
                   <LiveResumePreview
                     content={content}
                     theme={theme}

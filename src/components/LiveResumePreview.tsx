@@ -23,7 +23,7 @@ export default function LiveResumePreview({
 }: LiveResumePreviewProps) {
   const [isReady, setIsReady] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   // Memoize message payload to avoid object recreation on every render
   const messagePayload = useMemo(() => ({
@@ -31,26 +31,18 @@ export default function LiveResumePreview({
     payload: { content, theme, colorScheme },
   }), [content, theme, colorScheme]);
 
-  // Send resume data to iframe whenever content, theme, or colorScheme changes (debounced)
+  // Send resume data to iframe whenever content, theme, or colorScheme changes
   useEffect(() => {
     if (!iframeRef.current || !content || !isReady) return;
 
-    // Clear existing timer
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
+    // Send data immediately
+    iframeRef.current.contentWindow?.postMessage(messagePayload, '*');
+    
+    // Show iframe after first data is sent
+    if (!isVisible) {
+      setTimeout(() => setIsVisible(true), 50);
     }
-
-    // Debounce updates to reduce postMessage frequency during rapid changes
-    debounceTimerRef.current = setTimeout(() => {
-      iframeRef.current?.contentWindow?.postMessage(messagePayload, '*');
-    }, 150); // 150ms debounce for smooth typing without lag
-
-    return () => {
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-      }
-    };
-  }, [messagePayload, isReady]);
+  }, [messagePayload, isReady, isVisible]);
 
   // Listen for iframe ready message
   useEffect(() => {
@@ -67,11 +59,12 @@ export default function LiveResumePreview({
   }, []);
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden bg-white">
       <iframe
         ref={iframeRef}
         src="/preview-render"
-        className="w-full h-full border-0"
+        className="w-full h-full border-0 transition-opacity duration-200"
+        style={{ opacity: isVisible ? 1 : 0 }}
         title="Resume Preview"
       />
     </div>
