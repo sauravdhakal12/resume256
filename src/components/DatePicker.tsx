@@ -50,8 +50,26 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
       }
     } else {
       setSelectedMonth(null);
+      // Reset displayYear to current year when value is cleared
+      setDisplayYear(new Date().getFullYear());
     }
   }, [value]);
+
+  // When picker opens and has a value, sync displayYear to the value's year
+  useEffect(() => {
+    if (isOpen && value) {
+      const parts = value.trim().split(' ');
+      if (parts.length >= 2) {
+        const monthIndex = MONTHS.indexOf(parts[0]);
+        if (monthIndex !== -1) {
+          const year = parseInt(parts[1]);
+          if (!isNaN(year)) {
+            setDisplayYear(year);
+          }
+        }
+      }
+    }
+  }, [isOpen, value]);
 
   // Close picker when clicking outside
   useEffect(() => {

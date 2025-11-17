@@ -46,7 +46,7 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
         company: generateString(18, 28),
         position: generateString(28, 29),
         location: generateString(18, 30),
-        startDate: '2020-03',
+        startDate: 'Mar 2020',
         current: true,
         description: [
           generateString(180, 31),
@@ -61,8 +61,8 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
         company: generateString(15, 41),
         position: generateString(24, 42),
         location: generateString(10, 43),
-        startDate: '2017-06',
-        endDate: '2020-02',
+        startDate: 'Jun 2017',
+        endDate: 'Feb 2020',
         current: false,
         description: [
           generateString(140, 44),
@@ -77,8 +77,8 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
         company: generateString(22, 53),
         position: generateString(15, 54),
         location: generateString(15, 55),
-        startDate: '2016-01',
-        endDate: '2017-05',
+        startDate: 'Jan 2016',
+        endDate: 'May 2017',
         current: false,
         description: [
           generateString(90, 56),
@@ -95,8 +95,8 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
         degree: generateString(18, 65),
         field: generateString(15, 66),
         location: generateString(12, 67),
-        startDate: '2012-09',
-        endDate: '2016-05',
+        startDate: 'Sep 2012',
+        endDate: 'May 2016',
         gpa: '3.7',
         achievements: [generateString(28, 68), generateString(35, 69), generateString(42, 70)]
       }
@@ -147,7 +147,7 @@ export const demoResumeContent: ResumeContent = {
       company: 'TechCorp Inc.',
       position: 'Senior Software Engineer',
       location: 'San Francisco, CA',
-      startDate: '2020-03',
+      startDate: 'Mar 2020',
       current: true,
       description: [
         'Led development of microservices architecture serving 5M+ users, improving system reliability by 40%',
@@ -162,8 +162,8 @@ export const demoResumeContent: ResumeContent = {
       company: 'StartupXYZ',
       position: 'Full Stack Developer',
       location: 'Remote',
-      startDate: '2017-06',
-      endDate: '2020-02',
+      startDate: 'Jun 2017',
+      endDate: 'Feb 2020',
       current: false,
       description: [
         'Built and launched MVP for SaaS platform from scratch, acquiring 1000+ paying customers',
@@ -178,8 +178,8 @@ export const demoResumeContent: ResumeContent = {
       company: 'Digital Agency Co.',
       position: 'Junior Developer',
       location: 'New York, NY',
-      startDate: '2016-01',
-      endDate: '2017-05',
+      startDate: 'Jan 2016',
+      endDate: 'May 2017',
       current: false,
       description: [
         'Developed custom WordPress themes and plugins for enterprise clients',
@@ -196,8 +196,8 @@ export const demoResumeContent: ResumeContent = {
       degree: 'Bachelor of Science',
       field: 'Computer Science',
       location: 'Berkeley, CA',
-      startDate: '2012-09',
-      endDate: '2016-05',
+      startDate: 'Sep 2012',
+      endDate: 'May 2016',
       gpa: '3.7',
       achievements: [
         'Dean\'s List (4 semesters)',

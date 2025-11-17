@@ -606,26 +606,30 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 fullWidth
               />
             </div>
-            <div className="mb-4">
-              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
-                Start Date
-              </label>
-              <DatePicker
-                value={exp.startDate}
-                onChange={(value) => updateExperience(index, 'startDate', value)}
-                placeholder="Start Date"
-              />
-            </div>
-            <div className="mb-4">
-              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
-                End Date
-              </label>
-              <DatePicker
-                value={exp.endDate || ''}
-                onChange={(value) => updateExperience(index, 'endDate', value)}
-                placeholder="End Date"
-                disabled={exp.current}
-              />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  Start Date
+                </label>
+                <DatePicker
+                  value={exp.startDate}
+                  onChange={(value) => updateExperience(index, 'startDate', value)}
+                  placeholder="Start Date"
+                  maxDate={exp.endDate || undefined}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  End Date
+                </label>
+                <DatePicker
+                  value={exp.endDate || ''}
+                  onChange={(value) => updateExperience(index, 'endDate', value)}
+                  placeholder="End Date"
+                  disabled={exp.current}
+                  minDate={exp.startDate || undefined}
+                />
+              </div>
             </div>
             <div className="mb-4">
               <label className="flex items-center gap-2">
@@ -728,24 +732,28 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 onChange={(e) => updateEducation(index, 'location', e.target.value)}
                 fullWidth
               />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                   Start Date
                 </label>
                 <DatePicker
                   value={edu.startDate}
                   onChange={(value) => updateEducation(index, 'startDate', value)}
                   placeholder="Start Date"
+                  maxDate={edu.endDate || undefined}
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                   End Date
                 </label>
                 <DatePicker
                   value={edu.endDate || ''}
                   onChange={(value) => updateEducation(index, 'endDate', value)}
                   placeholder="End Date"
+                  minDate={edu.startDate || undefined}
                 />
               </div>
             </div>
