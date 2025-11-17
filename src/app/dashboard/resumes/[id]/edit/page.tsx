@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import ResumeEditor from '@/components/ResumeEditor';
 import ColorSchemePicker from '@/components/ColorSchemePicker';
 import TemplateSelector from '@/components/TemplateSelector';
+import SectionNavigation from '@/components/SectionNavigation';
 import { ResumeContent } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
@@ -23,6 +24,10 @@ export default function EditResumePage() {
 
   // Preview window state
   const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
+
+  // Section navigation sidebar state
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Resume editor logic
   const {
@@ -143,32 +148,75 @@ export default function EditResumePage() {
   const themes = TEMPLATE_METADATA;
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
-      {/* Premium Floating Download Button */}
-      {resume?.private_token && (
-        <div className="fixed top-20 right-6 z-50">
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={downloadPdf}
-            disabled={downloading}
-            loading={downloading}
-            title={downloading ? "Generating PDF..." : "Download PDF"}
-            icon={
-              !downloading && (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-              )
-            }
-          >
-            {/* Icon-only button - no text */}
-          </Button>
-        </div>
-      )}
+    <div className="h-screen flex bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
+      {/* Desktop Section Navigation Sidebar */}
+      <SectionNavigation
+        isCollapsed={sidebarCollapsed}
+        onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
+        content={previewContent}
+      />
+
+      {/* Mobile Section Navigation Drawer */}
+      <SectionNavigation
+        isCollapsed={false}
+        onToggle={() => {}}
+        content={previewContent}
+        mobileMode={true}
+        isMobileOpen={mobileMenuOpen}
+        onMobileClose={() => setMobileMenuOpen(false)}
+      />
+
+      {/* Main Content Area */}
+      <div 
+        className={`flex-1 flex flex-col transition-all duration-300 ${
+          sidebarCollapsed ? 'lg:ml-20' : 'lg:ml-64'
+        }`}
+      >
+        {/* Mobile Menu Button - Fixed bottom-left */}
+        <button
+          onClick={() => setMobileMenuOpen(true)}
+          className="
+            fixed bottom-6 z-50 lg:hidden
+            left-6
+            w-14 h-14 
+            bg-gradient-to-br from-purple-600 to-indigo-600 
+            hover:from-purple-700 hover:to-indigo-700
+            text-white rounded-full shadow-2xl shadow-purple-500/50
+            flex items-center justify-center
+            transition-all duration-300 hover:scale-110
+          "
+          aria-label="Open section menu"
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
       {/* Premium Header */}
-      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 py-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
+      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 py-5 sticky top-0 z-50 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
+        {/* Premium Floating Download Button */}
+        {resume?.private_token && (
+          <div className="absolute top-28 right-6">
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={downloadPdf}
+              disabled={downloading}
+              loading={downloading}
+              title={downloading ? "Generating PDF..." : "Download PDF"}
+              icon={
+                !downloading && (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                )
+              }
+            >
+              {/* Icon-only button - no text */}
+            </Button>
+          </div>
+        )}
+        
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0 flex-1">
             <button
@@ -285,6 +333,7 @@ export default function EditResumePage() {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }
