@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useScrollSpy } from '@/lib/hooks/use-scroll-spy';
 import { ResumeContent } from '@/lib/types';
+import DashboardLogo from './DashboardLogo';
 
 interface SectionNavigationProps {
   /**
@@ -374,17 +375,10 @@ export default function SectionNavigation({
           {/* Gradient accent */}
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 opacity-60"></div>
 
-          {/* Header with close button */}
+          {/* Header with logo and close button */}
           <div className="flex-shrink-0 px-4 pt-6 pb-4 border-b border-purple-200/50 dark:border-purple-700/30">
             <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wider">
-                  Sections
-                </h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Jump to section
-                </p>
-              </div>
+              <DashboardLogo size="sm" showText={true} />
               <button
                 onClick={onMobileClose}
                 className="p-2 rounded-lg hover:bg-purple-100/50 dark:hover:bg-purple-900/30 text-gray-600 dark:text-gray-400 transition-colors"
@@ -473,16 +467,9 @@ export default function SectionNavigation({
       {/* Gradient accent on left edge */}
       <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 opacity-60"></div>
 
-      {/* Header */}
+      {/* Logo */}
       <div className="flex-shrink-0 px-4 pt-6 pb-4 border-b border-purple-200/50 dark:border-purple-700/30">
-        <div className={`transition-opacity duration-300 ${isCollapsed ? 'opacity-0' : 'opacity-100 delay-150'}`}>
-          <h2 className="text-sm font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wider">
-            Sections
-          </h2>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Jump to section
-          </p>
-        </div>
+        <DashboardLogo size={isCollapsed ? "sm" : "md"} showText={!isCollapsed} />
       </div>
 
       {/* Navigation Items */}
