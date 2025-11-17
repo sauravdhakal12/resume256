@@ -65,7 +65,7 @@ export default function SimpleATSTemplate({ content }: TemplateProps) {
           {content.experience.map((exp) => (
             <div key={exp.id}>
               <div className="font-bold text-black">{exp.position}</div>
-              <div className="text-sm text-black">{exp.company}</div>
+              <div className="text-sm text-black">{renderTextWithLinks(exp.company)}</div>
               <div className="text-sm text-black">{exp.location}</div>
               <div className="text-sm text-black mb-2">
                 {exp.startDate} to {exp.current ? 'Present' : exp.endDate}

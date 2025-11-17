@@ -140,7 +140,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>{exp.position}</h3>
-                    <p className="text-slate-800 italic" style={{ fontFamily: 'serif' }}>{exp.company}</p>
+                    <p className="text-slate-800 italic" style={{ fontFamily: 'serif' }}>{renderTextWithLinks(exp.company, 'italic')}</p>
                   </div>
                   <div className="text-right text-sm text-slate-700 ml-4" style={{ fontFamily: 'serif' }}>
                     <p className="whitespace-nowrap">

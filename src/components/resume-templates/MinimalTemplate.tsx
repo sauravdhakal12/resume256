@@ -81,7 +81,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                     {exp.startDate} — {exp.current ? 'Present' : exp.endDate}
                   </span>
                 </div>
-                <p className="text-slate-600 font-medium mb-3">{exp.company}</p>
+                <p className="text-slate-600 font-medium mb-3">{renderTextWithLinks(exp.company, 'font-medium')}</p>
                 {exp.description && exp.description.length > 0 && (
                   <ul className="space-y-2 text-slate-700 text-sm leading-relaxed">
                     {exp.description.map((item, idx) => (

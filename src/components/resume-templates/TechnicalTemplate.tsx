@@ -196,7 +196,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                 </div>
                 <div className="mb-3">
                   <h3 className="text-lg font-bold text-white leading-tight">{exp.position}</h3>
-                  <p className="font-semibold mt-1" style={{ color: colors.accent3Dark || colors.accent3 }}>{exp.company}</p>
+                  <p className="font-semibold mt-1" style={{ color: colors.accent3Dark || colors.accent3 }}>{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                   <div className="text-xs text-slate-400 mt-1.5 font-medium">
                     {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                     {exp.location && ` • ${exp.location}`}

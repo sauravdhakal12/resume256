@@ -221,7 +221,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                     <div className="mb-3">
                       <h3 className="text-lg font-bold text-slate-900 leading-tight">{exp.position}</h3>
                       <div className="flex justify-between items-baseline mt-1">
-                        <p className="font-bold" style={{ color: colors.accentText }}>{exp.company}</p>
+                        <p className="font-bold" style={{ color: colors.accentText }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
                         <p className="text-sm text-slate-600 font-semibold whitespace-nowrap ml-4">
                           {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                         </p>

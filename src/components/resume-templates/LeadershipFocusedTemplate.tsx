@@ -78,7 +78,7 @@ export default function LeadershipFocusedTemplate({ content }: TemplateProps) {
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <h3 className="text-lg font-bold text-slate-900">{exp.position}</h3>
-                    <p className="text-slate-700 font-semibold">{exp.company}</p>
+                    <p className="text-slate-700 font-semibold">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                   </div>
                   <div className="text-right text-sm text-slate-600">
                     {exp.startDate} {exp.endDate ? `- ${exp.endDate}` : '- Present'}

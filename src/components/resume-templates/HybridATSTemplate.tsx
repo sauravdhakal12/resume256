@@ -110,7 +110,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
               <div className="flex justify-between items-baseline mb-1">
                 <div>
                   <h3 className="font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
-                  <div className="text-sm text-slate-700">{exp.company} | {exp.location}</div>
+                  <div className="text-sm text-slate-700">{renderTextWithLinks(exp.company)} | {exp.location}</div>
                 </div>
                 <div className="text-sm text-slate-600 font-medium">
                   {exp.startDate} – {exp.current ? 'Present' : exp.endDate}

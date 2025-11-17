@@ -136,7 +136,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
                     <h3 className="text-lg font-bold text-slate-900 leading-tight">
                       {exp.position}
                     </h3>
-                    <p className="font-semibold mt-1" style={{ color: colors.accentText }}>{exp.company}</p>
+                    <p className="font-semibold mt-1" style={{ color: colors.accentText }}>{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                   </div>
                   <div className="text-right text-sm text-slate-600 ml-4">
                     <p className="font-medium whitespace-nowrap">{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</p>

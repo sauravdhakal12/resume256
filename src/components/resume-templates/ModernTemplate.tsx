@@ -196,7 +196,7 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
                 <div className="flex justify-between items-start mb-3">
                   <div>
                     <h3 className="text-xl font-bold text-slate-900 leading-tight">{exp.position}</h3>
-                    <p className="text-lg font-semibold mt-1" style={{ color: colors.primaryDark }}>{exp.company}</p>
+                    <p className="text-lg font-semibold mt-1" style={{ color: colors.primaryDark }}>{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                   </div>
                   <div className="text-right text-sm text-slate-600 ml-4">
                     <p className="font-semibold whitespace-nowrap">

@@ -98,7 +98,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
             <div key={exp.id}>
               <div className="mb-1">
                 <div className="font-bold text-black">{exp.position}</div>
-                <div className="text-sm text-black">{exp.company}, {exp.location}</div>
+                <div className="text-sm text-black">{renderTextWithLinks(exp.company)}, {exp.location}</div>
                 <div className="text-sm text-black">
                   {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                 </div>

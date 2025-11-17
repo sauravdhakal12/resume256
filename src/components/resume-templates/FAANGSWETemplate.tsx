@@ -90,7 +90,7 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
                     {exp.startDate} {exp.endDate ? `- ${exp.endDate}` : '- Present'}
                   </span>
                 </div>
-                <p className="text-slate-700 font-semibold mb-2">{exp.company}</p>
+                <p className="text-slate-700 font-semibold mb-2">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                 {exp.location && <p className="text-sm text-slate-600 mb-2">{exp.location}</p>}
                 <ul className="list-disc list-inside space-y-1 text-slate-700 text-sm">
                   {exp.description.map((desc, idx) => (

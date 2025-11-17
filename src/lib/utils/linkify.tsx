@@ -97,8 +97,13 @@ export function renderTextWithLinks(
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={className || 'underline'}
-        style={{ color: 'inherit' }}
+        className={className || 'underline hover:opacity-80 transition-opacity'}
+        style={{ 
+          color: 'inherit',
+          textDecoration: 'underline',
+          textDecorationStyle: 'dotted',
+          textUnderlineOffset: '2px'
+        }}
       >
         {displayText}
       </a>

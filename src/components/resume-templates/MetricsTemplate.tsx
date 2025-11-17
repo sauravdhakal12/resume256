@@ -126,7 +126,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
               <div className="flex justify-between items-baseline mb-1">
                 <div>
                   <h3 className="text-base font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
-                  <div className="text-sm text-slate-700 font-medium">{exp.company} • {exp.location}</div>
+                  <div className="text-sm text-slate-700 font-medium">{renderTextWithLinks(exp.company, 'font-medium')} • {exp.location}</div>
                 </div>
                 <div className="text-sm text-slate-600 font-semibold">
                   {exp.startDate} – {exp.current ? 'Present' : exp.endDate}

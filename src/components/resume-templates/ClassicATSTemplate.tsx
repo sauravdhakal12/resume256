@@ -94,7 +94,7 @@ export default function ClassicATSTemplate({ content }: TemplateProps) {
                 </span>
               </div>
               <div className="flex justify-between items-baseline text-sm mb-2">
-                <span className="italic text-black">{exp.company}</span>
+                <span className="italic text-black">{renderTextWithLinks(exp.company, 'italic')}</span>
                 <span className="italic text-black">{exp.location}</span>
               </div>
               <ul className="list-none space-y-1 ml-4">

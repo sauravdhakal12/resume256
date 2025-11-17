@@ -141,7 +141,7 @@ export default function CompactTemplate({ content }: TemplateProps) {
                     <div className="flex justify-between items-start mb-1">
                       <div>
                         <h3 className="font-bold text-slate-900">{exp.position}</h3>
-                        <p className="text-slate-700 font-semibold text-xs mt-0.5">{exp.company}</p>
+                        <p className="text-slate-700 font-semibold text-xs mt-0.5">{renderTextWithLinks(exp.company, 'font-semibold text-xs')}</p>
                       </div>
                       <div className="text-right text-xs text-slate-600 ml-3">
                         <p className="whitespace-nowrap font-semibold">

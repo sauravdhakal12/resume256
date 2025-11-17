@@ -132,7 +132,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <h3 className="text-base font-bold" style={{ fontFamily: 'serif', color: colors.accentText }}>{exp.position}</h3>
-                    <p className="text-slate-800 font-semibold">{exp.company}</p>
+                    <p className="text-slate-800 font-semibold">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                   </div>
                   <div className="text-right text-sm text-slate-700 font-medium ml-4">
                     <p className="whitespace-nowrap">

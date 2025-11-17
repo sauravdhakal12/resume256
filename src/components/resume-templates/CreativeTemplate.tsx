@@ -206,7 +206,7 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
                 <div className="absolute -left-2 top-0 w-4 h-4 rounded-full" style={{ backgroundColor: colors.primary }}></div>
                 <div className="mb-2">
                   <h3 className="text-xl font-bold text-gray-900">{exp.position}</h3>
-                  <p className="text-lg font-semibold" style={{ color: colors.primary }}>{exp.company}</p>
+                  <p className="text-lg font-semibold" style={{ color: colors.primary }}>{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                   <div className="flex flex-wrap gap-2 text-sm text-gray-600 mt-1">
                     <span className="font-medium">
                       {exp.startDate} - {exp.current ? 'Present' : exp.endDate}

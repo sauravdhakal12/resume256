@@ -156,7 +156,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <h3 className="text-base font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
-                    <p className="text-slate-800 font-semibold">{exp.company}</p>
+                    <p className="text-slate-800 font-semibold">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                   </div>
                   <div className="text-right text-sm text-slate-700 font-semibold ml-4">
                     <p className="whitespace-nowrap">

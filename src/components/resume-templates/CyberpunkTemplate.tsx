@@ -221,7 +221,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 <div className="flex justify-between items-start mb-3">
                   <div>
                     <h3 className="text-lg font-bold leading-tight font-mono" style={{ color: colors.primaryLighter }}>&gt; {exp.position}</h3>
-                    <p className="font-semibold mt-1 font-mono" style={{ color: colors.accent2Dark }}>[{exp.company}]</p>
+                    <p className="font-semibold mt-1 font-mono" style={{ color: colors.accent2Dark }}>[{renderTextWithLinks(exp.company, 'font-semibold font-mono')}]</p>
                   </div>
                   <div className="text-right text-sm text-slate-400 font-mono ml-4">
                     <p className="whitespace-nowrap">
