@@ -147,7 +147,6 @@ export default function DevDashboardPage() {
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Error Banner */}
         {ErrorBanner}
-        
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
           <div className="flex items-center justify-between">
@@ -169,49 +168,6 @@ export default function DevDashboardPage() {
               Refresh
             </button>
           </div>
-
-          {/* Environment & Stats */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="bg-gray-50 dark:bg-gray-900/50 rounded-md p-4 border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3">
-                <Server className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Environment</p>
-                  <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{environment}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-gray-50 dark:bg-gray-900/50 rounded-md p-4 border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3">
-                <Zap className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Total Features</p>
-                  <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{features.length}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-gray-50 dark:bg-gray-900/50 rounded-md p-4 border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Enabled</p>
-                  <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{enabledCount}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-gray-50 dark:bg-gray-900/50 rounded-md p-4 border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Healthy</p>
-                  <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{healthyCount}</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Feature List */}
@@ -229,10 +185,7 @@ export default function DevDashboardPage() {
                       {getStateIcon(feature.enabled, feature.state)}
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                         {feature.name}
-                      </h3>
-                      <span className={`px-2 py-0.5 rounded text-xs font-medium border ${getStateColor(feature.state)}`}>
-                        {feature.state}
-                      </span>
+                        </h3>
                     </div>
                     <p className="text-gray-500 dark:text-gray-400 text-xs ml-8">
                       {feature.feature}
