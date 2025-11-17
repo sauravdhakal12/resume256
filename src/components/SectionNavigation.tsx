@@ -473,7 +473,7 @@ export default function SectionNavigation({
       </div>
 
       {/* Navigation Items */}
-      <nav className="flex-1 pt-4 px-3 space-y-1 overflow-y-auto min-h-0">
+      <nav className="flex-1 pt-6 px-4 space-y-1.5 overflow-y-auto min-h-0">
         {sections.map((section) => renderNavSection(section, isCollapsed))}
       </nav>
 
