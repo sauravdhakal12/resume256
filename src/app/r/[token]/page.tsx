@@ -9,6 +9,7 @@ import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useEffect, useState, Suspense } from 'react';
 import React from 'react';
 import { getTemplateComponent } from '@/lib/template-registry';
+import { ResumeLoadingState } from '@/components/ResumeLoadingState';
 
 export default function PublicResumePage() {
   const params = useParams();
@@ -50,14 +51,19 @@ export default function PublicResumePage() {
     onError: (message) => alert(message),
   });
 
+  // Determine loading stage for progressive UI
   if (loading || (isPreview && keyLoading)) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <div className="text-gray-600 dark:text-gray-400">
-          {keyLoading ? 'Loading encryption key...' : 'Loading resume...'}
-        </div>
-      </div>
-    );
+    let stage: 'auth' | 'encryption' | 'fetching' | 'decrypting' = 'fetching';
+    
+    if (isPreview && keyLoading) {
+      stage = 'encryption';
+    } else if (loading && !resume) {
+      stage = 'fetching';
+    } else if (loading && resume) {
+      stage = 'decrypting';
+    }
+    
+    return <ResumeLoadingState stage={stage} />;
   }
 
   if (error || !resume) {

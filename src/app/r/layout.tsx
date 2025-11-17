@@ -1,13 +1,17 @@
 'use client';
 
 import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useUser } from '@stackframe/stack';
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
+import { ResumeLoadingState } from '@/components/ResumeLoadingState';
 
 function LayoutContent({ children }: { children: React.ReactNode }) {
-  // Get authenticated user if available (for preview mode)
-  // Returns null if not authenticated (for public share links)
-  const user = useUser({ or: 'return-null' });
+  const searchParams = useSearchParams();
+  const isPreviewMode = searchParams.get('preview') === 'true';
+  
+  // Only authenticate in preview mode - public share links skip Stack Auth entirely
+  const user = isPreviewMode ? useUser({ or: 'return-null' }) : null;
 
   return (
     <EncryptionProvider userId={user?.id ?? null}>
@@ -21,17 +25,20 @@ export default function PublicResumeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
-        </div>
-      </div>
-    }>
-      <LayoutContent>{children}</LayoutContent>
-    </Suspense>
-  );
+  const searchParams = useSearchParams();
+  const isPreviewMode = searchParams.get('preview') === 'true';
+
+  // Only wrap in Suspense for preview mode (Stack Auth requirement)
+  // Public share links bypass authentication for faster loading
+  if (isPreviewMode) {
+    return (
+      <Suspense fallback={<ResumeLoadingState stage="auth" />}>
+        <LayoutContent>{children}</LayoutContent>
+      </Suspense>
+    );
+  }
+
+  // Public share links: no authentication needed
+  return <LayoutContent>{children}</LayoutContent>;
 }
 
