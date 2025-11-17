@@ -110,17 +110,18 @@ export default function ResumeWizard({
     }
   );
 
-  // Update content when initialContent changes (e.g., from auto-fill or import)
-  useEffect(() => {
-    if (initialContent) {
-      setContent(initialContent);
-    }
-  }, [initialContent]);
+  // Note: initialContent is only used for initial state.
+  // If parent needs to update content after mount, use the key prop to remount the wizard.
+  // This prevents circular dependencies where onChange updates parent state that flows back as initialContent.
 
   // Auto-save to parent component
+  const onChangeRef = useCallback((newContent: ResumeContent) => {
+    onChange?.(newContent);
+  }, [onChange]);
+
   useEffect(() => {
-    onChange?.(content);
-  }, [content, onChange]);
+    onChangeRef(content);
+  }, [content, onChangeRef]);
 
   // Notify parent of theme changes
   useEffect(() => {

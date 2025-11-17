@@ -43,11 +43,13 @@ export default function StepWrapper({
     const isScrollable = scrollHeight > clientHeight;
     const isAtBottom = scrollHeight - scrollTop - clientHeight < 10; // 10px threshold
 
-    setShowBottomShadow(isScrollable && !isAtBottom);
+    // Only update state if value actually changed to prevent unnecessary re-renders
+    const newShadowValue = isScrollable && !isAtBottom;
+    setShowBottomShadow((prev) => prev !== newShadowValue ? newShadowValue : prev);
 
     // Hide scroll hint once user starts scrolling
     if (scrollTop > 20) {
-      setShowScrollHint(false);
+      setShowScrollHint((prev) => prev ? false : prev);
     }
   };
 
@@ -76,7 +78,7 @@ export default function StepWrapper({
     // Add scroll listener
     container.addEventListener('scroll', checkScroll);
 
-    // Check on resize
+    // Check on resize - ResizeObserver automatically detects when children change content height
     const resizeObserver = new ResizeObserver(checkScroll);
     resizeObserver.observe(container);
 
@@ -86,7 +88,7 @@ export default function StepWrapper({
       container.removeEventListener('scroll', checkScroll);
       resizeObserver.disconnect();
     };
-  }, [children]); // Re-check when children change
+  }, []); // Empty deps - ResizeObserver handles content changes automatically
 
   return (
     <div className="flex flex-col h-full">
