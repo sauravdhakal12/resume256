@@ -333,8 +333,11 @@ export default function ShareLinksModal({
                 <svg className="w-16 h-16 mx-auto text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                 </svg>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  No share links yet. Click {"\"New Link\""} to create one.
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  No share links yet. Create your first link to share this resume.
+                </p>
+                <p className="text-xs text-gray-500 dark:text-gray-500">
+                  Share links include an encryption key in the URL, allowing anyone with the link to view your resume securely.
                 </p>
               </div>
             )}

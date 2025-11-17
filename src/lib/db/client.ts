@@ -2,6 +2,7 @@ import { sql } from '@vercel/postgres';
 import { Resume, ResumeListItem, ResumeTheme, EncryptedData, ShareLink } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 import { generateShortToken, isValidAlias, sanitizeAlias } from '../utils/token-generator';
+import crypto from 'crypto';
 
 export class ResumeDatabase {
   /**
@@ -281,7 +282,7 @@ export class ResumeDatabase {
     customAlias?: string
   ): Promise<ShareLink> {
     const id = uuidv4();
-    const maxRetries = 5;
+    const maxRetries = 3; // Reduced from 5 - with better token generation, collisions are extremely rare
 
     // If custom alias provided, validate and use it
     if (customAlias) {
@@ -311,7 +312,8 @@ export class ResumeDatabase {
     // No custom alias provided, auto-generate a short token with retry logic
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const token = generateShortToken();
+        // Generate token with timestamp entropy to reduce collisions
+        const token = this.generateOptimizedToken();
 
         const result = await sql`
           INSERT INTO share_links (id, resume_id, token, label)
@@ -332,6 +334,21 @@ export class ResumeDatabase {
     }
 
     throw new Error('Failed to generate unique share link token after multiple attempts');
+  }
+
+  /**
+   * Generate an optimized share token with timestamp entropy
+   * Reduces collision probability by adding time-based uniqueness
+   */
+  private static generateOptimizedToken(): string {
+    // Use timestamp in base36 for time-based entropy (6-7 chars)
+    const timestamp = Date.now().toString(36);
+    
+    // Add random component (5 chars in base64url)
+    const randomBytes = crypto.randomBytes(4).toString('base64url').slice(0, 5);
+    
+    // Combine: timestamp + random = 11-12 chars, collision-resistant
+    return `${randomBytes}${timestamp}`.toLowerCase();
   }
 
   /**
