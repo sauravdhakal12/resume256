@@ -74,7 +74,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.PDF_DEMO,
     name: 'Demo PDF Generation',
     description: 'PDF generation endpoint for demo/testing purposes',
-    defaultState: FeatureState.DEV,
+    defaultState: FeatureState.PROD,
     envVar: 'NEXT_PUBLIC_FEATURE_PDF_DEMO',
     dependencies: [],
   },
