@@ -15,6 +15,7 @@ import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
 import { Button, Input } from '@/components/ui';
+import Loading from '@/components/Loading';
 
 export default function EditResumePage() {
   const params = useParams();
@@ -130,15 +131,7 @@ export default function EditResumePage() {
   };
 
   if (loading) {
-    return (
-      <div className="p-6">
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-1/3"></div>
-          <div className="h-10 bg-gray-200 dark:bg-gray-700 rounded"></div>
-          <div className="h-64 bg-gray-200 dark:bg-gray-700 rounded"></div>
-        </div>
-      </div>
-    );
+    return <Loading fullScreen />;
   }
 
   if (!resume) {
@@ -246,7 +239,7 @@ export default function EditResumePage() {
                 }
                 iconAfter={
                   title ? (
-                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-lg shadow-green-500/50" />
+                    <div className="w-2 h-2 rounded-full bg-green-500 shadow-lg shadow-green-500/50" />
                   ) : undefined
                 }
                 className="text-lg font-medium"
@@ -266,7 +259,7 @@ export default function EditResumePage() {
                 onSchemeChange={setColorScheme}
               />
               {dirty && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-3 py-1.5 rounded-full border border-amber-200 dark:border-amber-800 animate-pulse">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-3 py-1.5 rounded-full border border-amber-200 dark:border-amber-800">
                   <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
                   </svg>
