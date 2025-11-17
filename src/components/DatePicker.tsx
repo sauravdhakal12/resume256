@@ -7,6 +7,8 @@ interface DatePickerProps {
   onChange: (value: string) => void;
   placeholder?: string;
   disabled?: boolean;
+  minDate?: string;
+  maxDate?: string;
 }
 
 const MONTHS = [
@@ -23,7 +25,7 @@ const MONTH_NAMES = [
  * Premium calendar-style date picker component for month/year selection
  * Features a beautiful popup calendar with luxury styling
  */
-export default function DatePicker({ value, onChange, placeholder = 'Select Date', disabled = false }: DatePickerProps) {
+export default function DatePicker({ value, onChange, placeholder = 'Select Date', disabled = false, minDate, maxDate }: DatePickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
@@ -159,12 +161,36 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
             {MONTH_NAMES.map((monthName, index) => {
               const isSelected = selectedMonth === index && selectedYear === displayYear;
               const isCurrent = currentMonth === index && currentYear === displayYear;
-
+              // Compose date string for this cell
+              const cellDate = `${MONTHS[index]} ${displayYear}`;
+              // Helper to compare dates in "Mon YYYY" format
+              const parseDate = (str: string) => {
+                if (!str) return null;
+                const parts = str.split(' ');
+                if (parts.length !== 2) return null;
+                const monthIdx = MONTHS.indexOf(parts[0]);
+                const year = parseInt(parts[1]);
+                return { month: monthIdx, year };
+              };
+              let isDisabled = false;
+              if (minDate) {
+                const min = parseDate(minDate);
+                if (min && (displayYear < min.year || (displayYear === min.year && index < min.month))) {
+                  isDisabled = true;
+                }
+              }
+              if (maxDate) {
+                const max = parseDate(maxDate);
+                if (max && (displayYear > max.year || (displayYear === max.year && index > max.month))) {
+                  isDisabled = true;
+                }
+              }
               return (
                 <button
                   key={monthName}
                   type="button"
-                  onClick={() => handleMonthSelect(index)}
+                  onClick={() => !isDisabled && handleMonthSelect(index)}
+                  disabled={isDisabled}
                   className={`
                     relative px-3 py-3 rounded-xl font-semibold text-sm
                     transition-all duration-200
@@ -174,6 +200,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
                       ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-2 border-purple-300 dark:border-purple-600'
                       : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gradient-to-br hover:from-purple-100 hover:to-indigo-100 dark:hover:from-purple-900/50 dark:hover:to-indigo-900/50 hover:scale-105'
                     }
+                    ${isDisabled ? 'opacity-40 cursor-not-allowed' : ''}
                   `}
                 >
                   {MONTHS[index]}

@@ -89,6 +89,7 @@ export default function ExperienceStep({
   isLast,
 }: StepComponentProps) {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  // Remove dateError state, not needed for calendar disabling UX
 
   const sensors = useSensors(
     useSensor(MouseSensor, {
@@ -143,7 +144,8 @@ export default function ExperienceStep({
 
   const updateExperience = <K extends keyof Experience>(index: number, field: K, value: Experience[K]) => {
     const updated = [...content.experience];
-    updated[index] = { ...updated[index], [field]: value };
+    let newExp = { ...updated[index], [field]: value };
+    updated[index] = newExp;
     onUpdate({ ...content, experience: updated });
   };
 
@@ -374,6 +376,7 @@ export default function ExperienceStep({
                           value={content.experience[selectedIndex].startDate}
                           onChange={(value) => updateExperience(selectedIndex, 'startDate', value)}
                           placeholder="Start Date"
+                          maxDate={content.experience[selectedIndex].endDate || undefined}
                         />
                       </div>
                       <div>
@@ -385,6 +388,7 @@ export default function ExperienceStep({
                           onChange={(value) => updateExperience(selectedIndex, 'endDate', value)}
                           placeholder="End Date"
                           disabled={content.experience[selectedIndex].current}
+                          minDate={content.experience[selectedIndex].startDate || undefined}
                         />
                       </div>
                     </div>
