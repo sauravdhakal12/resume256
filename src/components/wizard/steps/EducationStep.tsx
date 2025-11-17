@@ -308,6 +308,7 @@ export default function EducationStep({
                           value={content.education[selectedIndex].startDate}
                           onChange={(value) => updateEducation(selectedIndex, 'startDate', value)}
                           placeholder="Start Date"
+                          maxDate={content.education[selectedIndex].endDate || undefined}
                         />
                       </div>
                       <div>
@@ -318,6 +319,7 @@ export default function EducationStep({
                           value={content.education[selectedIndex].endDate || ''}
                           onChange={(value) => updateEducation(selectedIndex, 'endDate', value)}
                           placeholder="End Date"
+                          minDate={content.education[selectedIndex].startDate || undefined}
                         />
                       </div>
                     </div>
