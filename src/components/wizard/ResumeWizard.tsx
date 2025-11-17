@@ -28,7 +28,7 @@ interface ResumeWizardProps {
 const WIZARD_STEPS: WizardStep[] = [
   {
     id: 'contact',
-    title: 'Contact Information',
+    title: 'Contact',
     description: 'Let employers know how to reach you',
     icon: null,
   },
