@@ -146,14 +146,14 @@ export default function EditResumePage() {
       <SectionNavigation
         isCollapsed={sidebarCollapsed}
         onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
-        content={previewContent}
+        content={previewContent || undefined}
       />
 
       {/* Mobile Section Navigation Drawer */}
       <SectionNavigation
         isCollapsed={false}
         onToggle={() => {}}
-        content={previewContent}
+        content={previewContent || undefined}
         mobileMode={true}
         isMobileOpen={mobileMenuOpen}
         onMobileClose={() => setMobileMenuOpen(false)}
