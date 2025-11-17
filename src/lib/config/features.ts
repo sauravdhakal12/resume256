@@ -82,7 +82,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.DEV_PANEL,
     name: 'Developer Panel',
     description: 'Feature flag dashboard and development tools',
-    defaultState: FeatureState.DEV,
+    defaultState: FeatureState.PROD,
     envVar: 'NEXT_PUBLIC_FEATURE_DEV_PANEL',
     dependencies: [],
   },
