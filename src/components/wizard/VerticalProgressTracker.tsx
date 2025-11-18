@@ -19,10 +19,9 @@ export default function VerticalProgressTracker({
   const progress = ((completedSteps.size) / steps.length) * 100;
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
-  const [isAnimating, setIsAnimating] = useState(false);
-  const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [indicatorReady, setIndicatorReady] = useState(false);
 
-  // Update indicator position when current step changes
+  // Initialize indicator position on mount
   useEffect(() => {
     const currentStepElement = stepRefs.current[currentStepIndex];
     if (currentStepElement) {
@@ -31,31 +30,13 @@ export default function VerticalProgressTracker({
         const parentRect = parent.getBoundingClientRect();
         const stepRect = currentStepElement.getBoundingClientRect();
         
-        // Start animation
-        setIsAnimating(true);
-        
         setIndicatorStyle({
           top: stepRect.top - parentRect.top,
           height: stepRect.height,
         });
-
-        // Clear any existing timeout
-        if (animationTimeoutRef.current) {
-          clearTimeout(animationTimeoutRef.current);
-        }
-
-        // End animation after transition duration (500ms)
-        animationTimeoutRef.current = setTimeout(() => {
-          setIsAnimating(false);
-        }, 500);
+        setIndicatorReady(true);
       }
     }
-
-    return () => {
-      if (animationTimeoutRef.current) {
-        clearTimeout(animationTimeoutRef.current);
-      }
-    };
   }, [currentStepIndex]);
 
   return (
@@ -74,14 +55,16 @@ export default function VerticalProgressTracker({
       <div className="flex-1 overflow-y-auto px-4 py-4">
         <div className="relative space-y-1">
           {/* Animated Selection Indicator */}
-          <div
-            className="absolute left-0 right-0 bg-gradient-to-r from-brand-primary/10 to-brand-accent/10 dark:from-brand-primary/20 dark:to-brand-accent/20 rounded-lg border-2 border-brand-primary pointer-events-none transition-all duration-500 ease-out"
-            style={{
-              transform: `translateY(${indicatorStyle.top}px)`,
-              height: `${indicatorStyle.height}px`,
-              opacity: indicatorStyle.height > 0 ? 1 : 0,
-            }}
-          />
+          {indicatorReady && (
+            <div
+              className="absolute left-0 right-0 bg-gradient-to-r from-brand-primary/10 to-brand-accent/10 dark:from-brand-primary/20 dark:to-brand-accent/20 rounded-lg border-2 border-brand-primary pointer-events-none transition-all duration-500 ease-out"
+              style={{
+                transform: `translateY(${indicatorStyle.top}px)`,
+                height: `${indicatorStyle.height}px`,
+                opacity: 1,
+              }}
+            />
+          )}
           {steps.map((step, index) => {
             const isCompleted = completedSteps.has(index);
             const isCurrent = index === currentStepIndex;
