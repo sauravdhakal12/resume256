@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, useEffect } from 'react';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
 import DashboardLogo from './DashboardLogo';
@@ -31,6 +31,8 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { state, toggleSidebar } = useDashboardState();
   const isCollapsed = state.sidebarCollapsed;
+  const navRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
 
   // Calculate total color issues for debug badge
   const totalColorIssues = useMemo(() => {
@@ -44,7 +46,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
     return count;
   }, []);
 
-  const navItems: NavItem[] = [
+  const navItems: NavItem[] = useMemo(() => [
     {
       name: 'Resumes',
       href: '/dashboard',
@@ -75,7 +77,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
         </svg>
       ),
     },
-  ];
+  ], []);
 
   const isActive = (href: string) => {
     if (href === '/dashboard') {
@@ -88,6 +90,27 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
     }
     return pathname?.startsWith(href);
   };
+
+  // Update indicator position when active nav changes
+  useEffect(() => {
+    const activeIndex = navItems.findIndex(item => isActive(item.href));
+    if (activeIndex !== -1) {
+      const activeElement = navRefs.current[activeIndex];
+      if (activeElement) {
+        const parent = activeElement.parentElement;
+        if (parent) {
+          const parentRect = parent.getBoundingClientRect();
+          const elementRect = activeElement.getBoundingClientRect();
+          
+          setIndicatorStyle({
+            top: elementRect.top - parentRect.top,
+            height: elementRect.height,
+          });
+        }
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   return (
     <aside className={`
@@ -106,28 +129,46 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
       {/* Navigation Items - Start from top */}
       <nav className="flex-1 pt-6 px-4 space-y-1.5 overflow-y-auto min-h-0">
-        {navItems.map((item) => {
+        <div className="relative space-y-1.5">
+          {/* Animated Selection Indicator */}
+          <div
+            className="absolute left-0 right-0 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-xl shadow-lg shadow-blue-500/10 dark:shadow-blue-500/5 pointer-events-none transition-all duration-500 ease-out"
+            style={{
+              transform: `translateY(${indicatorStyle.top}px)`,
+              height: `${indicatorStyle.height}px`,
+              opacity: indicatorStyle.height > 0 ? 1 : 0,
+            }}
+          />
+
+          {/* Active indicator - left border accent */}
+          <div
+            className="absolute left-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 rounded-r-full shadow-lg shadow-blue-500/50 pointer-events-none transition-all duration-500 ease-out"
+            style={{
+              top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
+              height: '32px',
+              opacity: indicatorStyle.height > 0 && !isCollapsed ? 1 : 0,
+            }}
+          />
+
+        {navItems.map((item, index) => {
           const active = isActive(item.href);
           return (
             <Link
               key={item.href}
+              ref={(el) => {
+                navRefs.current[index] = el;
+              }}
               href={item.href}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
                   active
-                    ? 'bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 text-blue-700 dark:text-blue-300 shadow-lg shadow-blue-500/10 dark:shadow-blue-500/5 scale-[1.02]'
+                    ? 'text-blue-700 dark:text-blue-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 dark:hover:from-gray-800/50 dark:hover:to-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
               title={item.description}
             >
-              {/* Active indicator - left border accent */}
-              <div className={`
-                absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 rounded-r-full shadow-lg shadow-blue-500/50
-                transition-all duration-300
-                ${active && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
-              `}></div>
 
               <span className={`
                 flex-shrink-0 transition-all duration-300
@@ -388,6 +429,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             </Link>
           </>
         )}
+        </div>
       </nav>
 
       {/* Toggle Button */}

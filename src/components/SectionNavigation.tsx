@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useScrollSpy } from '@/lib/hooks/use-scroll-spy';
 import { ResumeContent } from '@/lib/types';
 import DashboardLogo from './DashboardLogo';
@@ -71,6 +71,9 @@ export default function SectionNavigation({
 }: SectionNavigationProps) {
   // State for expanded sections
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['experience', 'education', 'projects']));
+  const sectionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
+  const navContainerRef = useRef<HTMLDivElement | null>(null);
 
   const toggleSection = (sectionId: string) => {
     const newExpanded = new Set(expandedSections);
@@ -83,7 +86,7 @@ export default function SectionNavigation({
   };
 
   // Define all resume sections with nested items
-  const sections: NavSection[] = [
+  const sections: NavSection[] = useMemo(() => [
     {
       id: 'contact',
       label: 'Contact',
@@ -155,7 +158,7 @@ export default function SectionNavigation({
         label: proj.name || 'Untitled Project',
       })) || [],
     },
-  ];
+  ], [content]);
 
   const sectionIds = sections.map(s => s.id);
   // Add all nested item IDs for scroll-spy
@@ -165,7 +168,7 @@ export default function SectionNavigation({
   
   const { activeSection, scrollToSection } = useScrollSpy({
     sectionIds: [...sectionIds, ...allItemIds],
-    smoothScroll: true,
+    smoothScroll: false, // Disabled for now
   });
 
   const handleSectionClick = (sectionId: string) => {
@@ -175,6 +178,31 @@ export default function SectionNavigation({
       onMobileClose();
     }
   };
+
+  // Update indicator position when active section changes (desktop)
+  useEffect(() => {
+    if (mobileMode) return;
+    
+    // Find the parent section index (not nested item)
+    const activeIndex = sections.findIndex(s => 
+      s.id === activeSection || s.items?.some(item => item.id === activeSection)
+    );
+    
+    if (activeIndex === -1) return;
+    
+    const button = sectionRefs.current[activeIndex];
+    const container = navContainerRef.current;
+    
+    if (!button || !container) return;
+    
+    const containerRect = container.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    
+    setIndicatorStyle({
+      top: buttonRect.top - containerRect.top,
+      height: buttonRect.height,
+    });
+  }, [activeSection, mobileMode, expandedSections]);
 
   // Check if a section or its children are active
   const isSectionOrChildActive = (section: NavSection) => {
@@ -186,7 +214,7 @@ export default function SectionNavigation({
   };
 
   // Render a navigation section with optional nested items
-  const renderNavSection = (section: NavSection, isCollapsed = false) => {
+  const renderNavSection = (section: NavSection, isCollapsed = false, ref?: React.Ref<HTMLButtonElement>) => {
     const isActive = activeSection === section.id;
     const hasActiveChild = section.items?.some(item => item.id === activeSection);
     const isExpanded = expandedSections.has(section.id);
@@ -196,6 +224,7 @@ export default function SectionNavigation({
       <div key={section.id}>
         {/* Main section button */}
         <button
+          ref={ref}
           onClick={() => {
             if (hasItems && !isCollapsed) {
               toggleSection(section.id);
@@ -210,23 +239,12 @@ export default function SectionNavigation({
             transition-all duration-300 ease-in-out
             ${
               isActive || hasActiveChild
-                ? 'bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/40 dark:to-indigo-900/40 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
+                ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                 : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 dark:hover:from-purple-900/20 dark:hover:to-indigo-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
             }
           `}
           title={isCollapsed ? section.label : undefined}
         >
-          {/* Active indicator */}
-          <div
-            className={`
-              absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 
-              bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 
-              rounded-r-full shadow-lg shadow-purple-500/50
-              transition-all duration-300
-              ${(isActive || hasActiveChild) && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
-            `}
-          ></div>
-
           {/* Icon */}
           <span
             className={`
@@ -474,7 +492,35 @@ export default function SectionNavigation({
 
       {/* Navigation Items */}
       <nav className="flex-1 pt-6 px-4 space-y-1.5 overflow-y-auto min-h-0">
-        {sections.map((section) => renderNavSection(section, isCollapsed))}
+        <div ref={navContainerRef} className="relative space-y-1.5">
+          {/* Animated Selection Indicator */}
+          <div
+            className="absolute left-0 right-0 bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/40 dark:to-indigo-900/40 rounded-xl shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 pointer-events-none transition-all duration-500 ease-out"
+            style={{
+              transform: `translateY(${indicatorStyle.top}px)`,
+              height: `${indicatorStyle.height}px`,
+              opacity: indicatorStyle.height > 0 ? 1 : 0,
+            }}
+          />
+
+          {/* Active indicator - left border accent */}
+          <div
+            className="absolute left-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 rounded-r-full shadow-lg shadow-purple-500/50 pointer-events-none transition-all duration-500 ease-out"
+            style={{
+              top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
+              height: '32px',
+              opacity: indicatorStyle.height > 0 && !isCollapsed ? 1 : 0,
+            }}
+          />
+
+          {sections.map((section, index) => (
+            <React.Fragment key={section.id}>
+              {renderNavSection(section, isCollapsed, (el) => {
+                sectionRefs.current[index] = el;
+              })}
+            </React.Fragment>
+          ))}
+        </div>
       </nav>
 
       {/* Toggle Button */}
