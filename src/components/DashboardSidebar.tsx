@@ -34,8 +34,8 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   const isCollapsed = state.sidebarCollapsed;
   const navRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const devNavRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const navContainerRef = useRef<HTMLDivElement | null>(null);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
-  const [devIndicatorStyle, setDevIndicatorStyle] = useState({ top: 0, height: 0 });
   const [optimisticActiveIndex, setOptimisticActiveIndex] = useState<number>(-1);
   const [optimisticDevPage, setOptimisticDevPage] = useState<string | null>(null);
 
@@ -96,75 +96,48 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
     return pathname?.startsWith(href);
   };
 
-  // Update indicator position - use optimistic state for instant feedback
+  // Update indicator position - unified across both sections
   useEffect(() => {
     // Check if we're on a developer page
     const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-showcase'];
     const isOnDevPage = optimisticDevPage || devPages.some(page => pathname === page);
     
-    // Hide main menu indicator if on a developer page
+    let activeElement: HTMLAnchorElement | null = null;
+    
     if (isOnDevPage) {
-      setIndicatorStyle({ top: 0, height: 0 });
-      return;
+      // Developer section is active
+      const activeDevIndex = optimisticDevPage 
+        ? devPages.indexOf(optimisticDevPage)
+        : devPages.findIndex(page => pathname === page);
+      
+      if (activeDevIndex !== -1) {
+        activeElement = devNavRefs.current[activeDevIndex];
+      }
+    } else {
+      // Main menu is active
+      const activeIndex = optimisticActiveIndex >= 0 
+        ? optimisticActiveIndex 
+        : navItems.findIndex(item => isActive(item.href));
+      
+      if (activeIndex !== -1) {
+        activeElement = navRefs.current[activeIndex];
+      }
     }
     
-    // Prefer optimistic state if set, otherwise fall back to pathname-based detection
-    const activeIndex = optimisticActiveIndex >= 0 
-      ? optimisticActiveIndex 
-      : navItems.findIndex(item => isActive(item.href));
-    
-    if (activeIndex !== -1) {
-      const activeElement = navRefs.current[activeIndex];
-      if (activeElement) {
-        const parent = activeElement.parentElement;
-        if (parent) {
-          const parentRect = parent.getBoundingClientRect();
-          const elementRect = activeElement.getBoundingClientRect();
-          
-          setIndicatorStyle({
-            top: elementRect.top - parentRect.top,
-            height: elementRect.height,
-          });
-        }
-      }
+    if (activeElement && navContainerRef.current) {
+      const containerRect = navContainerRef.current.getBoundingClientRect();
+      const elementRect = activeElement.getBoundingClientRect();
+      
+      setIndicatorStyle({
+        top: elementRect.top - containerRect.top,
+        height: elementRect.height,
+      });
     } else {
       setIndicatorStyle({ top: 0, height: 0 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, optimisticActiveIndex, optimisticDevPage, isCollapsed]);
 
-  // Update developer section indicator position
-  useEffect(() => {
-    const devPages = [
-      '/dashboard/dev',
-      '/dashboard/color-debug',
-      '/dashboard/test-autofill',
-      '/dashboard/ui-showcase'
-    ];
-    
-    const activeDevIndex = optimisticDevPage 
-      ? devPages.indexOf(optimisticDevPage)
-      : devPages.findIndex(page => pathname === page);
-    
-    if (activeDevIndex !== -1 && devNavRefs.current[activeDevIndex]) {
-      const activeElement = devNavRefs.current[activeDevIndex];
-      if (activeElement) {
-        const parent = activeElement.parentElement;
-        if (parent) {
-          const parentRect = parent.getBoundingClientRect();
-          const elementRect = activeElement.getBoundingClientRect();
-          
-          setDevIndicatorStyle({
-            top: elementRect.top - parentRect.top,
-            height: elementRect.height,
-          });
-        }
-      }
-    } else {
-      setDevIndicatorStyle({ top: 0, height: 0 });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, optimisticDevPage, isCollapsed]);
 
   return (
     <aside className={`
@@ -182,9 +155,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
       </div>
 
       {/* Navigation Items - Start from top */}
-      <nav className="flex-1 pt-6 px-4 space-y-1.5 overflow-y-auto min-h-0">
-        <div className="relative space-y-1.5">
-          {/* Animated Selection Indicator */}
+      <nav className="flex-1 pt-6 px-4 overflow-y-auto min-h-0">
+        <div ref={navContainerRef} className="relative space-y-1.5">
+          {/* Unified Animated Selection Indicator */}
           <div
             className="absolute left-0 right-0 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-xl shadow-lg shadow-blue-500/10 dark:shadow-blue-500/5 pointer-events-none transition-all duration-500 ease-out"
             style={{
@@ -299,26 +272,6 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
               </div>
             </div>
-            <div className="relative space-y-1.5">
-              {/* Animated Selection Indicator for Developer Section */}
-              <div
-                className="absolute left-0 right-0 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 rounded-xl shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 pointer-events-none transition-all duration-500 ease-out"
-                style={{
-                  transform: `translateY(${devIndicatorStyle.top}px)`,
-                  height: `${devIndicatorStyle.height}px`,
-                  opacity: devIndicatorStyle.height > 0 ? 1 : 0,
-                }}
-              />
-
-              {/* Active indicator - left border accent */}
-              <div
-                className="absolute left-0 w-1 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50 pointer-events-none transition-all duration-500 ease-out"
-                style={{
-                  top: `${devIndicatorStyle.top + devIndicatorStyle.height / 2 - 16}px`,
-                  height: '32px',
-                  opacity: devIndicatorStyle.height > 0 && !isCollapsed ? 1 : 0,
-                }}
-              />
             <Link
               ref={(el) => { devNavRefs.current[0] = el; }}
               href="/dashboard/dev"
@@ -512,7 +465,6 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 UI Showcase
               </span>
             </Link>
-            </div>
           </>
         )}
         </div>
