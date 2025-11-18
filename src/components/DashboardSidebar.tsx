@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useMemo, useState, useRef, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
 import DashboardLogo from './DashboardLogo';
@@ -32,7 +33,11 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   const { state, toggleSidebar } = useDashboardState();
   const isCollapsed = state.sidebarCollapsed;
   const navRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const devNavRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
+  const [devIndicatorStyle, setDevIndicatorStyle] = useState({ top: 0, height: 0 });
+  const [optimisticActiveIndex, setOptimisticActiveIndex] = useState<number>(-1);
+  const [optimisticDevPage, setOptimisticDevPage] = useState<string | null>(null);
 
   // Calculate total color issues for debug badge
   const totalColorIssues = useMemo(() => {
@@ -91,9 +96,23 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
     return pathname?.startsWith(href);
   };
 
-  // Update indicator position when active nav changes
+  // Update indicator position - use optimistic state for instant feedback
   useEffect(() => {
-    const activeIndex = navItems.findIndex(item => isActive(item.href));
+    // Check if we're on a developer page
+    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-showcase'];
+    const isOnDevPage = optimisticDevPage || devPages.some(page => pathname === page);
+    
+    // Hide main menu indicator if on a developer page
+    if (isOnDevPage) {
+      setIndicatorStyle({ top: 0, height: 0 });
+      return;
+    }
+    
+    // Prefer optimistic state if set, otherwise fall back to pathname-based detection
+    const activeIndex = optimisticActiveIndex >= 0 
+      ? optimisticActiveIndex 
+      : navItems.findIndex(item => isActive(item.href));
+    
     if (activeIndex !== -1) {
       const activeElement = navRefs.current[activeIndex];
       if (activeElement) {
@@ -108,9 +127,44 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
           });
         }
       }
+    } else {
+      setIndicatorStyle({ top: 0, height: 0 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [pathname, optimisticActiveIndex, optimisticDevPage, isCollapsed]);
+
+  // Update developer section indicator position
+  useEffect(() => {
+    const devPages = [
+      '/dashboard/dev',
+      '/dashboard/color-debug',
+      '/dashboard/test-autofill',
+      '/dashboard/ui-showcase'
+    ];
+    
+    const activeDevIndex = optimisticDevPage 
+      ? devPages.indexOf(optimisticDevPage)
+      : devPages.findIndex(page => pathname === page);
+    
+    if (activeDevIndex !== -1 && devNavRefs.current[activeDevIndex]) {
+      const activeElement = devNavRefs.current[activeDevIndex];
+      if (activeElement) {
+        const parent = activeElement.parentElement;
+        if (parent) {
+          const parentRect = parent.getBoundingClientRect();
+          const elementRect = activeElement.getBoundingClientRect();
+          
+          setDevIndicatorStyle({
+            top: elementRect.top - parentRect.top,
+            height: elementRect.height,
+          });
+        }
+      }
+    } else {
+      setDevIndicatorStyle({ top: 0, height: 0 });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, optimisticDevPage, isCollapsed]);
 
   return (
     <aside className={`
@@ -159,6 +213,13 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 navRefs.current[index] = el;
               }}
               href={item.href}
+              onClick={() => {
+                // Immediately update UI with optimistic state using flushSync
+                flushSync(() => {
+                  setOptimisticActiveIndex(index);
+                  setOptimisticDevPage(null); // Clear dev menu selection
+                });
+              }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
@@ -234,29 +295,49 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
               </div>
             </div>
+            <div className="relative space-y-1.5">
+              {/* Animated Selection Indicator for Developer Section */}
+              <div
+                className="absolute left-0 right-0 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 rounded-xl shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 pointer-events-none transition-all duration-500 ease-out"
+                style={{
+                  transform: `translateY(${devIndicatorStyle.top}px)`,
+                  height: `${devIndicatorStyle.height}px`,
+                  opacity: devIndicatorStyle.height > 0 ? 1 : 0,
+                }}
+              />
+
+              {/* Active indicator - left border accent */}
+              <div
+                className="absolute left-0 w-1 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50 pointer-events-none transition-all duration-500 ease-out"
+                style={{
+                  top: `${devIndicatorStyle.top + devIndicatorStyle.height / 2 - 16}px`,
+                  height: '32px',
+                  opacity: devIndicatorStyle.height > 0 && !isCollapsed ? 1 : 0,
+                }}
+              />
             <Link
+              ref={(el) => { devNavRefs.current[0] = el; }}
               href="/dashboard/dev"
+              onClick={() => {
+                flushSync(() => {
+                  setOptimisticDevPage('/dashboard/dev');
+                  setOptimisticActiveIndex(-1); // Clear main menu selection
+                });
+              }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
-                  pathname === '/dashboard/dev'
-                    ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
+                  (optimisticDevPage === '/dashboard/dev' || pathname === '/dashboard/dev')
+                    ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
               title="Feature flag dashboard"
             >
-              {/* Active indicator */}
-              <div className={`
-                absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50
-                transition-all duration-300
-                ${pathname === '/dashboard/dev' && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
-              `}></div>
-
               <span className={`
                 flex-shrink-0 transition-all duration-300
                 ${isCollapsed ? '' : 'mr-3.5'}
-                ${pathname === '/dashboard/dev'
+                ${(optimisticDevPage === '/dashboard/dev' || pathname === '/dashboard/dev')
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
@@ -279,28 +360,28 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             </Link>
             {isFeatureEnabled(Feature.COLOR_DEBUG) && (
               <Link
+                ref={(el) => { devNavRefs.current[1] = el; }}
                 href="/dashboard/color-debug"
+                onClick={() => {
+                  flushSync(() => {
+                    setOptimisticDevPage('/dashboard/color-debug');
+                    setOptimisticActiveIndex(-1); // Clear main menu selection
+                  });
+                }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
-                  pathname === '/dashboard/color-debug'
-                    ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
+                  (optimisticDevPage === '/dashboard/color-debug' || pathname === '/dashboard/color-debug')
+                    ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
               title="Debug color schemes"
             >
-              {/* Active indicator for debug page */}
-              <div className={`
-                absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50
-                transition-all duration-300
-                ${pathname === '/dashboard/color-debug' && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
-              `}></div>
-
               <span className={`
                 flex-shrink-0 transition-all duration-300
                 ${isCollapsed ? '' : 'mr-3.5'}
-                ${pathname === '/dashboard/color-debug'
+                ${(optimisticDevPage === '/dashboard/color-debug' || pathname === '/dashboard/color-debug')
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
@@ -341,28 +422,28 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             )}
             {isFeatureEnabled(Feature.AUTO_FILL) && (
               <Link
+                ref={(el) => { devNavRefs.current[2] = el; }}
                 href="/dashboard/test-autofill"
+                onClick={() => {
+                  flushSync(() => {
+                    setOptimisticDevPage('/dashboard/test-autofill');
+                    setOptimisticActiveIndex(-1); // Clear main menu selection
+                  });
+                }}
                 className={`
                   group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                   ${
-                    pathname === '/dashboard/test-autofill'
-                      ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
+                    (optimisticDevPage === '/dashboard/test-autofill' || pathname === '/dashboard/test-autofill')
+                      ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                   }
                 `}
                 title="Test autofill functionality"
               >
-                {/* Active indicator */}
-                <div className={`
-                  absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50
-                  transition-all duration-300
-                  ${pathname === '/dashboard/test-autofill' && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
-                `}></div>
-
                 <span className={`
                   flex-shrink-0 transition-all duration-300
                   ${isCollapsed ? '' : 'mr-3.5'}
-                  ${pathname === '/dashboard/test-autofill'
+                  ${(optimisticDevPage === '/dashboard/test-autofill' || pathname === '/dashboard/test-autofill')
                     ? 'text-purple-600 dark:text-purple-400 scale-110'
                     : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                   }
@@ -385,28 +466,28 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               </Link>
             )}
             <Link
+              ref={(el) => { devNavRefs.current[3] = el; }}
               href="/dashboard/ui-showcase"
+              onClick={() => {
+                flushSync(() => {
+                  setOptimisticDevPage('/dashboard/ui-showcase');
+                  setOptimisticActiveIndex(-1); // Clear main menu selection
+                });
+              }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
                 ${
-                  pathname === '/dashboard/ui-showcase'
-                    ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
+                  (optimisticDevPage === '/dashboard/ui-showcase' || pathname === '/dashboard/ui-showcase')
+                    ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
               title="UI component showcase"
             >
-              {/* Active indicator */}
-              <div className={`
-                absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-purple-500 via-pink-500 to-purple-500 rounded-r-full shadow-lg shadow-purple-500/50
-                transition-all duration-300
-                ${pathname === '/dashboard/ui-showcase' && !isCollapsed ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
-              `}></div>
-
               <span className={`
                 flex-shrink-0 transition-all duration-300
                 ${isCollapsed ? '' : 'mr-3.5'}
-                ${pathname === '/dashboard/ui-showcase'
+                ${(optimisticDevPage === '/dashboard/ui-showcase' || pathname === '/dashboard/ui-showcase')
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
@@ -427,6 +508,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 UI Showcase
               </span>
             </Link>
+            </div>
           </>
         )}
         </div>
