@@ -205,7 +205,11 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
           />
 
         {navItems.map((item, index) => {
-          const active = isActive(item.href);
+          // Use optimistic state for immediate visual feedback
+          // When optimistic state is set, ONLY use that - ignore pathname
+          const active = optimisticActiveIndex >= 0 
+            ? (optimisticActiveIndex === index && !optimisticDevPage)
+            : (!optimisticDevPage && isActive(item.href));
           return (
             <Link
               key={item.href}
@@ -221,7 +225,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 });
               }}
               className={`
-                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
                 ${
                   active
                     ? 'text-blue-700 dark:text-blue-300 scale-[1.02]'
@@ -232,7 +236,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             >
 
               <span className={`
-                flex-shrink-0 transition-all duration-300
+                flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
                 ${active
                   ? 'text-blue-600 dark:text-blue-400 scale-110'
@@ -325,9 +329,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 });
               }}
               className={`
-                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
                 ${
-                  (optimisticDevPage === '/dashboard/dev' || pathname === '/dashboard/dev')
+                  (optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
@@ -335,9 +339,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               title="Feature flag dashboard"
             >
               <span className={`
-                flex-shrink-0 transition-all duration-300
+                flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
-                ${(optimisticDevPage === '/dashboard/dev' || pathname === '/dashboard/dev')
+                ${(optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
@@ -369,9 +373,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                   });
                 }}
               className={`
-                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
                 ${
-                  (optimisticDevPage === '/dashboard/color-debug' || pathname === '/dashboard/color-debug')
+                  (optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
@@ -379,9 +383,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               title="Debug color schemes"
             >
               <span className={`
-                flex-shrink-0 transition-all duration-300
+                flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
-                ${(optimisticDevPage === '/dashboard/color-debug' || pathname === '/dashboard/color-debug')
+                ${(optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
@@ -431,9 +435,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                   });
                 }}
                 className={`
-                  group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
+                  group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
                   ${
-                    (optimisticDevPage === '/dashboard/test-autofill' || pathname === '/dashboard/test-autofill')
+                    (optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
                       ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                   }
@@ -441,9 +445,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 title="Test autofill functionality"
               >
                 <span className={`
-                  flex-shrink-0 transition-all duration-300
+                  flex-shrink-0 transition-none
                   ${isCollapsed ? '' : 'mr-3.5'}
-                  ${(optimisticDevPage === '/dashboard/test-autofill' || pathname === '/dashboard/test-autofill')
+                  ${(optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
                     ? 'text-purple-600 dark:text-purple-400 scale-110'
                     : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                   }
@@ -475,9 +479,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 });
               }}
               className={`
-                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
                 ${
-                  (optimisticDevPage === '/dashboard/ui-showcase' || pathname === '/dashboard/ui-showcase')
+                  (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-showcase' : pathname === '/dashboard/ui-showcase')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
@@ -485,9 +489,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               title="UI component showcase"
             >
               <span className={`
-                flex-shrink-0 transition-all duration-300
+                flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
-                ${(optimisticDevPage === '/dashboard/ui-showcase' || pathname === '/dashboard/ui-showcase')
+                ${(optimisticDevPage ? optimisticDevPage === '/dashboard/ui-showcase' : pathname === '/dashboard/ui-showcase')
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
