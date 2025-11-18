@@ -114,7 +114,7 @@ function DemoPageContent() {
     const TemplateComponent = getTemplateComponent(theme);
     return (
       <Suspense fallback={
-        <div className="w-full h-[1056px] flex items-center justify-center bg-white rounded-lg shadow-sm">
+        <div className="w-full h-[1056px] flex items-center justify-center bg-transparent rounded-lg shadow-sm">
           <Loading size="lg" color="text-blue-600" />
         </div>
       }>
