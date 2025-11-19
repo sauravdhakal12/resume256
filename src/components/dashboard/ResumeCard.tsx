@@ -46,7 +46,7 @@ function ResumeCard({
       )}
       
       {/* Subtle gradient overlay on card */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/5 via-brand-accent/5 to-brand-secondary/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 
       {/* Template Preview */}
       <div
@@ -63,7 +63,7 @@ function ResumeCard({
         {/* Premium hover overlay with glassmorphism */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
           <div className="transform translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-white/20 dark:border-gray-700/50">
-            <svg className="w-8 h-8 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-8 h-8 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
@@ -72,7 +72,7 @@ function ResumeCard({
 
         {/* Premium view count badge */}
         {resume.view_count > 0 && (
-          <div className="absolute top-3 right-3 bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-500 dark:to-pink-500 text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg backdrop-blur-sm z-10 border border-white/20">
+          <div className="absolute top-3 right-3 bg-gradient-to-r from-brand-accent to-brand-secondary text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg backdrop-blur-sm z-10 border border-white/20">
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -86,7 +86,7 @@ function ResumeCard({
       <div className="relative p-5 flex-1 flex flex-col">
         {/* Title with gradient on hover */}
         <h3
-          className="text-base font-bold text-gray-900 dark:text-gray-100 mb-4 line-clamp-1 group-hover/card:bg-gradient-to-r group-hover/card:from-blue-600 group-hover/card:to-purple-600 group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300 dark:group-hover/card:from-blue-300 dark:group-hover/card:to-purple-300"
+          className="text-base font-bold text-foreground mb-4 line-clamp-1 group-hover/card:bg-gradient-to-r group-hover/card:from-brand-primary group-hover/card:to-brand-accent group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300"
           title={resume.title}
         >
           {resume.title}
@@ -105,7 +105,7 @@ function ResumeCard({
           {/* Edit */}
           <Link
             href={`/dashboard/resumes/${resume.id}/edit`}
-            className="group/btn p-2.5 text-indigo-600 dark:text-indigo-400 hover:bg-gradient-to-br hover:from-indigo-50 hover:to-blue-50 dark:hover:from-indigo-900/30 dark:hover:to-blue-900/30 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
+            className="group/btn p-2.5 text-brand-accent hover:bg-gradient-to-br hover:from-brand-accent-bg hover:to-brand-primary-bg dark:hover:from-brand-accent-bg-dark/30 dark:hover:to-brand-primary-bg-dark/30 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
             title="Edit resume"
           >
             <svg className="w-4 h-4 group-hover/btn:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -116,7 +116,7 @@ function ResumeCard({
           {/* Share */}
           <button
             onClick={() => onShare(resume.id)}
-            className="group/btn p-2.5 text-blue-600 dark:text-blue-400 hover:bg-gradient-to-br hover:from-blue-50 hover:to-cyan-50 dark:hover:from-blue-900/30 dark:hover:to-cyan-900/30 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
+            className="group/btn p-2.5 text-brand-primary hover:bg-gradient-to-br hover:from-brand-primary-bg hover:to-brand-secondary-bg dark:hover:from-brand-primary-bg-dark/30 dark:hover:to-brand-secondary-bg-dark/30 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
             title="Manage share links"
           >
             <svg className="w-4 h-4 group-hover/btn:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +127,7 @@ function ResumeCard({
           {/* Duplicate */}
           <button
             onClick={() => onDuplicate(resume.id, resume.title)}
-            className="group/btn p-2.5 text-emerald-600 dark:text-emerald-400 hover:bg-gradient-to-br hover:from-emerald-50 hover:to-teal-50 dark:hover:from-emerald-900/20 dark:hover:to-teal-900/20 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
+            className="group/btn p-2.5 text-success hover:bg-gradient-to-br hover:from-success-bg hover:to-success-bg dark:hover:from-success-bg/20 dark:hover:to-success-bg/20 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
             title="Create a copy of this resume"
           >
             <svg className="w-4 h-4 group-hover/btn:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,7 +138,7 @@ function ResumeCard({
           {/* Archive */}
           <button
             onClick={() => onArchive(resume.id, resume.is_archived)}
-            className="group/btn p-2.5 text-gray-600 dark:text-gray-400 hover:bg-gradient-to-br hover:from-amber-50 hover:to-yellow-50 dark:hover:from-amber-900/30 dark:hover:to-yellow-900/30 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
+            className="group/btn p-2.5 text-muted hover:bg-gradient-to-br hover:from-warning-bg hover:to-warning-bg dark:hover:from-warning-bg/30 dark:hover:to-warning-bg/30 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center"
             title={resume.is_archived ? 'Unarchive resume' : 'Archive resume'}
           >
             <svg className="w-4 h-4 group-hover/btn:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -151,8 +151,8 @@ function ResumeCard({
             onClick={() => onDelete(resume.id)}
             className={`group/btn p-2.5 rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg flex items-center justify-center ${
               isConfirmDelete
-                ? 'bg-gradient-to-r from-orange-500 to-red-500 dark:from-orange-600 dark:to-red-600 text-white hover:from-orange-600 hover:to-red-600'
-                : 'text-red-600 dark:text-red-400 hover:bg-gradient-to-br hover:from-red-50 hover:to-orange-50 dark:hover:from-red-900/30 dark:hover:to-orange-900/30'
+                ? 'bg-gradient-to-r from-warning to-danger text-white hover:from-warning-hover hover:to-danger-hover'
+                : 'text-danger hover:bg-gradient-to-br hover:from-danger-bg hover:to-warning-bg dark:hover:from-danger-bg/30 dark:hover:to-warning-bg/30'
             }`}
             title={isConfirmDelete ? 'Click again to confirm delete' : 'Delete resume'}
           >

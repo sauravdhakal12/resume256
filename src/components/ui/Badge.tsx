@@ -103,12 +103,12 @@ export function Badge({
       neutral: 'bg-transparent border-2 border-gray-500 text-gray-500 dark:border-gray-400 dark:text-gray-400',
     },
     soft: {
-      primary: 'bg-blue-100 dark:bg-blue-900/30 text-brand-primary',
-      secondary: 'bg-sky-100 dark:bg-sky-900/30 text-brand-secondary',
-      success: 'bg-success-bg dark:bg-emerald-900/30 text-success',
-      warning: 'bg-warning-bg dark:bg-amber-900/30 text-warning',
-      danger: 'bg-danger-bg dark:bg-red-900/30 text-danger',
-      info: 'bg-info-bg dark:bg-cyan-900/30 text-info',
+      primary: 'bg-brand-primary-bg dark:bg-brand-primary-bg-dark/30 text-brand-primary',
+      secondary: 'bg-brand-secondary-bg dark:bg-brand-secondary-bg-dark/30 text-brand-secondary',
+      success: 'bg-success-bg dark:bg-success-bg text-success',
+      warning: 'bg-warning-bg dark:bg-warning-bg text-warning',
+      danger: 'bg-danger-bg dark:bg-danger-bg text-danger',
+      info: 'bg-info-bg dark:bg-info-bg text-info',
       neutral: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300',
     },
   };

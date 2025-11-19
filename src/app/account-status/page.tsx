@@ -33,16 +33,16 @@ export default async function AccountStatusPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-brand-primary-bg to-brand-accent-bg dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
         {/* Pending Deletion Status */}
         {accountStatus === 'pending_deletion' && (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-border">
             {/* Warning Icon */}
             <div className="flex justify-center mb-6">
-              <div className="w-20 h-20 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center">
+              <div className="w-20 h-20 bg-warning-bg dark:bg-warning-bg-dark/30 rounded-full flex items-center justify-center">
                 <svg
-                  className="w-12 h-12 text-yellow-600 dark:text-yellow-400"
+                  className="w-12 h-12 text-warning"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -58,20 +58,20 @@ export default async function AccountStatusPage() {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-4">
+            <h1 className="text-3xl font-bold text-center text-foreground mb-4">
               Account Pending Deletion
             </h1>
 
             {/* Message */}
-            <div className="space-y-4 text-gray-700 dark:text-gray-300 mb-8">
+            <div className="space-y-4 text-foreground mb-8">
               <p className="text-center text-lg">
                 Your account is scheduled for permanent deletion.
               </p>
 
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+              <div className="bg-warning-bg dark:bg-warning-bg-dark/20 border border-warning rounded-lg p-4">
                 <div className="flex items-start space-x-3">
                   <svg
-                    className="w-6 h-6 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-0.5"
+                    className="w-6 h-6 text-warning flex-shrink-0 mt-0.5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -104,10 +104,10 @@ export default async function AccountStatusPage() {
                 </div>
               </div>
 
-              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+              <div className="bg-info-bg dark:bg-info-bg-dark/20 border border-info rounded-lg p-4">
                 <div className="flex items-start space-x-3">
                   <svg
-                    className="w-6 h-6 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5"
+                    className="w-6 h-6 text-info flex-shrink-0 mt-0.5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -120,14 +120,14 @@ export default async function AccountStatusPage() {
                     />
                   </svg>
                   <div className="flex-1">
-                    <p className="font-semibold text-blue-900 dark:text-blue-200 mb-2">
+                    <p className="font-semibold text-foreground mb-2">
                       Changed your mind?
                     </p>
-                    <p className="text-sm text-blue-800 dark:text-blue-300">
+                    <p className="text-sm text-foreground">
                       If you would like to cancel the deletion, please contact our support team at{' '}
                       <a
                         href={`mailto:${supportEmail}`}
-                        className="font-semibold underline hover:text-blue-600 dark:hover:text-blue-400"
+                        className="font-semibold underline hover:text-info"
                       >
                         {supportEmail}
                       </a>
@@ -157,12 +157,12 @@ export default async function AccountStatusPage() {
 
         {/* Banned Status */}
         {accountStatus === 'banned' && (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-border">
             {/* Ban Icon */}
             <div className="flex justify-center mb-6">
-              <div className="w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center">
+              <div className="w-20 h-20 bg-danger-bg dark:bg-danger-bg-dark/30 rounded-full flex items-center justify-center">
                 <svg
-                  className="w-12 h-12 text-red-600 dark:text-red-400"
+                  className="w-12 h-12 text-danger"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -178,27 +178,27 @@ export default async function AccountStatusPage() {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-4">
+            <h1 className="text-3xl font-bold text-center text-foreground mb-4">
               Account Suspended
             </h1>
 
             {/* Message */}
-            <div className="space-y-4 text-gray-700 dark:text-gray-300 mb-8">
+            <div className="space-y-4 text-foreground mb-8">
               <p className="text-center text-lg">
                 Your account has been suspended and you cannot access the dashboard.
               </p>
 
               {bannedReason && (
-                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-                  <p className="font-semibold text-red-900 dark:text-red-200 mb-2">Reason:</p>
-                  <p className="text-sm text-red-800 dark:text-red-300">{bannedReason}</p>
+                <div className="bg-danger-bg dark:bg-danger-bg-dark/20 border border-danger rounded-lg p-4">
+                  <p className="font-semibold text-foreground mb-2">Reason:</p>
+                  <p className="text-sm text-foreground">{bannedReason}</p>
                 </div>
               )}
 
-              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+              <div className="bg-info-bg dark:bg-info-bg-dark/20 border border-info rounded-lg p-4">
                 <div className="flex items-start space-x-3">
                   <svg
-                    className="w-6 h-6 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5"
+                    className="w-6 h-6 text-info flex-shrink-0 mt-0.5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

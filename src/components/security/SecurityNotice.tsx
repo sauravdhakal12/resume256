@@ -7,14 +7,14 @@ import { AlertTriangle, Lock, Shield, Info } from 'lucide-react';
 
 export function SecurityNotice() {
   return (
-    <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg shadow-sm">
+    <div className="bg-warning-bg border-l-4 border-warning p-6 rounded-r-lg shadow-sm">
       <div className="flex items-start">
-        <AlertTriangle className="h-6 w-6 text-yellow-600 mt-0.5 mr-3 flex-shrink-0" />
+        <AlertTriangle className="h-6 w-6 text-warning mt-0.5 mr-3 flex-shrink-0" />
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-yellow-900 mb-2">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             🔐 Encryption Key Security Notice
           </h3>
-          <p className="text-yellow-800 text-sm mb-4">
+          <p className="text-foreground text-sm mb-4">
             Your encryption key is stored in your browser{"'"}s IndexedDB. While this provides
             zero-knowledge security (the server never sees your key), you must protect your
             device to keep your data secure.
@@ -76,14 +76,14 @@ export function SecurityNotice() {
 
 export function CompactSecurityNotice() {
   return (
-    <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+    <div className="bg-info-bg border border-info p-4 rounded-lg">
       <div className="flex items-start">
-        <Info className="h-5 w-5 text-blue-600 mt-0.5 mr-2 flex-shrink-0" />
+        <Info className="h-5 w-5 text-info mt-0.5 mr-2 flex-shrink-0" />
         <div className="flex-1">
-          <h4 className="text-sm font-semibold text-blue-900 mb-1">
+          <h4 className="text-sm font-semibold text-foreground mb-1">
             Zero-Knowledge Encryption
           </h4>
-          <p className="text-blue-800 text-xs">
+          <p className="text-foreground text-xs">
             Your encryption key is stored locally in your browser. The server never sees your
             key or plaintext data. Always lock your device and backup your key securely.
           </p>

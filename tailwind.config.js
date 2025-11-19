@@ -12,21 +12,34 @@ module.exports = {
       colors: {
         foreground: 'var(--color-foreground)',
         background: 'var(--color-background)',
+        'text-on-color': 'var(--color-text-on-color)',
         brand: {
           primary: 'var(--color-brand-primary)',
           'primary-hover': 'var(--color-brand-primary-hover)',
           'primary-light': 'var(--color-brand-primary-light)',
           'primary-dark': 'var(--color-brand-primary-dark)',
+          'primary-bg': 'var(--color-brand-primary-bg)',
+          'primary-bg-dark': 'var(--color-brand-primary-bg-dark)',
           secondary: 'var(--color-brand-secondary)',
           'secondary-hover': 'var(--color-brand-secondary-hover)',
           'secondary-light': 'var(--color-brand-secondary-light)',
+          'secondary-bg': 'var(--color-brand-secondary-bg)',
+          'secondary-bg-dark': 'var(--color-brand-secondary-bg-dark)',
           accent: 'var(--color-brand-accent)',
           'accent-hover': 'var(--color-brand-accent-hover)',
           'accent-light': 'var(--color-brand-accent-light)',
+          'accent-bg': 'var(--color-brand-accent-bg)',
+          'accent-bg-dark': 'var(--color-brand-accent-bg-dark)',
           tertiary: 'var(--color-brand-tertiary)',
           'tertiary-hover': 'var(--color-brand-tertiary-hover)',
+          'tertiary-light': 'var(--color-brand-tertiary-light)',
+          'tertiary-bg': 'var(--color-brand-tertiary-bg)',
+          'tertiary-bg-dark': 'var(--color-brand-tertiary-bg-dark)',
           quaternary: 'var(--color-brand-quaternary)',
           'quaternary-hover': 'var(--color-brand-quaternary-hover)',
+          'quaternary-light': 'var(--color-brand-quaternary-light)',
+          'quaternary-bg': 'var(--color-brand-quaternary-bg)',
+          'quaternary-bg-dark': 'var(--color-brand-quaternary-bg-dark)',
         },
         // Semantic Colors
         success: {
@@ -57,6 +70,7 @@ module.exports = {
         muted: {
           DEFAULT: 'var(--color-muted)',
           light: 'var(--color-muted-light)',
+          dark: 'var(--color-muted-dark)',
         },
         border: {
           DEFAULT: 'var(--color-border)',
@@ -67,6 +81,24 @@ module.exports = {
           DEFAULT: 'var(--color-surface)',
           hover: 'var(--color-surface-hover)',
           elevated: 'var(--color-surface-elevated)',
+        },
+        // Neutral grays
+        gray: {
+          50: 'var(--color-gray-50)',
+          100: 'var(--color-gray-100)',
+          200: 'var(--color-gray-200)',
+          300: 'var(--color-gray-300)',
+          400: 'var(--color-gray-400)',
+          500: 'var(--color-gray-500)',
+          600: 'var(--color-gray-600)',
+          700: 'var(--color-gray-700)',
+          800: 'var(--color-gray-800)',
+          900: 'var(--color-gray-900)',
+        },
+        slate: {
+          50: 'var(--color-slate-50)',
+          200: 'var(--color-slate-200)',
+          700: 'var(--color-slate-700)',
         },
       },
       

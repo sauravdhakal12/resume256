@@ -24,6 +24,18 @@
   --color-danger: #ef4444;
   --color-info: #06b6d4;
 
+  /* Background Images (Gradients) - Define for Tailwind v4 */
+  --background-image-gradient-primary: var(--gradient-primary);
+  --background-image-gradient-primary-hover: var(--gradient-primary-hover);
+  --background-image-gradient-secondary: var(--gradient-secondary);
+  --background-image-gradient-secondary-hover: var(--gradient-secondary-hover);
+  --background-image-gradient-accent: var(--gradient-accent);
+  --background-image-gradient-accent-hover: var(--gradient-accent-hover);
+  --background-image-gradient-hero: var(--gradient-hero);
+  --background-image-gradient-glow: var(--gradient-glow);
+  --background-image-gradient-overlay: var(--gradient-overlay);
+  --background-image-gradient-shimmer: var(--gradient-shimmer);
+
   /* Spacing tokens for Tailwind v4 */
   --spacing-0: var(--space-0);
   --spacing-1: var(--space-1);

@@ -20,10 +20,10 @@ export default function Toast({ message, type, onClose, duration = 3000 }: Toast
   }, [duration, onClose]);
 
   const bgColor = {
-    success: 'bg-green-500 dark:bg-green-600',
-    error: 'bg-red-500 dark:bg-red-600',
-    info: 'bg-blue-500 dark:bg-blue-600',
-    warning: 'bg-yellow-500 dark:bg-yellow-600',
+    success: 'bg-success',
+    error: 'bg-danger',
+    info: 'bg-info',
+    warning: 'bg-warning',
   }[type];
 
   const icon = {

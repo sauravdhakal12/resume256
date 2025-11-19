@@ -20,7 +20,7 @@ export default function ColorDebugLink() {
   return (
     <Link
       href="/dashboard/color-debug"
-      className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-gray-800 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-200"
+      className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-foreground hover:bg-brand-accent-bg hover:text-brand-accent transition-all duration-200"
     >
       <svg
         className="w-5 h-5"
@@ -38,7 +38,7 @@ export default function ColorDebugLink() {
       <span>
         Color Debug
         {totalIssues > 0 && (
-          <span className="ml-1 text-orange-600 dark:text-orange-400 font-bold">
+          <span className="ml-1 text-warning font-bold">
             ({totalIssues})
           </span>
         )}

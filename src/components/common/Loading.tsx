@@ -27,7 +27,7 @@ interface LoadingProps {
   center?: boolean;
   
   /**
-   * Custom color for the spinner (defaults to blue-600)
+   * Custom color for the spinner (defaults to brand-primary)
    */
   color?: string;
 }
@@ -41,7 +41,7 @@ export default function Loading({
   className = '',
   fullScreen = false,
   center = false,
-  color = 'text-blue-600',
+  color = 'text-brand-primary',
 }: LoadingProps) {
   // Size mappings
   const sizeClasses = {
@@ -78,7 +78,7 @@ export default function Loading({
 
   if (fullScreen) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         {spinner}
       </div>
     );

@@ -80,18 +80,18 @@ export function Input({
 
   // Base styles
   const baseStyles = 'border-2 rounded-xl bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-medium';
-  
+
   // Size styles
   const sizeStyles = {
     sm: 'px-3 py-2 text-sm',
     md: 'px-4 py-2.5 text-base',
     lg: 'px-5 py-3 text-lg',
   };
-  
+
   // State styles
   const stateStyles = error
     ? 'border-danger focus:ring-danger'
-    : 'border-border dark:border-gray-600 focus:ring-brand-accent';
+    : 'border-border focus:ring-brand-accent';
   
   // Width styles
   const widthStyles = fullWidth ? 'w-full' : '';
@@ -200,11 +200,11 @@ export function Textarea({
 
   // Base styles
   const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-medium resize-vertical';
-  
+
   // State styles
   const stateStyles = error
     ? 'border-danger focus:ring-danger'
-    : 'border-border dark:border-gray-600 focus:ring-brand-accent';
+    : 'border-border focus:ring-brand-accent';
   
   // Width styles
   const widthStyles = fullWidth ? 'w-full' : '';
@@ -301,11 +301,11 @@ export function Select({
 
   // Base styles
   const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-medium appearance-none cursor-pointer';
-  
+
   // State styles
   const stateStyles = error
     ? 'border-danger focus:ring-danger'
-    : 'border-border dark:border-gray-600 focus:ring-brand-accent';
+    : 'border-border focus:ring-brand-accent';
   
   // Width styles
   const widthStyles = fullWidth ? 'w-full' : '';

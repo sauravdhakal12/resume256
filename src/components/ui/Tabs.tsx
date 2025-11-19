@@ -101,21 +101,21 @@ export function Tabs({
   return (
     <div className={className}>
       {/* Tab Navigation */}
-      <nav className="flex gap-2 mb-6 select-none border-b border-gray-200 dark:border-gray-700" aria-label="Tabs">
+      <nav className="flex gap-2 mb-6 select-none border-b border-border" aria-label="Tabs">
         {items.map(item => (
           <button
             key={item.key}
-            className={`relative px-5 py-3 font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 rounded-t-lg
-              ${activeKey === item.key 
-                ? 'text-purple-600 dark:text-purple-400 border-b-2 border-purple-600 dark:border-purple-400 -mb-[2px]' 
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+            className={`relative px-5 py-3 font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-accent/30 rounded-t-lg
+              ${activeKey === item.key
+                ? 'text-brand-accent dark:text-brand-accent-light border-b-2 border-brand-accent dark:border-brand-accent-light -mb-[2px]'
+                : 'text-muted-dark dark:text-muted-light hover:text-foreground dark:hover:text-foreground hover:bg-surface-hover dark:hover:bg-gray-800/50'
               }`}
             aria-current={activeKey === item.key ? 'page' : undefined}
             onClick={() => handleTabChange(item.key)}
           >
             {item.label}
             {item.badge !== undefined && item.badge > 0 && (
-              <span className="ml-2 inline-block bg-purple-600 dark:bg-purple-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+              <span className="ml-2 inline-block bg-brand-accent dark:bg-brand-accent-light text-white text-xs font-bold px-2 py-0.5 rounded-full">
                 {item.badge}
               </span>
             )}

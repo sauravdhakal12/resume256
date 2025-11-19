@@ -69,10 +69,10 @@ export function Card({
   
   // Variant styles
   const variantStyles = {
-    default: 'bg-surface dark:bg-gray-800 border border-border dark:border-gray-700 shadow-lg',
-    glass: 'bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border border-border/50 dark:border-gray-700/50 shadow-xl',
-    elevated: 'bg-surface dark:bg-gray-800 border border-border dark:border-gray-700 shadow-xl',
-    outline: 'bg-transparent border-2 border-border dark:border-gray-700',
+    default: 'bg-surface border border-border shadow-lg',
+    glass: 'bg-surface/80 backdrop-blur-xl border border-border/50 shadow-xl',
+    elevated: 'bg-surface border border-border shadow-xl',
+    outline: 'bg-transparent border-2 border-border',
   };
   
   // Padding styles (using design tokens)
@@ -139,7 +139,7 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div className={`border-b border-border dark:border-gray-700 pb-4 mb-4 ${className}`.trim()}>
+    <div className={`border-b border-border pb-4 mb-4 ${className}`.trim()}>
       {children}
     </div>
   );
@@ -187,7 +187,7 @@ export function CardFooter({
   className?: string;
 }) {
   return (
-    <div className={`border-t border-border dark:border-gray-700 pt-4 mt-4 flex gap-3 ${className}`.trim()}>
+    <div className={`border-t border-border pt-4 mt-4 flex gap-3 ${className}`.trim()}>
       {children}
     </div>
   );

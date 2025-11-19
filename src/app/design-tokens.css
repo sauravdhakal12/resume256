@@ -19,20 +19,32 @@
   --color-brand-primary-hover: #2563eb;  /* blue-600 - Primary hover state */
   --color-brand-primary-light: #60a5fa;  /* blue-400 - Lighter variant */
   --color-brand-primary-dark: #1e40af;   /* blue-800 - Darker variant */
-  
+  --color-brand-primary-bg: #dbeafe;     /* blue-100 - Light background */
+  --color-brand-primary-bg-dark: #1e3a8a; /* blue-900 - Dark background */
+
   --color-brand-secondary: #0ea5e9;      /* sky-500 - Secondary brand color */
   --color-brand-secondary-hover: #0284c7; /* sky-600 - Secondary hover state */
   --color-brand-secondary-light: #38bdf8; /* sky-400 - Lighter variant */
-  
+  --color-brand-secondary-bg: #e0f2fe;   /* sky-100 - Light background */
+  --color-brand-secondary-bg-dark: #0c4a6e; /* sky-900 - Dark background */
+
   --color-brand-accent: #a855f7;         /* purple-500 - Accent color */
   --color-brand-accent-hover: #9333ea;   /* purple-600 - Accent hover state */
   --color-brand-accent-light: #c084fc;   /* purple-400 - Lighter variant */
+  --color-brand-accent-bg: #f3e8ff;      /* purple-100 - Light background */
+  --color-brand-accent-bg-dark: #581c87; /* purple-900 - Dark background */
 
   --color-brand-tertiary: #14b8a6;       /* teal-500 - Tertiary brand color */
   --color-brand-tertiary-hover: #0d9488; /* teal-600 - Tertiary hover state */
+  --color-brand-tertiary-light: #2dd4bf; /* teal-400 - Lighter variant */
+  --color-brand-tertiary-bg: #ccfbf1;    /* teal-100 - Light background */
+  --color-brand-tertiary-bg-dark: #134e4a; /* teal-900 - Dark background */
 
   --color-brand-quaternary: #ec4899;     /* pink-500 - Quaternary brand color */
   --color-brand-quaternary-hover: #db2777; /* pink-600 - Quaternary hover state */
+  --color-brand-quaternary-light: #f472b6; /* pink-400 - Lighter variant */
+  --color-brand-quaternary-bg: #fce7f3;  /* pink-100 - Light background */
+  --color-brand-quaternary-bg-dark: #831843; /* pink-900 - Dark background */
 
   /* ============================================
      SEMANTIC COLORS
@@ -66,16 +78,35 @@
   
   --color-background: #ffffff;           /* Main background */
   --color-foreground: #171717;           /* Main text color */
+  --color-text-on-color: #ffffff;        /* White text on colored backgrounds (buttons, badges) */
   --color-muted: #6b7280;                /* gray-500 - Muted text */
   --color-muted-light: #9ca3af;          /* gray-400 - Lighter muted */
-  
+  --color-muted-dark: #4b5563;           /* gray-600 - Darker muted */
+
   --color-border: #e5e7eb;               /* gray-200 - Default borders */
   --color-border-hover: #d1d5db;         /* gray-300 - Border hover */
   --color-border-focus: var(--color-brand-accent); /* Focus borders */
-  
+
   --color-surface: #ffffff;              /* Card/surface background */
   --color-surface-hover: #f9fafb;        /* gray-50 - Surface hover */
   --color-surface-elevated: #ffffff;     /* Elevated surfaces */
+
+  /* Neutral grays for UI elements */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* Slate colors for text */
+  --color-slate-50: #f8fafc;
+  --color-slate-200: #e2e8f0;
+  --color-slate-700: #334155;
   
   /* ============================================
      GRADIENTS

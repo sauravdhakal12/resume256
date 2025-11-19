@@ -186,7 +186,7 @@ export default function ShareLinksModal({
                 )}
                 <button
                   onClick={handleCreateLink}
-                  className="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded-lg whitespace-nowrap transition-colors font-medium"
+                  className="px-4 py-2 text-sm bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg whitespace-nowrap transition-colors font-medium"
                 >
                   {showAliasInput ? 'Create Link' : '+ New Link'}
                 </button>
@@ -203,7 +203,7 @@ export default function ShareLinksModal({
                 {shareLinks.map((link) => (
                   <div
                     key={link.id}
-                    className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700"
+                    className="p-4 bg-surface dark:bg-gray-900 rounded-lg border border-border"
                   >
                     {editingLinkId === link.id ? (
                       // Edit mode
@@ -226,7 +226,7 @@ export default function ShareLinksModal({
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => handleUpdateLink(link.id)}
-                            className="px-3 py-1.5 text-sm bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
+                            className="px-3 py-1.5 text-sm bg-success hover:bg-success-hover text-white rounded-lg transition-colors"
                           >
                             Save
                           </button>
@@ -258,14 +258,14 @@ export default function ShareLinksModal({
                                 setEditingLinkId(link.id);
                                 setEditAliasValue(link.token);
                               }}
-                              className="px-3 py-1.5 text-xs text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded-lg transition-colors"
+                              className="px-3 py-1.5 text-xs text-brand-primary hover:bg-brand-primary-bg dark:hover:bg-brand-primary-bg-dark/30 rounded-lg transition-colors"
                               title="Edit alias"
                             >
                               Edit
                             </button>
                             <button
                               onClick={() => onDeleteLink(link.id, resumeId)}
-                              className="px-3 py-1.5 text-xs text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-lg transition-colors"
+                              className="px-3 py-1.5 text-xs text-danger hover:bg-danger-bg dark:hover:bg-danger-bg-dark/30 rounded-lg transition-colors"
                               title="Delete link"
                             >
                               Delete
@@ -275,9 +275,9 @@ export default function ShareLinksModal({
                         {/* Link display with actions */}
                         <div className="space-y-2">
                           {/* URL display */}
-                          <div className="p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                            <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Share Link:</div>
-                            <div className="text-sm text-blue-600 dark:text-blue-400 font-mono break-all">
+                          <div className="p-3 bg-white dark:bg-gray-800 rounded-lg border border-border">
+                            <div className="text-xs text-muted mb-1">Share Link:</div>
+                            <div className="text-sm text-brand-primary font-mono break-all">
                               {fullUrls[link.token] || `${window.location.origin}/r/${link.token}#...`}
                             </div>
                           </div>
@@ -291,7 +291,7 @@ export default function ShareLinksModal({
                                   window.open(fullUrl, '_blank');
                                 }
                               }}
-                              className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                              className="flex-1 px-4 py-2 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
                               title="Open link in new tab"
                             >
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -45,7 +45,7 @@ function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: Resume
       <button
         onClick={handleDownload}
         disabled={downloading}
-        className="group relative bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
         aria-label={downloading ? "Generating PDF..." : "Download PDF"}
       >
         {downloading ? (
@@ -84,7 +84,7 @@ function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: Resume
           </svg>
         )}
         {/* Tooltip */}
-        <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+        <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-surface text-foreground text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
           {downloading ? "Generating PDF..." : "Download PDF"}
         </span>
       </button>
@@ -115,7 +115,7 @@ function DemoPageContent() {
     return (
       <Suspense fallback={
         <div className="w-full h-[1056px] flex items-center justify-center bg-transparent rounded-lg shadow-sm">
-          <Loading size="lg" color="text-blue-600" />
+          <Loading size="lg" color="text-brand-primary" />
         </div>
       }>
         <TemplateComponent content={demoResumeContent} colorScheme={colorScheme} />
@@ -147,7 +147,7 @@ function DemoPageContent() {
       {/* Main Content - Vertical Layout */}
       <div className="flex h-[calc(100vh-120px)]">
         {/* Left Sidebar - Vertical Template Scroller */}
-        <div className="w-72 flex-shrink-0 border-r border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
+        <div className="w-72 flex-shrink-0 border-r border-border bg-surface/50 backdrop-blur-sm">
           <TemplatePreviewGrid
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
@@ -156,7 +156,7 @@ function DemoPageContent() {
         </div>
 
         {/* Right Side - Template Preview */}
-        <div className="flex-1 overflow-auto bg-gray-100 dark:bg-gray-800">
+        <div className="flex-1 overflow-auto bg-background">
           <div className="p-8">
             {/* Template Info Panel */}
             <div className="max-w-4xl mx-auto mb-6">
@@ -186,8 +186,8 @@ function DemoPageContent() {
 export default function PublicDemoPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
-        <Loading size="lg" color="text-gray-600 dark:text-gray-400" />
+      <div className="min-h-screen bg-gradient-to-br from-brand-accent-bg via-background to-brand-primary-bg flex items-center justify-center">
+        <Loading size="lg" color="text-muted" />
       </div>
     }>
       <DemoPageContent />

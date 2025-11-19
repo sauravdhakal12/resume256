@@ -68,12 +68,12 @@ export default function PublicResumePage() {
 
   if (error || !resume) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center max-w-md mx-auto px-4">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+          <h1 className="text-2xl font-bold text-foreground mb-2">
             {errorMessage ? '⚠️ Error' : 'Resume Not Found'}
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-muted">
             {errorMessage || 'The resume you\'re looking for doesn\'t exist or has been removed.'}
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function PublicResumePage() {
     return (
       <Suspense fallback={
         <div className="flex items-center justify-center min-h-[80vh]">
-          <div className="animate-pulse text-gray-400">Loading template...</div>
+          <div className="animate-pulse text-muted">Loading template...</div>
         </div>
       }>
         {React.createElement(getTemplateComponent(theme), {
@@ -101,13 +101,13 @@ export default function PublicResumePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 transition-colors print:bg-white print:py-0">
+    <div className="min-h-screen bg-background py-8 transition-colors print:bg-white print:py-0">
       {/* Floating Action Buttons - Hidden when printing */}
       <div className="fixed top-6 right-6 z-50 flex flex-col gap-3 print:hidden">
         <button
           onClick={downloadPdf}
           disabled={downloading}
-          className="group relative bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
           aria-label={downloading ? "Generating PDF..." : "Download PDF"}
         >
           {downloading ? (
@@ -146,7 +146,7 @@ export default function PublicResumePage() {
             </svg>
           )}
           {/* Tooltip */}
-          <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 dark:bg-gray-700 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+          <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-surface text-foreground text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
             {downloading ? "Generating PDF..." : "Download PDF"}
           </span>
         </button>

@@ -88,32 +88,32 @@ export function Button({
   // Variant styles
   const variantStyles = {
     primary: disabled || loading
-      ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-700 hover:to-sky-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-blue-500',
+      ? 'bg-gradient-primary text-text-on-color opacity-60 cursor-not-allowed'
+      : 'bg-gradient-primary hover:bg-gradient-primary-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
 
     secondary: disabled || loading
-      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-emerald-500',
+      ? 'bg-gradient-secondary text-text-on-color opacity-60 cursor-not-allowed'
+      : 'bg-gradient-secondary hover:bg-gradient-secondary-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-success',
 
     accent: disabled || loading
-      ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-purple-500',
+      ? 'bg-gradient-accent text-text-on-color opacity-60 cursor-not-allowed'
+      : 'bg-gradient-accent hover:bg-gradient-accent-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-accent',
 
     outline: disabled || loading
-      ? 'bg-white dark:bg-gray-800 border-2 border-gray-200 text-slate-700 dark:text-gray-300 opacity-60 cursor-not-allowed'
-      : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 border-2 border-slate-200 hover:border-blue-300 text-slate-700 dark:text-gray-300 shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-blue-500',
+      ? 'bg-background border-2 border-border text-foreground opacity-60 cursor-not-allowed'
+      : 'bg-background hover:bg-surface border-2 border-border hover:border-brand-primary-light text-foreground shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
 
     ghost: disabled || loading
-      ? 'bg-transparent text-gray-500 cursor-not-allowed'
-      : 'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 hover:text-blue-600 focus:ring-blue-500',
+      ? 'bg-transparent text-muted cursor-not-allowed'
+      : 'bg-transparent hover:bg-surface text-foreground hover:text-brand-primary focus:ring-brand-primary',
 
     danger: disabled || loading
-      ? 'bg-red-500 text-white opacity-60 cursor-not-allowed'
-      : 'bg-red-500 hover:bg-red-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-red-500',
+      ? 'bg-danger text-text-on-color opacity-60 cursor-not-allowed'
+      : 'bg-danger hover:bg-danger-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-danger',
 
     neutral: disabled || loading
-      ? 'bg-gray-600 dark:bg-gray-700 text-white opacity-60 cursor-not-allowed'
-      : 'bg-gray-600 hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-gray-500',
+      ? 'bg-muted text-text-on-color opacity-60 cursor-not-allowed'
+      : 'bg-muted hover:bg-muted-light text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-muted',
   };
 
   // Size styles - increased padding for better height

@@ -77,9 +77,9 @@ export default function EncryptionKeySetup({
       <Wrapper>
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8 max-w-md w-full">
           <div className="text-center">
-            <div className="mx-auto w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-4">
+            <div className="mx-auto w-16 h-16 bg-danger-bg dark:bg-danger-bg-dark/30 rounded-full flex items-center justify-center mb-4">
               <svg
-                className="w-8 h-8 text-red-600 dark:text-red-400"
+                className="w-8 h-8 text-danger"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -262,9 +262,9 @@ export default function EncryptionKeySetup({
       <Wrapper>
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8 max-w-md w-full">
           <div className="text-center mb-6">
-            <div className="mx-auto w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4">
+            <div className="mx-auto w-16 h-16 bg-brand-primary-bg dark:bg-brand-primary-bg-dark/30 rounded-full flex items-center justify-center mb-4">
               <svg
-                className="w-8 h-8 text-blue-600 dark:text-blue-400"
+                className="w-8 h-8 text-brand-primary"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -287,16 +287,16 @@ export default function EncryptionKeySetup({
           </div>
 
           {hasExistingResumes && (
-            <div className="mb-4 p-4 bg-yellow-50 dark:bg-yellow-900/20 border-2 border-yellow-400 dark:border-yellow-600 rounded-lg">
+            <div className="mb-4 p-4 bg-warning-bg dark:bg-warning-bg-dark/20 border-2 border-warning rounded-lg">
               <div className="flex items-start gap-2">
-                <svg className="w-5 h-5 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
                 <div>
-                  <p className="text-sm font-bold text-yellow-900 dark:text-yellow-100 mb-1">
+                  <p className="text-sm font-bold text-foreground mb-1">
                     ⚠️ You have existing resumes!
                   </p>
-                  <p className="text-sm text-yellow-800 dark:text-yellow-200">
+                  <p className="text-sm text-foreground">
                     <strong>Do NOT generate a new key.</strong> Import your existing key to access your resumes.
                   </p>
                 </div>
@@ -307,7 +307,7 @@ export default function EncryptionKeySetup({
           <div className="space-y-3">
             <button
               onClick={() => setMode('import')}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors"
+              className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-3 px-4 rounded-lg transition-colors"
             >
               Import Existing Key
             </button>
@@ -316,11 +316,11 @@ export default function EncryptionKeySetup({
               <button
                 onClick={handleGenerateKey}
                 disabled={loading}
-                className="w-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full bg-surface hover:bg-muted text-foreground font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
-                    <Loading size="xs" color="text-gray-700 dark:text-gray-200" />
+                    <Loading size="xs" color="text-foreground" />
                     <span>Generating...</span>
                   </>
                 ) : (
@@ -331,17 +331,17 @@ export default function EncryptionKeySetup({
 
             {hasExistingResumes && (
               <details className="w-full">
-                <summary className="cursor-pointer text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-medium py-2 text-center">
+                <summary className="cursor-pointer text-sm text-muted hover:text-foreground font-medium py-2 text-center">
                   Advanced: Generate New Key (Not Recommended)
                 </summary>
-                <div className="mt-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                  <p className="text-xs text-red-800 dark:text-red-200 mb-2">
+                <div className="mt-2 p-3 bg-danger-bg dark:bg-danger-bg-dark/20 border border-danger rounded-lg">
+                  <p className="text-xs text-foreground mb-2">
                     ⚠️ <strong>Warning:</strong> This will make your existing resumes permanently inaccessible!
                   </p>
                   <button
                     onClick={handleGenerateKey}
                     disabled={loading}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 text-sm"
+                    className="w-full bg-danger hover:bg-danger-hover text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 text-sm"
                   >
                     {loading ? 'Generating...' : 'I Understand - Generate New Key'}
                   </button>
@@ -360,8 +360,8 @@ export default function EncryptionKeySetup({
           </div>
 
           {error && (
-            <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg">
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <div className="mt-4 p-3 bg-danger-bg dark:bg-danger-bg-dark/30 border border-danger rounded-lg">
+              <p className="text-sm text-danger">{error}</p>
             </div>
           )}
         </div>
@@ -377,10 +377,10 @@ export default function EncryptionKeySetup({
             Save Your Encryption Key
           </h2>
 
-          <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6">
+          <div className="bg-warning-bg dark:bg-warning-bg-dark/20 border border-warning rounded-lg p-4 mb-6">
             <div className="flex">
               <svg
-                className="w-5 h-5 text-yellow-600 mr-2 flex-shrink-0"
+                className="w-5 h-5 text-warning mr-2 flex-shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -429,17 +429,17 @@ export default function EncryptionKeySetup({
                 type="checkbox"
                 checked={confirmed}
                 onChange={(e) => setConfirmed(e.target.checked)}
-                className="mr-2 h-4 w-4 text-blue-600 border-gray-300 rounded"
+                className="mr-2 h-4 w-4 text-brand-primary border-border rounded"
               />
-              <span className="text-sm text-gray-700 dark:text-gray-300">
+              <span className="text-sm text-foreground">
                 I have saved my encryption key in a secure location
               </span>
             </label>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg">
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <div className="mb-4 p-3 bg-danger-bg dark:bg-danger-bg-dark/30 border border-danger rounded-lg">
+              <p className="text-sm text-danger">{error}</p>
             </div>
           )}
 
@@ -447,7 +447,7 @@ export default function EncryptionKeySetup({
             <button
               onClick={handleConfirmGenerate}
               disabled={loading || !confirmed}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
+              className="flex-1 bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
             >
               {loading ? 'Setting up...' : 'Continue'}
             </button>
@@ -459,7 +459,7 @@ export default function EncryptionKeySetup({
                 setError('');
               }}
               disabled={loading}
-              className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-medium transition-colors"
+              className="px-4 py-2 text-muted hover:text-foreground font-medium transition-colors"
             >
               Back
             </button>
@@ -494,8 +494,8 @@ export default function EncryptionKeySetup({
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg">
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <div className="mb-4 p-3 bg-danger-bg dark:bg-danger-bg-dark/30 border border-danger rounded-lg">
+              <p className="text-sm text-danger">{error}</p>
             </div>
           )}
 
@@ -503,7 +503,7 @@ export default function EncryptionKeySetup({
             <button
               onClick={handleImportKey}
               disabled={loading || !importKeyValue.trim()}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -521,7 +521,7 @@ export default function EncryptionKeySetup({
                 setError('');
               }}
               disabled={loading}
-              className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-medium transition-colors"
+              className="px-4 py-2 text-muted hover:text-foreground font-medium transition-colors"
             >
               Back
             </button>
