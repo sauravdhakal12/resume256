@@ -150,7 +150,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
       <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 opacity-60 transition-none"></div>
 
       {/* Logo */}
-      <div className="flex-shrink-0 px-4 pt-6 pb-4 border-b border-gray-200/50 dark:border-gray-700/50">
+      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-gray-200/50 dark:border-gray-700/50">
         <DashboardLogo size={isCollapsed ? "sm" : "md"} showText={!isCollapsed} />
       </div>
 

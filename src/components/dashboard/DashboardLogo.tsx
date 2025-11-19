@@ -54,7 +54,7 @@ export default function DashboardLogo({
       aria-label="Resume256 Dashboard Home"
     >
       {/* Logo Icon Container - Simple and Clean */}
-      <div className="relative overflow-visible p-2">
+      <div className="relative overflow-visible">
         {/* Animated glow effect */}
         <div className={`
           absolute inset-0 ${config.container} rounded-2xl
