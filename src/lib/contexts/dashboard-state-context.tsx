@@ -42,6 +42,7 @@ interface DashboardStateContextType {
   setCheckingResumes: (checking: boolean) => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleSidebar: () => void;
+  setActiveTab: (tab: 'all' | 'archived' | 'analytics') => void;
 }
 
 const DEFAULT_THEME: ResumeTheme = 'professional';
