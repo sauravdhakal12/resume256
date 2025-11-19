@@ -187,7 +187,7 @@ export function CardFooter({
   className?: string;
 }) {
   return (
-    <div className={`border-t border-border dark:border-gray-700 pt-4 mt-4 flex gap-inline ${className}`.trim()}>
+    <div className={`border-t border-border dark:border-gray-700 pt-4 mt-4 flex gap-3 ${className}`.trim()}>
       {children}
     </div>
   );
@@ -222,9 +222,9 @@ export function CardGrid({
     3: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
     4: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4',
   };
-  
+
   return (
-    <div className={`grid ${columnStyles[columns]} gap-component ${className}`.trim()}>
+    <div className={`grid ${columnStyles[columns]} gap-6 ${className}`.trim()}>
       {children}
     </div>
   );

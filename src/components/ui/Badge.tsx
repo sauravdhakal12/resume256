@@ -77,9 +77,9 @@ export function Badge({
 
   // Size styles (using design tokens where possible)
   const sizeStyles = {
-    sm: 'text-xs px-inline py-1 gap-1',
+    sm: 'text-xs px-2 py-1 gap-1',
     md: 'text-sm px-3 py-1 gap-1.5',
-    lg: 'text-base px-element py-inline gap-inline',
+    lg: 'text-base px-4 py-2 gap-2',
   };
   
   // Variant styles by style type
@@ -169,7 +169,7 @@ export function BadgeGroup({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-wrap gap-inline ${className}`.trim()}>
+    <div className={`flex flex-wrap gap-3 ${className}`.trim()}>
       {children}
     </div>
   );

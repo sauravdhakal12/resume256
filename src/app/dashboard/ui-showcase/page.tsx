@@ -21,132 +21,81 @@ import {
 
 /**
  * UI Component Showcase
- * 
- * Demonstrates all UI components from the design system.
+ *
+ * Demonstrates all UI components and design tokens from the Resume256 design system.
  * This page is for development/testing purposes.
  */
 export default function UIShowcasePage() {
   const tabItems: TabItem[] = [
+    // ============================================
+    // COMPONENTS TAB
+    // ============================================
     {
-      key: 'buttons-inputs',
-      label: 'Buttons & Inputs',
+      key: 'components',
+      label: 'Components',
       content: (
         <div className="space-y-12">
-          {/* Buttons Section */}
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Buttons</h2>
-
-            <div className="space-y-6">
-              {/* Button Variants */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Variants</h3>
-                <ButtonGroup>
-                  <Button variant="primary">Primary</Button>
-                  <Button variant="secondary">Secondary</Button>
-                  <Button variant="accent">Accent</Button>
-                  <Button variant="outline">Outline</Button>
-                  <Button variant="ghost">Ghost</Button>
-                  <Button variant="danger">Danger</Button>
-                </ButtonGroup>
-              </div>
-
-              {/* Button Sizes */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Sizes</h3>
-                <ButtonGroup>
-                  <Button variant="primary" size="sm">Small</Button>
-                  <Button variant="primary" size="md">Medium</Button>
-                  <Button variant="primary" size="lg">Large</Button>
-                </ButtonGroup>
-              </div>
-
-              {/* Button States */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">States</h3>
-                <ButtonGroup>
-                  <Button variant="primary">Normal</Button>
-                  <Button variant="primary" loading>Loading</Button>
-                  <Button variant="primary" disabled>Disabled</Button>
-                </ButtonGroup>
-              </div>
-
-              {/* Full Width */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Full Width</h3>
-                <Button variant="primary" fullWidth>
-                  Full Width Button
-                </Button>
-              </div>
+          {/* Buttons */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Buttons</h2>
+              <p className="text-muted">Interactive button components with multiple variants and states</p>
             </div>
-          </div>
 
-          {/* Inputs Section */}
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Form Inputs</h2>
-            
-            <div className="space-y-6 max-w-2xl">
-              {/* Text Input */}
-              <Input
-                label="Text Input"
-                placeholder="Enter text..."
-                helperText="This is helper text"
-                fullWidth
-              />
+            <Card variant="elevated" padding="lg">
+              <div className="space-y-8">
+                {/* Variants */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Variants</h3>
+                  <ButtonGroup>
+                    <Button variant="primary">Primary</Button>
+                    <Button variant="secondary">Secondary</Button>
+                    <Button variant="accent">Accent</Button>
+                    <Button variant="outline">Outline</Button>
+                    <Button variant="ghost">Ghost</Button>
+                    <Button variant="danger">Danger</Button>
+                    <Button variant="neutral">Neutral</Button>
+                  </ButtonGroup>
+                </div>
 
-              {/* Input with Error */}
-              <Input
-                label="Input with Error"
-                error="This field is required"
-                fullWidth
-              />
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
 
-              {/* Textarea */}
-              <Textarea
-                label="Textarea"
-                placeholder="Enter description..."
-                rows={4}
-                helperText="Maximum 500 characters"
-                fullWidth
-              />
+                {/* Sizes */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Sizes</h3>
+                  <ButtonGroup>
+                    <Button variant="primary" size="sm">Small</Button>
+                    <Button variant="primary" size="md">Medium</Button>
+                    <Button variant="primary" size="lg">Large</Button>
+                  </ButtonGroup>
+                </div>
 
-              {/* Select */}
-              <Select
-                label="Select Dropdown"
-                options={[
-                  { value: 'option1', label: 'Option 1' },
-                  { value: 'option2', label: 'Option 2' },
-                  { value: 'option3', label: 'Option 3' },
-                ]}
-                fullWidth
-              />
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
 
-              {/* Input Sizes */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Input Sizes</h3>
-                <div className="space-y-3">
-                  <Input size="sm" placeholder="Small input" fullWidth />
-                  <Input size="md" placeholder="Medium input" fullWidth />
-                  <Input size="lg" placeholder="Large input" fullWidth />
+                {/* States */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">States</h3>
+                  <ButtonGroup>
+                    <Button variant="primary">Normal</Button>
+                    <Button variant="primary" loading>Loading</Button>
+                    <Button variant="primary" disabled>Disabled</Button>
+                  </ButtonGroup>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      key: 'cards-badges',
-      label: 'Cards & Badges',
-      content: (
-        <div className="space-y-12">
-          {/* Cards Section */}
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Cards</h2>
+            </Card>
+          </section>
 
-            <CardGrid columns={3}>
+          {/* Cards */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Cards</h2>
+              <p className="text-muted">Container components with different visual styles</p>
+            </div>
+
+            <CardGrid columns={2}>
               <Card variant="default" padding="md">
                 <h3 className="text-lg font-bold mb-2">Default Card</h3>
-                <p className="text-muted">Solid background with border</p>
+                <p className="text-muted">Solid background with border and shadow</p>
               </Card>
 
               <Card variant="glass" padding="md">
@@ -156,398 +105,384 @@ export default function UIShowcasePage() {
 
               <Card variant="elevated" padding="md">
                 <h3 className="text-lg font-bold mb-2">Elevated Card</h3>
-                <p className="text-muted">Enhanced shadow effect</p>
+                <p className="text-muted">Enhanced shadow for depth</p>
+              </Card>
+
+              <Card variant="outline" padding="md">
+                <h3 className="text-lg font-bold mb-2">Outline Card</h3>
+                <p className="text-muted">Transparent with border only</p>
               </Card>
             </CardGrid>
 
             <div className="mt-6">
-              <h3 className="text-xl font-semibold mb-4">Structured Card</h3>
-              <Card variant="default">
-                <CardHeader>
-                  <h4 className="text-xl font-bold">Card with Header</h4>
+              <Card variant="elevated" padding="none">
+                <CardHeader className="p-6">
+                  <h3 className="text-xl font-bold">Card with Sections</h3>
                 </CardHeader>
-                <CardBody>
-                  <p className="text-muted">
-                    This card has a header, body, and footer section for structured content.
-                  </p>
+                <CardBody className="p-6">
+                  <p className="text-muted">This card demonstrates CardHeader, CardBody, and CardFooter components for structured content.</p>
                 </CardBody>
-                <CardFooter>
+                <CardFooter className="p-6">
                   <ButtonGroup>
-                    <Button variant="primary" size="sm">Action</Button>
+                    <Button variant="primary" size="sm">Save</Button>
                     <Button variant="outline" size="sm">Cancel</Button>
                   </ButtonGroup>
                 </CardFooter>
               </Card>
             </div>
-          </div>
+          </section>
 
-          {/* Badges Section */}
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Badges</h2>
-
-            <div className="space-y-6">
-              {/* Badge Variants */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Variants (Solid)</h3>
-                <BadgeGroup>
-                  <Badge variant="primary">Primary</Badge>
-                  <Badge variant="secondary">Secondary</Badge>
-                  <Badge variant="success">Success</Badge>
-                  <Badge variant="warning">Warning</Badge>
-                  <Badge variant="danger">Danger</Badge>
-                  <Badge variant="info">Info</Badge>
-                  <Badge variant="neutral">Neutral</Badge>
-                </BadgeGroup>
-              </div>
-
-              {/* Badge Styles */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Styles</h3>
-                <BadgeGroup>
-                  <Badge variant="success" style="solid">Solid</Badge>
-                  <Badge variant="success" style="outline">Outline</Badge>
-                  <Badge variant="success" style="soft">Soft</Badge>
-                </BadgeGroup>
-              </div>
-
-              {/* Badge Sizes */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Sizes</h3>
-                <BadgeGroup>
-                  <Badge variant="primary" size="sm">Small</Badge>
-                  <Badge variant="primary" size="md">Medium</Badge>
-                  <Badge variant="primary" size="lg">Large</Badge>
-                </BadgeGroup>
-              </div>
-
-              {/* Status Badges */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Status Badges</h3>
-                <BadgeGroup>
-                  <StatusBadge variant="success">Online</StatusBadge>
-                  <StatusBadge variant="warning">Away</StatusBadge>
-                  <StatusBadge variant="danger">Offline</StatusBadge>
-                </BadgeGroup>
-              </div>
-
-              {/* Count Badges */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Count Badges</h3>
-                <BadgeGroup>
-                  <CountBadge count={5} />
-                  <CountBadge count={42} variant="primary" />
-                  <CountBadge count={150} max={99} variant="success" />
-                </BadgeGroup>
-              </div>
-
-              {/* Removable Badges */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Removable Badges</h3>
-                <BadgeGroup>
-                  <Badge variant="primary" onRemove={() => alert('Removed!')}>
-                    React
-                  </Badge>
-                  <Badge variant="primary" onRemove={() => alert('Removed!')}>
-                    TypeScript
-                  </Badge>
-                  <Badge variant="primary" onRemove={() => alert('Removed!')}>
-                    Next.js
-                  </Badge>
-                </BadgeGroup>
-              </div>
+          {/* Badges */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Badges</h2>
+              <p className="text-muted">Labels and status indicators</p>
             </div>
-          </div>
+
+            <Card variant="elevated" padding="lg">
+              <div className="space-y-8">
+                {/* Variants - Solid */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Variants (Solid)</h3>
+                  <BadgeGroup>
+                    <Badge variant="primary">Primary</Badge>
+                    <Badge variant="secondary">Secondary</Badge>
+                    <Badge variant="success">Success</Badge>
+                    <Badge variant="warning">Warning</Badge>
+                    <Badge variant="danger">Danger</Badge>
+                    <Badge variant="info">Info</Badge>
+                    <Badge variant="neutral">Neutral</Badge>
+                  </BadgeGroup>
+                </div>
+
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
+
+                {/* Styles */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Styles</h3>
+                  <BadgeGroup>
+                    <Badge variant="success" style="solid">Solid</Badge>
+                    <Badge variant="success" style="outline">Outline</Badge>
+                    <Badge variant="success" style="soft">Soft</Badge>
+                  </BadgeGroup>
+                </div>
+
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
+
+                {/* Sizes */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Sizes</h3>
+                  <BadgeGroup>
+                    <Badge variant="primary" size="sm">Small</Badge>
+                    <Badge variant="primary" size="md">Medium</Badge>
+                    <Badge variant="primary" size="lg">Large</Badge>
+                  </BadgeGroup>
+                </div>
+
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
+
+                {/* Special Badges */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Special Badges</h3>
+                  <BadgeGroup>
+                    <StatusBadge variant="success">Online</StatusBadge>
+                    <StatusBadge variant="warning">Away</StatusBadge>
+                    <StatusBadge variant="danger">Offline</StatusBadge>
+                    <CountBadge count={5} variant="danger" />
+                    <CountBadge count={99} max={99} variant="primary" />
+                  </BadgeGroup>
+                </div>
+              </div>
+            </Card>
+          </section>
+
+          {/* Form Inputs */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Form Inputs</h2>
+              <p className="text-muted">Text inputs, textareas, and select dropdowns</p>
+            </div>
+
+            <Card variant="elevated" padding="lg">
+              <div className="space-y-6 max-w-2xl">
+                <Input
+                  label="Text Input"
+                  placeholder="Enter text..."
+                  helperText="This is helper text"
+                  fullWidth
+                />
+
+                <Input
+                  label="Input with Error"
+                  error="This field is required"
+                  fullWidth
+                />
+
+                <Textarea
+                  label="Textarea"
+                  placeholder="Enter description..."
+                  rows={4}
+                  helperText="Maximum 500 characters"
+                  fullWidth
+                />
+
+                <Select
+                  label="Select Dropdown"
+                  options={[
+                    { value: 'option1', label: 'Option 1' },
+                    { value: 'option2', label: 'Option 2' },
+                    { value: 'option3', label: 'Option 3' },
+                  ]}
+                  fullWidth
+                />
+              </div>
+            </Card>
+          </section>
         </div>
       ),
     },
+    // ============================================
+    // DESIGN TOKENS TAB
+    // ============================================
     {
       key: 'design-tokens',
       label: 'Design Tokens',
       content: (
         <div className="space-y-12">
-          {/* Corner Radius Section */}
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Corner Radius</h2>
-
-            <div className="space-y-6">
-              {/* All Radius Values */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Border Radius Values</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                  {/* rounded-none */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-none mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-none</p>
-                    <p className="text-xs text-muted">0px</p>
-                  </div>
-
-                  {/* rounded-sm */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-sm mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-sm</p>
-                    <p className="text-xs text-muted">0.125rem (2px)</p>
-                  </div>
-
-                  {/* rounded */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded</p>
-                    <p className="text-xs text-muted">0.25rem (4px)</p>
-                  </div>
-
-                  {/* rounded-md */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-md mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-md</p>
-                    <p className="text-xs text-muted">0.375rem (6px)</p>
-                  </div>
-
-                  {/* rounded-lg */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-lg mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-lg</p>
-                    <p className="text-xs text-muted">0.5rem (8px)</p>
-                  </div>
-
-                  {/* rounded-xl */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-xl</p>
-                    <p className="text-xs text-muted">0.75rem (12px)</p>
-                  </div>
-
-                  {/* rounded-2xl */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-2xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-2xl</p>
-                    <p className="text-xs text-muted">1rem (16px)</p>
-                  </div>
-
-                  {/* rounded-3xl */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-3xl</p>
-                    <p className="text-xs text-muted">1.5rem (24px)</p>
-                  </div>
-
-                  {/* rounded-full */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-500 to-sky-500 rounded-full mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-full</p>
-                    <p className="text-xs text-muted">9999px</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Individual Corner Radius */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Individual Corners</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                  {/* Top Left */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-emerald-500 to-teal-500 rounded-tl-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-tl-3xl</p>
-                    <p className="text-xs text-muted">Top Left</p>
-                  </div>
-
-                  {/* Top Right */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-emerald-500 to-teal-500 rounded-tr-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-tr-3xl</p>
-                    <p className="text-xs text-muted">Top Right</p>
-                  </div>
-
-                  {/* Bottom Right */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-emerald-500 to-teal-500 rounded-br-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-br-3xl</p>
-                    <p className="text-xs text-muted">Bottom Right</p>
-                  </div>
-
-                  {/* Bottom Left */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-emerald-500 to-teal-500 rounded-bl-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-bl-3xl</p>
-                    <p className="text-xs text-muted">Bottom Left</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Side Combinations */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Side Combinations</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                  {/* Top */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-t-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-t-3xl</p>
-                    <p className="text-xs text-muted">Top</p>
-                  </div>
-
-                  {/* Right */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-r-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-r-3xl</p>
-                    <p className="text-xs text-muted">Right</p>
-                  </div>
-
-                  {/* Bottom */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-b-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-b-3xl</p>
-                    <p className="text-xs text-muted">Bottom</p>
-                  </div>
-
-                  {/* Left */}
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-l-3xl mb-3"></div>
-                    <p className="font-mono text-sm font-semibold">rounded-l-3xl</p>
-                    <p className="text-xs text-muted">Left</p>
-                  </div>
-                </div>
-              </div>
+          {/* Colors */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Colors</h2>
+              <p className="text-muted">Brand, semantic, and UI color tokens</p>
             </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      key: 'examples',
-      label: 'Examples',
-      content: (
-        <div className="space-y-12">
-          {/* Complex Example */}
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Complex Example</h2>
 
-            <Card variant="elevated">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-2xl font-bold">User Profile</h3>
-                  <StatusBadge variant="success">Active</StatusBadge>
-                </div>
-              </CardHeader>
-
-              <CardBody>
-                <div className="space-y-4">
-                  <Input
-                    label="Full Name"
-                    placeholder="John Doe"
-                    fullWidth
-                  />
-
-                  <Input
-                    label="Email"
-                    type="email"
-                    placeholder="john@example.com"
-                    fullWidth
-                  />
-
-                  <Select
-                    label="Role"
-                    options={[
-                      { value: 'admin', label: 'Administrator' },
-                      { value: 'user', label: 'User' },
-                      { value: 'guest', label: 'Guest' },
-                    ]}
-                    fullWidth
-                  />
-
-                  <div>
-                    <label className="block text-sm font-semibold mb-2">Skills</label>
-                    <BadgeGroup>
-                      <Badge variant="primary" style="soft">React</Badge>
-                      <Badge variant="primary" style="soft">TypeScript</Badge>
-                      <Badge variant="primary" style="soft">Node.js</Badge>
-                      <Badge variant="primary" style="soft">Next.js</Badge>
-                    </BadgeGroup>
+            <Card variant="elevated" padding="lg">
+              <div className="space-y-8">
+                {/* Brand Colors */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Brand Colors</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                      <div className="h-20 rounded-lg bg-brand-primary mb-2"></div>
+                      <p className="font-mono text-sm">--color-brand-primary</p>
+                      <p className="text-xs text-muted">#3b82f6</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-brand-secondary mb-2"></div>
+                      <p className="font-mono text-sm">--color-brand-secondary</p>
+                      <p className="text-xs text-muted">#0ea5e9</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-brand-accent mb-2"></div>
+                      <p className="font-mono text-sm">--color-brand-accent</p>
+                      <p className="text-xs text-muted">#a855f7</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-[#14b8a6] mb-2"></div>
+                      <p className="font-mono text-sm">--color-brand-tertiary</p>
+                      <p className="text-xs text-muted">#14b8a6</p>
+                    </div>
                   </div>
                 </div>
-              </CardBody>
 
-              <CardFooter>
-                <ButtonGroup>
-                  <Button variant="primary">Save Changes</Button>
-                  <Button variant="outline">Cancel</Button>
-                  <Button variant="danger">Delete Account</Button>
-                </ButtonGroup>
-              </CardFooter>
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
+
+                {/* Semantic Colors */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Semantic Colors</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                      <div className="h-20 rounded-lg bg-success mb-2"></div>
+                      <p className="font-mono text-sm">--color-success</p>
+                      <p className="text-xs text-muted">#10b981</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-warning mb-2"></div>
+                      <p className="font-mono text-sm">--color-warning</p>
+                      <p className="text-xs text-muted">#f59e0b</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-danger mb-2"></div>
+                      <p className="font-mono text-sm">--color-danger</p>
+                      <p className="text-xs text-muted">#ef4444</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-info mb-2"></div>
+                      <p className="font-mono text-sm">--color-info</p>
+                      <p className="text-xs text-muted">#06b6d4</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
+
+                {/* Gradients */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Gradients</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <div className="h-20 rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 mb-2"></div>
+                      <p className="font-mono text-sm">--gradient-primary</p>
+                      <p className="text-xs text-muted">blue → sky</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 mb-2"></div>
+                      <p className="font-mono text-sm">--gradient-secondary</p>
+                      <p className="text-xs text-muted">emerald → teal</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 mb-2"></div>
+                      <p className="font-mono text-sm">--gradient-accent</p>
+                      <p className="text-xs text-muted">purple → pink</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </Card>
-          </div>
+          </section>
 
-          {/* Practical Examples */}
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Practical Examples</h2>
-
-            <div className="space-y-4">
-              {/* Card-like elements */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Card Variations</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-                    <h4 className="font-bold mb-2">rounded-lg</h4>
-                    <p className="text-sm text-muted">Standard card radius</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700">
-                    <h4 className="font-bold mb-2">rounded-2xl</h4>
-                    <p className="text-sm text-muted">Premium card radius</p>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700">
-                    <h4 className="font-bold mb-2">rounded-3xl</h4>
-                    <p className="text-sm text-muted">Extra soft radius</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Button-like elements */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Button Variations</h3>
-                <div className="flex flex-wrap gap-3">
-                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-md font-semibold">
-                    rounded-md
-                  </button>
-                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-lg font-semibold">
-                    rounded-lg
-                  </button>
-                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-xl font-semibold">
-                    rounded-xl
-                  </button>
-                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-full font-semibold">
-                    rounded-full
-                  </button>
-                </div>
-              </div>
-
-              {/* Image placeholders */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Image Placeholders</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-lg"></div>
-                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-xl"></div>
-                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl"></div>
-                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-full"></div>
-                </div>
-              </div>
+          {/* Typography */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Typography</h2>
+              <p className="text-muted">Font sizes, weights, and line heights</p>
             </div>
-          </div>
+
+            <Card variant="elevated" padding="lg">
+              <div className="space-y-8">
+                {/* Font Sizes */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Font Sizes</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-xs font-mono w-24">text-xs</span>
+                      <span className="text-xs">The quick brown fox jumps over the lazy dog</span>
+                      <span className="text-xs text-muted ml-auto">12px</span>
+                    </div>
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-xs font-mono w-24">text-sm</span>
+                      <span className="text-sm">The quick brown fox jumps over the lazy dog</span>
+                      <span className="text-xs text-muted ml-auto">14px</span>
+                    </div>
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-xs font-mono w-24">text-base</span>
+                      <span className="text-base">The quick brown fox jumps over the lazy dog</span>
+                      <span className="text-xs text-muted ml-auto">16px</span>
+                    </div>
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-xs font-mono w-24">text-lg</span>
+                      <span className="text-lg">The quick brown fox jumps over the lazy dog</span>
+                      <span className="text-xs text-muted ml-auto">20px</span>
+                    </div>
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-xs font-mono w-24">text-xl</span>
+                      <span className="text-xl">The quick brown fox</span>
+                      <span className="text-xs text-muted ml-auto">25px</span>
+                    </div>
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-xs font-mono w-24">text-2xl</span>
+                      <span className="text-2xl">The quick brown fox</span>
+                      <span className="text-xs text-muted ml-auto">31px</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-t border-gray-200 dark:border-gray-700"></div>
+
+                {/* Font Weights */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Font Weights</h3>
+                  <div className="space-y-2">
+                    <p className="font-light">font-light (300) - The quick brown fox</p>
+                    <p className="font-normal">font-normal (400) - The quick brown fox</p>
+                    <p className="font-medium">font-medium (500) - The quick brown fox</p>
+                    <p className="font-semibold">font-semibold (600) - The quick brown fox</p>
+                    <p className="font-bold">font-bold (700) - The quick brown fox</p>
+                    <p className="font-black">font-black (900) - The quick brown fox</p>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </section>
+
+          {/* Spacing */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Spacing</h2>
+              <p className="text-muted">Consistent spacing scale for layout</p>
+            </div>
+
+            <Card variant="elevated" padding="lg">
+              <div className="space-y-4">
+                {[
+                  { name: 'space-1', value: '4px', class: 'w-1' },
+                  { name: 'space-2', value: '8px', class: 'w-2' },
+                  { name: 'space-3', value: '12px', class: 'w-3' },
+                  { name: 'space-4', value: '16px', class: 'w-4' },
+                  { name: 'space-6', value: '24px', class: 'w-6' },
+                  { name: 'space-8', value: '32px', class: 'w-8' },
+                  { name: 'space-12', value: '48px', class: 'w-12' },
+                  { name: 'space-16', value: '64px', class: 'w-16' },
+                ].map((space) => (
+                  <div key={space.name} className="flex items-center gap-4">
+                    <span className="font-mono text-sm w-32">{space.name}</span>
+                    <div className={`${space.class} h-8 bg-gradient-to-r from-blue-500 to-sky-500 rounded`}></div>
+                    <span className="text-sm text-muted">{space.value}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </section>
+
+          {/* Shadows */}
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold mb-2">Shadows</h2>
+              <p className="text-muted">Elevation and depth system</p>
+            </div>
+
+            <Card variant="elevated" padding="lg">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
+                  <p className="font-mono text-sm mb-2">shadow-sm</p>
+                  <p className="text-xs text-muted">Small shadow</p>
+                </div>
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+                  <p className="font-mono text-sm mb-2">shadow-md</p>
+                  <p className="text-xs text-muted">Medium shadow</p>
+                </div>
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                  <p className="font-mono text-sm mb-2">shadow-lg</p>
+                  <p className="text-xs text-muted">Large shadow</p>
+                </div>
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-xl">
+                  <p className="font-mono text-sm mb-2">shadow-xl</p>
+                  <p className="text-xs text-muted">Extra large shadow</p>
+                </div>
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-2xl">
+                  <p className="font-mono text-sm mb-2">shadow-2xl</p>
+                  <p className="text-xs text-muted">2XL shadow</p>
+                </div>
+              </div>
+            </Card>
+          </section>
         </div>
       ),
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-section">
-      <div className="max-w-page mx-auto px-6">
+    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-12">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="mb-10">
-          <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
+        <div className="mb-12">
+          <h1 className="text-4xl sm:text-5xl font-black mb-4 tracking-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
-              UI Component
+              Design System
             </span>
-            <span className="text-slate-800 dark:text-slate-100"> Showcase</span>
           </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg">
-            Resume256 Design System Components
+          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl">
+            Resume256 UI components and design tokens. A comprehensive showcase of our design system primitives and components.
           </p>
         </div>
 

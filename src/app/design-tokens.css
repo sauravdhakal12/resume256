@@ -170,7 +170,7 @@
   --space-section: var(--space-16);      /* Between major sections */
   --space-component: var(--space-8);     /* Between components */
   --space-element: var(--space-4);       /* Between elements */
-  --space-inline: var(--space-2);        /* Inline spacing (gaps) */
+  --space-inline: var(--space-3);        /* Inline spacing (gaps) */
   
   /* ============================================
      BORDER RADIUS

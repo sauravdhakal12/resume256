@@ -196,7 +196,7 @@ export function ButtonGroup({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-wrap gap-inline ${className}`.trim()}>
+    <div className={`flex flex-wrap gap-3 ${className}`.trim()}>
       {children}
     </div>
   );
