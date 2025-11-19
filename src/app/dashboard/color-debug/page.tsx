@@ -219,7 +219,7 @@ export default function ColorDebugPage() {
       {/* Header */}
       <div className="mb-10">
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="flex-1">
             <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
                 Color Contrast
@@ -234,6 +234,22 @@ export default function ColorDebugPage() {
                 <span className="font-semibold text-green-600 dark:text-green-400">All passing ✓</span>
               )}
             </p>
+
+            {/* Quick Links */}
+            <div className="flex gap-2 mt-4">
+              <a
+                href="/dashboard/design-tokens-debug"
+                className="text-sm px-3 py-1.5 bg-purple-100 hover:bg-purple-200 dark:bg-purple-900/30 dark:hover:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-medium rounded-lg transition-colors"
+              >
+                Design Tokens Debug
+              </a>
+              <a
+                href="/dashboard/ui-library"
+                className="text-sm px-3 py-1.5 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-medium rounded-lg transition-colors"
+              >
+                UI Library
+              </a>
+            </div>
           </div>
 
           {/* Copy Debug Button */}

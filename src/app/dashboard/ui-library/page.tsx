@@ -487,14 +487,34 @@ export default function UIShowcasePage() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-4xl sm:text-5xl font-black mb-4 tracking-tight">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
-              UI Library
-            </span>
-          </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl">
-            Resume256 UI components and design tokens. A comprehensive showcase of our design system primitives and components.
-          </p>
+          <div className="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <h1 className="text-4xl sm:text-5xl font-black mb-4 tracking-tight">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
+                  UI Library
+                </span>
+              </h1>
+              <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl">
+                Resume256 UI components and design tokens. A comprehensive showcase of our design system primitives and components.
+              </p>
+            </div>
+
+            {/* Quick Links */}
+            <div className="flex gap-2">
+              <a
+                href="/dashboard/design-tokens-debug"
+                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+              >
+                Debug Tokens
+              </a>
+              <a
+                href="/dashboard/color-debug"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+              >
+                Color Debug
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Tabs */}

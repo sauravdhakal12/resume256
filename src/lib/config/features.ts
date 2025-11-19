@@ -35,6 +35,7 @@ export enum Feature {
   COLOR_DEBUG = 'color_debug',
   AUTO_FILL = 'auto_fill',
   UI_LIBRARY = 'ui_library',
+  DESIGN_TOKENS_DEBUG = 'design_tokens_debug',
 }
 
 /**
@@ -117,6 +118,14 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     description: 'Enhanced UI component library with modern design system',
     defaultState: FeatureState.PROD,
     envVar: 'NEXT_PUBLIC_FEATURE_UI_LIBRARY',
+    dependencies: [],
+  },
+  [Feature.DESIGN_TOKENS_DEBUG]: {
+    id: Feature.DESIGN_TOKENS_DEBUG,
+    name: 'Design Tokens Debug',
+    description: 'Design system token validation and health monitoring',
+    defaultState: FeatureState.DEV,
+    envVar: 'NEXT_PUBLIC_FEATURE_DESIGN_TOKENS_DEBUG',
     dependencies: [],
   },
 };
