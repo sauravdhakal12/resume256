@@ -6,6 +6,7 @@ import { useEncryption } from '@/lib/crypto/encryption-context';
 import ShareLinksModal from '@/components/ShareLinksModal';
 import EncryptionKeySetup from '@/components/EncryptionKeySetup';
 import DashboardHeader from '@/components/DashboardHeader';
+import DashboardTabs from '@/components/DashboardTabs';
 import ResumeCard from '@/components/ResumeCard';
 import EmptyResumeState from '@/components/EmptyResumeState';
 import Loading from '@/components/Loading';
@@ -27,6 +28,8 @@ export default function AdminDashboard() {
 
   // Get state from context
   const includeArchived = state.resumesView.includeArchived;
+  const activeTab = state.resumesView.activeTab || 'all';
+  const setActiveTab = useDashboardState().setActiveTab;
   const resumes = state.resumesView.resumes;
   const loading = state.resumesView.loading;
   const hasExistingResumes = state.resumesView.hasExistingResumes;
@@ -132,13 +135,17 @@ export default function AdminDashboard() {
     return resumes.filter(r => r.is_archived).length;
   }, [resumes]);
 
-  // Filter resumes based on includeArchived toggle (client-side filtering)
+  // Filter resumes based on activeTab (client-side filtering)
   const displayedResumes = useMemo(() => {
-    if (includeArchived) {
-      return resumes; // Show all resumes
+    if (activeTab === 'archived') {
+      return resumes.filter(r => r.is_archived);
     }
-    return resumes.filter(r => !r.is_archived); // Show only non-archived
-  }, [resumes, includeArchived]);
+    if (activeTab === 'all') {
+      return resumes.filter(r => !r.is_archived);
+    }
+    // For analytics, don't show resumes grid
+    return [];
+  }, [resumes, activeTab]);
 
   // Show unified loading spinner
   const isLoading = checkingResumes || (loading && hasKey);
@@ -155,11 +162,18 @@ export default function AdminDashboard() {
     <div className="space-y-8">
       {/* Header Section with Stats */}
       <DashboardHeader
-        resumeCount={displayedResumes.length}
+        resumeCount={resumes.filter(r => !r.is_archived).length}
         totalViews={resumes.reduce((sum, r) => sum + (r.view_count || 0), 0)}
         hasKey={hasKey}
         isAdding={isAdding}
         onAddDemo={handleAddDemoResumes}
+      />
+
+      {/* Tabs for grouping dashboard content */}
+      <DashboardTabs
+        activeTab={activeTab}
+        archivedCount={archivedCount}
+        onTabChange={setActiveTab}
       />
 
       {/* Encryption Key Setup Banner - Show if user has resumes but no key */}
@@ -185,86 +199,13 @@ export default function AdminDashboard() {
         />
       )}
 
-      {/* Luxury Archive Filter Toggle */}
-      {hasKey && archivedCount > 0 && (
-        <div className="relative group">
-          {/* Premium glow effect on hover */}
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-pink-500/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-          <button
-            onClick={() => setIncludeArchived(!includeArchived)}
-            className="relative flex items-center justify-between bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-3 shadow-lg border border-purple-200/30 dark:border-purple-700/30 hover:shadow-xl transition-all duration-300 w-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/30"
-            aria-label={includeArchived ? 'Hide archived resumes' : 'Show archived resumes'}
-            aria-pressed={includeArchived}
-          >
-            {/* Left side: Icon and Label */}
-            <div className="flex items-center gap-2.5">
-              {/* Archive Icon with pulse animation when archived items exist */}
-              <div className={`relative ${archivedCount > 0 && includeArchived ? 'animate-pulse' : ''}`}>
-                <div className={`p-2 rounded-xl transition-all duration-300 ${
-                  includeArchived
-                    ? 'bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 shadow-md'
-                    : 'bg-gray-100 dark:bg-gray-700'
-                }`}>
-                  <svg
-                    className={`w-4 h-4 transition-all duration-300 ${
-                      includeArchived
-                        ? 'text-white rotate-0'
-                        : 'text-gray-600 dark:text-gray-400 -rotate-12'
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                  </svg>
-                </div>
-                {/* Glow effect when active */}
-                {includeArchived && (
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-purple-500 via-blue-500 to-pink-500 blur-sm opacity-40 animate-glow-pulse pointer-events-none"></div>
-                )}
-              </div>
-
-              {/* Label and Count */}
-              <div className="flex flex-col text-left">
-                <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Show Archived Resumes
-                </span>
-                {includeArchived && archivedCount > 0 && (
-                  <span className="text-xs font-medium text-purple-600 dark:text-purple-400 animate-fade-in">
-                    {archivedCount} archived {archivedCount === 1 ? 'resume' : 'resumes'} visible
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Right side: Compact Toggle Switch (Visual Only) */}
-            <div className="relative flex items-center">
-              {/* Toggle Track */}
-              <div className={`relative w-11 h-6 rounded-full transition-all duration-300 ${
-                includeArchived
-                  ? 'bg-gradient-to-r from-purple-500 via-blue-500 to-pink-500 shadow-md'
-                  : 'bg-gray-300 dark:bg-gray-600'
-              }`}>
-                {/* Toggle Thumb */}
-                <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-all duration-300 transform ${
-                  includeArchived ? 'translate-x-5' : 'translate-x-0'
-                } flex items-center justify-center`}>
-                  {/* Checkmark icon when active */}
-                  {includeArchived && (
-                    <svg className="w-2.5 h-2.5 text-purple-600 animate-scale-in" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                  )}
-                </div>
-              </div>
-            </div>
-          </button>
+      {/* Premium Resume Grid or Analytics */}
+      {activeTab === 'analytics' ? (
+        <div className="rounded-2xl bg-white/70 dark:bg-gray-800/70 p-8 shadow-lg border border-purple-200/30 dark:border-purple-700/30 animate-fade-in">
+          {/* TODO: Replace with <DashboardAnalytics resumes={resumes} /> */}
+          <div className="text-lg font-semibold text-purple-700 dark:text-purple-300">Analytics coming soon...</div>
         </div>
-      )}
-
-      {/* Premium Resume Grid */}
-      {displayedResumes.length === 0 && hasKey ? (
+      ) : displayedResumes.length === 0 && hasKey ? (
         <EmptyResumeState />
       ) : displayedResumes.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-fade-in">
