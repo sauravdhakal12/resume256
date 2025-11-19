@@ -140,11 +140,8 @@ export default function AdminDashboard() {
     if (activeTab === 'archived') {
       return resumes.filter(r => r.is_archived);
     }
-    if (activeTab === 'all') {
-      return resumes.filter(r => !r.is_archived);
-    }
-    // For analytics, don't show resumes grid
-    return [];
+    // Default to 'all' - show non-archived resumes
+    return resumes.filter(r => !r.is_archived);
   }, [resumes, activeTab]);
 
   // Show unified loading spinner
@@ -160,10 +157,8 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Header Section with Stats */}
+      {/* Header Section */}
       <DashboardHeader
-        resumeCount={resumes.filter(r => !r.is_archived).length}
-        totalViews={resumes.reduce((sum, r) => sum + (r.view_count || 0), 0)}
         hasKey={hasKey}
         isAdding={isAdding}
         onAddDemo={handleAddDemoResumes}
@@ -199,13 +194,8 @@ export default function AdminDashboard() {
         />
       )}
 
-      {/* Premium Resume Grid or Analytics */}
-      {activeTab === 'analytics' ? (
-        <div className="rounded-2xl bg-white/70 dark:bg-gray-800/70 p-8 shadow-lg border border-purple-200/30 dark:border-purple-700/30 animate-fade-in">
-          {/* TODO: Replace with <DashboardAnalytics resumes={resumes} /> */}
-          <div className="text-lg font-semibold text-purple-700 dark:text-purple-300">Analytics coming soon...</div>
-        </div>
-      ) : displayedResumes.length === 0 && hasKey ? (
+      {/* Premium Resume Grid */}
+      {displayedResumes.length === 0 && hasKey ? (
         <EmptyResumeState />
       ) : displayedResumes.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-fade-in">

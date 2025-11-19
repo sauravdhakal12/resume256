@@ -6,7 +6,7 @@ import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 
 interface ResumesViewState {
   includeArchived: boolean;
-  activeTab?: 'all' | 'archived' | 'analytics';
+  activeTab?: 'all' | 'archived';
   scrollPosition?: number;
   resumes: ResumeListItem[];
   loading: boolean;
@@ -42,7 +42,7 @@ interface DashboardStateContextType {
   setCheckingResumes: (checking: boolean) => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleSidebar: () => void;
-  setActiveTab: (tab: 'all' | 'archived' | 'analytics') => void;
+  setActiveTab: (tab: 'all' | 'archived') => void;
 }
 
 const DEFAULT_THEME: ResumeTheme = 'professional';
@@ -99,7 +99,7 @@ export function DashboardStateProvider({ children }: { children: ReactNode }) {
   };
 
   // New: setActiveTab for dashboard tabs
-  const setActiveTab = (tab: 'all' | 'archived' | 'analytics') => {
+  const setActiveTab = (tab: 'all' | 'archived') => {
     setState(prev => ({
       ...prev,
       resumesView: {
