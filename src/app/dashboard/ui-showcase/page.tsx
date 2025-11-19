@@ -31,11 +31,11 @@ export default function UIShowcasePage() {
       key: 'buttons-inputs',
       label: 'Buttons & Inputs',
       content: (
-        <div className="space-y-component">
+        <div className="space-y-12">
           {/* Buttons Section */}
-          <Card variant="glass" padding="lg">
+          <div>
             <h2 className="text-3xl font-bold mb-6">Buttons</h2>
-            
+
             <div className="space-y-6">
               {/* Button Variants */}
               <div>
@@ -78,10 +78,10 @@ export default function UIShowcasePage() {
                 </Button>
               </div>
             </div>
-          </Card>
+          </div>
 
           {/* Inputs Section */}
-          <Card variant="glass" padding="lg">
+          <div>
             <h2 className="text-3xl font-bold mb-6">Form Inputs</h2>
             
             <div className="space-y-6 max-w-2xl">
@@ -130,7 +130,7 @@ export default function UIShowcasePage() {
                 </div>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       ),
     },
@@ -138,9 +138,9 @@ export default function UIShowcasePage() {
       key: 'cards-badges',
       label: 'Cards & Badges',
       content: (
-        <div className="space-y-component">
+        <div className="space-y-12">
           {/* Cards Section */}
-          <Card variant="glass" padding="lg">
+          <div>
             <h2 className="text-3xl font-bold mb-6">Cards</h2>
 
             <CardGrid columns={3}>
@@ -179,10 +179,10 @@ export default function UIShowcasePage() {
                 </CardFooter>
               </Card>
             </div>
-          </Card>
+          </div>
 
           {/* Badges Section */}
-          <Card variant="glass" padding="lg">
+          <div>
             <h2 className="text-3xl font-bold mb-6">Badges</h2>
 
             <div className="space-y-6">
@@ -256,7 +256,7 @@ export default function UIShowcasePage() {
                 </BadgeGroup>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       ),
     },
@@ -264,9 +264,9 @@ export default function UIShowcasePage() {
       key: 'design-tokens',
       label: 'Design Tokens',
       content: (
-        <div className="space-y-component">
+        <div className="space-y-12">
           {/* Corner Radius Section */}
-          <Card variant="glass" padding="lg">
+          <div>
             <h2 className="text-3xl font-bold mb-6">Corner Radius</h2>
 
             <div className="space-y-6">
@@ -407,7 +407,7 @@ export default function UIShowcasePage() {
                 </div>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       ),
     },
@@ -415,9 +415,9 @@ export default function UIShowcasePage() {
       key: 'examples',
       label: 'Examples',
       content: (
-        <div className="space-y-component">
+        <div className="space-y-12">
           {/* Complex Example */}
-          <Card variant="glass" padding="lg">
+          <div>
             <h2 className="text-3xl font-bold mb-6">Complex Example</h2>
 
             <Card variant="elevated">
@@ -473,10 +473,10 @@ export default function UIShowcasePage() {
                 </ButtonGroup>
               </CardFooter>
             </Card>
-          </Card>
+          </div>
 
           {/* Practical Examples */}
-          <Card variant="glass" padding="lg">
+          <div>
             <h2 className="text-3xl font-bold mb-6">Practical Examples</h2>
 
             <div className="space-y-4">
@@ -529,7 +529,7 @@ export default function UIShowcasePage() {
                 </div>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       ),
     },
