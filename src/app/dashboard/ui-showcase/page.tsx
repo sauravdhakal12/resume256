@@ -539,11 +539,14 @@ export default function UIShowcasePage() {
     <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-section">
       <div className="max-w-page mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-component">
-          <h1 className="text-5xl font-black tracking-tight mb-4">
-            UI Component Showcase
+        <div className="mb-10">
+          <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
+              UI Component
+            </span>
+            <span className="text-slate-800 dark:text-slate-100"> Showcase</span>
           </h1>
-          <p className="text-lg text-muted">
+          <p className="text-slate-600 dark:text-slate-400 text-lg">
             Resume256 Design System Components
           </p>
         </div>
