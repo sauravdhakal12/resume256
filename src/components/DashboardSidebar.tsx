@@ -99,7 +99,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   // Update indicator position - unified across both sections
   useEffect(() => {
     // Check if we're on a developer page
-    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-showcase'];
+    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-library'];
     const isOnDevPage = optimisticDevPage || devPages.some(page => pathname === page);
     
     let activeElement: HTMLAnchorElement | null = null;
@@ -424,27 +424,27 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             )}
             <Link
               ref={(el) => { devNavRefs.current[3] = el; }}
-              href="/dashboard/ui-showcase"
+              href="/dashboard/ui-library"
               onClick={() => {
                 flushSync(() => {
-                  setOptimisticDevPage('/dashboard/ui-showcase');
+                  setOptimisticDevPage('/dashboard/ui-library');
                   setOptimisticActiveIndex(-1); // Clear main menu selection
                 });
               }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
                 ${
-                  (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-showcase' : pathname === '/dashboard/ui-showcase')
+                  (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
-              title="UI component showcase"
+              title="UI Library"
             >
               <span className={`
                 flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
-                ${(optimisticDevPage ? optimisticDevPage === '/dashboard/ui-showcase' : pathname === '/dashboard/ui-showcase')
+                ${(optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
                   ? 'text-purple-600 dark:text-purple-400 scale-110'
                   : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
@@ -462,7 +462,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                   : 'opacity-100 max-w-[200px] delay-150'
                 }
               `}>
-                UI Showcase
+                UI Library
               </span>
             </Link>
           </>

@@ -478,7 +478,7 @@ export default function UIShowcasePage() {
         <div className="mb-12">
           <h1 className="text-4xl sm:text-5xl font-black mb-4 tracking-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
-              Design System
+              UI Library
             </span>
           </h1>
           <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl">
