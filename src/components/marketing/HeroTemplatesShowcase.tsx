@@ -5,23 +5,23 @@ import { ResumeTheme } from "@/lib/types";
 import { demoResumeContent } from "@/lib/demo-resumes";
 
 // Eagerly import all templates for hero showcase - predictable cycling, better UX
-import ExecutiveTemplate from "@/components/resume-templates/ExecutiveTemplate";
-import ProfessionalTemplate from "@/components/resume-templates/ProfessionalTemplate";
-import ClassicATSTemplate from "@/components/resume-templates/ClassicATSTemplate";
-import SidebarProTemplate from "@/components/resume-templates/SidebarProTemplate";
-import ATSOptimizedTemplate from "@/components/resume-templates/ATSOptimizedTemplate";
-import MinimalTemplate from "@/components/resume-templates/MinimalTemplate";
-import CorporateTemplate from "@/components/resume-templates/CorporateTemplate";
-import ConsultingTemplate from "@/components/resume-templates/ConsultingTemplate";
-import AcademicTemplate from "@/components/resume-templates/AcademicTemplate";
-import FAANGSWETemplate from "@/components/resume-templates/FAANGSWETemplate";
-import LeadershipFocusedTemplate from "@/components/resume-templates/LeadershipFocusedTemplate";
-import HybridATSTemplate from "@/components/resume-templates/HybridATSTemplate";
-import SimpleATSTemplate from "@/components/resume-templates/SimpleATSTemplate";
-import MetricsTemplate from "@/components/resume-templates/MetricsTemplate";
-import CompactTemplate from "@/components/resume-templates/CompactTemplate";
-import CreativeTemplate from "@/components/resume-templates/CreativeTemplate";
-import ModernTemplate from "@/components/resume-templates/ModernTemplate";
+import ExecutiveTemplate from "@/components/templates/definitions/ExecutiveTemplate";
+import ProfessionalTemplate from "@/components/templates/definitions/ProfessionalTemplate";
+import ClassicATSTemplate from "@/components/templates/definitions/ClassicATSTemplate";
+import SidebarProTemplate from "@/components/templates/definitions/SidebarProTemplate";
+import ATSOptimizedTemplate from "@/components/templates/definitions/ATSOptimizedTemplate";
+import MinimalTemplate from "@/components/templates/definitions/MinimalTemplate";
+import CorporateTemplate from "@/components/templates/definitions/CorporateTemplate";
+import ConsultingTemplate from "@/components/templates/definitions/ConsultingTemplate";
+import AcademicTemplate from "@/components/templates/definitions/AcademicTemplate";
+import FAANGSWETemplate from "@/components/templates/definitions/FAANGSWETemplate";
+import LeadershipFocusedTemplate from "@/components/templates/definitions/LeadershipFocusedTemplate";
+import HybridATSTemplate from "@/components/templates/definitions/HybridATSTemplate";
+import SimpleATSTemplate from "@/components/templates/definitions/SimpleATSTemplate";
+import MetricsTemplate from "@/components/templates/definitions/MetricsTemplate";
+import CompactTemplate from "@/components/templates/definitions/CompactTemplate";
+import CreativeTemplate from "@/components/templates/definitions/CreativeTemplate";
+import ModernTemplate from "@/components/templates/definitions/ModernTemplate";
 import { ResumeContent } from "@/lib/types";
 
 // Best templates for hero showcase - ordered by relevance and professionalism

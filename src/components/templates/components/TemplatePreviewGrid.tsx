@@ -5,7 +5,7 @@ import { ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
-import Loading from './Loading';
+import Loading from '@/components/common/Loading';
 
 const templates = TEMPLATE_METADATA;
 

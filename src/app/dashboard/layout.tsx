@@ -1,7 +1,7 @@
 import { stackServerApp } from '@/stack';
 import { redirect } from 'next/navigation';
-import AdminLayoutClient from '@/components/AdminLayoutClient';
-import DashboardLayoutContent from '@/components/DashboardLayoutContent';
+import AdminLayoutClient from '@/components/admin/AdminLayoutClient';
+import DashboardLayoutContent from '@/components/dashboard/DashboardLayoutContent';
 
 export default async function AdminLayout({
   children,

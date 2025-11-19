@@ -3,15 +3,15 @@
 import React, { useCallback, useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { demoResumeContent } from '@/lib/demo-resumes';
-import Loading from '@/components/Loading';
-import HorizontalColorSchemePicker from '@/components/HorizontalColorSchemePicker';
+import Loading from '@/components/common/Loading';
+import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { ResumeTheme } from '@/lib/types';
-import NavigationHeader from '@/components/NavigationHeader';
-import TemplatePreviewGrid from '@/components/TemplatePreviewGrid';
-import TemplateInfoPanel from '@/components/TemplateInfoPanel';
+import NavigationHeader from '@/components/marketing/NavigationHeader';
+import TemplatePreviewGrid from '@/components/templates/components/TemplatePreviewGrid';
+import TemplateInfoPanel from '@/components/templates/components/TemplateInfoPanel';
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: ResumeTheme; colorScheme: string }) {

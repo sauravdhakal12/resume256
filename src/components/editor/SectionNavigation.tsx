@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useScrollSpy } from '@/lib/hooks/use-scroll-spy';
 import { ResumeContent } from '@/lib/types';
-import DashboardLogo from './DashboardLogo';
+import DashboardLogo from '@/components/dashboard/DashboardLogo';
 
 interface SectionNavigationProps {
   /**

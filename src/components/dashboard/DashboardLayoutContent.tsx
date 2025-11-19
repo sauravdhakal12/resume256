@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import DashboardSidebar from './DashboardSidebar';
-import AdminContent from './AdminContent';
+import AdminContent from '@/components/admin/AdminContent';
 
 interface DashboardLayoutContentProps {
   children: React.ReactNode;

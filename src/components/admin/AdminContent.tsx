@@ -1,7 +1,7 @@
 'use client';
 
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import Loading from '@/components/Loading';
+import Loading from '@/components/common/Loading';
 
 export default function AdminContent({ children }: { children: React.ReactNode }) {
   const { isLoading } = useEncryption();

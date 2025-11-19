@@ -1,9 +1,9 @@
 import React from 'react';
-import Loading from './Loading';
+import Loading from '@/components/common/Loading';
 import Link from 'next/link';
 import { ResumeListItem, ResumeTheme, ResumeContent } from '@/lib/types';
-import TemplatePreview from './TemplatePreview';
-import TemplateSelector from './TemplateSelector';
+import TemplatePreview from '@/components/templates/components/TemplatePreview';
+import TemplateSelector from '@/components/templates/components/TemplateSelector';
 
 interface ResumeCardProps {
   resume: ResumeListItem;

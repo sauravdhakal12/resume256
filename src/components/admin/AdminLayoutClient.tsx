@@ -1,7 +1,7 @@
 'use client';
 
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
-import { ToastProvider } from './ToastContainer';
+import { ToastProvider } from '@/components/common/ToastContainer';
 import { DashboardStateProvider } from '@/lib/contexts/dashboard-state-context';
 
 interface AdminLayoutClientProps {

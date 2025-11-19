@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { ShareLink } from '@/lib/types';
 import { copyToClipboard } from '@/lib/utils/clipboard';
-import { useToast } from '@/components/ToastContainer';
-import Loading from '@/components/Loading';
+import { useToast } from '@/components/common/ToastContainer';
+import Loading from '@/components/common/Loading';
 
 interface ShareLinksModalProps {
   isOpen: boolean;

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { StackHandler } from "@stackframe/stack";
 import { stackServerApp } from "@/stack";
-import Loading from "@/components/Loading";
+import Loading from "@/components/common/Loading";
 
 interface HandlerProps {
   params: Promise<{ stack: string[] }>;

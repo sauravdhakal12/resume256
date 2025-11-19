@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { ResumeTheme, ResumeContent } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { demoResumeContent } from '@/lib/demo-resumes';
-import Loading from './Loading';
+import Loading from '@/components/common/Loading';
 
 interface TemplatePreviewProps {
   theme: ResumeTheme;

@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import ResumeWizard from '@/components/wizard/ResumeWizard';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
-import { useToast } from '@/components/ToastContainer';
+import { useToast } from '@/components/common/ToastContainer';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
 

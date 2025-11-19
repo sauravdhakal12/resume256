@@ -2,20 +2,20 @@
 
 import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import ResumeEditor from '@/components/ResumeEditor';
-import ColorSchemePicker from '@/components/ColorSchemePicker';
-import TemplateSelector from '@/components/TemplateSelector';
-import SectionNavigation from '@/components/SectionNavigation';
+import ResumeEditor from '@/components/editor/ResumeEditor';
+import ColorSchemePicker from '@/components/theming/ColorSchemePicker';
+import TemplateSelector from '@/components/templates/components/TemplateSelector';
+import SectionNavigation from '@/components/editor/SectionNavigation';
 import { ResumeContent } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/ToastContainer';
+import { useToast } from '@/components/common/ToastContainer';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
 import { Button, Input } from '@/components/ui';
-import Loading from '@/components/Loading';
+import Loading from '@/components/common/Loading';
 
 export default function EditResumePage() {
   const params = useParams();

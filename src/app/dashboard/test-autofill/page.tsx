@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { AlertCircle } from 'lucide-react';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
-import { useToast } from '@/components/ToastContainer';
+import { useToast } from '@/components/common/ToastContainer';
 
 export default function AutofillTestPage() {
   const router = useRouter();

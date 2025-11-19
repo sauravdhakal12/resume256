@@ -6,7 +6,7 @@ import { ResumeTheme } from '@/lib/types';
 import { TEMPLATE_METADATA, TemplateMetadata } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { demoResumeContent } from '@/lib/demo-resumes';
-import Loading from './Loading';
+import Loading from '@/components/common/Loading';
 
 interface TemplateSelectorProps {
   selectedTheme: ResumeTheme;

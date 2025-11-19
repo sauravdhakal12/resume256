@@ -1,7 +1,7 @@
 'use client';
 
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/ToastContainer';
+import { useToast } from '@/components/common/ToastContainer';
 import { useSecurityActions } from '@/lib/hooks/dashboard/use-security-actions';
 
 export default function SecuritySettingsPage() {

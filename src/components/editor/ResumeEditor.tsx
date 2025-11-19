@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { ResumeContent, Experience, Education, Project } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
-import DatePicker from './DatePicker';
-import { Input, Textarea } from './ui';
+import DatePicker from '@/components/common/DatePicker';
+import { Input, Textarea } from '@/components/ui';
 import BulletPointEditor from './BulletPointEditor';
 
 interface ResumeEditorProps {

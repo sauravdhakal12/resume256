@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input, Textarea } from '@/components/ui';
-import BulletPointEditor from '@/components/BulletPointEditor';
+import BulletPointEditor from '@/components/editor/BulletPointEditor';
 import { Project } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 import { DndContext, closestCenter, DragEndEvent, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';

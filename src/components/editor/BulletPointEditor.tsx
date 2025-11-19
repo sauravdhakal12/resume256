@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Textarea } from './ui';
+import { Textarea } from '@/components/ui';
 
 interface BulletPointEditorProps {
   bullets: string[];

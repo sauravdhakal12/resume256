@@ -3,7 +3,7 @@
 import React, { useEffect, useState, Suspense } from 'react';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
-import Loading from '@/components/Loading';
+import Loading from '@/components/common/Loading';
 
 const PAGE_WIDTH_PX = 794; // ~210mm at 96dpi
 

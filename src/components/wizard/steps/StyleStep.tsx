@@ -2,9 +2,9 @@
 
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
-import TemplateSelector from '@/components/TemplateSelector';
-import ColorSchemePicker from '@/components/ColorSchemePicker';
-import LiveResumePreview from '@/components/LiveResumePreview';
+import TemplateSelector from '@/components/templates/components/TemplateSelector';
+import ColorSchemePicker from '@/components/theming/ColorSchemePicker';
+import LiveResumePreview from '@/components/editor/LiveResumePreview';
 import { supportsColorCustomization } from '@/lib/resume-colors';
 
 export default function StyleStep({

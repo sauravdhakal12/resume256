@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useUser } from '@stackframe/stack';
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
-import { ResumeLoadingState } from '@/components/ResumeLoadingState';
+import { ResumeLoadingState } from '@/components/common/ResumeLoadingState';
 
 function LayoutContent({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();

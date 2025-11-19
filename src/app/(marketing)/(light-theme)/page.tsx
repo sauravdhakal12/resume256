@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui';
-import HeroTemplatesShowcase from '@/components/HeroTemplatesShowcase';
-import ScrambleText from '@/components/ScrambleText';
+import HeroTemplatesShowcase from '@/components/marketing/HeroTemplatesShowcase';
+import ScrambleText from '@/components/marketing/ScrambleText';
 
 export default function Home() {
   return (

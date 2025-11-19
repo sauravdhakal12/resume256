@@ -1,0 +1,20 @@
+export { default as ATSOptimizedTemplate } from './ATSOptimizedTemplate';
+export { default as AcademicTemplate } from './AcademicTemplate';
+export { default as ClassicATSTemplate } from './ClassicATSTemplate';
+export { default as CompactTemplate } from './CompactTemplate';
+export { default as ConsultingTemplate } from './ConsultingTemplate';
+export { default as CorporateTemplate } from './CorporateTemplate';
+export { default as CreativeTemplate } from './CreativeTemplate';
+export { default as CyberpunkTemplate } from './CyberpunkTemplate';
+export { default as ExecutiveTemplate } from './ExecutiveTemplate';
+export { default as FAANGSWETemplate } from './FAANGSWETemplate';
+export { default as HybridATSTemplate } from './HybridATSTemplate';
+export { default as LeadershipFocusedTemplate } from './LeadershipFocusedTemplate';
+export { default as MetricsTemplate } from './MetricsTemplate';
+export { default as MinimalTemplate } from './MinimalTemplate';
+export { default as ModernTemplate } from './ModernTemplate';
+export { default as ProfessionalTemplate } from './ProfessionalTemplate';
+export { default as SidebarProTemplate } from './SidebarProTemplate';
+export { default as SimpleATSTemplate } from './SimpleATSTemplate';
+export { default as TechnicalTemplate } from './TechnicalTemplate';
+
