@@ -15,6 +15,8 @@ import {
   BadgeGroup,
   StatusBadge,
   CountBadge,
+  Tabs,
+  TabItem,
 } from '@/components/ui';
 
 /**
@@ -24,19 +26,11 @@ import {
  * This page is for development/testing purposes.
  */
 export default function UIShowcasePage() {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-section">
-      <div className="max-w-page mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-component">
-          <h1 className="text-5xl font-black tracking-tight mb-4">
-            UI Component Showcase
-          </h1>
-          <p className="text-lg text-muted">
-            Resume256 Design System Components
-          </p>
-        </div>
-
+  const tabItems: TabItem[] = [
+    {
+      key: 'buttons-inputs',
+      label: 'Buttons & Inputs',
+      content: (
         <div className="space-y-component">
           {/* Buttons Section */}
           <Card variant="glass" padding="lg">
@@ -83,48 +77,6 @@ export default function UIShowcasePage() {
                   Full Width Button
                 </Button>
               </div>
-            </div>
-          </Card>
-
-          {/* Cards Section */}
-          <Card variant="glass" padding="lg">
-            <h2 className="text-3xl font-bold mb-6">Cards</h2>
-            
-            <CardGrid columns={3}>
-              <Card variant="default" padding="md">
-                <h3 className="text-lg font-bold mb-2">Default Card</h3>
-                <p className="text-muted">Solid background with border</p>
-              </Card>
-
-              <Card variant="glass" padding="md">
-                <h3 className="text-lg font-bold mb-2">Glass Card</h3>
-                <p className="text-muted">Glassmorphism with backdrop blur</p>
-              </Card>
-
-              <Card variant="elevated" padding="md">
-                <h3 className="text-lg font-bold mb-2">Elevated Card</h3>
-                <p className="text-muted">Enhanced shadow effect</p>
-              </Card>
-            </CardGrid>
-
-            <div className="mt-6">
-              <h3 className="text-xl font-semibold mb-4">Structured Card</h3>
-              <Card variant="default">
-                <CardHeader>
-                  <h4 className="text-xl font-bold">Card with Header</h4>
-                </CardHeader>
-                <CardBody>
-                  <p className="text-muted">
-                    This card has a header, body, and footer section for structured content.
-                  </p>
-                </CardBody>
-                <CardFooter>
-                  <ButtonGroup>
-                    <Button variant="primary" size="sm">Action</Button>
-                    <Button variant="outline" size="sm">Cancel</Button>
-                  </ButtonGroup>
-                </CardFooter>
-              </Card>
             </div>
           </Card>
 
@@ -179,11 +131,60 @@ export default function UIShowcasePage() {
               </div>
             </div>
           </Card>
+        </div>
+      ),
+    },
+    {
+      key: 'cards-badges',
+      label: 'Cards & Badges',
+      content: (
+        <div className="space-y-component">
+          {/* Cards Section */}
+          <Card variant="glass" padding="lg">
+            <h2 className="text-3xl font-bold mb-6">Cards</h2>
+
+            <CardGrid columns={3}>
+              <Card variant="default" padding="md">
+                <h3 className="text-lg font-bold mb-2">Default Card</h3>
+                <p className="text-muted">Solid background with border</p>
+              </Card>
+
+              <Card variant="glass" padding="md">
+                <h3 className="text-lg font-bold mb-2">Glass Card</h3>
+                <p className="text-muted">Glassmorphism with backdrop blur</p>
+              </Card>
+
+              <Card variant="elevated" padding="md">
+                <h3 className="text-lg font-bold mb-2">Elevated Card</h3>
+                <p className="text-muted">Enhanced shadow effect</p>
+              </Card>
+            </CardGrid>
+
+            <div className="mt-6">
+              <h3 className="text-xl font-semibold mb-4">Structured Card</h3>
+              <Card variant="default">
+                <CardHeader>
+                  <h4 className="text-xl font-bold">Card with Header</h4>
+                </CardHeader>
+                <CardBody>
+                  <p className="text-muted">
+                    This card has a header, body, and footer section for structured content.
+                  </p>
+                </CardBody>
+                <CardFooter>
+                  <ButtonGroup>
+                    <Button variant="primary" size="sm">Action</Button>
+                    <Button variant="outline" size="sm">Cancel</Button>
+                  </ButtonGroup>
+                </CardFooter>
+              </Card>
+            </div>
+          </Card>
 
           {/* Badges Section */}
           <Card variant="glass" padding="lg">
             <h2 className="text-3xl font-bold mb-6">Badges</h2>
-            
+
             <div className="space-y-6">
               {/* Badge Variants */}
               <div>
@@ -256,7 +257,14 @@ export default function UIShowcasePage() {
               </div>
             </div>
           </Card>
-
+        </div>
+      ),
+    },
+    {
+      key: 'design-tokens',
+      label: 'Design Tokens',
+      content: (
+        <div className="space-y-component">
           {/* Corner Radius Section */}
           <Card variant="glass" padding="lg">
             <h2 className="text-3xl font-bold mb-6">Corner Radius</h2>
@@ -398,55 +406,16 @@ export default function UIShowcasePage() {
                   </div>
                 </div>
               </div>
-
-              {/* Practical Examples */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Practical Examples</h3>
-                <div className="space-y-4">
-                  {/* Card-like elements */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-                      <h4 className="font-bold mb-2">rounded-lg</h4>
-                      <p className="text-sm text-muted">Standard card radius</p>
-                    </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700">
-                      <h4 className="font-bold mb-2">rounded-2xl</h4>
-                      <p className="text-sm text-muted">Premium card radius</p>
-                    </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700">
-                      <h4 className="font-bold mb-2">rounded-3xl</h4>
-                      <p className="text-sm text-muted">Extra soft radius</p>
-                    </div>
-                  </div>
-
-                  {/* Button-like elements */}
-                  <div className="flex flex-wrap gap-3">
-                    <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-md font-semibold">
-                      rounded-md
-                    </button>
-                    <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-lg font-semibold">
-                      rounded-lg
-                    </button>
-                    <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-xl font-semibold">
-                      rounded-xl
-                    </button>
-                    <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-full font-semibold">
-                      rounded-full
-                    </button>
-                  </div>
-
-                  {/* Image placeholders */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-lg"></div>
-                    <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-xl"></div>
-                    <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl"></div>
-                    <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-full"></div>
-                  </div>
-                </div>
-              </div>
             </div>
           </Card>
-
+        </div>
+      ),
+    },
+    {
+      key: 'examples',
+      label: 'Examples',
+      content: (
+        <div className="space-y-component">
           {/* Complex Example */}
           <Card variant="glass" padding="lg">
             <h2 className="text-3xl font-bold mb-6">Complex Example</h2>
@@ -505,10 +474,83 @@ export default function UIShowcasePage() {
               </CardFooter>
             </Card>
           </Card>
+
+          {/* Practical Examples */}
+          <Card variant="glass" padding="lg">
+            <h2 className="text-3xl font-bold mb-6">Practical Examples</h2>
+
+            <div className="space-y-4">
+              {/* Card-like elements */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4">Card Variations</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
+                    <h4 className="font-bold mb-2">rounded-lg</h4>
+                    <p className="text-sm text-muted">Standard card radius</p>
+                  </div>
+                  <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700">
+                    <h4 className="font-bold mb-2">rounded-2xl</h4>
+                    <p className="text-sm text-muted">Premium card radius</p>
+                  </div>
+                  <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700">
+                    <h4 className="font-bold mb-2">rounded-3xl</h4>
+                    <p className="text-sm text-muted">Extra soft radius</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Button-like elements */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4">Button Variations</h3>
+                <div className="flex flex-wrap gap-3">
+                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-md font-semibold">
+                    rounded-md
+                  </button>
+                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-lg font-semibold">
+                    rounded-lg
+                  </button>
+                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-xl font-semibold">
+                    rounded-xl
+                  </button>
+                  <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-full font-semibold">
+                    rounded-full
+                  </button>
+                </div>
+              </div>
+
+              {/* Image placeholders */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4">Image Placeholders</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-lg"></div>
+                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-xl"></div>
+                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl"></div>
+                  <div className="aspect-square bg-gradient-to-br from-orange-400 to-red-500 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </Card>
         </div>
+      ),
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-section">
+      <div className="max-w-page mx-auto px-6">
+        {/* Header */}
+        <div className="text-center mb-component">
+          <h1 className="text-5xl font-black tracking-tight mb-4">
+            UI Component Showcase
+          </h1>
+          <p className="text-lg text-muted">
+            Resume256 Design System Components
+          </p>
+        </div>
+
+        {/* Tabs */}
+        <Tabs items={tabItems} />
       </div>
     </div>
   );
 }
-
-

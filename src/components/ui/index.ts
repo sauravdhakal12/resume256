@@ -26,3 +26,7 @@ export type { InputProps, TextareaProps, SelectProps } from './Input';
 export { Badge, BadgeGroup, StatusBadge, CountBadge } from './Badge';
 export type { BadgeProps } from './Badge';
 
+// Tabs components
+export { Tabs } from './Tabs';
+export type { TabsProps, TabItem } from './Tabs';
+
