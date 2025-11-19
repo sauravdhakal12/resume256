@@ -144,10 +144,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
       ${isCollapsed ? 'w-20' : 'w-64'}
       bg-gradient-to-b from-white via-gray-50/50 to-white dark:from-gray-900 dark:via-gray-800/30 dark:to-gray-900
       border-r border-gray-200 dark:border-gray-700 flex flex-col h-screen relative overflow-hidden
-      transition-[width] duration-300 ease-in-out
+      transition-none
     `}>
       {/* Subtle gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 opacity-60 transition-opacity duration-300"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 opacity-60 transition-none"></div>
 
       {/* Logo */}
       <div className="flex-shrink-0 px-4 pt-6 pb-4 border-b border-gray-200/50 dark:border-gray-700/50">
@@ -221,10 +221,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
               {/* Text content - always rendered but with opacity transition */}
               <span className={`
-                flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
                   ? 'opacity-0 max-w-0 pointer-events-none'
-                  : 'opacity-100 max-w-[200px] delay-150'
+                  : 'opacity-100 max-w-[200px]'
                 }
               `}>
                 {item.name}
@@ -234,10 +234,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               {item.badge && (
                 <span className={`
                   ml-auto flex-shrink-0 w-5 h-5 flex items-center justify-center bg-gradient-to-br from-yellow-400 to-yellow-500 text-black text-xs font-bold rounded-full shadow-lg shadow-yellow-500/30 animate-pulse
-                  transition-all duration-300
+                  transition-none
                   ${isCollapsed
                     ? 'opacity-0 scale-0 max-w-0 pointer-events-none'
-                    : 'opacity-100 scale-100 max-w-[20px] delay-150'
+                    : 'opacity-100 scale-100 max-w-[20px]'
                   }
                 `}>
                   {item.badge}
@@ -248,9 +248,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               {item.badge && (
                 <span className={`
                   absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full shadow-lg shadow-yellow-500/30 animate-pulse
-                  transition-all duration-300
+                  transition-none
                   ${isCollapsed
-                    ? 'opacity-100 scale-100 delay-150'
+                    ? 'opacity-100 scale-100'
                     : 'opacity-0 scale-0'
                   }
                 `}></span>
@@ -263,8 +263,8 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
         {isFeatureEnabled(Feature.DEV_PANEL) && (
           <>
             <div className={`
-              pt-6 pb-2 transition-all duration-300 overflow-hidden
-              ${isCollapsed ? 'opacity-0 max-h-0' : 'opacity-100 max-h-20 delay-150'}
+              pt-6 pb-2 transition-none overflow-hidden
+              ${isCollapsed ? 'opacity-0 max-h-0' : 'opacity-100 max-h-20'}
             `}>
               <div className="px-4 text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider flex items-center gap-2">
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
@@ -306,10 +306,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
               {/* Text content with smooth transition */}
               <span className={`
-                flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
                   ? 'opacity-0 max-w-0 pointer-events-none'
-                  : 'opacity-100 max-w-[200px] delay-150'
+                  : 'opacity-100 max-w-[200px]'
                 }
               `}>
                 Feature Flags
@@ -350,10 +350,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
               {/* Text content with smooth transition */}
               <span className={`
-                flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
                   ? 'opacity-0 max-w-0 pointer-events-none'
-                  : 'opacity-100 max-w-[200px] delay-150'
+                  : 'opacity-100 max-w-[200px]'
                 }
               `}>
                 Color Debug
@@ -368,9 +368,9 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               {totalColorIssues > 0 && (
                 <span className={`
                   absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-br from-orange-400 to-orange-500 rounded-full shadow-lg shadow-orange-500/30
-                  transition-all duration-300
+                  transition-none
                   ${isCollapsed
-                    ? 'opacity-100 scale-100 delay-150'
+                    ? 'opacity-100 scale-100'
                     : 'opacity-0 scale-0'
                   }
                 `}></span>
@@ -412,10 +412,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
                 {/* Text content with smooth transition */}
                 <span className={`
-                  flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                  flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
                   ${isCollapsed
                     ? 'opacity-0 max-w-0 pointer-events-none'
-                    : 'opacity-100 max-w-[200px] delay-150'
+                    : 'opacity-100 max-w-[200px]'
                   }
                 `}>
                   Autofill Test
@@ -457,10 +457,10 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
                 {/* Text content with smooth transition */}
                 <span className={`
-                  flex-1 font-medium whitespace-nowrap overflow-hidden transition-all duration-300
+                  flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
                   ${isCollapsed
                     ? 'opacity-0 max-w-0 pointer-events-none'
-                    : 'opacity-100 max-w-[200px] delay-150'
+                    : 'opacity-100 max-w-[200px]'
                   }
                 `}>
                   UI Library
@@ -476,14 +476,14 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
       <div className="flex-shrink-0 px-4 pb-2">
         <button
           onClick={toggleSidebar}
-          className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'} px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-all duration-300`}
+          className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'} px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-none`}
           title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          <span className={`text-sm font-medium transition-all duration-300 ${isCollapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[200px] delay-150'}`}>
+          <span className={`text-sm font-medium transition-none ${isCollapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[200px]'}`}>
             {isCollapsed ? '' : 'Collapse'}
           </span>
-          <svg className="w-5 h-5 transition-all duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 transition-none flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {isCollapsed ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
             ) : (
@@ -498,21 +498,21 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
         <div className="relative">
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'} px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300`}
+            className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'} px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-none`}
             title={isCollapsed ? user?.displayName || 'User' : undefined}
           >
             <div className="flex-shrink-0">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-semibold transition-all duration-300">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-semibold transition-none">
                 {user?.displayName?.charAt(0).toUpperCase() || 'U'}
               </div>
             </div>
 
             {/* User info with smooth transition */}
             <div className={`
-              flex-1 min-w-0 text-left overflow-hidden transition-all duration-300
+              flex-1 min-w-0 text-left overflow-hidden transition-none
               ${isCollapsed
                 ? 'opacity-0 max-w-0 pointer-events-none'
-                : 'opacity-100 max-w-[200px] delay-150'
+                : 'opacity-100 max-w-[200px]'
               }
             `}>
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate whitespace-nowrap">
@@ -525,11 +525,11 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
             {/* Dropdown arrow with smooth transition */}
             <svg className={`
-              w-4 h-4 text-gray-400 transition-all duration-300
+              w-4 h-4 text-gray-400 transition-none
               ${showUserMenu ? 'rotate-180' : ''}
               ${isCollapsed
                 ? 'opacity-0 max-w-0 pointer-events-none'
-                : 'opacity-100 max-w-[16px] delay-150'
+                : 'opacity-100 max-w-[16px]'
               }
             `} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
