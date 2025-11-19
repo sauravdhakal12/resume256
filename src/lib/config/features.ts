@@ -34,6 +34,7 @@ export enum Feature {
   PDF_IMPORT = 'pdf_import',
   COLOR_DEBUG = 'color_debug',
   AUTO_FILL = 'auto_fill',
+  UI_LIBRARY = 'ui_library',
 }
 
 /**
@@ -108,6 +109,14 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     description: 'Auto-fill resume form with demo data for testing',
     defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_AUTO_FILL',
+    dependencies: [],
+  },
+  [Feature.UI_LIBRARY]: {
+    id: Feature.UI_LIBRARY,
+    name: 'UI Library',
+    description: 'Enhanced UI component library with modern design system',
+    defaultState: FeatureState.PROD,
+    envVar: 'NEXT_PUBLIC_FEATURE_UI_LIBRARY',
     dependencies: [],
   },
 };

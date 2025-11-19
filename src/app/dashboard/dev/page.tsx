@@ -2,15 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { 
+import {
   Feature,
-  FeatureState, 
+  FeatureState,
+  FEATURE_CONFIGS,
   getAllFeaturesHealth,
   isLocalEnvironment,
   isProductionEnvironment,
   isFeatureEnabled,
   getFeatureStatusMessage,
-  type FeatureHealth 
+  type FeatureHealth
 } from '@/lib/config/features';
 import { AlertCircle, CheckCircle, XCircle, RefreshCw, Server, Code, Zap } from 'lucide-react';
 
@@ -251,12 +252,7 @@ export default function DevDashboardPage() {
                           Environment Variable
                         </p>
                         <code className="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-gray-700 dark:text-gray-300">
-                          {feature.feature === Feature.AI ? 'NEXT_PUBLIC_FEATURE_AI' :
-                           feature.feature === Feature.PDF_DEMO ? 'NEXT_PUBLIC_FEATURE_PDF_DEMO' :
-                           feature.feature === Feature.DEV_PANEL ? 'NEXT_PUBLIC_FEATURE_DEV_PANEL' :
-                           feature.feature === Feature.PDF_IMPORT ? 'NEXT_PUBLIC_FEATURE_PDF_IMPORT' :
-                           feature.feature === Feature.COLOR_DEBUG ? 'NEXT_PUBLIC_FEATURE_COLOR_DEBUG' :
-                           'UNKNOWN'}
+                          {FEATURE_CONFIGS[feature.feature]?.envVar || 'UNKNOWN'}
                         </code>
                       </div>
                     </div>

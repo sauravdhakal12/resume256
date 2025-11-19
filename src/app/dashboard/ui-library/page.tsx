@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
 import {
   Button,
   ButtonGroup,
@@ -26,6 +29,14 @@ import {
  * This page is for development/testing purposes.
  */
 export default function UIShowcasePage() {
+  const router = useRouter();
+
+  // Check if UI_LIBRARY feature is enabled
+  useEffect(() => {
+    if (!isFeatureEnabled(Feature.UI_LIBRARY)) {
+      router.push('/dashboard');
+    }
+  }, [router]);
   const tabItems: TabItem[] = [
     // ============================================
     // COMPONENTS TAB
