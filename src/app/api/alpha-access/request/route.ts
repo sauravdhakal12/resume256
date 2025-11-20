@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import { Resend } from 'resend';
 import AlphaAccessVerificationEmail from '@/components/email/AlphaAccessVerificationEmail';
 import { Feature, isFeatureEnabled, checkFeatureAccess } from '@/lib/config/features';
+import { accessRequestRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -15,6 +16,28 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { error: 'Not Found', message: check.reason },
       { status: 404 }
+    );
+  }
+
+  // RATE LIMITING: 3 requests per hour per IP to prevent email spam and abuse
+  const identifier = getClientIdentifier(request);
+  const rateLimitResult = await accessRequestRateLimit.limit(identifier);
+
+  if (!rateLimitResult.success) {
+    return NextResponse.json(
+      {
+        error: formatRateLimitError(rateLimitResult.reset),
+        retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
+      },
+      {
+        status: 429,
+        headers: {
+          'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+          'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+          'X-RateLimit-Reset': new Date(rateLimitResult.reset).toISOString(),
+          'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
+        },
+      }
     );
   }
 
