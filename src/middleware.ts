@@ -20,6 +20,7 @@ export async function middleware(req: NextRequest) {
     '/r/', // Shared resume viewer (public access)
     '/pdf-render/', // PDF rendering pages (used by Puppeteer)
     '/api/public/', // Public resume viewing
+    '/api/alpha-access/', // Alpha access request and verification
     '/handler/', // Stack Auth handler
   ];
 
