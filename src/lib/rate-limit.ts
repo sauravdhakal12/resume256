@@ -18,9 +18,10 @@ export const redis = new Redis({
  * - Share Link Creation: 10 per hour per user
  * - View Tracking: 20 requests per minute per IP (prevent view count inflation)
  * - AI Enhancement: 30 requests per hour per user (Gemini API calls)
+ * - Feedback Submission: 5 per hour per user (prevent spam)
  *
  * Analytics:
- * - Enabled only for PDF generation (to monitor abuse patterns)
+ * - Enabled for PDF generation and feedback (to monitor abuse patterns)
  * - Disabled for other endpoints to reduce Redis storage costs
  */
 
@@ -80,6 +81,15 @@ export const aiRateLimit = new Ratelimit({
   limiter: Ratelimit.slidingWindow(30, '1 h'),
   analytics: false,
   prefix: 'ratelimit:ai',
+});
+
+// Feedback submission rate limiter: 5 per hour
+// Analytics enabled to monitor spam/abuse patterns
+export const feedbackRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(5, '1 h'),
+  analytics: true,
+  prefix: 'ratelimit:feedback',
 });
 
 /**
