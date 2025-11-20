@@ -31,33 +31,6 @@ export default function AutofillTestPage() {
     }
   }, [router]);
 
-  // Show disabled state if feature not enabled
-  if (!isFeatureEnabled(Feature.AUTO_FILL)) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
-          <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            Autofill Test Unavailable
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            {getFeatureStatusMessage(Feature.AUTO_FILL)}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  const handleAutofill = () => {
-    setPreviewContent(demoResumeContent);
-    setIsAutofilled(true);
-  };
-
-  const handleClear = () => {
-    setPreviewContent(null);
-    setIsAutofilled(false);
-  };
-
   // Update preview window when content, theme or colorScheme changes
   useEffect(() => {
     if (previewWindow && !previewWindow.closed && previewContent) {
@@ -92,6 +65,33 @@ export default function AutofillTestPage() {
   const handleContentChange = useCallback((content: ResumeContent) => {
     setPreviewContent(content);
   }, []);
+
+  // Show disabled state if feature not enabled
+  if (!isFeatureEnabled(Feature.AUTO_FILL)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
+          <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+            Autofill Test Unavailable
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400">
+            {getFeatureStatusMessage(Feature.AUTO_FILL)}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const handleAutofill = () => {
+    setPreviewContent(demoResumeContent);
+    setIsAutofilled(true);
+  };
+
+  const handleClear = () => {
+    setPreviewContent(null);
+    setIsAutofilled(false);
+  };
 
   const handleOpenPreview = () => {
     if (!previewContent) {
