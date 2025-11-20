@@ -21,9 +21,11 @@ export default function DashboardLayoutContent({
   user 
 }: DashboardLayoutContentProps) {
   const pathname = usePathname();
-  
-  // Hide dashboard sidebar on edit pages for full-screen experience
-  const isEditPage = pathname?.includes('/resumes/') && pathname?.includes('/edit');
+
+  // Hide dashboard sidebar on edit and new resume pages for full-screen experience
+  const isFullScreenPage =
+    (pathname?.includes('/resumes/') && pathname?.includes('/edit')) ||
+    pathname?.includes('/resumes/new');
 
   return (
     <div className="relative h-screen bg-gradient-to-br from-slate-50 via-blue-50/50 to-purple-50/30 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex overflow-hidden">
@@ -34,15 +36,15 @@ export default function DashboardLayoutContent({
         <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-pink-400/10 dark:bg-pink-500/5 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
       </div>
 
-      {/* Sidebar - Hidden on edit pages */}
-      {!isEditPage && (
+      {/* Sidebar - Hidden on full-screen pages */}
+      {!isFullScreenPage && (
         <DashboardSidebar user={user} />
       )}
 
       {/* Main Content */}
-      <main className={`relative flex-1 ${isEditPage ? 'overflow-hidden' : 'overflow-y-auto'}`}>
-        {isEditPage ? (
-          // Edit page: full-screen, no padding, let edit page handle its own layout
+      <main className={`relative flex-1 ${isFullScreenPage ? 'overflow-hidden' : 'overflow-y-auto'}`}>
+        {isFullScreenPage ? (
+          // Full-screen pages: no padding, let page handle its own layout
           children
         ) : (
           // Normal pages: contained with padding

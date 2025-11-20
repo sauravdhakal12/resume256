@@ -163,9 +163,11 @@ export default function NewResumePage() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
-      {/* Premium Header */}
-      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 py-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
+    <div className="h-screen flex bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col ml-64">
+        {/* Premium Header */}
+        <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl px-4 md:px-6 py-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0 flex-1">
             {/* Premium Title Input with Icon */}
@@ -264,25 +266,26 @@ export default function NewResumePage() {
         </div>
       )}
 
-      {/* Vertical wizard layout with sidebar */}
-      <div className="flex-1 overflow-hidden pt-6 pb-6">
-        <div className="h-full px-4 sm:px-6 lg:px-8">
-          {/* Full height container */}
-          <div className="h-full flex flex-col">
-            {/* Resume Wizard with Vertical Layout */}
-            <div className="flex-1 min-h-0 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
-              <ResumeWizard
-                key={editorKey}
-                initialContent={previewContent ?? undefined}
-                initialTheme={theme}
-                initialColorScheme={colorScheme}
-                onChange={handleContentChange}
-                onThemeChange={setTheme}
-                onColorSchemeChange={setColorScheme}
-                onStepChange={setCurrentWizardStep}
-                onComplete={handleWizardComplete}
-                layout="vertical"
-              />
+        {/* Wizard Content */}
+        <div className="flex-1 overflow-hidden pt-6 pb-6">
+          <div className="h-full px-4 sm:px-6 lg:px-8">
+            {/* Full height container */}
+            <div className="h-full flex flex-col">
+              {/* Resume Wizard with Vertical Layout */}
+              <div className="flex-1 min-h-0 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+                <ResumeWizard
+                  key={editorKey}
+                  initialContent={previewContent ?? undefined}
+                  initialTheme={theme}
+                  initialColorScheme={colorScheme}
+                  onChange={handleContentChange}
+                  onThemeChange={setTheme}
+                  onColorSchemeChange={setColorScheme}
+                  onStepChange={setCurrentWizardStep}
+                  onComplete={handleWizardComplete}
+                  layout="vertical"
+                />
+              </div>
             </div>
           </div>
         </div>

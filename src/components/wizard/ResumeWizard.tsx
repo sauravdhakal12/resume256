@@ -212,9 +212,9 @@ export default function ResumeWizard({
 
   if (layout === 'vertical') {
     return (
-      <div className="flex h-full gap-6">
-        {/* Vertical Progress Tracker - Left Sidebar */}
-        <div className="hidden lg:block w-64 flex-shrink-0 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 rounded-l-xl">
+      <>
+        {/* Vertical Progress Tracker - Fixed Left Sidebar */}
+        <div className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 shadow-lg z-20">
           <VerticalProgressTracker
             steps={WIZARD_STEPS}
             currentStepIndex={currentStepIndex}
@@ -223,21 +223,11 @@ export default function ResumeWizard({
           />
         </div>
 
-        {/* Mobile: Compact Horizontal Tracker */}
-        <div className="lg:hidden w-full">
-          <ProgressTracker
-            steps={WIZARD_STEPS}
-            currentStepIndex={currentStepIndex}
-            completedSteps={completedSteps}
-            onStepClick={handleStepClick}
-          />
-        </div>
-
-        {/* Current Step Content */}
-        <div className="flex-1 overflow-hidden">
+        {/* Current Step Content - With left margin for sidebar */}
+        <div className="ml-64 h-full overflow-hidden">
           {renderStep()}
         </div>
-      </div>
+      </>
     );
   }
 

@@ -2,6 +2,7 @@
 
 import { WizardStep } from './types';
 import { useEffect, useRef, useState } from 'react';
+import DashboardLogo from '@/components/dashboard/DashboardLogo';
 
 interface VerticalProgressTrackerProps {
   steps: WizardStep[];
@@ -41,6 +42,11 @@ export default function VerticalProgressTracker({
 
   return (
     <div className="w-full h-full flex flex-col">
+      {/* Logo */}
+      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-purple-200/50 dark:border-purple-700/30">
+        <DashboardLogo size="md" showText={true} />
+      </div>
+
       {/* Progress Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
