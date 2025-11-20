@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
     // Save to database
     await sql`
       INSERT INTO access_requests (email, token, expires_at)
-      VALUES (${email}, ${token}, ${expiresAt})
+      VALUES (${email}, ${token}, ${expiresAt.toISOString()})
     `;
 
     // Build verification link

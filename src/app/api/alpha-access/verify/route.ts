@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
     const verifiedAt = new Date();
     await sql`
       UPDATE access_requests
-      SET verified = true, verified_at = ${verifiedAt}
+      SET verified = true, verified_at = ${verifiedAt.toISOString()}
       WHERE token = ${token}
     `;
 

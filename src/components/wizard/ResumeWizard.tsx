@@ -81,9 +81,9 @@ function isResumeContentEmpty(content: ResumeContent): boolean {
     content.education.length === 0 &&
     content.projects.length === 0 &&
     content.skills.technical.length === 0 &&
-    content.skills.frameworks.length === 0 &&
-    content.skills.tools.length === 0 &&
-    content.skills.other.length === 0 &&
+    (!content.skills.frameworks || content.skills.frameworks.length === 0) &&
+    (!content.skills.tools || content.skills.tools.length === 0) &&
+    (!content.skills.other || content.skills.other.length === 0) &&
     (!content.skills.languages || content.skills.languages.length === 0)
   );
 }
