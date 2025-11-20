@@ -1,9 +1,8 @@
 import React from 'react';
 import Loading from '@/components/common/Loading';
 import Link from 'next/link';
-import { ResumeListItem, ResumeTheme, ResumeContent } from '@/lib/types';
+import { ResumeListItem, ResumeContent } from '@/lib/types';
 import TemplatePreview from '@/components/templates/components/TemplatePreview';
-import TemplateSelector from '@/components/templates/components/TemplateSelector';
 
 interface ResumeCardProps {
   resume: ResumeListItem;
@@ -14,7 +13,6 @@ interface ResumeCardProps {
   onDuplicate: (id: string, title: string) => void;
   onArchive: (id: string, isArchived: boolean) => void;
   onDelete: (id: string) => void;
-  onThemeChange: (id: string, theme: ResumeTheme) => void;
 }
 
 /**
@@ -30,7 +28,6 @@ function ResumeCard({
   onDuplicate,
   onArchive,
   onDelete,
-  onThemeChange,
 }: ResumeCardProps) {
   return (
     <div
@@ -86,19 +83,11 @@ function ResumeCard({
       <div className="relative p-5 flex-1 flex flex-col">
         {/* Title with gradient on hover */}
         <h3
-          className="text-base font-bold text-foreground mb-4 line-clamp-1 group-hover/card:bg-gradient-to-r group-hover/card:from-brand-primary group-hover/card:to-brand-accent group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300"
+          className="text-base font-bold text-foreground line-clamp-1 group-hover/card:bg-gradient-to-r group-hover/card:from-brand-primary group-hover/card:to-brand-accent group-hover/card:bg-clip-text group-hover/card:text-transparent transition-all duration-300"
           title={resume.title}
         >
           {resume.title}
         </h3>
-
-        {/* Premium theme selector */}
-        <div className="mb-4">
-          <TemplateSelector
-            selectedTheme={resume.theme}
-            onThemeChange={(theme) => onThemeChange(resume.id, theme)}
-          />
-        </div>
 
         {/* Premium action buttons with glassmorphism */}
         <div className="grid grid-cols-5 gap-2 mt-auto pt-4 border-t border-gray-200/50 dark:border-gray-700/50">

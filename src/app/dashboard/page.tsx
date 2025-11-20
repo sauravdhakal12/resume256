@@ -217,7 +217,6 @@ export default function AdminDashboard() {
                 onDuplicate={duplicateResume}
                 onArchive={(id, isArchived) => archiveResume(id, isArchived, includeArchived)}
                 onDelete={handleDeleteClick}
-                onThemeChange={updateTheme}
               />
             </div>
           ))}
