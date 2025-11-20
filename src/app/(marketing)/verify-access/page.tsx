@@ -12,6 +12,53 @@ function VerifyAccessContent() {
   const [message, setMessage] = useState('');
   const [userName, setUserName] = useState('');
 
+  // Force light theme for this page
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      html { color-scheme: light !important; }
+      :root { --background: #ffffff !important; --foreground: #171717 !important; }
+      @media (prefers-color-scheme: dark) {
+        :root { --background: #ffffff !important; --foreground: #171717 !important; }
+        /* Force form inputs to stay light */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="checkbox"],
+        textarea,
+        select {
+          background-color: #ffffff !important;
+          border-color: #cbd5e1 !important;
+          color: #0f172a !important;
+        }
+        input::placeholder,
+        textarea::placeholder {
+          color: #94a3b8 !important;
+        }
+      }
+      html, body { background-color: #ffffff !important; color: #171717 !important; }
+    `;
+    document.head.appendChild(style);
+
+    // Set meta tags
+    const colorScheme = document.createElement('meta');
+    colorScheme.name = 'color-scheme';
+    colorScheme.content = 'light';
+    document.head.appendChild(colorScheme);
+
+    const themeColor = document.createElement('meta');
+    themeColor.name = 'theme-color';
+    themeColor.content = '#ffffff';
+    document.head.appendChild(themeColor);
+
+    return () => {
+      document.head.removeChild(style);
+      document.head.removeChild(colorScheme);
+      document.head.removeChild(themeColor);
+    };
+  }, []);
+
   useEffect(() => {
     const token = searchParams.get('token');
 
@@ -48,14 +95,24 @@ function VerifyAccessContent() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50">
-      {/* Decorative Background */}
+      {/* Elegant Decorative Background - matching landing page */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-sky-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-sky-200/25 to-blue-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35"></div>
+        {/* Refined gradient orbs - subtle and sophisticated */}
+        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-sky-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-sky-200/25 to-blue-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-teal-200/20 to-sky-300/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+
+        {/* Subtle grid pattern overlay */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0ea5e908_1px,transparent_1px),linear-gradient(to_bottom,#0ea5e908_1px,transparent_1px)] bg-[size:32px_32px]"></div>
       </div>
 
       <div className="relative max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 sm:p-12 border border-slate-200">
+        {/* Card with glow effect - matching landing page */}
+        <div className="relative">
+          {/* Refined glow effect */}
+          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/12 via-sky-500/12 to-teal-500/10 rounded-3xl blur-2xl"></div>
+
+          <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl shadow-slate-200/50 p-8 sm:p-12 border border-slate-200/60">
           {state === 'verifying' && (
             <div className="text-center py-8">
               <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
@@ -144,6 +201,11 @@ function VerifyAccessContent() {
               </div>
             </div>
           )}
+
+            {/* Refined corner accents - luxury style */}
+            <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-blue-400/60 rounded-tl-2xl"></div>
+            <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-sky-400/60 rounded-br-2xl"></div>
+          </div>
         </div>
       </div>
     </div>

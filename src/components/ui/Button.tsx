@@ -88,16 +88,16 @@ export function Button({
   // Variant styles
   const variantStyles = {
     primary: disabled || loading
-      ? 'bg-gradient-primary text-text-on-color opacity-60 cursor-not-allowed'
-      : 'bg-gradient-primary hover:bg-gradient-primary-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
+      ? 'bg-gradient-primary text-white opacity-60 cursor-not-allowed'
+      : 'bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
 
     secondary: disabled || loading
-      ? 'bg-gradient-secondary text-text-on-color opacity-60 cursor-not-allowed'
-      : 'bg-gradient-secondary hover:bg-gradient-secondary-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-success',
+      ? 'bg-gradient-secondary text-white opacity-60 cursor-not-allowed'
+      : 'bg-gradient-secondary hover:bg-gradient-secondary-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-success',
 
     accent: disabled || loading
-      ? 'bg-gradient-accent text-text-on-color opacity-60 cursor-not-allowed'
-      : 'bg-gradient-accent hover:bg-gradient-accent-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-accent',
+      ? 'bg-gradient-accent text-white opacity-60 cursor-not-allowed'
+      : 'bg-gradient-accent hover:bg-gradient-accent-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-accent',
 
     outline: disabled || loading
       ? 'bg-background border-2 border-border text-foreground opacity-60 cursor-not-allowed'
@@ -108,12 +108,12 @@ export function Button({
       : 'bg-transparent hover:bg-surface text-foreground hover:text-brand-primary focus:ring-brand-primary',
 
     danger: disabled || loading
-      ? 'bg-danger text-text-on-color opacity-60 cursor-not-allowed'
-      : 'bg-danger hover:bg-danger-hover text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-danger',
+      ? 'bg-danger text-white opacity-60 cursor-not-allowed'
+      : 'bg-danger hover:bg-danger-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-danger',
 
     neutral: disabled || loading
-      ? 'bg-muted text-text-on-color opacity-60 cursor-not-allowed'
-      : 'bg-muted hover:bg-muted-light text-text-on-color shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-muted',
+      ? 'bg-muted text-white opacity-60 cursor-not-allowed'
+      : 'bg-muted hover:bg-muted-light text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-muted',
   };
 
   // Size styles - increased padding for better height

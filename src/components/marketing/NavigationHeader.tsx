@@ -17,9 +17,9 @@ export default function NavigationHeader({
   rightContent,
 }: NavigationHeaderProps) {
   return (
-    <div className="relative bg-gradient-to-r from-brand-primary via-brand-primary-hover to-brand-secondary px-6 py-6 border-b border-brand-primary-dark/50 shadow-xl overflow-hidden">
+    <div className="relative bg-gradient-to-r from-brand-primary via-brand-primary-hover to-brand-secondary dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 px-6 py-6 border-b border-brand-primary-dark/50 dark:border-gray-700 shadow-xl overflow-hidden">
       {/* Decorative background pattern */}
-      <div className="absolute inset-0 opacity-10">
+      <div className="absolute inset-0 opacity-10 dark:opacity-5">
         <div className="absolute inset-0" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }} />
@@ -31,7 +31,7 @@ export default function NavigationHeader({
             <div className="flex items-center gap-3 mb-2">
               <Link
                 href={backHref}
-                className="inline-flex items-center justify-center w-8 h-8 text-white/90 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-200 backdrop-blur-sm border border-white/20 hover:border-white/30"
+                className="inline-flex items-center justify-center w-8 h-8 text-white/90 hover:text-white bg-white/10 hover:bg-white/20 dark:bg-white/5 dark:hover:bg-white/10 rounded-lg transition-all duration-200 backdrop-blur-sm border border-white/20 hover:border-white/30 dark:border-white/10 dark:hover:border-white/20"
                 aria-label="Go back"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -41,7 +41,7 @@ export default function NavigationHeader({
               <h1 className="text-3xl font-bold text-white tracking-tight">{title}</h1>
             </div>
             {subtitle && (
-              <p className="text-blue-100 text-sm flex items-center gap-2">
+              <p className="text-blue-100 dark:text-gray-300 text-sm flex items-center gap-2">
                 {subtitle}
               </p>
             )}
