@@ -13,11 +13,8 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
   const colors = getColorScheme('modern', colorScheme);
   return (
     <div
-      className="max-w-4xl mx-auto p-10 shadow-xl"
+      className="max-w-4xl mx-auto bg-white p-10 shadow-xl"
       id="resume-content"
-      style={{
-        background: `linear-gradient(135deg, ${colors.badgeBg}20 0%, ${colors.badgeBg}40 50%, ${colors.badgeBg}60 100%)`,
-      }}
     >
       {/* Header */}
       <header
