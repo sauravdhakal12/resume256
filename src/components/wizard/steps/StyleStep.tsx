@@ -3,7 +3,7 @@
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
-import ColorSchemePicker from '@/components/theming/ColorSchemePicker';
+import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
 import { supportsColorCustomization } from '@/lib/resume-colors';
 
 export default function StyleStep({
@@ -63,9 +63,12 @@ export default function StyleStep({
         {/* Color Scheme Selection (only if supported) */}
         {supportsColorCustomization(theme) && (
           <div>
-            <ColorSchemePicker
+            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+              Color Scheme
+            </label>
+            <HorizontalColorSchemePicker
               templateTheme={theme}
-              selectedScheme={colorScheme}
+              selectedScheme={colorScheme || 'default'}
               onSchemeChange={(newScheme) => {
                 onColorSchemeChange?.(newScheme);
               }}
