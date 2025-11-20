@@ -98,7 +98,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
           }}>
           <h2 className="text-xl font-bold mb-4 uppercase tracking-wider font-mono flex items-center"
             style={{ color: colors.accent1Dark }}>
-            <span className="mr-3" style={{ color: colors.accent2 }}>//</span> SYSTEM.PROFILE
+            <span className="mr-3" style={{ color: colors.accent2 }}>{'//'}</span> SYSTEM.PROFILE
           </h2>
           <p className="text-slate-200 leading-relaxed">{content.summary}</p>
         </section>
@@ -117,7 +117,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
           }}>
           <h2 className="text-xl font-bold mb-5 uppercase tracking-wider font-mono flex items-center"
             style={{ color: colors.accent2Dark }}>
-            <span className="mr-3" style={{ color: colors.primary }}>//</span> TECH.STACK
+            <span className="mr-3" style={{ color: colors.primary }}>{'//'}</span> TECH.STACK
           </h2>
           <div className="space-y-5">
             {content.skills.technical && content.skills.technical.length > 0 && (
@@ -213,7 +213,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
           }}>
           <h2 className="text-xl font-bold mb-6 uppercase tracking-wider font-mono flex items-center"
             style={{ color: colors.accent1Dark }}>
-            <span className="mr-3" style={{ color: colors.accent2 }}>//</span> WORK.HISTORY
+            <span className="mr-3" style={{ color: colors.accent2 }}>{'//'}</span> WORK.HISTORY
           </h2>
           <div className="space-y-7">
             {content.experience.map((exp) => (
@@ -273,7 +273,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
           }}>
           <h2 className="text-xl font-bold mb-6 uppercase tracking-wider font-mono flex items-center"
             style={{ color: colors.accent2Dark }}>
-            <span className="mr-3" style={{ color: colors.primary }}>//</span> PROJECTS.DEPLOYED
+            <span className="mr-3" style={{ color: colors.primary }}>{'//'}</span> PROJECTS.DEPLOYED
           </h2>
           <div className="space-y-6">
             {content.projects.map((project) => (
@@ -349,7 +349,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
           }}>
           <h2 className="text-xl font-bold mb-6 uppercase tracking-wider font-mono flex items-center"
             style={{ color: colors.accent1Dark }}>
-            <span className="mr-3" style={{ color: colors.accent2 }}>//</span> EDUCATION.LOG
+            <span className="mr-3" style={{ color: colors.accent2 }}>{'//'}</span> EDUCATION.LOG
           </h2>
           <div className="space-y-5">
             {content.education.map((edu) => (
