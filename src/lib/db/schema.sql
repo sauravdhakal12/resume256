@@ -99,7 +99,7 @@ COMMENT ON COLUMN user_deletion_requests.deleted IS 'Whether the Stack Auth user
 COMMENT ON COLUMN user_deletion_requests.deleted_at IS 'When the Stack Auth user was manually deleted';
 COMMENT ON COLUMN user_deletion_requests.notes IS 'Optional notes about the deletion (e.g., reason, admin who processed it)';
 
--- Alpha access requests table (for managing alpha/beta access)
+-- Access requests table (for managing access requests)
 DROP TABLE IF EXISTS alpha_access_requests CASCADE;
 
 CREATE TABLE alpha_access_requests (
@@ -124,7 +124,7 @@ CREATE INDEX idx_alpha_requests_verified ON alpha_access_requests(verified);
 CREATE INDEX idx_alpha_requests_user_created ON alpha_access_requests(user_created);
 
 -- Comments for alpha_access_requests
-COMMENT ON TABLE alpha_access_requests IS 'Stores alpha/beta access requests with email verification';
+COMMENT ON TABLE alpha_access_requests IS 'Stores access requests with email verification';
 COMMENT ON COLUMN alpha_access_requests.email IS 'Email address of the requester';
 COMMENT ON COLUMN alpha_access_requests.token IS 'Unique verification token (32-byte hex)';
 COMMENT ON COLUMN alpha_access_requests.verified IS 'Whether the email has been verified';

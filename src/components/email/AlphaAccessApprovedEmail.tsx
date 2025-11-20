@@ -26,12 +26,12 @@ export const AlphaAccessApprovedEmail = ({
       <Body style={main}>
         <Container style={container}>
           <Section style={box}>
-            <Text style={heading}>🎉 Welcome to Resume256 Alpha!</Text>
-            
+            <Text style={heading}>🎉 Welcome to Resume256!</Text>
+
             <Text style={paragraph}>Hi {name},</Text>
-            
+
             <Text style={paragraph}>
-              Great news! Your alpha access request has been approved. You now have access to Resume256.
+              Great news! Your access request has been approved. You now have access to Resume256.
             </Text>
             
             <Text style={paragraph}>
@@ -73,7 +73,7 @@ export const AlphaAccessApprovedEmail = ({
             </Text>
             
             <Text style={footer}>
-              We&apos;re excited to have you as an alpha tester! Your feedback will help us 
+              We&apos;re excited to have you on board! Your feedback will help us
               improve the platform.
             </Text>
             

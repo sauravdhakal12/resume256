@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
         await resend.emails.send({
           from: process.env.RESEND_FROM_EMAIL || 'noreply@resume256.com',
           to: adminEmail,
-          subject: `New Alpha Access Request: ${accessRequest.email}`,
+          subject: `New Access Request: ${accessRequest.email}`,
           html: notificationHtml,
           replyTo: accessRequest.email,
         });
@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
       message: 'Email verified successfully! Your request is now pending approval.',
     });
   } catch (error) {
-    console.error('Error verifying alpha access token:', error);
+    console.error('Error verifying access token:', error);
     return NextResponse.json(
       { error: 'Failed to verify token. Please try again later.' },
       { status: 500 }

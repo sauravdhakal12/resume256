@@ -25,10 +25,10 @@ export const AlphaAccessNotificationEmail = ({
       <Body style={main}>
         <Container style={container}>
           <Section style={box}>
-            <Text style={heading}>New Alpha Access Request</Text>
-            
+            <Text style={heading}>New Access Request</Text>
+
             <Text style={paragraph}>
-              A new user has verified their email and requested alpha access to Resume256.
+              A new user has verified their email and requested access to Resume256.
             </Text>
             
             <Hr style={hr} />

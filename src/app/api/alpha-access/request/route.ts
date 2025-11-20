@@ -6,7 +6,7 @@ import AlphaAccessVerificationEmail from '@/components/email/AlphaAccessVerifica
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-// POST /api/alpha-access/request - Submit alpha access request
+// POST /api/alpha-access/request - Submit access request
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
       const emailResult = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL || 'noreply@resume256.com',
         to: email,
-        subject: 'Verify your Resume256 alpha access request',
+        subject: 'Verify your Resume256 access request',
         html: emailHtml,
       });
 
@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
       message: 'Verification email sent. Please check your inbox.',
     });
   } catch (error) {
-    console.error('Error processing alpha access request:', error);
+    console.error('Error processing access request:', error);
     return NextResponse.json(
       { error: 'Failed to process request. Please try again later.' },
       { status: 500 }

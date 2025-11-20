@@ -24,10 +24,10 @@ export const AlphaAccessVerificationEmail = ({
       <Body style={main}>
         <Container style={container}>
           <Section style={box}>
-            <Text style={heading}>Verify Your Alpha Access Request</Text>
+            <Text style={heading}>Verify Your Access Request</Text>
 
             <Text style={paragraph}>
-              Thank you for your interest in Resume256! We received your request for alpha access.
+              Thank you for your interest in Resume256! We received your access request.
             </Text>
             
             <Text style={paragraph}>
@@ -53,7 +53,7 @@ export const AlphaAccessVerificationEmail = ({
             </Text>
             
             <Text style={footer}>
-              If you didn&apos;t request alpha access to Resume256, you can safely ignore this email.
+              If you didn&apos;t request access to Resume256, you can safely ignore this email.
             </Text>
           </Section>
         </Container>
