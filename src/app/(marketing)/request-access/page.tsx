@@ -10,6 +10,7 @@ type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function RequestAccessPage() {
   const router = useRouter();
+  const [isChecking, setIsChecking] = useState(true);
   const [formState, setFormState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [formData, setFormData] = useState({
@@ -20,6 +21,8 @@ export default function RequestAccessPage() {
   useEffect(() => {
     if (!isFeatureEnabled(Feature.REQUEST_ACCESS)) {
       router.push('/');
+    } else {
+      setIsChecking(false);
     }
   }, [router]);
 
@@ -101,6 +104,11 @@ export default function RequestAccessPage() {
       [e.target.name]: e.target.value,
     }));
   };
+
+  // Don't render anything while checking feature flag
+  if (isChecking) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50">
