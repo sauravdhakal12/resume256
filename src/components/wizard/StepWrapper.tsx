@@ -91,7 +91,7 @@ export default function StepWrapper({
   }, []); // Empty deps - ResizeObserver handles content changes automatically
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full w-full">
       {/* Tip Panel */}
       {stepId && <TipPanel stepId={stepId} />}
 
@@ -99,9 +99,9 @@ export default function StepWrapper({
       <div className="relative flex-1 min-h-0">
         <div
           ref={scrollContainerRef}
-          className="h-full overflow-y-auto px-6 py-8"
+          className="h-full overflow-y-auto py-8 px-6 flex justify-center"
         >
-          <div className="max-w-3xl mx-auto pb-8">
+          <div className="w-full max-w-3xl pb-8">
             {children}
           </div>
         </div>

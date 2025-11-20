@@ -225,7 +225,7 @@ export default function ResumeWizard({
         </div>
 
         {/* Main Content Area - Split into Forms (left) and Preview (right) */}
-        <div className="ml-64 h-full overflow-hidden flex">
+        <div className="h-full overflow-hidden flex">
           {/* Left Column - Step Content Forms (50%) */}
           <div className="w-1/2 h-full overflow-hidden">
             {renderStep()}
