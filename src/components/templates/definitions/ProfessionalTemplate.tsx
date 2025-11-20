@@ -18,7 +18,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
         <h1 className="text-[2.75rem] font-bold text-slate-900 mb-3 tracking-tight leading-tight">
           {content.contact.name}
         </h1>
-        <div className="flex flex-wrap gap-5 text-sm text-slate-600">
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
           {content.contact.email && (
             <a
               href={`mailto:${content.contact.email}`}

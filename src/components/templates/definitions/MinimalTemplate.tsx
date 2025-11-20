@@ -14,7 +14,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
         <h1 className="text-[3.25rem] font-light text-slate-900 mb-5 tracking-tight leading-none">
           {content.contact.name}
         </h1>
-        <div className="flex justify-center flex-wrap gap-4 text-sm text-slate-600">
+        <div className="flex justify-center flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
           {content.contact.email && <span className="font-medium">{content.contact.email}</span>}
           {content.contact.phone && <span className="text-slate-400">•</span>}
           {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
@@ -22,7 +22,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
           {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
         </div>
         {(content.contact.linkedin || content.contact.github || content.contact.website) && (
-          <div className="flex justify-center flex-wrap gap-5 text-sm text-slate-500 mt-3">
+          <div className="flex justify-center flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500 mt-1">
             {content.contact.linkedin && (
               <a
                 href={normalizeUrl(content.contact.linkedin)}

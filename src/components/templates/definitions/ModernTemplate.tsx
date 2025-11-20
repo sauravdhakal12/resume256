@@ -31,7 +31,7 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
         }}
       >
         <h1 className="text-[2.75rem] font-bold mb-4 tracking-tight leading-tight">{content.contact.name}</h1>
-        <div className="flex flex-wrap gap-4 text-sm">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {content.contact.email && (
             <a href={`mailto:${content.contact.email}`} className="hover:opacity-80 transition-opacity font-medium">
               {content.contact.email}

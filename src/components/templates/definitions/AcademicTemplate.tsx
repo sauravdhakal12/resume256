@@ -38,7 +38,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
           {content.contact.location && <span>{content.contact.location}</span>}
         </div>
 
-        <div className="flex justify-center gap-4 mt-3 text-sm" style={{ fontFamily: 'serif' }}>
+        <div className="flex justify-center gap-x-4 gap-y-2 mt-1 text-sm" style={{ fontFamily: 'serif' }}>
           {content.contact.linkedin && (
             <a
               href={normalizeUrl(content.contact.linkedin)}
