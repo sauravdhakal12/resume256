@@ -400,9 +400,9 @@ export function createFeatureDisabledResponse(feature: Feature): Response {
  */
 export function withFeatureFlag(
   feature: Feature,
-  handler: (request: Request, context?: any) => Promise<Response>
+  handler: (request: Request, context?: unknown) => Promise<Response>
 ) {
-  return async (request: Request, context?: any): Promise<Response> => {
+  return async (request: Request, context?: unknown): Promise<Response> => {
     if (!isFeatureEnabled(feature)) {
       return createFeatureDisabledResponse(feature);
     }
