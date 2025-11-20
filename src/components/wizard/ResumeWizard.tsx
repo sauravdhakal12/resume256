@@ -13,6 +13,7 @@ import EducationStep from './steps/EducationStep';
 import ProjectsStep from './steps/ProjectsStep';
 import StyleStep from './steps/StyleStep';
 import LiveResumePreview from '@/components/editor/LiveResumePreview';
+import { demoResumeContent } from '@/lib/demo-resumes';
 
 interface ResumeWizardProps {
   initialContent?: ResumeContent;
@@ -70,6 +71,22 @@ const WIZARD_STEPS: WizardStep[] = [
     icon: null,
   },
 ];
+
+// Helper function to check if resume content is empty
+function isResumeContentEmpty(content: ResumeContent): boolean {
+  return (
+    !content.contact.name &&
+    !content.summary &&
+    content.experience.length === 0 &&
+    content.education.length === 0 &&
+    content.projects.length === 0 &&
+    content.skills.technical.length === 0 &&
+    content.skills.frameworks.length === 0 &&
+    content.skills.tools.length === 0 &&
+    content.skills.other.length === 0 &&
+    (!content.skills.languages || content.skills.languages.length === 0)
+  );
+}
 
 export default function ResumeWizard({
   initialContent,
@@ -259,7 +276,7 @@ export default function ResumeWizard({
                 <div className="max-w-3xl mx-auto">
                   <div className="aspect-[8.5/11] bg-white shadow-2xl rounded-lg overflow-hidden">
                     <LiveResumePreview
-                      content={content}
+                      content={isResumeContentEmpty(content) ? demoResumeContent : content}
                       theme={theme}
                       colorScheme={colorScheme}
                     />
