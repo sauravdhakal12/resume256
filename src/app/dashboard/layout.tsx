@@ -1,9 +1,9 @@
 import { stackServerApp } from '@/stack';
 import { redirect } from 'next/navigation';
-import AdminLayoutClient from '@/components/admin/AdminLayoutClient';
+import DashboardProviders from '@/components/providers/DashboardProviders';
 import DashboardLayoutContent from '@/components/dashboard/DashboardLayoutContent';
 
-export default async function AdminLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -22,13 +22,13 @@ export default async function AdminLayout({
   }
 
   return (
-    <AdminLayoutClient userId={user.id}>
+    <DashboardProviders userId={user.id}>
       <DashboardLayoutContent user={{
         displayName: user.displayName,
         primaryEmail: user.primaryEmail,
       }}>
         {children}
       </DashboardLayoutContent>
-    </AdminLayoutClient>
+    </DashboardProviders>
   );
 }

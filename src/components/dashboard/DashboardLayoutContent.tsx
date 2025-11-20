@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import DashboardSidebar from './DashboardSidebar';
-import AdminContent from '@/components/admin/AdminContent';
+import EncryptionLoadingWrapper from '@/components/providers/EncryptionLoadingWrapper';
 
 interface DashboardLayoutContentProps {
   children: React.ReactNode;
@@ -47,9 +47,9 @@ export default function DashboardLayoutContent({
         ) : (
           // Normal pages: contained with padding
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <AdminContent>
+            <EncryptionLoadingWrapper>
               {children}
-            </AdminContent>
+            </EncryptionLoadingWrapper>
           </div>
         )}
       </main>
