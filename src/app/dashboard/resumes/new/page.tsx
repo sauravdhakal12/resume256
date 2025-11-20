@@ -208,12 +208,12 @@ export default function NewResumePage() {
           <div className="flex items-center gap-3">
             {/* Premium Create Button */}
             <Button
-              variant="secondary"
-              size="sm"
+              variant="primary"
+              size="md"
               onClick={saveCurrent}
               disabled={saving || !previewContent}
               loading={saving}
-              className="hover:scale-105"
+              className="!bg-gradient-to-r from-brand-primary to-brand-accent hover:shadow-lg hover:scale-105"
               icon={
                 !saving && (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

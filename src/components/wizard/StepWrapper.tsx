@@ -163,7 +163,7 @@ export default function StepWrapper({
           </button>
 
           {/* Skip Button (if applicable) */}
-          {showSkip && onSkip && (
+          {showSkip && onSkip && !isLast && (
             <button
               type="button"
               onClick={onSkip}
@@ -173,21 +173,23 @@ export default function StepWrapper({
             </button>
           )}
 
-          {/* Next/Finish Button */}
-          <button
-            type="button"
-            onClick={onNext}
-            disabled={nextDisabled}
-            className={`
-              px-8 py-3 rounded-xl font-semibold transition-all duration-200 shadow-md
-              ${nextDisabled
-                ? 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed'
-                : 'bg-gradient-to-r from-brand-primary to-brand-accent text-white hover:shadow-lg hover:scale-105'
-              }
-            `}
-          >
-            {isLast ? '✓ Finish' : `${nextLabel} →`}
-          </button>
+          {/* Next Button - Hidden on last step, use Create button in header instead */}
+          {!isLast && (
+            <button
+              type="button"
+              onClick={onNext}
+              disabled={nextDisabled}
+              className={`
+                px-8 py-3 rounded-xl font-semibold transition-all duration-200 shadow-md
+                ${nextDisabled
+                  ? 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed'
+                  : 'bg-gradient-to-r from-brand-primary to-brand-accent text-white hover:shadow-lg hover:scale-105'
+                }
+              `}
+            >
+              {nextLabel} →
+            </button>
+          )}
         </div>
       </div>
     </div>
