@@ -67,7 +67,6 @@ export async function GET(request: NextRequest) {
       const notificationHtml = renderToStaticMarkup(
         AlphaAccessNotificationEmail({
           email: accessRequest.email,
-          verifiedAt: verifiedAt.toISOString(),
         })
       );
 

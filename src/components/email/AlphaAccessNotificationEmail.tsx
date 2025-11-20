@@ -12,12 +12,10 @@ import {
 
 interface AlphaAccessNotificationEmailProps {
   email: string;
-  verifiedAt: string;
 }
 
 export const AlphaAccessNotificationEmail = ({
   email,
-  verifiedAt,
 }: AlphaAccessNotificationEmailProps) => {
   return (
     <Html>
@@ -38,25 +36,8 @@ export const AlphaAccessNotificationEmail = ({
               <Link href={`mailto:${email}`}>{email}</Link>
             </Text>
 
-            <Text style={label}>Verified At:</Text>
-            <Text style={value}>{verifiedAt}</Text>
-
             <Hr style={hr} />
-            
-            <Text style={paragraph}>
-              <strong>Next Steps:</strong>
-            </Text>
-            
-            <Text style={listItem}>
-              1. Review the request details above
-            </Text>
-            <Text style={listItem}>
-              2. Create a Stack Auth user account for this email
-            </Text>
-            <Text style={listItem}>
-              3. Send them the approval email with sign-in instructions
-            </Text>
-            
+
             <Text style={footer}>
               This is an automated notification from Resume256.
             </Text>
@@ -117,14 +98,6 @@ const value = {
   padding: '12px',
   backgroundColor: '#f6f9fc',
   borderRadius: '4px',
-};
-
-const listItem = {
-  fontSize: '16px',
-  lineHeight: '26px',
-  color: '#525252',
-  margin: '8px 0',
-  paddingLeft: '16px',
 };
 
 const hr = {
