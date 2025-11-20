@@ -1,7 +1,10 @@
 /**
  * Secure key storage with password-based encryption
  * Uses PBKDF2 + AES-GCM to encrypt keys before storing in IndexedDB
+ * PBKDF2 operations are offloaded to a Web Worker for better performance
  */
+
+import { deriveKEKInWorker, isWorkerSupported } from './pbkdf2-worker-manager';
 
 const DB_NAME = 'ResumeEncryptionDB';
 const DB_VERSION = 2; // Increment version for schema upgrade
@@ -9,8 +12,8 @@ const STORE_NAME = 'encrypted-keys';
 const MASTER_KEY_PREFIX = 'master-key-wrapped-';
 const RESUME_KEY_PREFIX = 'resume-key-wrapped-';
 
-// PBKDF2 configuration (following industry standards)
-const PBKDF2_ITERATIONS = 100000; // OWASP recommendation
+// PBKDF2 configuration (balanced security and performance)
+const PBKDF2_ITERATIONS = 50000; // Reduced from 100k for better UX while maintaining security
 const PBKDF2_HASH = 'SHA-256';
 const KEY_LENGTH = 256; // AES-256
 
@@ -66,9 +69,35 @@ function openDatabase(): Promise<IDBDatabase> {
 
 /**
  * Derive a Key Encryption Key (KEK) from password using PBKDF2
+ * Uses Web Worker for better performance when available, falls back to main thread
  */
 async function deriveKEK(password: string, salt: Uint8Array): Promise<CryptoKey> {
   try {
+    // Try to use Web Worker for PBKDF2 (offloads from main thread)
+    if (isWorkerSupported()) {
+      try {
+        const rawKey = await deriveKEKInWorker(password, salt);
+
+        // Import the raw key material as a CryptoKey
+        const kek = await crypto.subtle.importKey(
+          'raw',
+          rawKey,
+          {
+            name: 'AES-GCM',
+            length: KEY_LENGTH,
+          },
+          false, // Not extractable
+          ['wrapKey', 'unwrapKey']
+        );
+
+        return kek;
+      } catch (workerError) {
+        // Fall back to main thread if worker fails
+        console.warn('Worker PBKDF2 failed, falling back to main thread:', workerError);
+      }
+    }
+
+    // Fallback: Run PBKDF2 on main thread
     const encoder = new TextEncoder();
     const passwordKey = await crypto.subtle.importKey(
       'raw',

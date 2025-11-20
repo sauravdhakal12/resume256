@@ -6,6 +6,7 @@ import {
   getMasterKeySecurely,
   deriveUserPassword
 } from './secure-key-storage';
+import { prewarmWorker } from './pbkdf2-worker-manager';
 
 interface EncryptionContextType {
   encryptionKey: CryptoKey | null;
@@ -79,6 +80,9 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
   };
 
   useEffect(() => {
+    // Pre-warm the PBKDF2 worker on mount for better performance
+    prewarmWorker();
+
     // Only refresh when user is available
     if (userId) {
       refreshKeyStatus();
