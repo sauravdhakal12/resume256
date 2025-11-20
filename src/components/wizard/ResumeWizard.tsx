@@ -12,6 +12,7 @@ import ExperienceStep from './steps/ExperienceStep';
 import EducationStep from './steps/EducationStep';
 import ProjectsStep from './steps/ProjectsStep';
 import StyleStep from './steps/StyleStep';
+import LiveResumePreview from '@/components/editor/LiveResumePreview';
 
 interface ResumeWizardProps {
   initialContent?: ResumeContent;
@@ -223,9 +224,50 @@ export default function ResumeWizard({
           />
         </div>
 
-        {/* Current Step Content - With left margin for sidebar */}
-        <div className="ml-64 h-full overflow-hidden">
-          {renderStep()}
+        {/* Main Content Area - Split into Forms (left) and Preview (right) */}
+        <div className="ml-64 h-full overflow-hidden flex">
+          {/* Left Column - Step Content Forms (50%) */}
+          <div className="w-1/2 h-full overflow-hidden">
+            {renderStep()}
+          </div>
+
+          {/* Right Column - Live Preview (50%) */}
+          <div className="w-1/2 h-full border-l border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 overflow-hidden">
+            <div className="h-full flex flex-col">
+              {/* Preview Header */}
+              <div className="flex-shrink-0 px-6 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 border-b border-purple-700">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/20">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-white">
+                      Live Preview
+                    </h3>
+                    <p className="text-xs text-purple-100 mt-0.5">
+                      Updates in real-time as you fill in the form
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Preview Content */}
+              <div className="flex-1 overflow-auto p-6">
+                <div className="max-w-3xl mx-auto">
+                  <div className="aspect-[8.5/11] bg-white shadow-2xl rounded-lg overflow-hidden">
+                    <LiveResumePreview
+                      content={content}
+                      theme={theme}
+                      colorScheme={colorScheme}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </>
     );

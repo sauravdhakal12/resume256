@@ -170,6 +170,18 @@ export default function NewResumePage() {
         <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl px-4 md:px-6 py-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0 flex-1">
+            {/* Back Button */}
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="group shrink-0 inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors duration-200"
+              aria-label="Go back"
+            >
+              <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+            </button>
+
             {/* Premium Title Input with Icon */}
             <div className="relative flex-1 max-w-2xl">
               <Input
@@ -194,23 +206,6 @@ export default function NewResumePage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            {/* Preview Button */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleOpenPreview}
-              disabled={!previewContent}
-              className="hover:scale-105"
-              icon={
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-              }
-            >
-              Preview
-            </Button>
-
             {/* Premium Create Button */}
             <Button
               variant="secondary"
