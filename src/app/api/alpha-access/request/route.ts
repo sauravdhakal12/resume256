@@ -3,11 +3,21 @@ import { sql } from '@vercel/postgres';
 import crypto from 'crypto';
 import { Resend } from 'resend';
 import AlphaAccessVerificationEmail from '@/components/email/AlphaAccessVerificationEmail';
+import { Feature, isFeatureEnabled, checkFeatureAccess } from '@/lib/config/features';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 // POST /api/alpha-access/request - Submit access request
 export async function POST(request: NextRequest) {
+  // Check if REQUEST_ACCESS feature is enabled
+  if (!isFeatureEnabled(Feature.REQUEST_ACCESS)) {
+    const check = checkFeatureAccess(Feature.REQUEST_ACCESS);
+    return NextResponse.json(
+      { error: 'Not Found', message: check.reason },
+      { status: 404 }
+    );
+  }
+
   try {
     const body = await request.json();
     const { email } = body;

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui';
 import HeroTemplatesShowcase from '@/components/marketing/HeroTemplatesShowcase';
 import ScrambleText from '@/components/marketing/ScrambleText';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 export default function Home() {
   return (
@@ -150,24 +151,26 @@ export default function Home() {
       </footer>
 
       {/* Floating Request Access Button */}
-      <Link
-        href="/request-access"
-        className="fixed bottom-8 right-8 z-50 group"
-      >
-        <div className="relative">
-          {/* Glow effect */}
-          <div className="absolute -inset-2 bg-gradient-primary rounded-full blur-md opacity-30 group-hover:opacity-50 transition-opacity"></div>
+      {isFeatureEnabled(Feature.REQUEST_ACCESS) && (
+        <Link
+          href="/request-access"
+          className="fixed bottom-8 right-8 z-50 group"
+        >
+          <div className="relative">
+            {/* Glow effect */}
+            <div className="absolute -inset-2 bg-gradient-primary rounded-full blur-md opacity-30 group-hover:opacity-50 transition-opacity"></div>
 
-          {/* Button */}
-          <div className="relative flex items-center gap-3 px-6 py-4 bg-gradient-primary text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span className="hidden sm:inline">Request Access</span>
-            <span className="sm:hidden">Request</span>
+            {/* Button */}
+            <div className="relative flex items-center gap-3 px-6 py-4 bg-gradient-primary text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span className="hidden sm:inline">Request Access</span>
+              <span className="sm:hidden">Request</span>
+            </div>
           </div>
-        </div>
-      </Link>
+        </Link>
+      )}
     </div>
   );
 }

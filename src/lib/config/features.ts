@@ -36,6 +36,7 @@ export enum Feature {
   AUTO_FILL = 'auto_fill',
   UI_LIBRARY = 'ui_library',
   DESIGN_TOKENS_DEBUG = 'design_tokens_debug',
+  REQUEST_ACCESS = 'request_access',
 }
 
 /**
@@ -126,6 +127,14 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     description: 'Design system token validation and health monitoring',
     defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_DESIGN_TOKENS_DEBUG',
+    dependencies: [],
+  },
+  [Feature.REQUEST_ACCESS]: {
+    id: Feature.REQUEST_ACCESS,
+    name: 'Request Access',
+    description: 'Alpha access request functionality for landing page',
+    defaultState: FeatureState.PROD,
+    envVar: 'NEXT_PUBLIC_FEATURE_REQUEST_ACCESS',
     dependencies: [],
   },
 };

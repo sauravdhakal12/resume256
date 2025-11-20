@@ -1,17 +1,27 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function RequestAccessPage() {
+  const router = useRouter();
   const [formState, setFormState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [formData, setFormData] = useState({
     email: '',
   });
+
+  // Check if feature is enabled, redirect if not
+  useEffect(() => {
+    if (!isFeatureEnabled(Feature.REQUEST_ACCESS)) {
+      router.push('/');
+    }
+  }, [router]);
 
   // Force light theme for this page
   useEffect(() => {
