@@ -53,9 +53,9 @@ export default function Home() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button
                     variant="primary"
-                    size="lg"
+                    size="md"
                     href="/handler/signin"
-                    className="w-full sm:w-auto"
+                    className="w-full sm:w-auto rounded-full !px-7 !py-3.5 !h-[52px] !min-h-[52px] !box-border !leading-none"
                     iconAfter={
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -66,9 +66,9 @@ export default function Home() {
                   </Button>
                   <Button
                     variant="outline"
-                    size="lg"
+                    size="md"
                     href="/demo"
-                    className="hidden sm:flex w-full sm:w-auto"
+                    className="hidden sm:inline-flex w-full sm:w-auto rounded-full !px-7 !py-3.5 !h-[52px] !min-h-[52px] !box-border !leading-none !bg-white !border-0 !text-slate-900 !ring-2 !ring-gray-200 hover:!ring-sky-400"
                   >
                     View Demo
                   </Button>
