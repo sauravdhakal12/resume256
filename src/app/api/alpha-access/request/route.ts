@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     // Check if email already exists
     const existingRequest = await sql`
-      SELECT * FROM alpha_access_requests WHERE email = ${email}
+      SELECT * FROM access_requests WHERE email = ${email}
     `;
 
     if (existingRequest.rows.length > 0) {
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       }
 
       // Token expired, delete old request and allow new one
-      await sql`DELETE FROM alpha_access_requests WHERE email = ${email}`;
+      await sql`DELETE FROM access_requests WHERE email = ${email}`;
     }
 
     // Generate verification token
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
 
     // Save to database
     await sql`
-      INSERT INTO alpha_access_requests (email, token, expires_at)
+      INSERT INTO access_requests (email, token, expires_at)
       VALUES (${email}, ${token}, ${expiresAt})
     `;
 
@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
         console.error('Email error stack:', emailError.stack);
       }
       // Delete the database entry since email failed
-      await sql`DELETE FROM alpha_access_requests WHERE email = ${email}`;
+      await sql`DELETE FROM access_requests WHERE email = ${email}`;
 
       return NextResponse.json(
         { error: 'Failed to send verification email. Please try again later or contact support.' },

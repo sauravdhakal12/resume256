@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
 
     // Find the request by token
     const result = await sql`
-      SELECT * FROM alpha_access_requests WHERE token = ${token}
+      SELECT * FROM access_requests WHERE token = ${token}
     `;
 
     if (result.rows.length === 0) {
@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
     // Mark as verified
     const verifiedAt = new Date();
     await sql`
-      UPDATE alpha_access_requests
+      UPDATE access_requests
       SET verified = true, verified_at = ${verifiedAt}
       WHERE token = ${token}
     `;

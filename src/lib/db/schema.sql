@@ -100,9 +100,9 @@ COMMENT ON COLUMN user_deletion_requests.deleted_at IS 'When the Stack Auth user
 COMMENT ON COLUMN user_deletion_requests.notes IS 'Optional notes about the deletion (e.g., reason, admin who processed it)';
 
 -- Access requests table (for managing access requests)
-DROP TABLE IF EXISTS alpha_access_requests CASCADE;
+DROP TABLE IF EXISTS access_requests CASCADE;
 
-CREATE TABLE alpha_access_requests (
+CREATE TABLE access_requests (
   id SERIAL PRIMARY KEY,
   email VARCHAR(255) NOT NULL UNIQUE,
   token VARCHAR(255) UNIQUE NOT NULL,
@@ -117,20 +117,20 @@ CREATE TABLE alpha_access_requests (
   rejection_reason TEXT
 );
 
--- Indexes for alpha_access_requests
-CREATE INDEX idx_alpha_requests_token ON alpha_access_requests(token);
-CREATE INDEX idx_alpha_requests_email ON alpha_access_requests(email);
-CREATE INDEX idx_alpha_requests_verified ON alpha_access_requests(verified);
-CREATE INDEX idx_alpha_requests_user_created ON alpha_access_requests(user_created);
+-- Indexes for access_requests
+CREATE INDEX idx_access_requests_token ON access_requests(token);
+CREATE INDEX idx_access_requests_email ON access_requests(email);
+CREATE INDEX idx_access_requests_verified ON access_requests(verified);
+CREATE INDEX idx_access_requests_user_created ON access_requests(user_created);
 
--- Comments for alpha_access_requests
-COMMENT ON TABLE alpha_access_requests IS 'Stores access requests with email verification';
-COMMENT ON COLUMN alpha_access_requests.email IS 'Email address of the requester';
-COMMENT ON COLUMN alpha_access_requests.token IS 'Unique verification token (32-byte hex)';
-COMMENT ON COLUMN alpha_access_requests.verified IS 'Whether the email has been verified';
-COMMENT ON COLUMN alpha_access_requests.user_created IS 'Whether a Stack Auth user has been created';
-COMMENT ON COLUMN alpha_access_requests.stack_user_id IS 'Stack Auth user ID after account creation';
-COMMENT ON COLUMN alpha_access_requests.expires_at IS 'When the verification token expires (24 hours)';
-COMMENT ON COLUMN alpha_access_requests.approved_by IS 'Admin who approved the request';
-COMMENT ON COLUMN alpha_access_requests.approved_at IS 'When the request was approved';
-COMMENT ON COLUMN alpha_access_requests.rejection_reason IS 'Reason for rejection (if applicable)';
+-- Comments for access_requests
+COMMENT ON TABLE access_requests IS 'Stores access requests with email verification';
+COMMENT ON COLUMN access_requests.email IS 'Email address of the requester';
+COMMENT ON COLUMN access_requests.token IS 'Unique verification token (32-byte hex)';
+COMMENT ON COLUMN access_requests.verified IS 'Whether the email has been verified';
+COMMENT ON COLUMN access_requests.user_created IS 'Whether a Stack Auth user has been created';
+COMMENT ON COLUMN access_requests.stack_user_id IS 'Stack Auth user ID after account creation';
+COMMENT ON COLUMN access_requests.expires_at IS 'When the verification token expires (24 hours)';
+COMMENT ON COLUMN access_requests.approved_by IS 'Admin who approved the request';
+COMMENT ON COLUMN access_requests.approved_at IS 'When the request was approved';
+COMMENT ON COLUMN access_requests.rejection_reason IS 'Reason for rejection (if applicable)';
