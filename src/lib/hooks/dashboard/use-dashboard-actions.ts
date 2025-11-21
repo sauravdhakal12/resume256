@@ -37,7 +37,7 @@ export function useDashboardActions({
 
   const deleteTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { showToast } = useToast();
-  const { createEncryptedResume, encryptionKey } = useEncryptedResumes();
+  const { createEncryptedResume, encryptionKey, fetchEncryptedResume } = useEncryptedResumes();
 
   // Cleanup timeout on unmount
   useEffect(() => {
@@ -87,6 +87,33 @@ export function useDashboardActions({
 
     try {
       setUpdatingResumeId(id);
+
+      // Find the original resume to check if it's shareable
+      const originalResume = resumes.find(r => r.id === id);
+
+      // For shareable resumes, we need to decrypt and re-encrypt with master key
+      // instead of using the duplicate API (which copies encrypted data as-is)
+      if (originalResume?.is_shareable) {
+        // Fetch the full resume with decrypted content
+        const fullResume = await fetchEncryptedResume(id);
+
+        // Create a new resume with the same content but encrypted with master key
+        // This makes it non-shareable by default
+        await createEncryptedResume(
+          fullResume.title,
+          fullResume.content,
+          fullResume.theme,
+          false, // Not shareable
+          fullResume.color_scheme || undefined
+        );
+
+        // Refresh the resume list to show the new resume
+        await fetchResumes();
+
+        return;
+      }
+
+      // For non-shareable resumes, use the regular duplicate API
       const response = await fetch(`/api/resumes/${id}/duplicate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
