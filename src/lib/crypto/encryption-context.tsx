@@ -7,6 +7,7 @@ import {
   deriveUserPassword
 } from './secure-key-storage';
 import { prewarmWorker } from './pbkdf2-worker-manager';
+import { prewarmDecryptionWorker } from './decryption-worker-manager';
 
 interface EncryptionContextType {
   encryptionKey: CryptoKey | null;
@@ -80,8 +81,9 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
   };
 
   useEffect(() => {
-    // Pre-warm the PBKDF2 worker on mount for better performance
-    prewarmWorker();
+    // Pre-warm both workers on mount for better performance
+    prewarmWorker(); // PBKDF2 worker for key derivation
+    prewarmDecryptionWorker(); // Decryption worker for resume titles
 
     // Only refresh when user is available
     if (userId) {

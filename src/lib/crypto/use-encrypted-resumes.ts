@@ -5,12 +5,37 @@ import { encryptResume, decryptResume, decryptResumeTitle, importKeyFromBase64 }
 import { ResumeContent, ResumeListItem, Resume } from '../types';
 import { storeResumeKeySecurely, getResumeKeySecurely } from './secure-key-storage';
 import { handleRateLimitError } from '../utils/rate-limit-error';
+import { decryptInWorker, isDecryptionWorkerSupported } from './decryption-worker-manager';
+
+// Batch size for decryption to prevent blocking the main thread
+const DECRYPTION_BATCH_SIZE = 10;
+
+/**
+ * Helper function to split an array into chunks
+ */
+function chunkArray<T>(array: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let i = 0; i < array.length; i += size) {
+    chunks.push(array.slice(i, i + size));
+  }
+  return chunks;
+}
+
+/**
+ * Helper function to yield to the main thread between batches
+ * This allows the browser to paint frames and keep the UI responsive
+ */
+function yieldToMainThread(): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, 0));
+}
 
 export function useEncryptedResumes() {
   const { encryptionKey, hasKey, userPassword, userId } = useEncryption();
 
   /**
-   * Fetch all resumes and decrypt their titles and content for display
+   * Fetch all resumes and decrypt their titles in batches for better performance
+   * Uses Web Worker for decryption to keep the main thread responsive
+   * Processes resumes in chunks to prevent blocking the main thread
    */
   const fetchEncryptedResumes = async (includeArchived = false): Promise<ResumeListItem[]> => {
     if (!encryptionKey) {
@@ -24,47 +49,91 @@ export function useEncryptedResumes() {
 
     const encryptedResumes: ResumeListItem[] = await response.json();
 
-    // Decrypt titles and content for display
-    const decryptedResumes = await Promise.all(
-      encryptedResumes.map(async (resume) => {
-        try {
-          let keyToUse = encryptionKey;
+    // Check if we can use the Web Worker for decryption
+    const useWorker = isDecryptionWorkerSupported();
 
-          // Shareable resumes use per-resume keys stored in IndexedDB (encrypted)
-          if (resume.is_shareable && userPassword && userId) {
-            const resumeKey = await getResumeKeySecurely(resume.id, userPassword, userId);
-            if (resumeKey) {
-              keyToUse = resumeKey;
-            } else {
-              // If we don't have the key stored, we can't decrypt
-              return {
-                ...resume,
-                title: '[Key Not Found]',
-              } as ResumeListItem;
+    // Process resumes in batches to prevent blocking the main thread
+    const batches = chunkArray(encryptedResumes, DECRYPTION_BATCH_SIZE);
+    const decryptedResumes: ResumeListItem[] = [];
+
+    for (const batch of batches) {
+      // Decrypt all resumes in the current batch in parallel
+      const batchResults = await Promise.all(
+        batch.map(async (resume) => {
+          try {
+            let keyToUse = encryptionKey;
+
+            // Shareable resumes use per-resume keys stored in IndexedDB (encrypted)
+            if (resume.is_shareable && userPassword && userId) {
+              const resumeKey = await getResumeKeySecurely(resume.id, userPassword, userId);
+              if (resumeKey) {
+                keyToUse = resumeKey;
+              } else {
+                // If we don't have the key stored, we can't decrypt
+                return {
+                  ...resume,
+                  title: '[Key Not Found]',
+                  content: resume.content, // Keep encrypted content (TemplatePreview will handle fallback)
+                } as ResumeListItem;
+              }
             }
+
+            // Decrypt both title and content using Web Worker if available
+            let title: string;
+            let content: ResumeContent;
+            const encryptedTitle = { ciphertext: resume.title, iv: resume.title_iv || '' };
+            const encryptedContent = { ciphertext: resume.content, iv: resume.content_iv || '' };
+
+            if (useWorker) {
+              try {
+                // Use Web Worker for decryption (offloads from main thread)
+                // Decrypt both title and content in parallel
+                const [decryptedTitle, decryptedContentStr] = await Promise.all([
+                  decryptInWorker(encryptedTitle, keyToUse),
+                  decryptInWorker(encryptedContent, keyToUse),
+                ]);
+                title = decryptedTitle;
+                content = JSON.parse(decryptedContentStr) as ResumeContent;
+              } catch (workerError) {
+                // Fallback to main thread if worker fails
+                console.warn('Worker decryption failed, falling back to main thread:', workerError);
+                const decrypted = await decryptResume(encryptedTitle, encryptedContent, keyToUse);
+                title = decrypted.title;
+                content = decrypted.content;
+              }
+            } else {
+              // Use main thread decryption
+              const decrypted = await decryptResume(encryptedTitle, encryptedContent, keyToUse);
+              title = decrypted.title;
+              content = decrypted.content;
+            }
+
+            return {
+              ...resume,
+              title,
+              content: content as unknown as string, // Type cast needed for ResumeListItem
+              is_encrypted: true,
+            } as ResumeListItem;
+          } catch (_error) {
+            // SECURITY: Don't log error details - user will see UI error message
+            return {
+              ...resume,
+              title: '[Decryption Failed]',
+              content: resume.content, // Keep encrypted content (TemplatePreview will handle fallback)
+              is_encrypted: true,
+            } as ResumeListItem;
           }
+        })
+      );
 
-          // Decrypt only the title for the list view
-          const title = await decryptResumeTitle(
-            { ciphertext: resume.title, iv: resume.title_iv || '' },
-            keyToUse
-          );
+      decryptedResumes.push(...batchResults);
 
-          return {
-            ...resume,
-            title,
-            is_encrypted: true,
-          } as ResumeListItem;
-        } catch (_error) {
-          // SECURITY: Don't log error details - user will see UI error message
-          return {
-            ...resume,
-            title: '[Decryption Failed]',
-            is_encrypted: true,
-          } as ResumeListItem;
-        }
-      })
-    );
+      // Yield to the main thread between batches to keep UI responsive
+      // Skip yielding on the last batch to avoid unnecessary delay
+      if (batches.indexOf(batch) < batches.length - 1) {
+        await yieldToMainThread();
+      }
+    }
 
     return decryptedResumes;
   };
