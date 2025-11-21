@@ -5,7 +5,7 @@ import { getColorScheme } from '@/lib/resume-colors';
 
 interface TemplateProps {
   content: ResumeContent;
-  colorScheme?: string;
+  colorScheme?: string | null;
 }
 
 export default function ProfessionalTemplate({ content, colorScheme }: TemplateProps) {
