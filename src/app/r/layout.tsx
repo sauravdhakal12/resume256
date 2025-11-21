@@ -27,20 +27,11 @@ export default function PublicResumeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const searchParams = useSearchParams();
-  const isPreviewMode = searchParams.get('preview') === 'true';
-
-  // Only wrap in Suspense for preview mode (Stack Auth requirement)
-  // Public share links bypass authentication for faster loading
-  if (isPreviewMode) {
-    return (
-      <Suspense fallback={<ResumeLoadingState stage="auth" />}>
-        <LayoutContent>{children}</LayoutContent>
-      </Suspense>
-    );
-  }
-
-  // Public share links: no authentication needed
-  return <LayoutContent>{children}</LayoutContent>;
+  // Always wrap in Suspense because useSearchParams() and useUser() require it
+  return (
+    <Suspense fallback={<ResumeLoadingState stage="auth" />}>
+      <LayoutContent>{children}</LayoutContent>
+    </Suspense>
+  );
 }
 
