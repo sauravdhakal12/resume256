@@ -16,7 +16,7 @@ import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 
 export default function AdminDashboard() {
   const { fetchEncryptedResumes, hasKey } = useEncryptedResumes();
-  const { userPassword, refreshKeyStatus, userId } = useEncryption();
+  const { userPassword, refreshKeyStatus, userId, isLoading: encryptionLoading } = useEncryption();
   const {
     state,
     updateResumesView,
@@ -47,12 +47,14 @@ export default function AdminDashboard() {
       setLoading(true);
       const data = await fetchEncryptedResumes(true); // Always fetch all resumes
       setResumes(data);
+      // Update hasExistingResumes based on fetched data
+      setHasExistingResumes(data.length > 0);
     } catch (error) {
       console.error('Error fetching resumes:', error);
     } finally {
       setLoading(false);
     }
-  }, [fetchEncryptedResumes, setLoading, setResumes]);
+  }, [fetchEncryptedResumes, setLoading, setResumes, setHasExistingResumes]);
 
   // Initialize dashboard actions hook
   const {
@@ -94,6 +96,7 @@ export default function AdminDashboard() {
   });
 
   // Check if user has any resumes (without decryption) on mount
+  // Only needed when user doesn't have encryption key yet
   useEffect(() => {
     const checkForExistingResumes = async () => {
       try {
@@ -110,11 +113,22 @@ export default function AdminDashboard() {
       }
     };
 
-    // Only check if we haven't checked yet
-    if (checkingResumes && !hasExistingResumes && resumes.length === 0) {
+    // Wait for encryption loading to complete
+    if (encryptionLoading) {
+      return;
+    }
+
+    // If user has encryption key, skip this check - fetchResumes will handle it
+    if (hasKey && checkingResumes) {
+      setCheckingResumes(false);
+      return;
+    }
+
+    // Only check if we haven't checked yet and user has no key
+    if (!hasKey && checkingResumes && !hasExistingResumes && resumes.length === 0) {
       checkForExistingResumes();
     }
-  }, []);
+  }, [encryptionLoading, hasKey, checkingResumes, hasExistingResumes, resumes.length]);
 
   useEffect(() => {
     // Generate a key for this fetch to track if we need to refetch
@@ -178,7 +192,7 @@ export default function AdminDashboard() {
           hasExistingResumes={true}
           onComplete={async () => {
             await refreshKeyStatus();
-            fetchResumes();
+            // fetchResumes() will be called automatically by useEffect when hasKey changes
           }}
         />
       )}
