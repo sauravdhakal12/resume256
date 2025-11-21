@@ -162,15 +162,15 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   return (
     <aside className={`
       ${isCollapsed ? 'w-20' : 'w-64'}
-      bg-gradient-to-b from-white via-gray-50/50 to-white dark:from-gray-900 dark:via-gray-800/30 dark:to-gray-900
-      border-r border-gray-200 dark:border-gray-700 flex flex-col h-screen relative overflow-hidden
+      bg-gradient-to-b from-white via-purple-50/30 to-white dark:from-gray-900 dark:via-purple-900/10 dark:to-gray-900
+      border-r border-purple-200/50 dark:border-purple-700/30 flex flex-col h-screen relative overflow-hidden
       transition-none
     `}>
       {/* Subtle gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 opacity-60 transition-none"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 opacity-60 transition-none"></div>
 
       {/* Logo */}
-      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-gray-200/50 dark:border-gray-700/50">
+      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-purple-200/50 dark:border-purple-700/30">
         <DashboardLogo size={isCollapsed ? "sm" : "md"} showText={!isCollapsed} />
       </div>
 
@@ -179,7 +179,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
         <div ref={navContainerRef} className="relative space-y-1.5">
           {/* Unified Animated Selection Indicator */}
           <div
-            className="absolute left-0 right-0 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-xl shadow-lg shadow-blue-500/10 dark:shadow-blue-500/5 pointer-events-none transition-all duration-500 ease-out"
+            className="absolute left-0 right-0 bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/40 dark:to-indigo-900/40 rounded-xl shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 pointer-events-none transition-all duration-500 ease-out"
             style={{
               transform: `translateY(${indicatorStyle.top}px)`,
               height: `${indicatorStyle.height}px`,
@@ -189,7 +189,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
           {/* Active indicator - left border accent */}
           <div
-            className="absolute left-0 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 rounded-r-full shadow-lg shadow-blue-500/50 pointer-events-none transition-all duration-500 ease-out"
+            className="absolute left-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 rounded-r-full shadow-lg shadow-purple-500/50 pointer-events-none transition-all duration-500 ease-out"
             style={{
               top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
               height: '32px',
@@ -221,8 +221,8 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
                 ${
                   active
-                    ? 'text-blue-700 dark:text-blue-300 scale-[1.02]'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 dark:hover:from-gray-800/50 dark:hover:to-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100 hover:scale-[1.01] hover:shadow-md'
+                    ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 dark:hover:from-purple-900/20 dark:hover:to-indigo-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
               title={item.description}
@@ -232,8 +232,8 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
                 ${active
-                  ? 'text-blue-600 dark:text-blue-400 scale-110'
-                  : 'text-gray-400 dark:text-gray-500 group-hover:text-blue-500 dark:group-hover:text-blue-400 group-hover:scale-105'
+                  ? 'text-purple-600 dark:text-purple-400 scale-110'
+                  : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
                 }
               `}>
                 {item.icon}
