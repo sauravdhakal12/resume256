@@ -24,7 +24,7 @@ export default function FeedbackPage() {
   const [selectedTemplate, setSelectedTemplate] = useState<ResumeTheme | ''>('');
   const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [category, setCategory] = useState<Category>('UI');
+  const [category, setCategory] = useState<Category | ''>('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
 
@@ -76,7 +76,7 @@ export default function FeedbackPage() {
     setSelectedTemplate('');
     setIsTemplateModalOpen(false);
     setSearchQuery('');
-    setCategory('UI');
+    setCategory('');
     setSubject('');
     setMessage('');
     setErrorMessage('');
@@ -266,10 +266,11 @@ export default function FeedbackPage() {
               <select
                 id="category"
                 value={category}
-                onChange={(e) => setCategory(e.target.value as Category)}
+                onChange={(e) => setCategory(e.target.value as Category | '')}
                 required
                 className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
               >
+                <option value="">Select a category...</option>
                 <option value="UI">UI - Visual design, layout, colors</option>
                 <option value="UX">UX - User experience, workflows</option>
                 <option value="Performance">Performance - Speed, loading times</option>
