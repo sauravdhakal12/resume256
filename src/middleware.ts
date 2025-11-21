@@ -19,6 +19,7 @@ export async function middleware(req: NextRequest) {
   const publicRoutes = [
     '/r/', // Shared resume viewer (public access)
     '/pdf-render/', // PDF rendering pages (used by Puppeteer)
+    '/api/pdf-render/', // PDF rendering API (used by Puppeteer client components)
     '/api/public/', // Public resume viewing
     '/api/alpha-access/', // Access request and verification
     '/handler/', // Stack Auth handler

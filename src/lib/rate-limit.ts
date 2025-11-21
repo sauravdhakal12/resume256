@@ -14,6 +14,7 @@ export const redis = new Redis({
  * Limits:
  * - Resume CRUD: 30 requests per minute per user
  * - PDF Generation: 5 requests per minute per IP (expensive operation)
+ * - PDF Render API: 50 requests per hour per IP (data fetch for PDF rendering)
  * - Public API: 1000 requests per hour per IP (dev), 100 requests per hour (production)
  * - Share Link Creation: 10 per hour per user
  * - View Tracking: 20 requests per minute per IP (prevent view count inflation)
@@ -42,6 +43,16 @@ export const pdfRateLimit = new Ratelimit({
   limiter: Ratelimit.slidingWindow(5, '1 m'),
   analytics: true,
   prefix: 'ratelimit:pdf',
+});
+
+// PDF render API rate limiter: 50 requests per hour
+// Used by /api/pdf-render/[token] for fetching resume data for PDF generation
+// Analytics disabled to reduce Redis storage costs
+export const pdfRenderApiRateLimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(50, '1 h'),
+  analytics: false,
+  prefix: 'ratelimit:pdf-render-api',
 });
 
 // Public API rate limiter: 1000 requests per hour in dev, 100 in production

@@ -1,5 +1,7 @@
-import { ResumeDatabase } from '@/lib/db/client';
-import { decryptResume, importKeyFromBase64 } from '@/lib/crypto/encryption';
+'use client';
+
+import { Suspense, useEffect, useState } from 'react';
+import { useParams, useSearchParams } from 'next/navigation';
 import ProfessionalTemplate from '@/components/templates/definitions/ProfessionalTemplate';
 import ModernTemplate from '@/components/templates/definitions/ModernTemplate';
 import MinimalTemplate from '@/components/templates/definitions/MinimalTemplate';
@@ -20,67 +22,73 @@ import HybridATSTemplate from '@/components/templates/definitions/HybridATSTempl
 import MetricsTemplate from '@/components/templates/definitions/MetricsTemplate';
 import SimpleATSTemplate from '@/components/templates/definitions/SimpleATSTemplate';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
-import { notFound } from 'next/navigation';
 
-interface PageProps {
-  params: Promise<{ token: string }>;
-  searchParams: Promise<{ key?: string; pdf?: string }>;
+interface ResumeData {
+  content: ResumeContent;
+  theme: ResumeTheme;
+  colorScheme?: string | null;
 }
 
-export default async function PDFRenderPage({ params, searchParams }: PageProps) {
-  const { token } = await params;
-  const { key, pdf } = await searchParams;
+function PDFRenderContent() {
+  const params = useParams();
+  const searchParams = useSearchParams();
+  const token = params.token as string;
+  const key = searchParams.get('key');
+  
+  const [resumeData, setResumeData] = useState<ResumeData | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  // Try to get resume by private token first, then by share link token
-  let resume = await ResumeDatabase.getResumeByToken(token);
+  useEffect(() => {
+    async function fetchResume() {
+      try {
+        if (!key) {
+          setError('Encryption key required');
+          return;
+        }
 
-  if (!resume) {
-    // Try to get by share link token
-    resume = await ResumeDatabase.getResumeByShareToken(token);
+        const url = `/api/pdf-render/${token}?key=${encodeURIComponent(key)}`;
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+          const errorData = await response.json();
+          setError(errorData.error || 'Failed to load resume');
+          return;
+        }
+
+        const data = await response.json();
+        setResumeData(data);
+      } catch (err) {
+        console.error('Error fetching resume:', err);
+        setError('Failed to load resume');
+      }
+    }
+
+    fetchResume();
+  }, [token, key]);
+
+  if (error) {
+    return (
+      <html lang="en">
+        <body>
+          <div>{error}</div>
+        </body>
+      </html>
+    );
   }
 
-  if (!resume || resume.is_archived) {
-    notFound();
+  if (!resumeData) {
+    return (
+      <html lang="en">
+        <body>
+          <div>Loading...</div>
+        </body>
+      </html>
+    );
   }
 
-  // All resumes are encrypted - decrypt the content
-  if (!resume.title_iv || !resume.content_iv) {
-    return <div>Invalid resume: missing encryption data</div>;
-  }
+  const { content, theme, colorScheme } = resumeData;
 
-  if (!key) {
-    return <div>Encryption key required</div>;
-  }
-
-  let content: ResumeContent;
-
-  try {
-    // URL decode the key to handle special characters like + and /
-    const decodedKey = decodeURIComponent(key);
-    const cryptoKey = await importKeyFromBase64(decodedKey);
-
-    // Decrypt both title and content
-    const encryptedTitle = {
-      ciphertext: resume.title,
-      iv: resume.title_iv,
-    };
-    const encryptedContent = {
-      ciphertext: typeof resume.content === 'string' ? resume.content : JSON.stringify(resume.content),
-      iv: resume.content_iv,
-    };
-
-    const decrypted = await decryptResume(encryptedTitle, encryptedContent, cryptoKey);
-    content = decrypted.content as ResumeContent;
-  } catch (error) {
-    console.error('Error decrypting resume:', error);
-    return <div>Failed to decrypt resume</div>;
-  }
-
-  // Render the appropriate template
-  const theme = (resume.theme || 'professional') as ResumeTheme;
-  const colorScheme = resume.color_scheme || undefined;
   let templateComponent;
-
   switch (theme) {
     case 'modern':
       templateComponent = <ModernTemplate content={content} colorScheme={colorScheme} />;
@@ -101,10 +109,10 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       templateComponent = <CompactTemplate content={content} />;
       break;
     case 'cyberpunk':
-      templateComponent = <CyberpunkTemplate content={content} />;
+      templateComponent = <CyberpunkTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'corporate':
-      templateComponent = <CorporateTemplate content={content} />;
+      templateComponent = <CorporateTemplate content={content} colorScheme={colorScheme} />;
       break;
     case 'consulting':
       templateComponent = <ConsultingTemplate content={content} colorScheme={colorScheme} />;
@@ -146,53 +154,16 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{resume.title || 'Resume'}</title>
+        <title>Resume</title>
         <script src="https://cdn.tailwindcss.com" suppressHydrationWarning></script>
         <style suppressHydrationWarning dangerouslySetInnerHTML={{
           __html: `
-            * {
-              box-sizing: border-box;
-            }
-
-            html, body {
-              margin: 0;
-              padding: 0;
-              background: white;
-              font-family: system-ui, -apple-system, sans-serif;
-            }
-
-            body {
-              width: fit-content;
-              height: fit-content;
-            }
-
-            /* Override template styles for PDF rendering */
-            #resume-content {
-              width: 210mm !important;
-              max-width: 210mm !important;
-              margin: 0 !important;
-              box-shadow: none !important;
-              overflow: visible !important;
-            }
-
-            /* Link styles for clickable URLs in achievements */
-            #resume-content a {
-              color: inherit;
-              text-decoration: underline;
-            }
-
-            /* Print-specific styles */
-            @media print {
-              html, body {
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
-              }
-              
-              #resume-content a {
-                color: inherit !important;
-                text-decoration: underline !important;
-              }
-            }
+            * { box-sizing: border-box; }
+            html, body { margin: 0; padding: 0; background: white; font-family: system-ui, -apple-system, sans-serif; }
+            body { width: fit-content; height: fit-content; }
+            #resume-content { width: 210mm !important; max-width: 210mm !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
+            #resume-content a { color: inherit; text-decoration: underline; }
+            @media print { html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } #resume-content a { color: inherit !important; text-decoration: underline !important; } }
           `
         }} />
       </head>
@@ -200,6 +171,20 @@ export default async function PDFRenderPage({ params, searchParams }: PageProps)
         {templateComponent}
       </body>
     </html>
+  );
+}
+
+export default function PDFRenderPage() {
+  return (
+    <Suspense fallback={
+      <html lang="en">
+        <body>
+          <div>Loading...</div>
+        </body>
+      </html>
+    }>
+      <PDFRenderContent />
+    </Suspense>
   );
 }
 
