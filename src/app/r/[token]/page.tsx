@@ -6,10 +6,11 @@ import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useResumeEncryption } from '@/lib/hooks/resume-viewer/use-resume-encryption';
 import { useResumeViewer } from '@/lib/hooks/resume-viewer/use-resume-viewer';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
-import { useEffect, useState, Suspense } from 'react';
+import { Suspense, useCallback } from 'react';
 import React from 'react';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { ResumeLoadingState } from '@/components/common/ResumeLoadingState';
+import DownloadButton from '@/components/common/DownloadButton';
 
 export default function PublicResumePage() {
   const params = useParams();
@@ -33,36 +34,31 @@ export default function PublicResumePage() {
     getEncryptionKey,
   });
 
-  // PDF download with encryption key
-  const [pdfEncryptionKey, setPdfEncryptionKey] = useState<string>('');
+  // Get encryption key for PDF download when resume loads
+  const pdfEncryptionKey = resume ? (urlKey || null) : null;
 
-  useEffect(() => {
-    if (resume) {
-      getEncryptionKeyForPdf().then((key) => {
-        if (key) setPdfEncryptionKey(key);
-      });
+  // For preview mode, we need to export the master key
+  const [exportedMasterKey, setExportedMasterKey] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (resume && isPreview && encryptionKey && !urlKey) {
+      getEncryptionKeyForPdf().then(setExportedMasterKey);
     }
-  }, [resume, getEncryptionKeyForPdf]);
+  }, [resume, isPreview, encryptionKey, urlKey, getEncryptionKeyForPdf]);
+
+  const finalEncryptionKey = pdfEncryptionKey || exportedMasterKey || '';
 
   const { downloading, downloadPdf } = usePdfDownload({
     resumeToken: params.token as string,
     resumeTitle: resume?.title || 'resume',
-    encryptionKey: pdfEncryptionKey,
+    encryptionKey: finalEncryptionKey,
+    isPreview,
     onError: (message) => alert(message),
   });
 
-  // Determine loading stage for progressive UI
+  // Show loading state
   if (loading || (isPreview && keyLoading)) {
-    let stage: 'auth' | 'encryption' | 'fetching' | 'decrypting' = 'fetching';
-    
-    if (isPreview && keyLoading) {
-      stage = 'encryption';
-    } else if (loading && !resume) {
-      stage = 'fetching';
-    } else if (loading && resume) {
-      stage = 'decrypting';
-    }
-    
+    const stage = isPreview && keyLoading ? 'encryption' : 'fetching';
     return <ResumeLoadingState stage={stage} />;
   }
 
@@ -104,52 +100,11 @@ export default function PublicResumePage() {
     <div className="min-h-screen bg-background py-8 transition-colors print:bg-white print:py-0">
       {/* Floating Action Buttons - Hidden when printing */}
       <div className="fixed top-6 right-6 z-50 flex flex-col gap-3 print:hidden">
-        <button
+        <DownloadButton
           onClick={downloadPdf}
-          disabled={downloading}
-          className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-          aria-label={downloading ? "Generating PDF..." : "Download PDF"}
-        >
-          {downloading ? (
-            <svg
-              className="w-5 h-5 animate-spin"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                className="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-              <path
-                className="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              />
-            </svg>
-          ) : (
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-              />
-            </svg>
-          )}
-          {/* Tooltip */}
-          <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-surface text-foreground text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-            {downloading ? "Generating PDF..." : "Download PDF"}
-          </span>
-        </button>
+          disabled={!finalEncryptionKey}
+          downloading={downloading}
+        />
       </div>
 
       {/* Resume Content */}

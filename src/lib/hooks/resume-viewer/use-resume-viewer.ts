@@ -38,7 +38,6 @@ export function useResumeViewer({
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [viewTracked, setViewTracked] = useState(false);
-  const [hasFetched, setHasFetched] = useState(false);
 
   const trackView = useCallback(async () => {
     // Only track once per page load
@@ -58,11 +57,9 @@ export function useResumeViewer({
 
   const fetchResume = useCallback(async () => {
     // Prevent multiple fetches
-    if (hasFetched) {
+    if (!loading) {
       return;
     }
-
-    setHasFetched(true);
 
     try {
       const url = `/api/public/resume/${token}${isPreview ? '?preview=true' : ''}`;

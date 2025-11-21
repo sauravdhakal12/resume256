@@ -32,7 +32,6 @@ export function useResumeEncryption({
   
   useEffect(() => {
     const hash = window.location.hash.substring(1); // Remove the '#'
-    console.log('URL hash extracted:', hash ? 'present' : 'not present');
     // Batch state updates together
     if (hash) {
       setUrlKey(hash);
@@ -50,7 +49,6 @@ export function useResumeEncryption({
     if (isShareable) {
       if (urlKey) {
         try {
-          console.log('Using encryption key from URL fragment');
           const key = await importKeyFromBase64(urlKey);
           return { key, error: null };
         } catch (keyError) {
@@ -62,7 +60,6 @@ export function useResumeEncryption({
         }
       } else {
         // Shareable resume but no key in URL
-        console.error('Shareable resume requires encryption key in URL fragment');
         return {
           key: null,
           error: 'This resume requires an encryption key. Please use the complete share link.',
@@ -72,10 +69,8 @@ export function useResumeEncryption({
     // For non-shareable resumes in preview mode, use the master key
     else if (isPreview) {
       if (masterEncryptionKey) {
-        console.log('Using master encryption key from IndexedDB');
         return { key: masterEncryptionKey, error: null };
       } else {
-        console.error('Preview mode requires master encryption key');
         return {
           key: null,
           error:
@@ -85,7 +80,6 @@ export function useResumeEncryption({
     }
     // Non-shareable resume without preview mode - should not happen
     else {
-      console.error('Non-shareable encrypted resume cannot be viewed publicly');
       return {
         key: null,
         error: 'This resume is private and cannot be viewed publicly.',

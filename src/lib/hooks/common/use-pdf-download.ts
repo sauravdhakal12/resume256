@@ -4,6 +4,7 @@ interface UsePdfDownloadOptions {
   resumeToken: string;
   resumeTitle: string;
   encryptionKey?: string;
+  isPreview?: boolean;
   onError?: (message: string) => void;
 }
 
@@ -15,6 +16,7 @@ export function usePdfDownload({
   resumeToken,
   resumeTitle,
   encryptionKey,
+  isPreview = false,
   onError,
 }: UsePdfDownloadOptions) {
   const [downloading, setDownloading] = useState(false);
@@ -31,10 +33,15 @@ export function usePdfDownload({
 
     setDownloading(true);
     try {
-      // Build URL with encryption key if available
-      const url = `/api/public/resume/${resumeToken}/pdf${
-        encryptionKey ? `?key=${encodeURIComponent(encryptionKey)}` : ''
-      }`;
+      // Build URL with encryption key and preview flag if available
+      const params = new URLSearchParams();
+      if (encryptionKey) {
+        params.append('key', encodeURIComponent(encryptionKey));
+      }
+      if (isPreview) {
+        params.append('preview', 'true');
+      }
+      const url = `/api/public/resume/${resumeToken}/pdf${params.toString() ? `?${params.toString()}` : ''}`;
 
       // Create a temporary link and trigger download
       const link = document.createElement('a');
@@ -62,7 +69,7 @@ export function usePdfDownload({
       }
       setDownloading(false);
     }
-  }, [resumeToken, encryptionKey, resumeTitle, downloading, onError]);
+  }, [resumeToken, encryptionKey, isPreview, resumeTitle, downloading, onError]);
 
   return {
     downloading,
