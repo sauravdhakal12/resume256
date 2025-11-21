@@ -114,14 +114,12 @@ export async function POST(request: NextRequest) {
     );
 
     try {
-      const emailResult = await resend.emails.send({
+      await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL || 'noreply@resume256.com',
         to: email,
         subject: 'Verify your Resume256 access request',
         html: emailHtml,
       });
-
-      console.log('Email sent successfully:', emailResult);
     } catch (emailError) {
       console.error('Failed to send verification email:', emailError);
       // Log detailed error information

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input, Textarea } from '@/components/ui';
@@ -103,6 +103,24 @@ export default function ProjectsStep({
     })
   );
 
+  const moveProject = useCallback((index: number, direction: 'up' | 'down') => {
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+
+    if (targetIndex < 0 || targetIndex >= content.projects.length) return;
+
+    const updated = [...content.projects];
+    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
+
+    onUpdate({ ...content, projects: updated });
+
+    // Update selected index to follow the moved item
+    if (selectedIndex === index) {
+      setSelectedIndex(targetIndex);
+    } else if (selectedIndex === targetIndex) {
+      setSelectedIndex(index);
+    }
+  }, [content, onUpdate, selectedIndex]);
+
   // Keyboard shortcuts for reordering
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -119,7 +137,7 @@ export default function ProjectsStep({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, content.projects.length]);
+  }, [selectedIndex, content.projects.length, moveProject]);
 
   const addProject = () => {
     const newProject: Project = {
@@ -151,24 +169,6 @@ export default function ProjectsStep({
     });
     if (selectedIndex >= content.projects.length - 1) {
       setSelectedIndex(Math.max(0, content.projects.length - 2));
-    }
-  };
-
-  const moveProject = (index: number, direction: 'up' | 'down') => {
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    
-    if (targetIndex < 0 || targetIndex >= content.projects.length) return;
-    
-    const updated = [...content.projects];
-    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
-    
-    onUpdate({ ...content, projects: updated });
-    
-    // Update selected index to follow the moved item
-    if (selectedIndex === index) {
-      setSelectedIndex(targetIndex);
-    } else if (selectedIndex === targetIndex) {
-      setSelectedIndex(index);
     }
   };
 
@@ -209,7 +209,7 @@ export default function ProjectsStep({
     updateProject(projIndex, 'technologies', currentTechs.filter((_, i) => i !== techIndex));
   };
 
-  const updateProjectHighlights = (projIndex: number, highlights: string[]) => {
+  const _updateProjectHighlights = (projIndex: number, highlights: string[]) => {
     updateProject(projIndex, 'highlights', highlights);
   };
 

@@ -13,7 +13,7 @@ import {
   getFeatureStatusMessage,
   type FeatureHealth
 } from '@/lib/config/features';
-import { AlertCircle, CheckCircle, XCircle, RefreshCw, Server, Code, Zap } from 'lucide-react';
+import { AlertCircle, CheckCircle, XCircle, RefreshCw, Code } from 'lucide-react';
 
 /**
  * Developer Feature Dashboard
@@ -26,7 +26,7 @@ export default function DevDashboardPage() {
   const [features, setFeatures] = useState<FeatureHealth[]>([]);
   const [expandedFeatures, setExpandedFeatures] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(true);
-  const [environment, setEnvironment] = useState<string>('');
+  const [_environment, setEnvironment] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
 
   // Check if DEV_PANEL feature is enabled
@@ -81,7 +81,7 @@ export default function DevDashboardPage() {
     }
   };
 
-  const getStateColor = (state: FeatureState) => {
+  const _getStateColor = (state: FeatureState) => {
     switch (state) {
       case FeatureState.PROD:
         return 'text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-700';
@@ -92,7 +92,7 @@ export default function DevDashboardPage() {
     }
   };
 
-  const getStateIcon = (enabled: boolean, state: FeatureState) => {
+  const getStateIcon = (_enabled: boolean, state: FeatureState) => {
     // Show icon based on the actual state, not current environment availability
     if (state === FeatureState.PROD) {
       return <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />;
@@ -101,8 +101,8 @@ export default function DevDashboardPage() {
     }
   };
 
-  const healthyCount = features.filter(f => f.healthy).length;
-  const enabledCount = features.filter(f => f.enabled).length;
+  const _healthyCount = features.filter(f => f.healthy).length;
+  const _enabledCount = features.filter(f => f.enabled).length;
 
   // Show disabled state if feature is not enabled
   if (!isFeatureEnabled(Feature.DEV_PANEL)) {

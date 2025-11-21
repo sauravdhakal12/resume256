@@ -1,12 +1,12 @@
 'use client';
 
 import { useParams, useSearchParams } from 'next/navigation';
-import { ResumeTheme, ResumeContent } from '@/lib/types';
+import { ResumeContent } from '@/lib/types';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useResumeEncryption } from '@/lib/hooks/resume-viewer/use-resume-encryption';
 import { useResumeViewer } from '@/lib/hooks/resume-viewer/use-resume-viewer';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
-import { Suspense, useCallback } from 'react';
+import { Suspense } from 'react';
 import React from 'react';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { ResumeLoadingState } from '@/components/common/ResumeLoadingState';

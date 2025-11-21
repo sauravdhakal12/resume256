@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 
 interface ScrambleTextProps {
   text: string;
@@ -28,8 +28,8 @@ export default function ScrambleText({
   const [displayText, setDisplayText] = useState(() =>
     text.split('').map(() => scrambleChars[Math.floor(Math.random() * scrambleChars.length)]).join('')
   );
-  const [phase, setPhase] = useState<'encrypting' | 'encrypted' | 'decrypting' | 'decrypted'>('encrypted');
-  const [mounted, setMounted] = useState(false);
+  const [_phase, setPhase] = useState<'encrypting' | 'encrypted' | 'decrypting' | 'decrypted'>('encrypted');
+  const [_mounted, setMounted] = useState(false);
   const animationRef = useRef<NodeJS.Timeout | null>(null);
 
   const getRandomChar = () => {
@@ -43,7 +43,7 @@ export default function ScrambleText({
     return Math.random() * (max - min) + min;
   };
 
-  const startAnimation = (startEncrypted: boolean = false) => {
+  const startAnimation = useCallback((startEncrypted: boolean = false) => {
     let encryptedCount = 0;
     let iteration = 0;
     let currentPhase: 'encrypting' | 'encrypted-pause' | 'decrypting' | 'decrypted-pause';
@@ -180,7 +180,7 @@ export default function ScrambleText({
     // Normal flow: start with encrypting
     currentPhase = 'encrypting';
     animate();
-  };
+  }, [text, scrambleSpeed, encryptSpeed, decryptSpeed, encryptedPause]);
 
   useEffect(() => {
     // Mark as mounted to prevent hydration issues
@@ -209,7 +209,7 @@ export default function ScrambleText({
         clearTimeout(animationRef.current);
       }
     };
-  }, []); // Only run once on mount
+  }, [startAnimation, text]); // Run when startAnimation or text changes
 
   // Removed opacity transitions to prevent blinking
   // Keep full opacity at all times for smooth visual experience

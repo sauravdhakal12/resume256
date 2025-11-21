@@ -24,7 +24,7 @@ interface UseResumeEncryptionReturn {
 export function useResumeEncryption({
   isPreview,
   masterEncryptionKey,
-  keyLoading,
+  keyLoading: _keyLoading,
 }: UseResumeEncryptionOptions): UseResumeEncryptionReturn {
   const [urlKey, setUrlKey] = useState<string | null>(null);
   // Extract encryption key from URL fragment on initialization

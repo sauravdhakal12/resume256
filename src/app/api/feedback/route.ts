@@ -112,15 +112,13 @@ export async function POST(request: NextRequest) {
 
     // Send email via Resend
     try {
-      const emailResult = await resend.emails.send({
+      await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL || 'noreply@resume256.com',
         to: adminEmail,
         subject: `[Feedback - ${category}] ${scope === 'template' ? templateName : 'General'}: ${subject}`,
         html: emailHtml,
         replyTo: userEmail,
       });
-
-      console.log('Feedback email sent successfully:', emailResult);
 
       return NextResponse.json({
         success: true,

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input } from '@/components/ui';
@@ -105,6 +105,24 @@ export default function ExperienceStep({
     })
   );
 
+  const moveExperience = useCallback((index: number, direction: 'up' | 'down') => {
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+
+    if (targetIndex < 0 || targetIndex >= content.experience.length) return;
+
+    const updated = [...content.experience];
+    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
+
+    onUpdate({ ...content, experience: updated });
+
+    // Update selected index to follow the moved item
+    if (selectedIndex === index) {
+      setSelectedIndex(targetIndex);
+    } else if (selectedIndex === targetIndex) {
+      setSelectedIndex(index);
+    }
+  }, [content, onUpdate, selectedIndex]);
+
   // Keyboard shortcuts for reordering
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -121,7 +139,7 @@ export default function ExperienceStep({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, content.experience.length]);
+  }, [selectedIndex, content.experience.length, moveExperience]);
 
   const addExperience = () => {
     const newExp: Experience = {
@@ -144,7 +162,7 @@ export default function ExperienceStep({
 
   const updateExperience = <K extends keyof Experience>(index: number, field: K, value: Experience[K]) => {
     const updated = [...content.experience];
-    let newExp = { ...updated[index], [field]: value };
+    const newExp = { ...updated[index], [field]: value };
     updated[index] = newExp;
     onUpdate({ ...content, experience: updated });
   };
@@ -156,24 +174,6 @@ export default function ExperienceStep({
     });
     if (selectedIndex >= content.experience.length - 1) {
       setSelectedIndex(Math.max(0, content.experience.length - 2));
-    }
-  };
-
-  const moveExperience = (index: number, direction: 'up' | 'down') => {
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    
-    if (targetIndex < 0 || targetIndex >= content.experience.length) return;
-    
-    const updated = [...content.experience];
-    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
-    
-    onUpdate({ ...content, experience: updated });
-    
-    // Update selected index to follow the moved item
-    if (selectedIndex === index) {
-      setSelectedIndex(targetIndex);
-    } else if (selectedIndex === targetIndex) {
-      setSelectedIndex(index);
     }
   };
 

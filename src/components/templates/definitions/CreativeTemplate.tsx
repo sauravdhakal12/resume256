@@ -201,7 +201,7 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
         >
           <h2 className="text-2xl font-bold mb-4" style={{ color: colors.accent3Dark }}>Experience</h2>
           <div className="space-y-6">
-            {content.experience.map((exp, idx) => (
+            {content.experience.map((exp) => (
               <div key={exp.id} className="relative pl-6 border-l-4" style={{ borderColor: colors.primary }}>
                 <div className="absolute -left-2 top-0 w-4 h-4 rounded-full" style={{ backgroundColor: colors.primary }}></div>
                 <div className="mb-2">

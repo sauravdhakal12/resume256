@@ -146,7 +146,7 @@ export function useResumeViewer({
     } finally {
       setLoading(false);
     }
-  }, [token, isPreview, getEncryptionKey, trackView]);
+  }, [token, isPreview, getEncryptionKey, trackView, loading]);
 
   useEffect(() => {
     // Wait for URL key extraction to complete

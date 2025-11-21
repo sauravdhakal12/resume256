@@ -197,15 +197,15 @@ export default function SectionNavigation({
     
     const containerRect = container.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
-    
+
     setIndicatorStyle({
       top: buttonRect.top - containerRect.top,
       height: buttonRect.height,
     });
-  }, [activeSection, mobileMode, expandedSections]);
+  }, [activeSection, mobileMode, expandedSections, sections]);
 
   // Check if a section or its children are active
-  const isSectionOrChildActive = (section: NavSection) => {
+  const _isSectionOrChildActive = (section: NavSection) => {
     if (activeSection === section.id) return true;
     if (section.items) {
       return section.items.some(item => item.id === activeSection);
@@ -214,7 +214,7 @@ export default function SectionNavigation({
   };
 
   // Render a navigation section with optional nested items
-  const renderNavSection = (section: NavSection, isCollapsed = false, ref?: React.Ref<HTMLButtonElement>) => {
+  const renderNavSection = (section: NavSection, isCollapsed = false, sectionIndex?: number) => {
     const isActive = activeSection === section.id;
     const hasActiveChild = section.items?.some(item => item.id === activeSection);
     const isExpanded = expandedSections.has(section.id);
@@ -224,7 +224,7 @@ export default function SectionNavigation({
       <div key={section.id}>
         {/* Main section button */}
         <button
-          ref={ref}
+          ref={sectionIndex !== undefined ? (el) => { sectionRefs.current[sectionIndex] = el; } : undefined}
           onClick={() => {
             if (hasItems && !isCollapsed) {
               toggleSection(section.id);
@@ -515,9 +515,7 @@ export default function SectionNavigation({
 
           {sections.map((section, index) => (
             <React.Fragment key={section.id}>
-              {renderNavSection(section, isCollapsed, (el) => {
-                sectionRefs.current[index] = el;
-              })}
+              {renderNavSection(section, isCollapsed, index)}
             </React.Fragment>
           ))}
         </div>

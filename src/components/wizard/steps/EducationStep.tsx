@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input } from '@/components/ui';
@@ -36,6 +36,24 @@ export default function EducationStep({
     })
   );
 
+  const moveEducation = useCallback((index: number, direction: 'up' | 'down') => {
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+
+    if (targetIndex < 0 || targetIndex >= content.education.length) return;
+
+    const updated = [...content.education];
+    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
+
+    onUpdate({ ...content, education: updated });
+
+    // Update selected index to follow the moved item
+    if (selectedIndex === index) {
+      setSelectedIndex(targetIndex);
+    } else if (selectedIndex === targetIndex) {
+      setSelectedIndex(index);
+    }
+  }, [content, onUpdate, selectedIndex]);
+
   // Keyboard shortcuts for reordering
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -52,7 +70,7 @@ export default function EducationStep({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, content.education.length]);
+  }, [selectedIndex, content.education.length, moveEducation]);
 
   const addEducation = () => {
     const newEdu: Education = {
@@ -89,24 +107,6 @@ export default function EducationStep({
     }
   };
 
-  const moveEducation = (index: number, direction: 'up' | 'down') => {
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    
-    if (targetIndex < 0 || targetIndex >= content.education.length) return;
-    
-    const updated = [...content.education];
-    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
-    
-    onUpdate({ ...content, education: updated });
-    
-    // Update selected index to follow the moved item
-    if (selectedIndex === index) {
-      setSelectedIndex(targetIndex);
-    } else if (selectedIndex === targetIndex) {
-      setSelectedIndex(index);
-    }
-  };
-
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     
@@ -131,7 +131,7 @@ export default function EducationStep({
     }
   };
 
-  const updateEducationAchievements = (eduIndex: number, achievements: string[]) => {
+  const _updateEducationAchievements = (eduIndex: number, achievements: string[]) => {
     updateEducation(eduIndex, 'achievements', achievements);
   };
 

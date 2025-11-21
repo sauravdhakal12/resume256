@@ -26,7 +26,7 @@ export default function SortableProjectListItem({
   onMoveDown,
   canMoveUp,
   canMoveDown,
-  totalCount,
+  totalCount: _totalCount,
 }: SortableProjectListItemProps) {
   const {
     attributes,

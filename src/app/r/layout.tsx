@@ -9,12 +9,14 @@ import { ResumeLoadingState } from '@/components/common/ResumeLoadingState';
 function LayoutContent({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
   const isPreviewMode = searchParams.get('preview') === 'true';
-  
-  // Only authenticate in preview mode - public share links skip Stack Auth entirely
-  const user = isPreviewMode ? useUser({ or: 'return-null' }) : null;
+
+  // Always call the hook unconditionally (React rules requirement)
+  // Only use the result in preview mode - public share links skip Stack Auth entirely
+  const user = useUser({ or: 'return-null' });
+  const effectiveUserId = isPreviewMode ? (user?.id ?? null) : null;
 
   return (
-    <EncryptionProvider userId={user?.id ?? null}>
+    <EncryptionProvider userId={effectiveUserId}>
       {children}
     </EncryptionProvider>
   );

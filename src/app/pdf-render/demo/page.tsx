@@ -99,7 +99,7 @@ function PDFRenderDemoContent() {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Demo Resume</title>
-        <script src="https://cdn.tailwindcss.com" suppressHydrationWarning></script>
+        <script async src="https://cdn.tailwindcss.com" suppressHydrationWarning></script>
         <style suppressHydrationWarning dangerouslySetInnerHTML={{
           __html: `
             * { box-sizing: border-box; }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEncryption } from './encryption-context';
-import { encryptResume, decryptResume, decryptResumeTitle, importKeyFromBase64 } from './encryption';
+import { encryptResume, decryptResume, importKeyFromBase64 } from './encryption';
 import { ResumeContent, ResumeListItem, Resume } from '../types';
 import { storeResumeKeySecurely, getResumeKeySecurely } from './secure-key-storage';
 import { handleRateLimitError } from '../utils/rate-limit-error';

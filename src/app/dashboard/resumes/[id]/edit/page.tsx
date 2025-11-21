@@ -138,7 +138,7 @@ export default function EditResumePage() {
     return null;
   }
 
-  const themes = TEMPLATE_METADATA;
+  const _themes = TEMPLATE_METADATA;
 
   return (
     <div className="h-screen flex bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">

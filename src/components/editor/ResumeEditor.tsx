@@ -229,7 +229,7 @@ const updateEducation = <K extends keyof Education>(index: number, field: K, val
     updateContent(newContent);
   };
 
-  const addEducationAchievement = (eduIndex: number, achievement: string) => {
+  const _addEducationAchievement = (eduIndex: number, achievement: string) => {
     const trimmedAchievement = achievement.trim();
     if (!trimmedAchievement) return;
 
@@ -305,7 +305,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
     updateContent(newContent);
   };
 
-  const updateSkills = (category: string, value: string) => {
+  const _updateSkills = (category: string, value: string) => {
     const newContent = {
       ...content,
       skills: {

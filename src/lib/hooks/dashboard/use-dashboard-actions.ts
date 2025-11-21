@@ -79,7 +79,7 @@ export function useDashboardActions({
     }
   };
 
-  const duplicateResume = async (id: string, title: string) => {
+  const duplicateResume = async (id: string, _title: string) => {
     if (!encryptionKey) {
       showToast('Encryption key not found', 'error');
       return;
@@ -146,7 +146,7 @@ export function useDashboardActions({
     }
   };
 
-  const archiveResume = async (id: string, isArchived: boolean, includeArchived: boolean) => {
+  const archiveResume = async (id: string, isArchived: boolean, _includeArchived: boolean) => {
     try {
       setUpdatingResumeId(id);
       const response = await fetch(`/api/resumes/${id}`, {

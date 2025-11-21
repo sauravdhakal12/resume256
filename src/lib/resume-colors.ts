@@ -510,9 +510,9 @@ function validateTechnicalScheme(scheme: ColorScheme): ContrastCheck[] {
   const warnings: string[] = [];
 
   // Technical template uses dark background (slate-950: #020617)
-  const darkBg = '#020617'; // slate-950
+  const _darkBg = '#020617'; // slate-950
   const sectionBg = '#0f172a'; // slate-900
-  const badgeBg = '#1e293b'; // slate-800
+  const _badgeBg = '#1e293b'; // slate-800
 
   // Section borders and headers on dark backgrounds
   if (scheme.headerGradientStart) {
@@ -579,7 +579,7 @@ function validateCyberpunkScheme(scheme: ColorScheme): ContrastCheck[] {
   const warnings: string[] = [];
 
   // Cyberpunk template uses dark background (slate-950: #020617, slate-900: #0f172a)
-  const darkBg = '#020617'; // slate-950 (main background)
+  const _darkBg = '#020617'; // slate-950 (main background)
   const sectionBg = '#0f172a'; // slate-900 (section background)
   const headerBg = '#0f172a'; // slate-900 (header background)
 

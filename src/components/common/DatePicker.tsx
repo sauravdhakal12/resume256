@@ -180,7 +180,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
               const isSelected = selectedMonth === index && selectedYear === displayYear;
               const isCurrent = currentMonth === index && currentYear === displayYear;
               // Compose date string for this cell
-              const cellDate = `${MONTHS[index]} ${displayYear}`;
+              const _cellDate = `${MONTHS[index]} ${displayYear}`;
               // Helper to compare dates in "Mon YYYY" format
               const parseDate = (str: string) => {
                 if (!str) return null;

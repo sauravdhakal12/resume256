@@ -37,12 +37,12 @@ export default function LiveResumePreview({
 
     // Send data immediately
     iframeRef.current.contentWindow?.postMessage(messagePayload, '*');
-    
+
     // Show iframe after first data is sent
     if (!isVisible) {
       setTimeout(() => setIsVisible(true), 50);
     }
-  }, [messagePayload, isReady, isVisible]);
+  }, [messagePayload, isReady, isVisible, content]);
 
   // Listen for iframe ready message
   useEffect(() => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import {
   hasMasterKeySecurely,
   getMasterKeySecurely,
@@ -32,7 +32,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
   const [hasKey, setHasKey] = useState(false);
   const [userPassword, setUserPassword] = useState<string | null>(null);
 
-  const refreshKeyStatus = async () => {
+  const refreshKeyStatus = useCallback(async () => {
     setIsLoading(true);
     try {
       if (!userId) {
@@ -78,7 +78,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [userId]);
 
   useEffect(() => {
     // Pre-warm both workers on mount for better performance
@@ -92,7 +92,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
       // No user available - set loading to false
       setIsLoading(false);
     }
-  }, [userId]);
+  }, [userId, refreshKeyStatus]);
 
   return (
     <EncryptionContext.Provider

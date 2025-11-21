@@ -28,7 +28,7 @@ interface DashboardSidebarProps {
 
 export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   const pathname = usePathname();
-  const { hasKey } = useEncryption();
+  const { hasKey: _hasKey } = useEncryption();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { state, toggleSidebar } = useDashboardState();
   const isCollapsed = state.sidebarCollapsed;

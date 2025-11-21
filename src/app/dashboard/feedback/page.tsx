@@ -16,7 +16,7 @@ type Scope = 'template' | 'general';
 type Category = 'UI' | 'UX' | 'Performance' | 'Security' | 'Other';
 
 export default function FeedbackPage() {
-  const { userId } = useEncryption();
+  const { userId: _userId } = useEncryption();
   const [formState, setFormState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 

@@ -197,7 +197,7 @@ export default function EncryptionKeySetup({
         }
 
         // Import all resume keys (format: resume-key-{resumeId})
-        let resumeKeyCount = 0;
+        let _resumeKeyCount = 0;
         for (const [keyName, keyValue] of Object.entries(parsed)) {
           if (keyName.startsWith('resume-key-') && typeof keyValue === 'string') {
             const resumeId = keyName.replace('resume-key-', '');
@@ -207,7 +207,7 @@ export default function EncryptionKeySetup({
 
               if (isValid) {
                 await storeResumeKeySecurely(resumeId, key, password, userId);
-                resumeKeyCount++;
+                _resumeKeyCount++;
               }
             } catch (error) {
               console.error(`Failed to import resume key for ${resumeId}:`, error);
@@ -216,15 +216,12 @@ export default function EncryptionKeySetup({
           }
         }
 
-        console.log(`Imported ${resumeKeyCount} resume key(s)`);
-
         // Refresh the encryption context to load the newly stored key
         await refreshKeyStatus();
         onComplete();
         return;
-      } catch (jsonError) {
+      } catch {
         // If that fails, try importing as a single master key (legacy format - plain base64)
-        console.log('Attempting legacy single key import...');
         const key = await importEncryptionKey(importKeyValue.trim());
         const isValid = await validateEncryptionKey(key);
 

@@ -7,8 +7,6 @@ import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSch
 import { supportsColorCustomization } from '@/lib/resume-colors';
 
 export default function StyleStep({
-  content,
-  onUpdate,
   onNext,
   onBack,
   isFirst,

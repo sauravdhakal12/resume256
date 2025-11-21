@@ -27,9 +27,9 @@ export default function NewResumePage() {
     () => state.createNewView.previewContent
   );
   // Use a key that changes when content is reset to force wizard remount
-  const [editorKey, setEditorKey] = useState(() => Date.now());
+  const [editorKey, _setEditorKey] = useState(() => Date.now());
   const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
-  const [currentWizardStep, setCurrentWizardStep] = useState(0);
+  const [_currentWizardStep, setCurrentWizardStep] = useState(0);
 
   // Sync local state to context whenever it changes
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function NewResumePage() {
     return () => window.removeEventListener('message', handleMessage);
   }, [previewWindow, previewContent, theme, colorScheme]);
 
-  const handleOpenPreview = () => {
+  const _handleOpenPreview = () => {
     if (!previewContent) {
       showToast('Please add some content first', 'info');
       return;

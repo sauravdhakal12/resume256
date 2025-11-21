@@ -26,7 +26,7 @@ export default function SortableExperienceListItem({
   onMoveDown,
   canMoveUp,
   canMoveDown,
-  totalCount,
+  totalCount: _totalCount,
 }: SortableExperienceListItemProps) {
   const {
     attributes,
