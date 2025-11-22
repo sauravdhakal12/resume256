@@ -4,7 +4,7 @@ import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
 import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
-import { supportsColorCustomization } from '@/lib/resume-colors';
+import { supportsColorCustomization, TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 
 export default function StyleStep({
   onNext,
@@ -50,8 +50,11 @@ export default function StyleStep({
             selectedTheme={theme}
             onThemeChange={(newTheme) => {
               onThemeChange?.(newTheme);
-              // Reset color scheme to default when changing templates
-              if (!supportsColorCustomization(newTheme)) {
+              // Set the default color scheme for the new template
+              const templateConfig = TEMPLATE_COLOR_CONFIGS[newTheme];
+              if (templateConfig.supportsCustomColors && templateConfig.defaultScheme) {
+                onColorSchemeChange?.(templateConfig.defaultScheme);
+              } else {
                 onColorSchemeChange?.('default');
               }
             }}

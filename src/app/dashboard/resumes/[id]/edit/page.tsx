@@ -6,7 +6,7 @@ import ResumeEditor from '@/components/editor/ResumeEditor';
 import ColorSchemePicker from '@/components/theming/ColorSchemePicker';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
 import SectionNavigation from '@/components/editor/SectionNavigation';
-import { ResumeContent } from '@/lib/types';
+import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useToast } from '@/components/common/ToastContainer';
@@ -15,6 +15,7 @@ import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
 import { Button, Input } from '@/components/ui';
 import Loading from '@/components/common/Loading';
+import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 
 export default function EditResumePage() {
   const params = useParams();
@@ -68,6 +69,17 @@ export default function EditResumePage() {
         type: 'SET_RESUME',
         payload: { content, theme, colorScheme }
       }, '*');
+    }
+  };
+
+  // Handle theme change and set default color scheme
+  const handleThemeChange = (newTheme: ResumeTheme) => {
+    setTheme(newTheme);
+
+    // Set the default color scheme for the new template
+    const templateConfig = TEMPLATE_COLOR_CONFIGS[newTheme];
+    if (templateConfig.supportsCustomColors && templateConfig.defaultScheme) {
+      setColorScheme(templateConfig.defaultScheme);
     }
   };
 
@@ -270,7 +282,7 @@ export default function EditResumePage() {
             <div className="hidden lg:flex items-center gap-3">
               <TemplateSelector
                 selectedTheme={theme}
-                onThemeChange={setTheme}
+                onThemeChange={handleThemeChange}
               />
               {/* Color Scheme Picker */}
               <ColorSchemePicker
