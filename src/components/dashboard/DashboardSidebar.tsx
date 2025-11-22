@@ -38,6 +38,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
   const [optimisticActiveIndex, setOptimisticActiveIndex] = useState<number>(-1);
   const [optimisticDevPage, setOptimisticDevPage] = useState<string | null>(null);
+  const prevPathnameRef = useRef<string | null>(pathname);
 
   // Calculate total color issues for debug badge
   const totalColorIssues = useMemo(() => {
@@ -116,38 +117,65 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
     return pathname?.startsWith(href);
   };
 
+  // Clear optimistic state when pathname changes to a non-matching route
+  // This handles programmatic navigation (e.g., from security page after deleting all resumes)
+  useEffect(() => {
+    // Only clear optimistic state if pathname has actually changed
+    if (prevPathnameRef.current === pathname) {
+      return;
+    }
+
+    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-library'];
+
+    // Check if optimistic dev page matches current pathname
+    if (optimisticDevPage && !devPages.includes(pathname || '')) {
+      setOptimisticDevPage(null);
+    }
+
+    // Check if optimistic main menu index matches current pathname
+    if (optimisticActiveIndex >= 0) {
+      const optimisticItem = navItems[optimisticActiveIndex];
+      if (optimisticItem && !isActive(optimisticItem.href)) {
+        setOptimisticActiveIndex(-1);
+      }
+    }
+
+    // Update the ref to the current pathname
+    prevPathnameRef.current = pathname;
+  }, [pathname, optimisticActiveIndex, optimisticDevPage, navItems, isActive]);
+
   // Update indicator position - unified across both sections
   useEffect(() => {
     // Check if we're on a developer page
     const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-library'];
     const isOnDevPage = optimisticDevPage || devPages.some(page => pathname === page);
-    
+
     let activeElement: HTMLAnchorElement | null = null;
-    
+
     if (isOnDevPage) {
       // Developer section is active
-      const activeDevIndex = optimisticDevPage 
+      const activeDevIndex = optimisticDevPage
         ? devPages.indexOf(optimisticDevPage)
         : devPages.findIndex(page => pathname === page);
-      
+
       if (activeDevIndex !== -1) {
         activeElement = devNavRefs.current[activeDevIndex];
       }
     } else {
       // Main menu is active
-      const activeIndex = optimisticActiveIndex >= 0 
-        ? optimisticActiveIndex 
+      const activeIndex = optimisticActiveIndex >= 0
+        ? optimisticActiveIndex
         : navItems.findIndex(item => isActive(item.href));
-      
+
       if (activeIndex !== -1) {
         activeElement = navRefs.current[activeIndex];
       }
     }
-    
+
     if (activeElement && navContainerRef.current) {
       const containerRect = navContainerRef.current.getBoundingClientRect();
       const elementRect = activeElement.getBoundingClientRect();
-      
+
       setIndicatorStyle({
         top: elementRect.top - containerRect.top,
         height: elementRect.height,
