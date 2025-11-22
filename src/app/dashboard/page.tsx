@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useCallback } from 'react';
+import React, { useEffect, useMemo, useCallback, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import ShareLinksModal from '@/components/sharing/ShareLinksModal';
@@ -15,6 +16,7 @@ import { useShareLinks } from '@/lib/hooks/dashboard/use-share-links';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 
 export default function AdminDashboard() {
+  const pathname = usePathname();
   const { fetchEncryptedResumes, hasKey } = useEncryptedResumes();
   const { userPassword, refreshKeyStatus, userId, isLoading: encryptionLoading } = useEncryption();
   const {
@@ -25,6 +27,11 @@ export default function AdminDashboard() {
     setHasExistingResumes,
     setCheckingResumes
   } = useDashboardState();
+
+  // Track previous pathname to detect navigation to dashboard
+  const prevPathnameRef = useRef<string | null>(null);
+  // Track if we've fetched for the current session to avoid refetching on every render
+  const hasFetchedRef = useRef(false);
 
   // Get state from context
   const includeArchived = state.resumesView.includeArchived;
@@ -130,19 +137,24 @@ export default function AdminDashboard() {
     }
   }, [encryptionLoading, hasKey, checkingResumes, hasExistingResumes, resumes.length]);
 
+  // Fetch resumes when navigating to dashboard or when hasKey becomes available
+  // This ensures we always have fresh data when returning to the dashboard
   useEffect(() => {
-    // Generate a key for this fetch to track if we need to refetch
-    const fetchKey = `${hasKey}`;
-    const lastFetchKey = state.resumesView.lastFetchKey;
+    const isNavigatingToDashboard = prevPathnameRef.current !== null &&
+                                     prevPathnameRef.current !== pathname &&
+                                     pathname === '/dashboard';
 
-    // Only fetch if we have a key and either:
-    // 1. We haven't fetched yet (no resumes and not loading)
-    // 2. hasKey changed (user just set up encryption)
-    if (hasKey && (fetchKey !== lastFetchKey || (resumes.length === 0 && !loading))) {
-      updateResumesView({ lastFetchKey: fetchKey });
+    // Fetch if:
+    // 1. We have a key AND
+    // 2. Either we're navigating to dashboard OR we haven't fetched yet
+    if (hasKey && (isNavigatingToDashboard || !hasFetchedRef.current)) {
       fetchResumes();
+      hasFetchedRef.current = true;
     }
-  }, [hasKey]); // Removed includeArchived - we filter client-side now
+
+    // Update previous pathname
+    prevPathnameRef.current = pathname;
+  }, [pathname, hasKey, fetchResumes]);
 
   // Calculate archived count
   const archivedCount = useMemo(() => {
