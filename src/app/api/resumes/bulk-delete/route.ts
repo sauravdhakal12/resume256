@@ -17,13 +17,17 @@ export async function DELETE(request: NextRequest) {
 
   if (!rateLimitResult.success) {
     return NextResponse.json(
-      { error: formatRateLimitError(rateLimitResult) },
+      {
+        error: formatRateLimitError(rateLimitResult.reset),
+        retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
+      },
       {
         status: 429,
         headers: {
           'X-RateLimit-Limit': rateLimitResult.limit.toString(),
           'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
-          'X-RateLimit-Reset': rateLimitResult.reset.toString(),
+          'X-RateLimit-Reset': new Date(rateLimitResult.reset).toISOString(),
+          'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
         },
       }
     );

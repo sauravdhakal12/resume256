@@ -229,7 +229,7 @@ export default function AdminDashboard() {
                 onPreview={handlePreview}
                 onShare={handleOpenShareModal}
                 onDuplicate={duplicateResume}
-                onArchive={(id, isArchived) => archiveResume(id, isArchived, includeArchived)}
+                onArchive={archiveResume}
                 onDelete={handleDeleteClick}
               />
             </div>

@@ -49,7 +49,6 @@ export default function ScrambleText({
     // Define animate function first so it's accessible
     const animate: () => void = () => {
       if (currentPhase === 'encrypting') {
-        setPhase('encrypting');
         // Encrypt character by character from left to right
         setDisplayText(() => {
           return text
@@ -83,7 +82,6 @@ export default function ScrambleText({
         } else {
           // Move to encrypted pause phase - keep scrambling!
           currentPhase = 'encrypted-pause';
-          setPhase('encrypted');
           const startTime = Date.now();
 
           const scrambleWhileEncrypted = () => {
@@ -108,7 +106,6 @@ export default function ScrambleText({
           scrambleWhileEncrypted();
         }
       } else if (currentPhase === 'decrypting') {
-        setPhase('decrypting');
         // Decrypt character by character from left to right
         setDisplayText(() => {
           return text
@@ -139,17 +136,14 @@ export default function ScrambleText({
         if (encryptedCount <= text.length) {
           // Add random variance to decryption timing
           animationRef.current = setTimeout(animate, getRandomDelay(scrambleSpeed, 0.4));
-        } else {
-          // Animation complete - stay in decrypted state
-          setPhase('decrypted');
         }
+        // Animation complete - stay in decrypted state
       }
     };
 
     // If starting encrypted (on mount), begin with encrypted pause then decrypt
     if (startEncrypted) {
       currentPhase = 'encrypted-pause';
-      setPhase('encrypted');
 
       const startTime = Date.now();
 
@@ -181,16 +175,12 @@ export default function ScrambleText({
   }, [text, scrambleSpeed, encryptSpeed, decryptSpeed, encryptedPause]);
 
   useEffect(() => {
-    // Mark as mounted to prevent hydration issues
-    setMounted(true);
-
     // Check for reduced motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
       // Just show the final text without animation
       setDisplayText(text);
-      setPhase('decrypted');
       return;
     }
 
