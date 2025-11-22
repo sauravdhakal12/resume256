@@ -2,6 +2,18 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { exportAllKeys, deleteAllKeysSecurely } from '@/lib/crypto/secure-key-storage';
 import { copyToClipboard } from '@/lib/utils/clipboard';
+import { ResumeListItem } from '@/lib/types';
+
+interface ResumesViewState {
+  includeArchived: boolean;
+  activeTab?: 'all' | 'archived';
+  scrollPosition?: number;
+  resumes: ResumeListItem[];
+  loading: boolean;
+  hasExistingResumes: boolean;
+  checkingResumes: boolean;
+  lastFetchKey?: string;
+}
 
 interface UseSecurityActionsOptions {
   encryptionKey: CryptoKey | null;
@@ -9,6 +21,10 @@ interface UseSecurityActionsOptions {
   userId: string | null;
   refreshKeyStatus: () => Promise<void>;
   showToast: (message: string, type: 'success' | 'error' | 'info') => void;
+  setResumes: (resumesOrUpdater: ResumeListItem[] | ((prev: ResumeListItem[]) => ResumeListItem[])) => void;
+  setHasExistingResumes: (hasExisting: boolean) => void;
+  setLoading: (loading: boolean) => void;
+  updateResumesView: (updates: Partial<ResumesViewState>) => void;
 }
 
 interface UseSecurityActionsReturn {
@@ -47,6 +63,10 @@ export function useSecurityActions({
   userId,
   refreshKeyStatus,
   showToast,
+  setResumes,
+  setHasExistingResumes,
+  setLoading,
+  updateResumesView,
 }: UseSecurityActionsOptions): UseSecurityActionsReturn {
   const router = useRouter();
   const [exportedKey, setExportedKey] = useState<string>('');
@@ -180,6 +200,15 @@ export function useSecurityActions({
       // Reset confirmation state
       setShowDeleteResumesConfirm(false);
       setDeleteResumesConfirmChecked(false);
+
+      // Clear dashboard state before redirecting to prevent showing stale data
+      // Set loading first to show spinner instead of empty state flash
+      setLoading(true);
+      // Clear lastFetchKey to force refetch when dashboard loads
+      updateResumesView({ lastFetchKey: '' });
+      // Clear resumes and hasExistingResumes
+      setResumes([]);
+      setHasExistingResumes(false);
 
       // Redirect to dashboard
       router.push('/dashboard');

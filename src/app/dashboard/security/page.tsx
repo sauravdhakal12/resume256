@@ -3,10 +3,12 @@
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useToast } from '@/components/common/ToastContainer';
 import { useSecurityActions } from '@/lib/hooks/dashboard/use-security-actions';
+import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 
 export default function SecuritySettingsPage() {
   const { encryptionKey, refreshKeyStatus, userPassword, userId } = useEncryption();
   const { showToast } = useToast();
+  const { setResumes, setHasExistingResumes, setLoading, updateResumesView } = useDashboardState();
 
   const {
     exportedKey,
@@ -38,6 +40,10 @@ export default function SecuritySettingsPage() {
     userId,
     refreshKeyStatus,
     showToast,
+    setResumes,
+    setHasExistingResumes,
+    setLoading,
+    updateResumesView,
   });
 
   return (
