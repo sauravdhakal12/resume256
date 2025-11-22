@@ -96,8 +96,9 @@ export function useResumeEditor({
 
     const loadResume = async () => {
       try {
-        // Use cached data if available, otherwise fetch from API
-        const dataSource = (cachedResume && cachedResume.id === resumeId)
+        // Use cached data if available AND content is already decrypted, otherwise fetch from API
+        // This handles cases where cached resume might have encrypted content (e.g., newly added demo resumes)
+        const dataSource = (cachedResume && cachedResume.id === resumeId && typeof cachedResume.content !== 'string')
           ? cachedResume
           : await fetchEncryptedResumeRef.current(resumeId);
 
