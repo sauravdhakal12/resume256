@@ -161,18 +161,7 @@ function ResumeCard({
   );
 }
 
-// Memoize component to prevent re-renders when other cards update
-export default React.memo(ResumeCard, (prevProps, nextProps) => {
-  // Only re-render if props for THIS specific card changed
-  return (
-    prevProps.resume.id === nextProps.resume.id &&
-    prevProps.resume.title === nextProps.resume.title &&
-    prevProps.resume.theme === nextProps.resume.theme &&
-    prevProps.resume.color_scheme === nextProps.resume.color_scheme &&
-    prevProps.resume.is_archived === nextProps.resume.is_archived &&
-    prevProps.resume.view_count === nextProps.resume.view_count &&
-    prevProps.isUpdating === nextProps.isUpdating &&
-    prevProps.isConfirmDelete === nextProps.isConfirmDelete
-  );
-});
+// Memoize component to prevent unnecessary re-renders
+// Using default shallow comparison to ensure content updates are detected
+export default React.memo(ResumeCard);
 

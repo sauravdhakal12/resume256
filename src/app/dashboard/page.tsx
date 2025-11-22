@@ -170,8 +170,9 @@ export default function AdminDashboard() {
     return resumes.filter(r => !r.is_archived);
   }, [resumes, activeTab]);
 
-  // Show unified loading spinner
-  const isLoading = checkingResumes || (loading && hasKey);
+  // Show unified loading spinner only when we have no data yet (initial load)
+  // When refetching, keep existing resumes visible (stale-while-revalidate pattern)
+  const isLoading = checkingResumes || (loading && hasKey && resumes.length === 0);
 
   if (isLoading) {
     return (
