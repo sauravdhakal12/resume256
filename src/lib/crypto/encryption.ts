@@ -318,7 +318,7 @@ export async function validateEncryptionKey(key: CryptoKey): Promise<boolean> {
     const decryptedText = decoder.decode(decrypted);
 
     return decryptedText === testData;
-  } catch (_error) {
+  } catch {
     return false;
   }
 }

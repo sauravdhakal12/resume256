@@ -4,7 +4,6 @@ import { importKeyFromBase64, exportKeyToBase64 } from '@/lib/crypto/encryption'
 interface UseResumeEncryptionOptions {
   isPreview: boolean;
   masterEncryptionKey: CryptoKey | null;
-  keyLoading: boolean;
 }
 
 interface UseResumeEncryptionReturn {
@@ -24,7 +23,6 @@ interface UseResumeEncryptionReturn {
 export function useResumeEncryption({
   isPreview,
   masterEncryptionKey,
-  keyLoading: _keyLoading,
 }: UseResumeEncryptionOptions): UseResumeEncryptionReturn {
   const [urlKey, setUrlKey] = useState<string | null>(null);
   // Extract encryption key from URL fragment on initialization

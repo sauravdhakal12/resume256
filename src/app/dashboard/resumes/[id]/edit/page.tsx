@@ -10,7 +10,6 @@ import { ResumeContent } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useToast } from '@/components/common/ToastContainer';
-import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
@@ -137,8 +136,6 @@ export default function EditResumePage() {
   if (!resume) {
     return null;
   }
-
-  const _themes = TEMPLATE_METADATA;
 
   return (
     <div className="h-screen flex bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">

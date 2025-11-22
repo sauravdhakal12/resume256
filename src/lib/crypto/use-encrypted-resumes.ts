@@ -114,7 +114,7 @@ export function useEncryptedResumes() {
               content: content as unknown as string, // Type cast needed for ResumeListItem
               is_encrypted: true,
             } as ResumeListItem;
-          } catch (_error) {
+          } catch {
             // SECURITY: Don't log error details - user will see UI error message
             return {
               ...resume,
@@ -192,7 +192,7 @@ export function useEncryptedResumes() {
       try {
         const cryptoKey = await importKeyFromBase64(key);
         await storeResumeKeySecurely(resume.id, cryptoKey, userPassword, userId);
-      } catch (_error) {
+      } catch {
         // SECURITY: Don't log error details - key storage failure is non-critical
         // Resume is still created successfully, key just won't be cached locally
       }
@@ -353,7 +353,7 @@ export function useEncryptedResumes() {
       try {
         const cryptoKey = await importKeyFromBase64(key);
         await storeResumeKeySecurely(id, cryptoKey, userPassword, userId);
-      } catch (_error) {
+      } catch {
         // SECURITY: Don't log error details - key storage failure is non-critical
       }
     }

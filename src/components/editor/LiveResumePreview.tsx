@@ -16,10 +16,6 @@ export default function LiveResumePreview({
   content,
   theme,
   colorScheme,
-  // Moved PDF control out of preview; keep props for compatibility
-  resumeToken: _resumeToken,
-  encryptionKey: _encryptionKey,
-  resumeTitle: _resumeTitle = 'resume',
 }: LiveResumePreviewProps) {
   const [isReady, setIsReady] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);

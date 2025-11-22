@@ -289,7 +289,7 @@ async function getWrappedKey(keyId: string): Promise<WrappedKeyData | null> {
       
       transaction.oncomplete = () => db.close();
     });
-  } catch (_error) {
+  } catch {
     return null;
   }
 }
@@ -322,7 +322,7 @@ export async function getMasterKeySecurely(
 
   try {
     return await unwrapKey(wrappedData, password);
-  } catch (_error) {
+  } catch {
     // Invalid password or corrupted data
     return null;
   }
@@ -358,7 +358,7 @@ export async function getResumeKeySecurely(
 
   try {
     return await unwrapKey(wrappedData, password);
-  } catch (_error) {
+  } catch {
     // Invalid password or corrupted data
     return null;
   }

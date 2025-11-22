@@ -70,7 +70,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
         setUserPassword(null);
         setHasKey(false);
       }
-    } catch (_error) {
+    } catch {
       // SECURITY: Don't log error details - user will see UI state
       setHasKey(false);
       setEncryptionKey(null);

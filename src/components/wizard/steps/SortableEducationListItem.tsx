@@ -26,7 +26,6 @@ export default function SortableEducationListItem({
   onMoveDown,
   canMoveUp,
   canMoveDown,
-  totalCount: _totalCount,
 }: SortableEducationListItemProps) {
   const {
     attributes,

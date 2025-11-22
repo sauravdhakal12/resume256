@@ -12,6 +12,16 @@ const eslintConfig = defineConfig([
       // React 18+ automatic batching prevents cascading renders
       // This is necessary for scroll/resize measurements that require immediate DOM reads
       'react-hooks/set-state-in-effect': 'off',
+      // Allow variables prefixed with underscore to be unused
+      // This is a common pattern for intentionally unused variables
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+        },
+      ],
     },
   },
   // Override default ignores of eslint-config-next.

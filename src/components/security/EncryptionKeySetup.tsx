@@ -197,7 +197,6 @@ export default function EncryptionKeySetup({
         }
 
         // Import all resume keys (format: resume-key-{resumeId})
-        let _resumeKeyCount = 0;
         for (const [keyName, keyValue] of Object.entries(parsed)) {
           if (keyName.startsWith('resume-key-') && typeof keyValue === 'string') {
             const resumeId = keyName.replace('resume-key-', '');
@@ -207,7 +206,6 @@ export default function EncryptionKeySetup({
 
               if (isValid) {
                 await storeResumeKeySecurely(resumeId, key, password, userId);
-                _resumeKeyCount++;
               }
             } catch (error) {
               console.error(`Failed to import resume key for ${resumeId}:`, error);

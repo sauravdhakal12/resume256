@@ -22,7 +22,6 @@ export default function PublicResumePage() {
   const { urlKey, urlKeyReady, getEncryptionKey, getEncryptionKeyForPdf } = useResumeEncryption({
     isPreview,
     masterEncryptionKey: encryptionKey,
-    keyLoading,
   });
 
   // Resume fetching and decryption

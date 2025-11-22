@@ -4,7 +4,6 @@ import React, { useState, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
-import { useEncryption } from '@/lib/crypto/encryption-context';
 import { ResumeTheme } from '@/lib/types';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
 import { getTemplateComponent } from '@/lib/template-registry';
@@ -16,7 +15,6 @@ type Scope = 'template' | 'general';
 type Category = 'UI' | 'UX' | 'Performance' | 'Security' | 'Other';
 
 export default function FeedbackPage() {
-  const { userId: _userId } = useEncryption();
   const [formState, setFormState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 

@@ -28,8 +28,6 @@ export default function ScrambleText({
   const [displayText, setDisplayText] = useState(() =>
     text.split('').map(() => scrambleChars[Math.floor(Math.random() * scrambleChars.length)]).join('')
   );
-  const [_phase, setPhase] = useState<'encrypting' | 'encrypted' | 'decrypting' | 'decrypted'>('encrypted');
-  const [_mounted, setMounted] = useState(false);
   const animationRef = useRef<NodeJS.Timeout | null>(null);
 
   const getRandomChar = () => {

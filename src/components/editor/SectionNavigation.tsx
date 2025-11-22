@@ -204,15 +204,6 @@ export default function SectionNavigation({
     });
   }, [activeSection, mobileMode, expandedSections, sections]);
 
-  // Check if a section or its children are active
-  const _isSectionOrChildActive = (section: NavSection) => {
-    if (activeSection === section.id) return true;
-    if (section.items) {
-      return section.items.some(item => item.id === activeSection);
-    }
-    return false;
-  };
-
   // Render a navigation section with optional nested items
   const renderNavSection = (section: NavSection, isCollapsed = false, sectionIndex?: number) => {
     const isActive = activeSection === section.id;

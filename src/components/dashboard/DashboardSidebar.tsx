@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useMemo, useState, useRef, useEffect } from 'react';
+import { useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import { validateAllColorSchemes } from '@/lib/resume-colors';
 import { ALL_TEMPLATES } from '@/lib/template-registry';
@@ -28,7 +27,6 @@ interface DashboardSidebarProps {
 
 export default function DashboardSidebar({ user }: DashboardSidebarProps) {
   const pathname = usePathname();
-  const { hasKey: _hasKey } = useEncryption();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { state, toggleSidebar } = useDashboardState();
   const isCollapsed = state.sidebarCollapsed;
@@ -105,7 +103,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
     },
   ], []);
 
-  const isActive = (href: string) => {
+  const isActive = useCallback((href: string) => {
     if (href === '/dashboard') {
       // Dashboard is active for home and edit pages (not for /new)
       return pathname === '/dashboard' || (pathname?.startsWith('/dashboard/resumes/') && pathname.includes('/edit'));
@@ -115,7 +113,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
       return pathname === '/dashboard/resumes/new';
     }
     return pathname?.startsWith(href);
-  };
+  }, [pathname]);
 
   // Clear optimistic state when pathname changes to a non-matching route
   // This handles programmatic navigation (e.g., from security page after deleting all resumes)

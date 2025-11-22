@@ -26,7 +26,7 @@ export default function DevDashboardPage() {
   const [features, setFeatures] = useState<FeatureHealth[]>([]);
   const [expandedFeatures, setExpandedFeatures] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(true);
-  const [_environment, setEnvironment] = useState<string>('');
+  const [, setEnvironment] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
 
   // Check if DEV_PANEL feature is enabled
@@ -81,17 +81,6 @@ export default function DevDashboardPage() {
     }
   };
 
-  const _getStateColor = (state: FeatureState) => {
-    switch (state) {
-      case FeatureState.PROD:
-        return 'text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-700';
-      case FeatureState.DEV:
-        return 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-700';
-      default:
-        return 'text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-600';
-    }
-  };
-
   const getStateIcon = (_enabled: boolean, state: FeatureState) => {
     // Show icon based on the actual state, not current environment availability
     if (state === FeatureState.PROD) {
@@ -100,9 +89,6 @@ export default function DevDashboardPage() {
       return <AlertCircle className="w-5 h-5 text-orange-600 dark:text-orange-400" />;
     }
   };
-
-  const _healthyCount = features.filter(f => f.healthy).length;
-  const _enabledCount = features.filter(f => f.enabled).length;
 
   // Show disabled state if feature is not enabled
   if (!isFeatureEnabled(Feature.DEV_PANEL)) {
