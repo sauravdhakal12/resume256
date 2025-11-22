@@ -21,6 +21,10 @@ interface UseSecurityActionsReturn {
   setShowDeleteConfirm: (show: boolean) => void;
   deleteConfirmChecked: boolean;
   setDeleteConfirmChecked: (checked: boolean) => void;
+  showDeleteResumesConfirm: boolean;
+  setShowDeleteResumesConfirm: (show: boolean) => void;
+  deleteResumesConfirmChecked: boolean;
+  setDeleteResumesConfirmChecked: (checked: boolean) => void;
   showDeleteAccountConfirm: boolean;
   setShowDeleteAccountConfirm: (show: boolean) => void;
   deleteAccountConfirmChecked: boolean;
@@ -29,6 +33,7 @@ interface UseSecurityActionsReturn {
   handleExportKey: () => Promise<void>;
   handleCopyKey: () => void;
   handleDeleteKey: () => Promise<void>;
+  handleDeleteAllResumes: () => Promise<void>;
   handleDeleteAccount: () => Promise<void>;
 }
 
@@ -49,6 +54,8 @@ export function useSecurityActions({
   const [copied, setCopied] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmChecked, setDeleteConfirmChecked] = useState(false);
+  const [showDeleteResumesConfirm, setShowDeleteResumesConfirm] = useState(false);
+  const [deleteResumesConfirmChecked, setDeleteResumesConfirmChecked] = useState(false);
   const [showDeleteAccountConfirm, setShowDeleteAccountConfirm] = useState(false);
   const [deleteAccountConfirmChecked, setDeleteAccountConfirmChecked] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -130,6 +137,64 @@ export function useSecurityActions({
     }
   };
 
+  const handleDeleteAllResumes = async () => {
+    if (!deleteResumesConfirmChecked) {
+      showToast('Please confirm by checking the checkbox', 'error');
+      return;
+    }
+
+    if (!userId) {
+      showToast('User ID not available', 'error');
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      // Delete all resumes from the database
+      const response = await fetch('/api/resumes/bulk-delete', {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete resumes');
+      }
+
+      // Delete all per-resume encryption keys from browser storage
+      const { getAllResumeKeyIds, deleteResumeKeySecurely } = await import('@/lib/crypto/secure-key-storage');
+      const resumeKeyIds = await getAllResumeKeyIds(userId);
+
+      for (const resumeId of resumeKeyIds) {
+        try {
+          await deleteResumeKeySecurely(resumeId, userId);
+        } catch (error) {
+          // Key might not exist, continue with others
+          console.debug('Resume key cleanup', {
+            errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+            timestamp: new Date().toISOString(),
+          });
+        }
+      }
+
+      showToast('All resumes deleted successfully', 'success');
+
+      // Reset confirmation state
+      setShowDeleteResumesConfirm(false);
+      setDeleteResumesConfirmChecked(false);
+
+      // Redirect to dashboard
+      router.push('/dashboard');
+    } catch (error) {
+      // SECURITY: Log only non-sensitive metadata, not full error object
+      console.error('Failed to delete resumes', {
+        errorType: error instanceof Error ? error.constructor.name : 'Unknown',
+        timestamp: new Date().toISOString(),
+      });
+      showToast('Failed to delete resumes', 'error');
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   const handleDeleteAccount = async () => {
     if (!deleteAccountConfirmChecked) {
       showToast('Please confirm by checking the checkbox', 'error');
@@ -180,6 +245,10 @@ export function useSecurityActions({
     setShowDeleteConfirm,
     deleteConfirmChecked,
     setDeleteConfirmChecked,
+    showDeleteResumesConfirm,
+    setShowDeleteResumesConfirm,
+    deleteResumesConfirmChecked,
+    setDeleteResumesConfirmChecked,
     showDeleteAccountConfirm,
     setShowDeleteAccountConfirm,
     deleteAccountConfirmChecked,
@@ -188,6 +257,7 @@ export function useSecurityActions({
     handleExportKey,
     handleCopyKey,
     handleDeleteKey,
+    handleDeleteAllResumes,
     handleDeleteAccount,
   };
 }
