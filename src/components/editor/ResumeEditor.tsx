@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ResumeContent, Experience, Education, Project } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 import DatePicker from '@/components/common/DatePicker';
@@ -141,6 +141,13 @@ export default function ResumeEditor({
       projects: [],
     }
   );
+
+  // Sync internal state with initialContent prop changes
+  useEffect(() => {
+    if (initialContent) {
+      setContent(initialContent);
+    }
+  }, [initialContent]);
 
   // Note: Using Input and Textarea components from ui library for consistent styling
 

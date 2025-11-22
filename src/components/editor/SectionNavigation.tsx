@@ -43,6 +43,11 @@ interface SectionNavigationProps {
    * Callback when items are reordered via drag and drop
    */
   onReorder?: (sectionType: 'experience' | 'education' | 'projects', reorderedIds: string[]) => void;
+
+  /**
+   * Callback when a new item is added to a section
+   */
+  onAddItem?: (sectionType: 'experience' | 'education' | 'projects') => void;
 }
 
 interface NavSection {
@@ -77,6 +82,7 @@ export default function SectionNavigation({
   isMobileOpen = false,
   onMobileClose,
   onReorder,
+  onAddItem,
 }: SectionNavigationProps) {
   // State for expanded sections
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['experience', 'education', 'projects']));
@@ -392,6 +398,20 @@ export default function SectionNavigation({
                     />
                   );
                 })}
+
+                {/* Add New Item Button */}
+                {onAddItem && (
+                  <button
+                    onClick={() => onAddItem(section.id as 'experience' | 'education' | 'projects')}
+                    className="flex items-center gap-2 w-full rounded-lg text-xs font-medium px-3 py-2 text-purple-600 dark:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 transition-all duration-200"
+                    type="button"
+                  >
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Add New</span>
+                  </button>
+                )}
               </div>
             </SortableContext>
           </DndContext>

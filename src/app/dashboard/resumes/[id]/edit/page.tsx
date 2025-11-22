@@ -6,7 +6,7 @@ import ResumeEditor from '@/components/editor/ResumeEditor';
 import ColorSchemePicker from '@/components/theming/ColorSchemePicker';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
 import SectionNavigation from '@/components/editor/SectionNavigation';
-import { ResumeContent, ResumeTheme } from '@/lib/types';
+import { ResumeContent, ResumeTheme, Experience, Education, Project } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useToast } from '@/components/common/ToastContainer';
@@ -17,6 +17,7 @@ import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
 import Loading from '@/components/common/Loading';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
+import { v4 as uuidv4 } from 'uuid';
 
 export default function EditResumePage() {
   const params = useParams();
@@ -164,6 +165,72 @@ export default function EditResumePage() {
     handleContentChange(newContent as ResumeContent);
   };
 
+  // Handle adding new items from the sidebar
+  const handleAddItem = (sectionType: 'experience' | 'education' | 'projects') => {
+    if (!previewContent) return;
+
+    let newItem: Experience | Education | Project;
+    let sectionId: string;
+
+    if (sectionType === 'experience') {
+      const newExp: Experience = {
+        id: uuidv4(),
+        company: '',
+        position: '',
+        location: '',
+        startDate: '',
+        endDate: '',
+        current: false,
+        description: [''],
+        technologies: [],
+      };
+      newItem = newExp;
+      sectionId = `experience-${newExp.id}`;
+    } else if (sectionType === 'education') {
+      const newEdu: Education = {
+        id: uuidv4(),
+        institution: '',
+        degree: '',
+        field: '',
+        location: '',
+        startDate: '',
+        endDate: '',
+        gpa: '',
+        achievements: [],
+      };
+      newItem = newEdu;
+      sectionId = `education-${newEdu.id}`;
+    } else {
+      const newProj: Project = {
+        id: uuidv4(),
+        name: '',
+        description: '',
+        technologies: [],
+        link: '',
+        github: '',
+        highlights: [],
+      };
+      newItem = newProj;
+      // Note: ResumeEditor uses "project" (singular) not "projects" for the ID
+      sectionId = `project-${newProj.id}`;
+    }
+
+    const newContent = {
+      ...previewContent,
+      [sectionType]: [...previewContent[sectionType], newItem],
+    };
+
+    handleContentChange(newContent as ResumeContent);
+
+    // Scroll to the new item after a short delay to allow DOM update
+    setTimeout(() => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 200);
+  };
+
   if (loading) {
     return <Loading fullScreen />;
   }
@@ -180,6 +247,7 @@ export default function EditResumePage() {
         onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
         content={previewContent || undefined}
         onReorder={handleReorder}
+        onAddItem={handleAddItem}
       />
 
       {/* Mobile Section Navigation Drawer */}
@@ -191,6 +259,7 @@ export default function EditResumePage() {
         isMobileOpen={mobileMenuOpen}
         onMobileClose={() => setMobileMenuOpen(false)}
         onReorder={handleReorder}
+        onAddItem={handleAddItem}
       />
 
       {/* Main Content Area */}
@@ -356,7 +425,7 @@ export default function EditResumePage() {
             {/* Editor - natural height */}
             <div className="flex-1 min-h-0">
               <ResumeEditor
-                initialContent={resume.content as unknown as ResumeContent}
+                initialContent={previewContent || (resume.content as unknown as ResumeContent)}
                 onSave={handleSave}
                 onCancel={handleCancel}
                 onChange={handleContentChange}
