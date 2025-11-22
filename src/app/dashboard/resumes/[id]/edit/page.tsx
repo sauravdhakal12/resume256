@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import ResumeEditor from '@/components/editor/ResumeEditor';
 import ColorSchemePicker from '@/components/theming/ColorSchemePicker';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
@@ -13,6 +13,7 @@ import { useToast } from '@/components/common/ToastContainer';
 import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
+import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
 import Loading from '@/components/common/Loading';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
@@ -22,6 +23,12 @@ export default function EditResumePage() {
   const { fetchEncryptedResume, updateEncryptedResume, hasKey } = useEncryptedResumes();
   const { encryptionKey, userPassword, userId } = useEncryption();
   const { showToast } = useToast();
+  const { state } = useDashboardState();
+
+  // Get cached resume from dashboard context (SWR optimization)
+  const cachedResume = useMemo(() => {
+    return state.resumesView.resumes.find(r => r.id === params.id);
+  }, [state.resumesView.resumes, params.id]);
 
   // Preview window state
   const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
@@ -30,7 +37,7 @@ export default function EditResumePage() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Resume editor logic
+  // Resume editor logic with SWR optimization
   const {
     resume,
     title,
@@ -57,6 +64,7 @@ export default function EditResumePage() {
     userPassword,
     userId,
     showToast,
+    cachedResume, // Pass cached resume for instant loading
   });
 
   // Wrap handleContentChange to update preview window

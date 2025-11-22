@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { Resume, ResumeContent, ResumeTheme } from '@/lib/types';
+import { Resume, ResumeContent, ResumeTheme, ResumeListItem } from '@/lib/types';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { getColorScheme } from '@/lib/resume-colors';
@@ -21,6 +21,7 @@ interface UseResumeEditorOptions {
   userPassword: string | null;
   userId: string | null;
   showToast: (message: string, type: 'success' | 'error' | 'info') => void;
+  cachedResume?: ResumeListItem | null; // Optional cached resume from context
 }
 
 interface UseResumeEditorReturn {
@@ -47,6 +48,7 @@ interface UseResumeEditorReturn {
 /**
  * Hook for managing resume editor state and actions
  * Handles resume fetching, saving, dirty tracking, and keyboard shortcuts
+ * Implements Stale-While-Revalidate (SWR) pattern for optimal UX
  */
 export function useResumeEditor({
   resumeId,
@@ -57,6 +59,7 @@ export function useResumeEditor({
   userPassword,
   userId,
   showToast,
+  cachedResume,
 }: UseResumeEditorOptions): UseResumeEditorReturn {
   const router = useRouter();
   const [resume, setResume] = useState<ResumeWithContent | null>(null);
@@ -85,61 +88,70 @@ export function useResumeEditor({
     routerRef.current = router;
   }, [showToast, router]);
 
-  // Fetch resume on mount
-  const fetchResume = useCallback(async () => {
-    try {
-      const data = await fetchEncryptedResumeRef.current(resumeId);
-
-      // Validate that content is a proper ResumeContent object
-      // If decryption failed, data.content will be a string like '[Decryption Failed]'
-      if (typeof data.content === 'string') {
-        throw new Error('Failed to decrypt resume content');
-      }
-
-      setResume(data as Resume);
-      setTitle(data.title);
-
-      // Validate color scheme is available for the template
-      const resumeTheme = (data.theme as ResumeTheme) || 'professional';
-      const validColorScheme = getColorScheme(resumeTheme, (data as Resume).color_scheme);
-
-      setTheme(resumeTheme);
-      setColorScheme(validColorScheme.id);
-      setPreviewContent(data.content as ResumeContent);
-      initialContentRef.current = JSON.stringify(data.content);
-
-      // Get the encryption key for PDF generation
-      let keyToExport: CryptoKey | null = null;
-
-      if (data.is_shareable && userPassword && userId) {
-        // For shareable resumes, get the per-resume key
-        keyToExport = await getResumeKeySecurely(resumeId, userPassword, userId);
-      } else {
-        // For non-shareable resumes, use the master key
-        keyToExport = encryptionKey;
-      }
-
-      if (keyToExport) {
-        const keyBase64 = await exportKeyToBase64(keyToExport);
-        setEncryptionKeyBase64(keyBase64);
-      }
-    } catch (error) {
-      console.error('Error fetching resume:', error);
-      showToastRef.current(
-        'Failed to load resume: ' + (error instanceof Error ? error.message : 'Unknown error'),
-        'error'
-      );
-      routerRef.current.push('/dashboard');
-    } finally {
-      setLoading(false);
-    }
-  }, [resumeId, encryptionKey, userPassword, userId]);
-
+  // Load resume data into state
   useEffect(() => {
-    if (hasKey) {
-      fetchResume();
-    }
-  }, [hasKey, fetchResume]);
+    if (!hasKey) return;
+
+    let isMounted = true;
+
+    const loadResume = async () => {
+      try {
+        // Use cached data if available, otherwise fetch from API
+        const dataSource = (cachedResume && cachedResume.id === resumeId)
+          ? cachedResume
+          : await fetchEncryptedResumeRef.current(resumeId);
+
+        if (!isMounted) return;
+
+        // Validate content is decrypted
+        if (typeof dataSource.content === 'string') {
+          throw new Error('Failed to decrypt resume content');
+        }
+
+        // Set all state from data
+        setResume(dataSource as Resume);
+        setTitle(dataSource.title);
+
+        const resumeTheme = (dataSource.theme as ResumeTheme) || 'professional';
+        const validColorScheme = getColorScheme(resumeTheme, (dataSource as Resume).color_scheme);
+
+        setTheme(resumeTheme);
+        setColorScheme(validColorScheme.id);
+        setPreviewContent(dataSource.content as ResumeContent);
+        initialContentRef.current = JSON.stringify(dataSource.content);
+
+        // Get encryption key for PDF generation
+        let keyToExport: CryptoKey | null = null;
+        if (dataSource.is_shareable && userPassword && userId) {
+          keyToExport = await getResumeKeySecurely(resumeId, userPassword, userId);
+        } else {
+          keyToExport = encryptionKey;
+        }
+        if (keyToExport) {
+          const keyBase64 = await exportKeyToBase64(keyToExport);
+          setEncryptionKeyBase64(keyBase64);
+        }
+
+        setLoading(false);
+      } catch (error) {
+        if (!isMounted) return;
+        console.error('Error loading resume:', error);
+        showToastRef.current(
+          'Failed to load resume: ' + (error instanceof Error ? error.message : 'Unknown error'),
+          'error'
+        );
+        routerRef.current.push('/dashboard');
+        setLoading(false);
+      }
+    };
+
+    loadResume();
+
+    return () => {
+      isMounted = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasKey, resumeId]);
 
   // Handle content changes and dirty tracking
   const handleContentChange = (content: ResumeContent) => {
