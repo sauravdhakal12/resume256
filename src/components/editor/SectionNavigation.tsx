@@ -4,18 +4,21 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useScrollSpy } from '@/lib/hooks/use-scroll-spy';
 import { ResumeContent } from '@/lib/types';
 import DashboardLogo from '@/components/dashboard/DashboardLogo';
+import { DndContext, closestCenter, DragEndEvent, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import SortableNavItem from './SortableNavItem';
 
 interface SectionNavigationProps {
   /**
    * Whether the sidebar is collapsed (80px) or expanded (264px)
    */
   isCollapsed: boolean;
-  
+
   /**
    * Callback to toggle sidebar collapse state
    */
   onToggle: () => void;
-  
+
   /**
    * Resume content to calculate counts for nested sections
    */
@@ -35,6 +38,11 @@ interface SectionNavigationProps {
    * Callback to close mobile menu
    */
   onMobileClose?: () => void;
+
+  /**
+   * Callback when items are reordered via drag and drop
+   */
+  onReorder?: (sectionType: 'experience' | 'education' | 'projects', reorderedIds: string[]) => void;
 }
 
 interface NavSection {
@@ -68,12 +76,28 @@ export default function SectionNavigation({
   mobileMode = false,
   isMobileOpen = false,
   onMobileClose,
+  onReorder,
 }: SectionNavigationProps) {
   // State for expanded sections
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['experience', 'education', 'projects']));
   const sectionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
   const navContainerRef = useRef<HTMLDivElement | null>(null);
+
+  // Drag and drop sensors
+  const sensors = useSensors(
+    useSensor(MouseSensor, {
+      activationConstraint: {
+        distance: 5,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 100,
+        tolerance: 5,
+      },
+    })
+  );
 
   const toggleSection = (sectionId: string) => {
     const newExpanded = new Set(expandedSections);
@@ -83,6 +107,24 @@ export default function SectionNavigation({
       newExpanded.add(sectionId);
     }
     setExpandedSections(newExpanded);
+  };
+
+  // Handle drag end for nested items
+  const handleDragEnd = (sectionType: 'experience' | 'education' | 'projects') => (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (!over || active.id === over.id || !content || !onReorder) return;
+
+    const items = content[sectionType];
+    const oldIndex = items.findIndex(item => `${sectionType}-${item.id}` === active.id);
+    const newIndex = items.findIndex(item => `${sectionType}-${item.id}` === over.id);
+
+    if (oldIndex === -1 || newIndex === -1) return;
+
+    const reordered = arrayMove(items, oldIndex, newIndex);
+    const reorderedIds = reordered.map(item => item.id);
+
+    onReorder(sectionType, reorderedIds);
   };
 
   // Define all resume sections with nested items
@@ -326,31 +368,33 @@ export default function SectionNavigation({
           )}
         </button>
 
-        {/* Nested items */}
+        {/* Nested items with drag and drop */}
         {hasItems && isExpanded && !isCollapsed && (
-          <div className="ml-8 mt-1 space-y-0.5 overflow-hidden">
-            {section.items!.map((item) => {
-              const isItemActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleSectionClick(item.id)}
-                  className={`
-                    w-full text-left px-3 py-2 rounded-lg text-xs font-medium
-                    transition-all duration-200
-                    ${
-                      isItemActive
-                        ? 'bg-purple-100/70 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
-                        : 'text-gray-600 dark:text-gray-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-300'
-                    }
-                  `}
-                  title={item.label}
-                >
-                  <span className="truncate block">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd(section.id as 'experience' | 'education' | 'projects')}
+          >
+            <SortableContext
+              items={section.items!.map(item => item.id)}
+              strategy={verticalListSortingStrategy}
+            >
+              <div className="ml-8 mt-1 space-y-0.5 overflow-hidden">
+                {section.items!.map((item) => {
+                  const isItemActive = activeSection === item.id;
+                  return (
+                    <SortableNavItem
+                      key={item.id}
+                      id={item.id}
+                      label={item.label}
+                      isActive={isItemActive}
+                      onClick={() => handleSectionClick(item.id)}
+                    />
+                  );
+                })}
+              </div>
+            </SortableContext>
+          </DndContext>
         )}
       </div>
     );

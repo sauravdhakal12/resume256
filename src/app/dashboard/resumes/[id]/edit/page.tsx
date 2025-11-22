@@ -149,6 +149,21 @@ export default function EditResumePage() {
     }
   };
 
+  // Handle reordering of items in the sidebar
+  const handleReorder = (sectionType: 'experience' | 'education' | 'projects', reorderedIds: string[]) => {
+    if (!previewContent) return;
+
+    const items = previewContent[sectionType];
+    const reordered = reorderedIds.map(id => items.find(item => item.id === id)).filter(Boolean);
+
+    const newContent = {
+      ...previewContent,
+      [sectionType]: reordered,
+    };
+
+    handleContentChange(newContent as ResumeContent);
+  };
+
   if (loading) {
     return <Loading fullScreen />;
   }
@@ -164,6 +179,7 @@ export default function EditResumePage() {
         isCollapsed={sidebarCollapsed}
         onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
         content={previewContent || undefined}
+        onReorder={handleReorder}
       />
 
       {/* Mobile Section Navigation Drawer */}
@@ -174,6 +190,7 @@ export default function EditResumePage() {
         mobileMode={true}
         isMobileOpen={mobileMenuOpen}
         onMobileClose={() => setMobileMenuOpen(false)}
+        onReorder={handleReorder}
       />
 
       {/* Main Content Area */}
