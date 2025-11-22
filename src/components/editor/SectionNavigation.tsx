@@ -127,8 +127,9 @@ export default function SectionNavigation({
 
     if (oldIndex === -1 || newIndex === -1) return;
 
-    const reordered = arrayMove(items, oldIndex, newIndex);
-    const reorderedIds = reordered.map(item => item.id);
+    // Type assertion needed because arrayMove expects a specific array type, not a union
+    const reordered = arrayMove(items as any[], oldIndex, newIndex);
+    const reorderedIds = reordered.map((item: any) => item.id);
 
     onReorder(sectionType, reorderedIds);
   };
