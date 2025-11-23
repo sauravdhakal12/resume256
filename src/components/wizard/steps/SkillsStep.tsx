@@ -90,6 +90,8 @@ export default function SkillsStep({
   onBack,
   isFirst,
   isLast,
+  tipsOpen,
+  setTipsOpen,
 }: StepComponentProps) {
   const addSkill = (category: string, skill: string) => {
     const trimmedSkill = skill.trim();
@@ -134,6 +136,8 @@ export default function SkillsStep({
       isLast={isLast}
       nextDisabled={!hasMinimumSkills}
       stepId="skills"
+      tipsOpen={tipsOpen}
+      setTipsOpen={setTipsOpen}
     >
       <div className="space-y-6">
         {/* Header */}

@@ -19,6 +19,8 @@ export default function EducationStep({
   onBack,
   isFirst,
   isLast,
+  tipsOpen,
+  setTipsOpen,
 }: StepComponentProps) {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
@@ -149,6 +151,8 @@ export default function EducationStep({
       showSkip={content.education.length === 0}
       onSkip={onNext}
       stepId="education"
+      tipsOpen={tipsOpen}
+      setTipsOpen={setTipsOpen}
     >
       <div className="space-y-6">
         {/* Header */}

@@ -11,6 +11,8 @@ export default function SummaryStep({
   onBack,
   isFirst,
   isLast,
+  tipsOpen,
+  setTipsOpen,
 }: StepComponentProps) {
   const updateSummary = (value: string) => {
     onUpdate({ ...content, summary: value });
@@ -28,6 +30,8 @@ export default function SummaryStep({
       showSkip={true}
       onSkip={onNext}
       stepId="summary"
+      tipsOpen={tipsOpen}
+      setTipsOpen={setTipsOpen}
     >
       <div className="space-y-6">
         {/* Header */}

@@ -11,6 +11,8 @@ export default function ContactStep({
   onBack,
   isFirst,
   isLast,
+  tipsOpen,
+  setTipsOpen,
 }: StepComponentProps) {
   const updateContact = (field: string, value: string) => {
     onUpdate({
@@ -29,6 +31,8 @@ export default function ContactStep({
       isLast={isLast}
       nextDisabled={!isValid}
       stepId="contact"
+      tipsOpen={tipsOpen}
+      setTipsOpen={setTipsOpen}
     >
       <div className="space-y-6">
         {/* Header */}

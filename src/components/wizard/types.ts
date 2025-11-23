@@ -19,6 +19,8 @@ export interface StepComponentProps {
   colorScheme?: string;
   onThemeChange?: (theme: ResumeTheme) => void;
   onColorSchemeChange?: (colorScheme: string) => void;
+  tipsOpen?: boolean;
+  setTipsOpen?: (open: boolean) => void;
 }
 
 export type StepId = 'contact' | 'summary' | 'skills' | 'experience' | 'education' | 'projects' | 'style';

@@ -86,6 +86,8 @@ export default function ProjectsStep({
   onBack,
   isFirst,
   isLast,
+  tipsOpen,
+  setTipsOpen,
 }: StepComponentProps) {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
@@ -222,6 +224,8 @@ export default function ProjectsStep({
       showSkip={true}
       onSkip={onNext}
       stepId="projects"
+      tipsOpen={tipsOpen}
+      setTipsOpen={setTipsOpen}
     >
       <div className="space-y-6">
         {/* Header */}

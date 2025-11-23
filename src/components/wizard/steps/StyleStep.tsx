@@ -15,6 +15,8 @@ export default function StyleStep({
   colorScheme = 'default',
   onThemeChange,
   onColorSchemeChange,
+  tipsOpen,
+  setTipsOpen,
 }: StepComponentProps) {
   return (
     <StepWrapper
@@ -24,6 +26,8 @@ export default function StyleStep({
       isLast={isLast}
       nextLabel="Finish & Save"
       stepId="style"
+      tipsOpen={tipsOpen}
+      setTipsOpen={setTipsOpen}
     >
       {/* Header */}
       <div className="flex items-start gap-4 mb-6">

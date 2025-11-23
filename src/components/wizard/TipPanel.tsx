@@ -5,16 +5,22 @@ import { wizardTips, Tip } from './wizardTips';
 
 interface TipPanelProps {
   stepId: string;
+  isOpen?: boolean;
+  setIsOpen?: (open: boolean) => void;
 }
 
-export default function TipPanel({ stepId }: TipPanelProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export default function TipPanel({ stepId, isOpen: controlledIsOpen, setIsOpen: controlledSetIsOpen }: TipPanelProps) {
+  const [internalIsOpen, setInternalIsOpen] = useState(false);
   const tips = wizardTips[stepId] || [];
+
+  // Use controlled state if provided, otherwise use internal state
+  const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
+  const setIsOpen = controlledSetIsOpen || setInternalIsOpen;
 
   // Close panel when step changes - intentional reset side effect
   useEffect(() => {
     setIsOpen(false);
-  }, [stepId]);
+  }, [stepId, setIsOpen]);
 
   if (tips.length === 0) return null;
 
@@ -92,32 +98,6 @@ export default function TipPanel({ stepId }: TipPanelProps) {
 
   return (
     <>
-      {/* Floating Tip Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="
-          fixed bottom-6 right-6 z-40
-          flex items-center gap-2.5 px-5 py-3
-          bg-gradient-to-r from-purple-600 to-indigo-600
-          text-white
-          rounded-xl shadow-lg hover:shadow-2xl
-          transition-all duration-300 ease-out
-          hover:scale-110 hover:-translate-y-1
-          group
-          animate-pulse-subtle
-        "
-        aria-label="View tips"
-      >
-        <svg className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-        </svg>
-        <span className="text-sm font-semibold">Tips</span>
-        {/* Badge */}
-        <span className="flex items-center justify-center min-w-[24px] h-6 px-2 bg-white/30 text-white rounded-full text-xs font-bold backdrop-blur-sm">
-          {tips.length}
-        </span>
-      </button>
-
       {/* Backdrop */}
       {isOpen && (
         <div
@@ -164,29 +144,30 @@ export default function TipPanel({ stepId }: TipPanelProps) {
                 key={index}
                 className={`
                   p-5 rounded-xl border-2 ${colors.bg} ${colors.border}
-                  transition-all duration-200 hover:shadow-md
-                  backdrop-blur-sm
+                  transition-all duration-300 hover:shadow-lg hover:scale-105
+                  backdrop-blur-sm cursor-default
+                  group
                 `}
               >
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
-                    <div className={`flex-shrink-0 w-8 h-8 rounded-lg ${colors.icon} flex items-center justify-center ${colors.accent}`}>
+                    <div className={`flex-shrink-0 w-10 h-10 rounded-lg ${colors.icon} flex items-center justify-center ${colors.accent} group-hover:scale-110 transition-transform duration-300`}>
                       {getTipIcon(tip.type)}
                     </div>
-                    <h3 className={`text-sm font-bold ${colors.title} pt-0.5`}>
+                    <h3 className={`text-base font-bold ${colors.title} pt-0.5 group-hover:translate-x-1 transition-transform duration-300`}>
                       {tip.title}
                     </h3>
                   </div>
                   {Array.isArray(tip.content) ? (
-                    <ul className={`space-y-2 text-sm ${colors.text} ml-11 list-disc list-inside`}>
+                    <ul className={`space-y-2 text-sm ${colors.text} ml-13 list-disc list-inside`}>
                       {tip.content.map((item, i) => (
-                        <li key={i} className="leading-relaxed">
+                        <li key={i} className="leading-relaxed group-hover:translate-x-0.5 transition-transform duration-300" style={{transitionDelay: `${i * 50}ms`}}>
                           {item}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className={`text-sm ${colors.text} whitespace-pre-line leading-relaxed ml-11`}>
+                    <p className={`text-sm ${colors.text} whitespace-pre-line leading-relaxed ml-13 group-hover:translate-x-0.5 transition-transform duration-300`}>
                       {tip.content}
                     </p>
                   )}
@@ -200,9 +181,12 @@ export default function TipPanel({ stepId }: TipPanelProps) {
         <div className="p-6 border-t border-gray-200/50 dark:border-gray-800/50 bg-gradient-to-r from-gray-50 to-gray-50/50 dark:from-gray-800/30 dark:to-gray-800/10">
           <button
             onClick={() => setIsOpen(false)}
-            className="w-full px-4 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg text-sm font-semibold hover:shadow-lg transition-all duration-200 hover:scale-105"
+            className="w-full px-4 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg text-sm font-semibold hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 group"
           >
-            Got it!
+            <span>Got it!</span>
+            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
           </button>
         </div>
       </div>

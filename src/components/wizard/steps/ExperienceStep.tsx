@@ -87,6 +87,8 @@ export default function ExperienceStep({
   onBack,
   isFirst,
   isLast,
+  tipsOpen,
+  setTipsOpen,
 }: StepComponentProps) {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   // Remove dateError state, not needed for calendar disabling UX
@@ -228,6 +230,8 @@ export default function ExperienceStep({
       showSkip={content.experience.length === 0}
       onSkip={onNext}
       stepId="experience"
+      tipsOpen={tipsOpen}
+      setTipsOpen={setTipsOpen}
     >
       <div className="space-y-6">
         {/* Header */}

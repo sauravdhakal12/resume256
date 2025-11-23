@@ -15,6 +15,8 @@ interface StepWrapperProps {
   showSkip?: boolean;
   onSkip?: () => void;
   stepId?: string;
+  tipsOpen?: boolean;
+  setTipsOpen?: (open: boolean) => void;
 }
 
 export default function StepWrapper({
@@ -29,6 +31,8 @@ export default function StepWrapper({
   showSkip = false,
   onSkip,
   stepId,
+  tipsOpen,
+  setTipsOpen,
 }: StepWrapperProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [showBottomShadow, setShowBottomShadow] = useState(false);
@@ -93,7 +97,7 @@ export default function StepWrapper({
   return (
     <div className="flex flex-col h-full w-full">
       {/* Tip Panel */}
-      {stepId && <TipPanel stepId={stepId} />}
+      {stepId && <TipPanel stepId={stepId} isOpen={tipsOpen} setIsOpen={setTipsOpen} />}
 
       {/* Content Area - Scrollable with scroll indicator */}
       <div className="relative flex-1 min-h-0">
