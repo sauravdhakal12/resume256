@@ -361,9 +361,9 @@ export default function ResumeWizard({
               </div>
 
               {/* Preview Content */}
-              <div className="flex-1 overflow-auto p-6">
-                <div className="max-w-3xl mx-auto">
-                  <div className="aspect-[8.5/11] bg-white shadow-2xl overflow-hidden">
+              <div className="flex-1 overflow-auto">
+                <div className="h-full w-full">
+                  <div className="h-full w-full bg-white shadow-2xl overflow-hidden">
                     <LiveResumePreview
                       content={isResumeContentEmpty(content) ? demoResumeContent : content}
                       theme={theme}
