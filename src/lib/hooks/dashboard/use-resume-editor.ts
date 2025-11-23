@@ -73,6 +73,9 @@ export function useResumeEditor({
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
   const [dirty, setDirty] = useState(false);
   const initialContentRef = useRef<string>('');
+  const initialThemeRef = useRef<ResumeTheme>('professional');
+  const initialColorSchemeRef = useRef<string>('amber');
+  const autoSaveTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Stable refs for callbacks
   const fetchEncryptedResumeRef = useRef(fetchEncryptedResume);
@@ -120,6 +123,8 @@ export function useResumeEditor({
         setColorScheme(validColorScheme.id);
         setPreviewContent(dataSource.content as ResumeContent);
         initialContentRef.current = JSON.stringify(dataSource.content);
+        initialThemeRef.current = resumeTheme;
+        initialColorSchemeRef.current = validColorScheme.id;
 
         // Get encryption key for PDF generation
         let keyToExport: CryptoKey | null = null;
@@ -166,14 +171,18 @@ export function useResumeEditor({
 
   // Save resume
   const handleSave = useCallback(
-    async (content: ResumeContent) => {
+    async (content: ResumeContent, isAutoSave = false) => {
       if (!title.trim()) {
-        showToast('Please enter a resume title', 'error');
+        if (!isAutoSave) {
+          showToast('Please enter a resume title', 'error');
+        }
         return;
       }
 
       if (!hasKey) {
-        showToast('Encryption key not found. Please refresh the page.', 'error');
+        if (!isAutoSave) {
+          showToast('Encryption key not found. Please refresh the page.', 'error');
+        }
         return;
       }
 
@@ -182,12 +191,16 @@ export function useResumeEditor({
         await updateEncryptedResume(resumeId, title, content, { theme, colorScheme });
         setDirty(false);
         initialContentRef.current = JSON.stringify(content);
+        initialThemeRef.current = theme;
+        initialColorSchemeRef.current = colorScheme;
       } catch (error) {
         console.error('Error updating resume:', error);
-        showToast(
-          'Failed to update resume: ' + (error instanceof Error ? error.message : 'Unknown error'),
-          'error'
-        );
+        if (!isAutoSave) {
+          showToast(
+            'Failed to update resume: ' + (error instanceof Error ? error.message : 'Unknown error'),
+            'error'
+          );
+        }
       } finally {
         setSaving(false);
       }
@@ -200,6 +213,36 @@ export function useResumeEditor({
     if (!previewContent) return;
     await handleSave(previewContent);
   }, [previewContent, handleSave]);
+
+  // Auto-save with debouncing (2.5 seconds after last change)
+  useEffect(() => {
+    // Check if theme or colorScheme has changed
+    const themeChanged = theme !== initialThemeRef.current;
+    const colorSchemeChanged = colorScheme !== initialColorSchemeRef.current;
+    const hasChanges = dirty || themeChanged || colorSchemeChanged;
+
+    // Don't auto-save if no changes or already saving
+    if (!hasChanges || saving || !previewContent) {
+      return;
+    }
+
+    // Clear existing timer
+    if (autoSaveTimerRef.current) {
+      clearTimeout(autoSaveTimerRef.current);
+    }
+
+    // Set new timer for auto-save
+    autoSaveTimerRef.current = setTimeout(() => {
+      handleSave(previewContent, true);
+    }, 2500);
+
+    // Cleanup timer on unmount or when dependencies change
+    return () => {
+      if (autoSaveTimerRef.current) {
+        clearTimeout(autoSaveTimerRef.current);
+      }
+    };
+  }, [dirty, theme, colorScheme, saving, previewContent, handleSave]);
 
   // Keyboard shortcut for save (Cmd/Ctrl+S)
   useEffect(() => {
