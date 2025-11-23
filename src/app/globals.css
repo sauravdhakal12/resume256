@@ -334,6 +334,22 @@ body {
   animation: glow-pulse 1.5s ease-in-out infinite;
 }
 
+/* Subtle pulse animation for floating buttons */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.3);
+  }
+  50% {
+    opacity: 0.95;
+    box-shadow: 0 15px 35px -5px rgba(139, 92, 246, 0.5);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s ease-in-out infinite;
+}
+
 /* Hide scrollbar utility */
 .scrollbar-hide {
   -ms-overflow-style: none;
@@ -399,6 +415,7 @@ body {
   .animate-blob,
   .animate-pulse,
   .animate-pulse-glow,
+  .animate-pulse-subtle,
   .animate-gradient,
   .animate-fade-in,
   .animate-float,

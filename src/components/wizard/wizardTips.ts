@@ -13,7 +13,10 @@ export const wizardTips: StepTips = {
     {
       type: 'tip',
       title: 'Professional Email',
-      content: 'Use a professional email address. Avoid nicknames or outdated email providers.',
+      content: [
+        'Use a professional email address.',
+        'Avoid nicknames or outdated email providers.',
+      ],
     },
     {
       type: 'info',
@@ -41,32 +44,39 @@ export const wizardTips: StepTips = {
       type: 'tip',
       title: 'What to Include',
       content: [
-        'Years of experience and your role',
-        'Key technical skills or expertise',
-        'What makes you unique or passionate',
-        'Quantifiable achievements (if possible)',
+        'Years of experience and your role.',
+        'Key technical skills or expertise.',
+        'What makes you unique or passionate.',
+        'Quantifiable achievements (if possible).',
       ],
     },
     {
       type: 'warning',
       title: 'What to Avoid',
       content: [
-        'Generic phrases like "hard worker" or "team player"',
-        'Personal information (age, marital status, etc.)',
-        'Overly long paragraphs - keep it concise',
+        'Generic phrases like "hard worker" or "team player".',
+        'Personal information (age, marital status, etc.).',
+        'Overly long paragraphs - keep it concise.',
       ],
     },
     {
       type: 'success',
       title: 'Example',
-      content: 'Experienced software engineer with 5+ years building scalable web applications. Specialized in React, Node.js, and cloud architecture. Led teams that improved system performance by 40% and reduced costs by $200K annually.',
+      content: [
+        'Experienced software engineer with 5+ years building scalable web applications.',
+        'Specialized in React, Node.js, and cloud architecture.',
+        'Led teams that improved system performance by 40% and reduced costs by $200K annually.',
+      ],
     },
   ],
   skills: [
     {
       type: 'tip',
       title: 'Adding Skills',
-      content: 'Press Enter to add a skill, or type multiple skills separated by commas.',
+      content: [
+        'Press Enter to add a skill.',
+        'Type multiple skills separated by commas.',
+      ],
     },
     {
       type: 'info',
@@ -81,7 +91,10 @@ export const wizardTips: StepTips = {
     {
       type: 'success',
       title: 'Best Practice',
-      content: 'List skills in order of proficiency. Include only skills you can confidently discuss in an interview.',
+      content: [
+        'List skills in order of proficiency.',
+        'Include only skills you can confidently discuss in an interview.',
+      ],
     },
   ],
   experience: [
@@ -109,7 +122,11 @@ export const wizardTips: StepTips = {
     {
       type: 'success',
       title: 'Example',
-      content: '• Led development of microservices architecture, reducing deployment time by 60%\n• Mentored team of 5 junior engineers, improving code quality scores by 35%\n• Implemented CI/CD pipeline that decreased bugs in production by 45%',
+      content: [
+        'Led development of microservices architecture, reducing deployment time by 60%.',
+        'Mentored team of 5 junior engineers, improving code quality scores by 35%.',
+        'Implemented CI/CD pipeline that decreased bugs in production by 45%.',
+      ],
     },
   ],
   education: [
@@ -160,12 +177,18 @@ export const wizardTips: StepTips = {
     {
       type: 'success',
       title: 'Best Practice',
-      content: 'Choose projects that demonstrate skills relevant to the job you want. Quality over quantity - 2-3 impressive projects are better than 10 mediocre ones.',
+      content: [
+        'Choose projects that demonstrate skills relevant to the job you want.',
+        'Quality over quantity - 2-3 impressive projects are better than 10 mediocre ones.',
+      ],
     },
     {
       type: 'info',
       title: 'Example',
-      content: 'Built a real-time collaboration tool using React and WebSockets, serving 10K+ active users. Implemented end-to-end encryption and reduced latency by 70% through optimized data structures.',
+      content: [
+        'Built a real-time collaboration tool using React and WebSockets, serving 10K+ active users.',
+        'Implemented end-to-end encryption and reduced latency by 70% through optimized data structures.',
+      ],
     },
   ],
 };
