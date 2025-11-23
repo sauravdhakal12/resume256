@@ -86,9 +86,9 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                   <ul className="space-y-2 text-slate-700 text-sm leading-relaxed">
                     {exp.description.map((item, idx) => (
                       item && (
-                        <li key={idx} className="flex">
-                          <span className="mr-3 text-slate-400">—</span>
-                          <span>{renderTextWithLinks(item)}</span>
+                        <li key={idx} className="flex items-start leading-relaxed">
+                          <span className="mr-3 text-slate-400 leading-relaxed">—</span>
+                          <span className="flex-1">{renderTextWithLinks(item)}</span>
                         </li>
                       )
                     ))}

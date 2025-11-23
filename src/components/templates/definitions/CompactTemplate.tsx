@@ -152,9 +152,9 @@ export default function CompactTemplate({ content }: TemplateProps) {
                     {exp.description && exp.description.length > 0 && (
                       <ul className="space-y-1 text-slate-700 text-xs mt-1.5 leading-relaxed">
                         {exp.description.map((item, i) => (
-                          <li key={i} className="flex">
-                            <span className="mr-2 text-slate-500">•</span>
-                            <span>{renderTextWithLinks(item)}</span>
+                          <li key={i} className="flex items-start leading-relaxed">
+                            <span className="mr-2 text-slate-500 leading-relaxed">•</span>
+                            <span className="flex-1">{renderTextWithLinks(item)}</span>
                           </li>
                         ))}
                       </ul>
@@ -198,9 +198,9 @@ export default function CompactTemplate({ content }: TemplateProps) {
                     {project.highlights && project.highlights.length > 0 && (
                       <ul className="mt-1.5 space-y-1 text-xs text-slate-700 leading-relaxed">
                         {project.highlights.map((highlight, idx) => (
-                          <li key={idx} className="flex">
-                            <span className="mr-2 text-slate-500">•</span>
-                            <span>{highlight}</span>
+                          <li key={idx} className="flex items-start leading-relaxed">
+                            <span className="mr-2 text-slate-500 leading-relaxed">•</span>
+                            <span className="flex-1">{highlight}</span>
                           </li>
                         ))}
                       </ul>

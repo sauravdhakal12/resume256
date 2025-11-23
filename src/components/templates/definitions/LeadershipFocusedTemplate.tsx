@@ -85,9 +85,12 @@ export default function LeadershipFocusedTemplate({ content }: TemplateProps) {
                   </div>
                 </div>
                 {exp.location && <p className="text-sm text-slate-600 mb-2">{exp.location}</p>}
-                <ul className="list-disc list-inside space-y-1 text-slate-700">
+                <ul className="space-y-1 text-slate-700 ml-4">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="text-sm">{renderTextWithLinks(desc)}</li>
+                    <li key={idx} className="text-sm flex items-start leading-relaxed">
+                      <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                      <span className="flex-1">{renderTextWithLinks(desc)}</span>
+                    </li>
                   ))}
                 </ul>
               </div>

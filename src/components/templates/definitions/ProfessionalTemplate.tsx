@@ -147,9 +147,9 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
                   <ul className="space-y-1.5 text-slate-700 leading-relaxed mt-3">
                     {exp.description.map((item, idx) => (
                       item && (
-                        <li key={idx} className="flex">
-                          <span className="mr-2 mt-1.5 flex-shrink-0" style={{ color: colors.bulletColor }}>•</span>
-                          <span>{renderTextWithLinks(item)}</span>
+                        <li key={idx} className="flex items-start leading-relaxed">
+                          <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
+                          <span className="flex-1">{renderTextWithLinks(item)}</span>
                         </li>
                       )
                     ))}

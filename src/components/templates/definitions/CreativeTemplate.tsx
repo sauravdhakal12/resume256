@@ -215,9 +215,12 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
                   </div>
                 </div>
                 {exp.description && exp.description.length > 0 && (
-                  <ul className="list-disc list-inside space-y-1 text-gray-800 mb-2">
+                  <ul className="space-y-1 text-gray-800 mb-2 ml-4">
                     {exp.description.map((item, i) => (
-                      <li key={i}>{renderTextWithLinks(item)}</li>
+                      <li key={i} className="flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed text-gray-500">•</span>
+                        <span className="flex-1">{renderTextWithLinks(item)}</span>
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -343,9 +346,12 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
                   {edu.gpa && <span>• GPA: {edu.gpa}</span>}
                 </div>
                 {edu.achievements && edu.achievements.length > 0 && (
-                  <ul className="list-disc list-inside text-sm text-gray-800 mt-2">
+                  <ul className="text-sm text-gray-800 mt-2 ml-4">
                     {edu.achievements.map((achievement, idx) => (
-                      <li key={idx}>{achievement}</li>
+                      <li key={idx} className="flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed text-gray-500">•</span>
+                        <span className="flex-1">{achievement}</span>
+                      </li>
                     ))}
                   </ul>
                 )}

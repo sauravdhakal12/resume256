@@ -117,10 +117,11 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                 </div>
               </div>
 
-              <ul className="ml-5 space-y-1.5 mt-2" style={{ listStyleType: 'disc', color: colors.accentText }}>
+              <ul className="ml-5 space-y-1.5 mt-2">
                 {exp.description.map((item, idx) => (
-                  <li key={idx} className="text-sm text-slate-700 leading-relaxed">
-                    {renderTextWithLinks(item)}
+                  <li key={idx} className="text-sm text-slate-700 leading-relaxed flex items-start">
+                    <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.accentText }}>•</span>
+                    <span className="flex-1">{renderTextWithLinks(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -156,10 +157,11 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                 <div className="text-sm text-slate-700 mt-1">GPA: {edu.gpa}</div>
               )}
               {edu.achievements && edu.achievements.length > 0 && (
-                <ul className="ml-5 mt-1 space-y-1" style={{ listStyleType: 'disc', color: colors.accentText }}>
+                <ul className="ml-5 mt-1 space-y-1">
                   {edu.achievements.map((achievement, idx) => (
-                    <li key={idx} className="text-sm text-slate-700">
-                      {achievement}
+                    <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                      <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.accentText }}>•</span>
+                      <span className="flex-1">{achievement}</span>
                     </li>
                   ))}
                 </ul>
@@ -250,10 +252,11 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                 )}
 
                 {project.highlights && project.highlights.length > 0 && (
-                  <ul className="ml-5 space-y-1" style={{ listStyleType: 'disc', color: colors.accentText }}>
+                  <ul className="ml-5 space-y-1">
                     {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="text-sm text-slate-700">
-                        {highlight}
+                      <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.accentText }}>•</span>
+                        <span className="flex-1">{highlight}</span>
                       </li>
                     ))}
                   </ul>

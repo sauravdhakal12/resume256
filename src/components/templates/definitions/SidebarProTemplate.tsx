@@ -146,9 +146,9 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
                   </div>
                   <ul className="list-none space-y-1 mt-2">
                     {exp.description.map((item, idx) => (
-                      <li key={idx} className="text-sm text-slate-700 relative pl-4">
-                        <span className="absolute left-0" style={{ color: colors.bulletColor }}>▸</span>
-                        {renderTextWithLinks(item)}
+                      <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>▸</span>
+                        <span className="flex-1">{renderTextWithLinks(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -192,9 +192,9 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
                     {project.highlights && project.highlights.length > 0 && (
                       <ul className="list-none space-y-1">
                         {project.highlights.map((highlight, idx) => (
-                          <li key={idx} className="text-sm text-slate-700 relative pl-4">
-                            <span className="absolute left-0" style={{ color: colors.bulletColor }}>▸</span>
-                            {highlight}
+                          <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                            <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>▸</span>
+                            <span className="flex-1">{highlight}</span>
                           </li>
                         ))}
                       </ul>

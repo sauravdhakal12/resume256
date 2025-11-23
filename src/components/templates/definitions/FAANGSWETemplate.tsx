@@ -92,9 +92,12 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
                 </div>
                 <p className="text-slate-700 font-semibold mb-2">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
                 {exp.location && <p className="text-sm text-slate-600 mb-2">{exp.location}</p>}
-                <ul className="list-disc list-inside space-y-1 text-slate-700 text-sm">
+                <ul className="space-y-1 text-slate-700 text-sm ml-4">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx}>{renderTextWithLinks(desc)}</li>
+                    <li key={idx} className="flex items-start leading-relaxed">
+                      <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                      <span className="flex-1">{renderTextWithLinks(desc)}</span>
+                    </li>
                   ))}
                 </ul>
               </div>

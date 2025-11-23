@@ -134,11 +134,11 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
               </div>
 
               {/* Accomplishments with highlighted metrics */}
-              <ul className="list-none space-y-2 mt-3">
+              <ul className="list-none space-y-2 mt-3 ml-4">
                 {exp.description.map((item, idx) => (
-                  <li key={idx} className="text-sm text-slate-700 relative pl-6 leading-relaxed">
-                    <span className="absolute left-0 top-1 w-2 h-2 rounded-full" style={{ backgroundColor: colors.bulletColor }}></span>
-                    {highlightMetrics(item)}
+                  <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                    <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
+                    <span className="flex-1">{highlightMetrics(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -213,11 +213,11 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                 )}
 
                 {project.highlights && project.highlights.length > 0 && (
-                  <ul className="list-none space-y-1.5">
+                  <ul className="list-none space-y-1.5 ml-4">
                     {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="text-sm text-slate-700 relative pl-6">
-                        <span className="absolute left-0 top-1 w-2 h-2 rounded-full" style={{ backgroundColor: colors.bulletColor }}></span>
-                        {highlightMetrics(highlight)}
+                      <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
+                        <span className="flex-1">{highlightMetrics(highlight)}</span>
                       </li>
                     ))}
                   </ul>
@@ -326,11 +326,11 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                 </div>
               )}
               {edu.achievements && edu.achievements.length > 0 && (
-                <ul className="list-none mt-2 space-y-1">
+                <ul className="list-none mt-2 space-y-1 ml-4">
                   {edu.achievements.map((achievement, idx) => (
-                    <li key={idx} className="text-sm text-slate-700 relative pl-6">
-                      <span className="absolute left-0 top-1 w-2 h-2 rounded-full" style={{ backgroundColor: colors.bulletColor }}></span>
-                      {highlightMetrics(achievement)}
+                    <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                      <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
+                      <span className="flex-1">{highlightMetrics(achievement)}</span>
                     </li>
                   ))}
                 </ul>

@@ -116,9 +116,12 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                 </div>
                 {edu.gpa && <p className="text-slate-700 text-sm" style={{ fontFamily: 'serif' }}>GPA: {edu.gpa}</p>}
                 {edu.achievements && edu.achievements.length > 0 && (
-                  <ul className="mt-2 space-y-1 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif', listStyleType: 'disc' }}>
+                  <ul className="mt-2 space-y-1 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif' }}>
                     {edu.achievements.map((achievement, idx) => (
-                      <li key={idx}>{achievement}</li>
+                      <li key={idx} className="flex items-start">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                        <span className="flex-1">{achievement}</span>
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -150,9 +153,12 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                   </div>
                 </div>
                 {exp.description && exp.description.length > 0 && (
-                  <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif', listStyleType: 'disc' }}>
+                  <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif' }}>
                     {exp.description.map((item, i) => (
-                      <li key={i}>{renderTextWithLinks(item)}</li>
+                      <li key={i} className="flex items-start">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                        <span className="flex-1">{renderTextWithLinks(item)}</span>
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -209,9 +215,12 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                 </div>
                 <p className="text-slate-700 text-sm mb-2 leading-relaxed text-justify" style={{ fontFamily: 'serif' }}>{project.description}</p>
                 {project.highlights && project.highlights.length > 0 && (
-                  <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif', listStyleType: 'disc' }}>
+                  <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif' }}>
                     {project.highlights.map((highlight, idx) => (
-                      <li key={idx}>{highlight}</li>
+                      <li key={idx} className="flex items-start">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                        <span className="flex-1">{highlight}</span>
+                      </li>
                     ))}
                   </ul>
                 )}

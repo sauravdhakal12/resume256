@@ -103,11 +103,12 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
                   {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                 </div>
               </div>
-              
-              <ul className="list-disc ml-5 space-y-1">
+
+              <ul className="ml-5 space-y-1">
                 {exp.description.map((item, idx) => (
-                  <li key={idx} className="text-sm text-black leading-relaxed">
-                    {renderTextWithLinks(item)}
+                  <li key={idx} className="text-sm text-black leading-relaxed flex items-start">
+                    <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                    <span className="flex-1">{renderTextWithLinks(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -140,10 +141,11 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
                 <div className="text-sm text-black">GPA: {edu.gpa}</div>
               )}
               {edu.achievements && edu.achievements.length > 0 && (
-                <ul className="list-disc ml-5 mt-1 space-y-1">
+                <ul className="ml-5 mt-1 space-y-1">
                   {edu.achievements.map((achievement, idx) => (
-                    <li key={idx} className="text-sm text-black">
-                      {achievement}
+                    <li key={idx} className="text-sm text-black flex items-start leading-relaxed">
+                      <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                      <span className="flex-1">{achievement}</span>
                     </li>
                   ))}
                 </ul>
@@ -207,10 +209,11 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
                 )}
                 
                 {project.highlights && project.highlights.length > 0 && (
-                  <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <ul className="ml-5 mt-1 space-y-1">
                     {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="text-sm text-black">
-                        {highlight}
+                      <li key={idx} className="text-sm text-black flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                        <span className="flex-1">{highlight}</span>
                       </li>
                     ))}
                   </ul>

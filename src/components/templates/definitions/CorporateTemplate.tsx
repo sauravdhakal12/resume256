@@ -144,9 +144,9 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                 {exp.description && exp.description.length > 0 && (
                   <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-4">
                     {exp.description.map((item, i) => (
-                      <li key={i} className="flex">
-                        <span className="mr-3 mt-1" style={{ color: colors.bulletColor }}>•</span>
-                        <span>{renderTextWithLinks(item)}</span>
+                      <li key={i} className="flex items-start leading-relaxed">
+                        <span className="mr-3 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
+                        <span className="flex-1">{renderTextWithLinks(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -206,9 +206,9 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                 {project.highlights && project.highlights.length > 0 && (
                   <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-4">
                     {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="flex">
-                        <span className="mr-3 mt-1" style={{ color: colors.bulletColor }}>•</span>
-                        <span>{highlight}</span>
+                      <li key={idx} className="flex items-start leading-relaxed">
+                        <span className="mr-3 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
+                        <span className="flex-1">{highlight}</span>
                       </li>
                     ))}
                   </ul>
@@ -251,9 +251,9 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                 {edu.achievements && edu.achievements.length > 0 && (
                   <ul className="mt-2 space-y-1 text-sm text-slate-700 leading-relaxed ml-4">
                     {edu.achievements.map((achievement, idx) => (
-                      <li key={idx} className="flex">
-                        <span className="mr-3 mt-1" style={{ color: colors.bulletColor }}>•</span>
-                        <span>{achievement}</span>
+                      <li key={idx} className="flex items-start leading-relaxed">
+                        <span className="mr-3 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
+                        <span className="flex-1">{achievement}</span>
                       </li>
                     ))}
                   </ul>

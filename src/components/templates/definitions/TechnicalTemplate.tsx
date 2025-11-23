@@ -205,9 +205,9 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                 {exp.description && exp.description.length > 0 && (
                   <ul className="space-y-2 text-sm text-slate-200 mb-3 leading-relaxed">
                     {exp.description.map((item, i) => (
-                      <li key={i} className="flex">
-                        <span className="mr-2 mt-0.5 flex-shrink-0" style={{ color: colors.primaryLight }}>+</span>
-                        <span>{renderTextWithLinks(item)}</span>
+                      <li key={i} className="flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.primaryLight }}>+</span>
+                        <span className="flex-1">{renderTextWithLinks(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -249,9 +249,9 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                 {project.highlights && project.highlights.length > 0 && (
                   <ul className="space-y-2 text-sm text-slate-300 mb-4 leading-relaxed">
                     {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="flex">
-                        <span className="mr-2 mt-0.5 flex-shrink-0" style={{ color: colors.primaryLight }}>✓</span>
-                        <span>{highlight}</span>
+                      <li key={idx} className="flex items-start leading-relaxed">
+                        <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.primaryLight }}>✓</span>
+                        <span className="flex-1">{highlight}</span>
                       </li>
                     ))}
                   </ul>
