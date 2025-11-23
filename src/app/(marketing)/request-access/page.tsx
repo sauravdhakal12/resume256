@@ -111,7 +111,7 @@ export default function RequestAccessPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50">
       {/* Elegant Decorative Background - matching landing page */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Refined gradient orbs - subtle and sophisticated */}
@@ -141,7 +141,7 @@ export default function RequestAccessPage() {
         </div>
       </div>
 
-      <div className="relative max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="relative flex-1 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         {/* Intro Text */}
         <div className="text-center mb-12">
           <p className="text-lg text-slate-600 max-w-xl mx-auto">
@@ -220,7 +220,7 @@ export default function RequestAccessPage() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-gray-800 text-gray-300 py-12 mt-auto">
+      <footer className="bg-gray-800 text-gray-300 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
             <Link href="/" className="text-sm text-gray-400 hover:text-gray-200 transition-colors">
