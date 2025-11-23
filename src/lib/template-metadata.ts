@@ -149,18 +149,18 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
   {
     value: 'technical',
     label: 'Technical',
-    description: 'Terminal-inspired dark theme',
-    industries: ['Software Development', 'DevOps', 'Cybersecurity', 'Systems Engineering'],
-    bestFor: ['Developers', 'Technical roles', 'Tech enthusiasts'],
-    characteristics: ['Dark theme', 'Terminal style', 'Monospace font']
+    description: 'Experimental terminal-style design - for fun and personal projects',
+    industries: [],
+    bestFor: [],
+    characteristics: ['Experimental', 'Dark theme', 'Not recommended for job applications']
   },
   {
     value: 'cyberpunk',
     label: 'Cyberpunk',
-    description: 'Futuristic neon design',
-    industries: ['Gaming', 'Creative Tech', 'Startups', 'Digital Media'],
-    bestFor: ['Game developers', 'Creative technologists', 'Startup culture'],
-    characteristics: ['Neon colors', 'Dark theme', 'Futuristic design']
+    description: 'Experimental neon design - for fun and creative projects',
+    industries: [],
+    bestFor: [],
+    characteristics: ['Experimental', 'Neon colors', 'Not recommended for job applications']
   },
 ];
 
