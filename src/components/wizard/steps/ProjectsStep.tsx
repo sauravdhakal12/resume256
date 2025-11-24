@@ -145,7 +145,7 @@ export default function ProjectsStep({
           </div>
           <div className="flex-1 pt-1">
             <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-              Personal projects (Optional)
+              Personal projects
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Showcase side projects, open source contributions, or portfolio work. Use the sidebar to add or reorder entries.
