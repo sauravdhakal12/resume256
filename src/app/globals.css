@@ -360,6 +360,20 @@ body {
   display: none;
 }
 
+/* Hide scrollbar on public resume pages */
+html.hide-scrollbar,
+html.hide-scrollbar body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html.hide-scrollbar::-webkit-scrollbar,
+html.hide-scrollbar body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* Themed scrollbar styles */
 :root {
   /* Light mode scrollbar colors (aligned with Tailwind blue palette) */

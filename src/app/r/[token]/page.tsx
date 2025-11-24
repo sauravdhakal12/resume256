@@ -47,6 +47,14 @@ export default function PublicResumePage() {
     }
   }, [isLoading]);
 
+  // Hide scrollbar on this page
+  useEffect(() => {
+    document.documentElement.classList.add('hide-scrollbar');
+    return () => {
+      document.documentElement.classList.remove('hide-scrollbar');
+    };
+  }, []);
+
   // Get encryption key for PDF download when resume loads
   const pdfEncryptionKey = resume ? (urlKey || null) : null;
 
@@ -101,7 +109,7 @@ export default function PublicResumePage() {
 
     return (
       <Suspense fallback={
-        <div className="min-h-screen">
+        <div className="fixed inset-0 z-40">
           <ResumeLoadingState stage="fetching" message="Rendering template..." />
         </div>
       }>
