@@ -21,6 +21,7 @@ export interface StepComponentProps {
   onColorSchemeChange?: (colorScheme: string) => void;
   tipsOpen?: boolean;
   setTipsOpen?: (open: boolean) => void;
+  selectedItemId?: string;
 }
 
 export type StepId = 'contact' | 'summary' | 'skills' | 'experience' | 'education' | 'projects' | 'style';

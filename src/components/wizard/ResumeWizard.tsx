@@ -161,6 +161,7 @@ export default function ResumeWizard({
   const [theme, setTheme] = useState<ResumeTheme>(initialTheme);
   const [colorScheme, setColorScheme] = useState<string>(initialColorScheme);
   const [tipsOpen, setTipsOpen] = useState(false);
+  const [selectedItemId, setSelectedItemId] = useState<string | undefined>(undefined);
   const [content, setContent] = useState<ResumeContent>(
     initialContent || {
       contact: {
@@ -246,7 +247,123 @@ export default function ResumeWizard({
 
   const handleStepClick = useCallback((index: number) => {
     setCurrentStepIndex(index);
+    setSelectedItemId(undefined);
   }, []);
+
+  const handleItemClick = useCallback((stepIndex: number, itemId: string) => {
+    setCurrentStepIndex(stepIndex);
+    setSelectedItemId(itemId);
+  }, []);
+
+  const handleAddItem = useCallback((sectionType: 'experience' | 'education' | 'projects') => {
+    const { v4: uuidv4 } = require('uuid');
+
+    let newId: string;
+    let newContent: ResumeContent;
+
+    switch (sectionType) {
+      case 'experience':
+        newId = uuidv4();
+        newContent = {
+          ...content,
+          experience: [
+            ...content.experience,
+            {
+              id: newId,
+              company: '',
+              position: '',
+              location: '',
+              startDate: '',
+              endDate: '',
+              current: false,
+              description: [''],
+              technologies: [],
+            },
+          ],
+        };
+        break;
+      case 'education':
+        newId = uuidv4();
+        newContent = {
+          ...content,
+          education: [
+            ...content.education,
+            {
+              id: newId,
+              institution: '',
+              degree: '',
+              field: '',
+              location: '',
+              startDate: '',
+              endDate: '',
+              gpa: '',
+              achievements: [],
+            },
+          ],
+        };
+        break;
+      case 'projects':
+        newId = uuidv4();
+        newContent = {
+          ...content,
+          projects: [
+            ...content.projects,
+            {
+              id: newId,
+              name: '',
+              description: '',
+              technologies: [],
+              link: '',
+              github: '',
+              highlights: [],
+            },
+          ],
+        };
+        break;
+    }
+
+    setContent(newContent);
+    setSelectedItemId(newId);
+
+    // Navigate to the appropriate step
+    const stepIndex = WIZARD_STEPS.findIndex(s => s.id === sectionType);
+    if (stepIndex !== -1) {
+      setCurrentStepIndex(stepIndex);
+    }
+  }, [content]);
+
+  const handleReorderItems = useCallback((
+    sectionType: 'experience' | 'education' | 'projects',
+    reorderedIds: string[]
+  ) => {
+    let newContent: ResumeContent;
+
+    switch (sectionType) {
+      case 'experience': {
+        const reordered = reorderedIds
+          .map(id => content.experience.find(exp => exp.id === id))
+          .filter(Boolean) as typeof content.experience;
+        newContent = { ...content, experience: reordered };
+        break;
+      }
+      case 'education': {
+        const reordered = reorderedIds
+          .map(id => content.education.find(edu => edu.id === id))
+          .filter(Boolean) as typeof content.education;
+        newContent = { ...content, education: reordered };
+        break;
+      }
+      case 'projects': {
+        const reordered = reorderedIds
+          .map(id => content.projects.find(proj => proj.id === id))
+          .filter(Boolean) as typeof content.projects;
+        newContent = { ...content, projects: reordered };
+        break;
+      }
+    }
+
+    setContent(newContent);
+  }, [content]);
 
   const renderStep = (tipsOpen?: boolean, setTipsOpen?: (open: boolean) => void) => {
     const stepId = WIZARD_STEPS[currentStepIndex].id as StepId;
@@ -266,6 +383,7 @@ export default function ResumeWizard({
       onColorSchemeChange: handleColorSchemeChange,
       tipsOpen,
       setTipsOpen,
+      selectedItemId,
     };
 
     switch (stepId) {
@@ -298,6 +416,11 @@ export default function ResumeWizard({
             currentStepIndex={currentStepIndex}
             completedSteps={completedSteps}
             onStepClick={handleStepClick}
+            content={content}
+            selectedItemId={selectedItemId}
+            onItemClick={handleItemClick}
+            onAddItem={handleAddItem}
+            onReorderItems={handleReorderItems}
           />
         </div>
 
