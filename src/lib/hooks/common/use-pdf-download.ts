@@ -43,9 +43,19 @@ export function usePdfDownload({
       }
       const url = `/api/public/resume/${resumeToken}/pdf${params.toString() ? `?${params.toString()}` : ''}`;
 
+      // Fetch PDF as blob for Safari compatibility
+      // Safari has issues with direct link downloads and can corrupt PDFs
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error('Failed to generate PDF');
+      }
+
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+
       // Create a temporary link and trigger download
       const link = document.createElement('a');
-      link.href = url;
+      link.href = blobUrl;
 
       const filename = sanitizeFilename(resumeTitle || 'resume');
       link.download = `${filename}.pdf`;
@@ -57,11 +67,12 @@ export function usePdfDownload({
       // Trigger download
       link.click();
 
-      // Clean up and reset loading state after a delay
-      setTimeout(() => {
-        document.body.removeChild(link);
-        setDownloading(false);
-      }, 2000); // Keep loading state for 2 seconds to show feedback
+      // Clean up
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+
+      // Reset loading state - the actual work (fetching PDF) is done
+      setDownloading(false);
     } catch (e) {
       console.error('Error downloading PDF:', e);
       if (onError) {
