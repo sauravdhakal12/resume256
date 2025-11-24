@@ -11,42 +11,7 @@ const middlewareStackApp = new StackServerApp({
   },
 });
 
-// Security headers to apply to all responses
-function getSecurityHeaders() {
-  return {
-    'Content-Security-Policy': [
-      "default-src 'self'",
-      "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https:",
-      "font-src 'self' data:",
-      "connect-src 'self' https://vercel.live https://api.stack-auth.com https://app.stack-auth.com https://1.1.1.1",
-      "frame-src 'self'",
-      "frame-ancestors 'self'",
-      "base-uri 'self'",
-      "form-action 'self'",
-      "object-src 'none'",
-      "upgrade-insecure-requests",
-    ].join('; '),
-    'X-Frame-Options': 'SAMEORIGIN',
-    'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
-    'X-XSS-Protection': '1; mode=block',
-    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-  };
-}
-
-// Helper to add security headers to any response
-function addSecurityHeaders(response: NextResponse) {
-  const headers = getSecurityHeaders();
-  Object.entries(headers).forEach(([key, value]) => {
-    response.headers.set(key, value);
-  });
-  return response;
-}
-
-export async function proxy(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');
   const isOnAPI = req.nextUrl.pathname.startsWith('/api');
 
@@ -66,7 +31,7 @@ export async function proxy(req: NextRequest) {
 
   // Skip authentication for public routes (no Stack Auth API call)
   if (isPublicRoute) {
-    return addSecurityHeaders(NextResponse.next());
+    return NextResponse.next();
   }
 
   // Only call Stack Auth for routes that need authentication
@@ -75,22 +40,21 @@ export async function proxy(req: NextRequest) {
 
   // Protect dashboard routes
   if (isOnDashboard && !isLoggedIn) {
-    return addSecurityHeaders(NextResponse.redirect(new URL('/handler/signin', req.nextUrl)));
+    return NextResponse.redirect(new URL('/handler/signin', req.nextUrl));
   }
 
   // Protect private API routes
   if (isOnAPI && !isLoggedIn) {
-    const response = new NextResponse(
+    return new NextResponse(
       JSON.stringify({ error: 'Unauthorized' }),
       {
         status: 401,
         headers: { 'Content-Type': 'application/json' }
       }
     );
-    return addSecurityHeaders(response);
   }
 
-  return addSecurityHeaders(NextResponse.next());
+  return NextResponse.next();
 }
 
 export const config = {
