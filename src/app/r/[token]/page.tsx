@@ -6,7 +6,7 @@ import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useResumeEncryption } from '@/lib/hooks/resume-viewer/use-resume-encryption';
 import { useResumeViewer } from '@/lib/hooks/resume-viewer/use-resume-viewer';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
-import { Suspense } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import React from 'react';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { ResumeLoadingState } from '@/components/common/ResumeLoadingState';
@@ -33,6 +33,20 @@ export default function PublicResumePage() {
     getEncryptionKey,
   });
 
+  // Delayed loading state to prevent flashing on fast loads
+  const [showLoading, setShowLoading] = useState(false);
+  const isLoading = loading || (isPreview && keyLoading);
+
+  useEffect(() => {
+    if (isLoading) {
+      // Only show loading UI if it takes longer than 200ms
+      const timer = setTimeout(() => setShowLoading(true), 200);
+      return () => clearTimeout(timer);
+    } else {
+      setShowLoading(false);
+    }
+  }, [isLoading]);
+
   // Get encryption key for PDF download when resume loads
   const pdfEncryptionKey = resume ? (urlKey || null) : null;
 
@@ -55,10 +69,14 @@ export default function PublicResumePage() {
     onError: (message) => alert(message),
   });
 
-  // Show loading state
-  if (loading || (isPreview && keyLoading)) {
-    const stage = isPreview && keyLoading ? 'encryption' : 'fetching';
-    return <ResumeLoadingState stage={stage} />;
+  // Show unified loading state (only after delay)
+  if (showLoading) {
+    return <ResumeLoadingState stage="fetching" message="Loading your resume..." />;
+  }
+
+  // If still loading but haven't shown loading UI yet (within 200ms delay), show minimal background
+  if (isLoading) {
+    return <div className="min-h-screen bg-background" />;
   }
 
   if (error || !resume) {
@@ -83,8 +101,8 @@ export default function PublicResumePage() {
 
     return (
       <Suspense fallback={
-        <div className="flex items-center justify-center min-h-[80vh]">
-          <div className="animate-pulse text-muted">Loading template...</div>
+        <div className="min-h-screen">
+          <ResumeLoadingState stage="fetching" message="Rendering template..." />
         </div>
       }>
         {React.createElement(getTemplateComponent(theme), {

@@ -4,7 +4,6 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useUser } from '@stackframe/stack';
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
-import { ResumeLoadingState } from '@/components/common/ResumeLoadingState';
 
 function LayoutContent({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
@@ -27,9 +26,10 @@ export default function PublicResumeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Always wrap in Suspense because useSearchParams() and useUser() require it
+  // Suspense required for useSearchParams() and useUser()
+  // Using minimal fallback to prevent flashing - page component handles loading states
   return (
-    <Suspense fallback={<ResumeLoadingState stage="auth" />}>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <LayoutContent>{children}</LayoutContent>
     </Suspense>
   );
