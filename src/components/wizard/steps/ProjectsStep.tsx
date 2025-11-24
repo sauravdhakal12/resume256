@@ -223,22 +223,21 @@ export default function ProjectsStep({
                   maxBullets={5}
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Input
-                    type="url"
-                    placeholder="Project Link (optional)"
-                    value={content.projects[effectiveIndex].link || ''}
-                    onChange={(e) => updateProject(effectiveIndex, 'link', e.target.value)}
-                    fullWidth
-                  />
-                  <Input
-                    type="url"
-                    placeholder="GitHub Link (optional)"
-                    value={content.projects[effectiveIndex].github || ''}
-                    onChange={(e) => updateProject(effectiveIndex, 'github', e.target.value)}
-                    fullWidth
-                  />
-                </div>
+                <Input
+                  type="url"
+                  placeholder="Project Link (optional)"
+                  value={content.projects[effectiveIndex].link || ''}
+                  onChange={(e) => updateProject(effectiveIndex, 'link', e.target.value)}
+                  fullWidth
+                />
+
+                <Input
+                  type="url"
+                  placeholder="GitHub Link (optional)"
+                  value={content.projects[effectiveIndex].github || ''}
+                  onChange={(e) => updateProject(effectiveIndex, 'github', e.target.value)}
+                  fullWidth
+                />
               </div>
             )}
           </div>

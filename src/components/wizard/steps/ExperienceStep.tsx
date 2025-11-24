@@ -228,30 +228,29 @@ export default function ExperienceStep({
                   fullWidth
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                      Start Date
-                    </label>
-                    <DatePicker
-                      value={content.experience[effectiveIndex].startDate}
-                      onChange={(value) => updateExperience(effectiveIndex, 'startDate', value)}
-                      placeholder="Start Date"
-                      maxDate={content.experience[effectiveIndex].endDate || undefined}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                      End Date
-                    </label>
-                    <DatePicker
-                      value={content.experience[effectiveIndex].endDate || ''}
-                      onChange={(value) => updateExperience(effectiveIndex, 'endDate', value)}
-                      placeholder="End Date"
-                      disabled={content.experience[effectiveIndex].current}
-                      minDate={content.experience[effectiveIndex].startDate || undefined}
-                    />
-                  </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    Start Date
+                  </label>
+                  <DatePicker
+                    value={content.experience[effectiveIndex].startDate}
+                    onChange={(value) => updateExperience(effectiveIndex, 'startDate', value)}
+                    placeholder="Start Date"
+                    maxDate={content.experience[effectiveIndex].endDate || undefined}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    End Date
+                  </label>
+                  <DatePicker
+                    value={content.experience[effectiveIndex].endDate || ''}
+                    onChange={(value) => updateExperience(effectiveIndex, 'endDate', value)}
+                    placeholder="End Date"
+                    disabled={content.experience[effectiveIndex].current}
+                    minDate={content.experience[effectiveIndex].startDate || undefined}
+                  />
                 </div>
 
                 <label className="flex items-center gap-2">

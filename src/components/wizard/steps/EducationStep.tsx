@@ -154,29 +154,28 @@ export default function EducationStep({
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                      Start Date
-                    </label>
-                    <DatePicker
-                      value={content.education[effectiveIndex].startDate}
-                      onChange={(value) => updateEducation(effectiveIndex, 'startDate', value)}
-                      placeholder="Start Date"
-                      maxDate={content.education[effectiveIndex].endDate || undefined}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                      End Date
-                    </label>
-                    <DatePicker
-                      value={content.education[effectiveIndex].endDate || ''}
-                      onChange={(value) => updateEducation(effectiveIndex, 'endDate', value)}
-                      placeholder="End Date"
-                      minDate={content.education[effectiveIndex].startDate || undefined}
-                    />
-                  </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    Start Date
+                  </label>
+                  <DatePicker
+                    value={content.education[effectiveIndex].startDate}
+                    onChange={(value) => updateEducation(effectiveIndex, 'startDate', value)}
+                    placeholder="Start Date"
+                    maxDate={content.education[effectiveIndex].endDate || undefined}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    End Date
+                  </label>
+                  <DatePicker
+                    value={content.education[effectiveIndex].endDate || ''}
+                    onChange={(value) => updateEducation(effectiveIndex, 'endDate', value)}
+                    placeholder="End Date"
+                    minDate={content.education[effectiveIndex].startDate || undefined}
+                  />
                 </div>
 
                 <Input
