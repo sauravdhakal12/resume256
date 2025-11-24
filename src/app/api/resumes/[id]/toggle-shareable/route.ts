@@ -44,7 +44,7 @@ export async function POST(
   try {
     const { id } = await params;
     const body = await request.json();
-    const { isShareable, encryptedTitle, encryptedContent } = body;
+    const { isShareable, encryptedTitle, encryptedContent, createShareLink, shareLinkLabel } = body;
     const ownerId = user.id;
 
     if (isShareable === undefined) {
@@ -97,7 +97,23 @@ export async function POST(
       return NextResponse.json({ error: 'Resume not found' }, { status: 404 });
     }
 
-    return NextResponse.json(resume);
+    // Optionally create a share link when enabling sharing
+    let shareLink = null;
+    if (isShareable && createShareLink) {
+      try {
+        shareLink = await ResumeDatabase.createShareLink(id, shareLinkLabel || 'Default');
+      } catch (shareLinkError) {
+        // SECURITY: Log only non-sensitive metadata
+        console.error('Error creating share link during toggle', {
+          errorType: shareLinkError instanceof Error ? shareLinkError.constructor.name : 'Unknown',
+          timestamp: new Date().toISOString(),
+        });
+        // Don't fail the whole operation if share link creation fails
+        // The resume is already shareable, user can create links manually
+      }
+    }
+
+    return NextResponse.json({ resume, shareLink });
   } catch (error) {
     // SECURITY: Log only non-sensitive metadata, not full error object
     console.error('Error toggling shareable', {

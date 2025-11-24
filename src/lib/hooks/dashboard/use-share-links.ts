@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ShareLink, Resume } from '@/lib/types';
+import { ShareLink, Resume, ResumeContent } from '@/lib/types';
 import { useToast } from '@/components/common/ToastContainer';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
@@ -191,7 +191,7 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
       try {
         setLoadingShareLinks(prev => ({ ...prev, [resumeId]: true }));
         setUpdatingResumeId(resumeId);
-        
+
         // Optimistic update - update UI immediately
         setResumes(prevResumes =>
           prevResumes.map(r =>
@@ -199,13 +199,30 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
           )
         );
 
-        // Make resume shareable (in background)
-        await toggleShareable(resumeId, true);
-        
-        // Auto-create first share link (non-blocking - continues in background)
-        createShareLink(resumeId, 'Default').finally(() => {
-          setLoadingShareLinks(prev => ({ ...prev, [resumeId]: false }));
-        });
+        // Make resume shareable AND create first share link in one API call
+        // Pass the already-decrypted resume data to avoid unnecessary GET request
+        const result = await toggleShareable(
+          resumeId,
+          true,
+          {
+            title: resume.title,
+            content: resume.content as unknown as ResumeContent,
+          },
+          {
+            createShareLink: true,
+            shareLinkLabel: 'Default',
+          }
+        );
+
+        // Update local state with the created share link
+        if (result.shareLink) {
+          setShareLinks(prev => ({
+            ...prev,
+            [resumeId]: [result.shareLink],
+          }));
+        }
+
+        setLoadingShareLinks(prev => ({ ...prev, [resumeId]: false }));
       } catch (error) {
         // Revert optimistic update on error
         setResumes(prevResumes =>

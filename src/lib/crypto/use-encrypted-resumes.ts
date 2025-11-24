@@ -306,28 +306,47 @@ export function useEncryptedResumes() {
   /**
    * Toggle shareable flag for a resume
    * This will re-encrypt the resume with the appropriate key
+   * @param id - Resume ID
+   * @param makeShareable - Whether to make the resume shareable
+   * @param existingResumeData - Optional already-decrypted resume data to avoid fetching
+   * @param shareLinkOptions - Optional parameters for creating a share link when enabling sharing
    */
   const toggleShareable = async (
     id: string,
-    makeShareable: boolean
+    makeShareable: boolean,
+    existingResumeData?: { title: string; content: ResumeContent },
+    shareLinkOptions?: { createShareLink?: boolean; shareLinkLabel?: string }
   ) => {
     if (!encryptionKey) {
       throw new Error('Encryption key not available');
     }
 
-    // First, fetch and decrypt the resume with its current key
-    const resume = await fetchEncryptedResume(id);
+    // Use existing data if provided, otherwise fetch and decrypt
+    let title: string;
+    let content: ResumeContent;
+
+    if (existingResumeData) {
+      // Use the already-decrypted data - no GET request needed!
+      title = existingResumeData.title;
+      content = existingResumeData.content;
+    } else {
+      // Fallback: fetch and decrypt the resume with its current key
+      const resume = await fetchEncryptedResume(id);
+      title = resume.title;
+      content = resume.content as ResumeContent;
+    }
 
     // Re-encrypt with the appropriate key
     const useKey = makeShareable ? undefined : (encryptionKey || undefined);
     const { encryptedTitle, encryptedContent, key } = await encryptResume(
-      resume.title,
-      resume.content as ResumeContent,
+      title,
+      content,
       useKey,
       makeShareable
     );
 
     // Update the resume with new encrypted data and shareable flag
+    // Optionally create a share link in the same request
     const response = await fetch(`/api/resumes/${id}/toggle-shareable`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -335,6 +354,8 @@ export function useEncryptedResumes() {
         isShareable: makeShareable,
         encryptedTitle,
         encryptedContent,
+        createShareLink: shareLinkOptions?.createShareLink,
+        shareLinkLabel: shareLinkOptions?.shareLinkLabel,
       }),
     });
 
@@ -346,7 +367,7 @@ export function useEncryptedResumes() {
       throw new Error('Failed to toggle shareable');
     }
 
-    const updatedResume = await response.json();
+    const result = await response.json();
 
     // If making shareable, store the new key
     if (makeShareable && key && userPassword && userId) {
@@ -358,7 +379,12 @@ export function useEncryptedResumes() {
       }
     }
 
-    return { ...updatedResume, encryptionKey: key };
+    // Return both the resume and share link (if created)
+    return {
+      ...result.resume,
+      encryptionKey: key,
+      shareLink: result.shareLink
+    };
   };
 
   return {
