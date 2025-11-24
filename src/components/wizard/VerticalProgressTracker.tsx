@@ -367,8 +367,8 @@ export default function VerticalProgressTracker({
                       </DndContext>
                     ) : null}
 
-                    {/* Add Item Button */}
-                    {onAddItem && (
+                    {/* Add Item Button - only show when there are already items */}
+                    {onAddItem && hasItems && (
                       <button
                         onClick={() => onAddItem(step.id as 'experience' | 'education' | 'projects')}
                         className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 border border-dashed border-purple-300 dark:border-purple-700"
