@@ -22,6 +22,7 @@ export interface StepComponentProps {
   tipsOpen?: boolean;
   setTipsOpen?: (open: boolean) => void;
   selectedItemId?: string;
+  onAddItem?: (sectionType: 'experience' | 'education' | 'projects') => void;
 }
 
 export type StepId = 'contact' | 'summary' | 'skills' | 'experience' | 'education' | 'projects' | 'style';

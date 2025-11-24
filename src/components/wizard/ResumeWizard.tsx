@@ -414,6 +414,7 @@ export default function ResumeWizard({
       tipsOpen,
       setTipsOpen,
       selectedItemId,
+      onAddItem: handleAddItem,
     };
 
     switch (stepId) {

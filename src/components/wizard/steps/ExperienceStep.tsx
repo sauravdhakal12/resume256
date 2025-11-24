@@ -86,6 +86,7 @@ export default function ExperienceStep({
   tipsOpen,
   setTipsOpen,
   selectedItemId,
+  onAddItem,
 }: StepComponentProps) {
   // Use selectedItemId to determine which experience to show
   const selectedIndex = selectedItemId
@@ -156,7 +157,7 @@ export default function ExperienceStep({
               Your work experience
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Add your most recent or relevant positions. Drag to reorder or use the arrow buttons.
+              Add your most recent or relevant positions. Use the sidebar to add or reorder entries.
             </p>
           </div>
         </div>
@@ -167,27 +168,31 @@ export default function ExperienceStep({
             <svg className="w-16 h-16 mx-auto text-gray-400 dark:text-gray-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">No work experience added yet</p>
-            <p className="text-sm text-gray-500 dark:text-gray-500">Use the sidebar to add your first position</p>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">No work experience added yet</p>
+            {onAddItem && (
+              <button
+                onClick={() => onAddItem('experience')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 text-white font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                Add Position
+              </button>
+            )}
           </div>
         ) : (
           <div>
             {/* Full-width Experience Form */}
             {content.experience[effectiveIndex] && (
               <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 p-6 space-y-4">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-bold">
-                      {effectiveIndex + 1}
-                    </div>
-                    <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                      Edit Position
-                    </h4>
-                  </div>
+                {/* Remove button at the top */}
+                <div className="flex justify-start mb-2">
                   <button
                     type="button"
                     onClick={() => removeExperience(effectiveIndex)}
-                    className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2"
+                    className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2 transition-colors"
+                    title="Remove this position"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

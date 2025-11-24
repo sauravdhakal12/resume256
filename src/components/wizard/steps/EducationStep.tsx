@@ -17,6 +17,7 @@ export default function EducationStep({
   tipsOpen,
   setTipsOpen,
   selectedItemId,
+  onAddItem,
 }: StepComponentProps) {
   // Use selectedItemId to determine which education to show
   const selectedIndex = selectedItemId
@@ -72,7 +73,7 @@ export default function EducationStep({
               Your education
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Add your degrees, certifications, or relevant educational background. Drag to reorder or use the arrow buttons.
+              Add your degrees, certifications, or relevant educational background. Use the sidebar to add or reorder entries.
             </p>
           </div>
         </div>
@@ -84,27 +85,31 @@ export default function EducationStep({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
             </svg>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">No education added yet</p>
-            <p className="text-sm text-gray-500 dark:text-gray-500">Use the sidebar to add your first education entry</p>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">No education added yet</p>
+            {onAddItem && (
+              <button
+                onClick={() => onAddItem('education')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 text-white font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                Add Education
+              </button>
+            )}
           </div>
         ) : (
           <div>
             {/* Full-width Education Form */}
             {content.education[effectiveIndex] && (
               <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 p-6 space-y-4">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
-                      {effectiveIndex + 1}
-                    </div>
-                    <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                      Edit Education
-                    </h4>
-                  </div>
+                {/* Remove button at the top */}
+                <div className="flex justify-start mb-2">
                   <button
                     type="button"
                     onClick={() => removeEducation(effectiveIndex)}
-                    className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2"
+                    className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2 transition-colors"
+                    title="Remove this education entry"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
