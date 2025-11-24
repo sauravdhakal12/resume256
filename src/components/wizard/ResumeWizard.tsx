@@ -49,7 +49,7 @@ const WIZARD_STEPS: WizardStep[] = [
   },
   {
     id: 'experience',
-    title: 'Work Experience',
+    title: 'Work',
     description: 'Detail your professional background',
     icon: null,
   },
