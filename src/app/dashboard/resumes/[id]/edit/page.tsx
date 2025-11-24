@@ -310,7 +310,7 @@ export default function EditResumePage() {
               onClick={downloadPdf}
               disabled={downloading}
               className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
-              title={downloading ? "Generating PDF..." : "Download PDF"}
+              aria-label={downloading ? "Generating PDF..." : "Download PDF"}
             >
               {downloading ? (
                 <svg

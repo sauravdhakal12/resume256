@@ -18,7 +18,6 @@ export default function DownloadButton({
   label = 'Download PDF',
 }: DownloadButtonProps) {
   const ariaLabel = downloading ? 'Generating PDF...' : label;
-  const tooltipText = downloading ? 'Generating PDF...' : label;
 
   return (
     <button
@@ -62,10 +61,6 @@ export default function DownloadButton({
           />
         </svg>
       )}
-      {/* Tooltip */}
-      <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-surface text-foreground text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-        {tooltipText}
-      </span>
     </button>
   );
 }
