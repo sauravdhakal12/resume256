@@ -200,14 +200,12 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
         );
 
         // Make resume shareable AND create first share link in one API call
-        // Pass the already-decrypted resume data to avoid unnecessary GET request
+        // Don't pass existingResumeData - let toggleShareable fetch from DB to ensure we have valid decrypted content
+        // This prevents issues where local state might have encrypted content (e.g., newly created demo resumes)
         const result = await toggleShareable(
           resumeId,
           true,
-          {
-            title: resume.title,
-            content: resume.content as unknown as ResumeContent,
-          },
+          undefined, // Don't pass local data - fetch from DB instead
           {
             createShareLink: true,
             shareLinkLabel: 'Default',

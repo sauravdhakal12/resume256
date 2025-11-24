@@ -203,7 +203,7 @@ export default function ShareLinksModal({
                 {shareLinks.map((link) => (
                   <div
                     key={link.id}
-                    className="p-4 bg-surface dark:bg-gray-900 rounded-lg border border-border"
+                    className="p-4 bg-surface dark:bg-gray-900 rounded-lg"
                   >
                     {editingLinkId === link.id ? (
                       // Edit mode
@@ -275,7 +275,7 @@ export default function ShareLinksModal({
                         {/* Link display with actions */}
                         <div className="space-y-2">
                           {/* URL display */}
-                          <div className="p-3 bg-white dark:bg-gray-800 rounded-lg border border-border">
+                          <div className="p-3 bg-white dark:bg-gray-800 rounded-lg">
                             <div className="text-xs text-muted mb-1">Share Link:</div>
                             <div className="text-sm text-brand-primary font-mono break-all">
                               {fullUrls[link.token] || `${window.location.origin}/r/${link.token}#...`}
