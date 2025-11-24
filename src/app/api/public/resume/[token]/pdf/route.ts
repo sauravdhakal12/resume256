@@ -6,6 +6,18 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
+/**
+ * Sanitize filename for safe download
+ * Removes invalid characters and limits length
+ */
+function sanitizeFilename(name: string): string {
+  return name
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, '') // Remove invalid characters
+    .replace(/\s+/g, '_') // Replace spaces with underscores
+    .substring(0, 200) // Limit length
+    .trim() || 'resume'; // Fallback if empty
+}
+
 // GET /api/public/resume/[token]/pdf - Generate and download PDF (public access)
 export async function GET(
   request: NextRequest,
@@ -205,11 +217,14 @@ export async function GET(
     const arrayBuffer: ArrayBuffer = uint8.buffer;
     const pdfBlob = new Blob([arrayBuffer], { type: 'application/pdf' });
 
+    // Sanitize filename for safe download
+    const filename = sanitizeFilename(resume.title || 'resume');
+
     // Return PDF as response
     return new NextResponse(pdfBlob, {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${resume.title || 'resume'}.pdf"`,
+        'Content-Disposition': `attachment; filename="${filename}.pdf"`,
       },
     });
   } catch (error) {
