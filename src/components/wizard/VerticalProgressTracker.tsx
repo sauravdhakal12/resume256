@@ -61,7 +61,6 @@ function SortableNavItem({ item, isActive, onClick }: SortableNavItemProps) {
               : 'text-gray-600 dark:text-gray-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-300'
           }
         `}
-        title={item.label}
       >
         <span
           {...listeners}
@@ -282,7 +281,6 @@ export default function VerticalProgressTracker({
                       : 'border-2 border-transparent cursor-pointer hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:border-purple-200 dark:hover:border-purple-700/30 hover:scale-[1.02] hover:shadow-md'
                     }
                   `}
-                  title={step.title}
                 >
                   {/* Step Circle */}
                   <div
