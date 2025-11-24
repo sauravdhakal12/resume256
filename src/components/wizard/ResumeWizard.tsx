@@ -15,6 +15,7 @@ import StyleStep from './steps/StyleStep';
 import LiveResumePreview from '@/components/editor/LiveResumePreview';
 import { demoResumeContent } from '@/lib/demo-resumes';
 import { wizardTips } from './wizardTips';
+import { v4 as uuidv4 } from 'uuid';
 
 interface ResumeWizardProps {
   initialContent?: ResumeContent;
@@ -286,8 +287,6 @@ export default function ResumeWizard({
   }, []);
 
   const handleAddItem = useCallback((sectionType: 'experience' | 'education' | 'projects') => {
-    const { v4: uuidv4 } = require('uuid');
-
     let newId: string;
     let newContent: ResumeContent;
 

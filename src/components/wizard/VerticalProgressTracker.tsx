@@ -92,7 +92,7 @@ export default function VerticalProgressTracker({
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
   const [indicatorReady, setIndicatorReady] = useState(false);
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['experience', 'education', 'projects']));
-  const [activeDragSection, setActiveDragSection] = useState<'experience' | 'education' | 'projects' | null>(null);
+  const [_activeDragSection, setActiveDragSection] = useState<'experience' | 'education' | 'projects' | null>(null);
 
   // DnD sensors
   const sensors = useSensors(

@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useScrollSpy } from '@/lib/hooks/use-scroll-spy';
-import { ResumeContent } from '@/lib/types';
+import { ResumeContent, Experience, Education, Project } from '@/lib/types';
 import DashboardLogo from '@/components/dashboard/DashboardLogo';
 import { DndContext, closestCenter, DragEndEvent, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -128,8 +128,8 @@ export default function SectionNavigation({
     if (oldIndex === -1 || newIndex === -1) return;
 
     // Type assertion needed because arrayMove expects a specific array type, not a union
-    const reordered = arrayMove(items as any[], oldIndex, newIndex);
-    const reorderedIds = reordered.map((item: any) => item.id);
+    const reordered = arrayMove(items as (Experience | Education | Project)[], oldIndex, newIndex);
+    const reorderedIds = reordered.map((item: Experience | Education | Project) => item.id);
 
     onReorder(sectionType, reorderedIds);
   };

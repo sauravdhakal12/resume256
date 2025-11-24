@@ -38,7 +38,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
               No Archived Resumes
             </h3>
             <p className="text-gray-600 dark:text-gray-400 text-lg font-light leading-relaxed">
-              Archive resumes you're not actively using to keep your workspace organized.<br />
+              Archive resumes you&apos;re not actively using to keep your workspace organized.<br />
               You can restore them anytime.
             </p>
           </div>

@@ -21,7 +21,6 @@ export default function AdminDashboard() {
   const { userPassword, refreshKeyStatus, userId, isLoading: encryptionLoading } = useEncryption();
   const {
     state,
-    updateResumesView,
     setResumes,
     setLoading,
     setHasExistingResumes,
@@ -34,18 +33,12 @@ export default function AdminDashboard() {
   const hasFetchedRef = useRef(false);
 
   // Get state from context
-  const includeArchived = state.resumesView.includeArchived;
   const activeTab = state.resumesView.activeTab || 'all';
   const setActiveTab = useDashboardState().setActiveTab;
   const resumes = state.resumesView.resumes;
   const loading = state.resumesView.loading;
   const hasExistingResumes = state.resumesView.hasExistingResumes;
   const checkingResumes = state.resumesView.checkingResumes;
-
-  // Update context when includeArchived changes
-  const setIncludeArchived = (value: boolean) => {
-    updateResumesView({ includeArchived: value });
-  };
 
   // Define fetchResumes before hooks that depend on it
   // Always fetch ALL resumes (including archived) and filter client-side
@@ -72,7 +65,6 @@ export default function AdminDashboard() {
     duplicateResume,
     archiveResume,
     handleDeleteClick,
-    updateTheme,
     handlePreview,
   } = useDashboardActions({
     resumes,

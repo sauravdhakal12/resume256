@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ShareLink, Resume, ResumeContent } from '@/lib/types';
+import { ShareLink, Resume } from '@/lib/types';
 import { useToast } from '@/components/common/ToastContainer';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
