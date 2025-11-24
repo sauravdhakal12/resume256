@@ -111,16 +111,16 @@ export default function RequestAccessPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-100 via-blue-50/50 to-purple-100/50">
       {/* Elegant Decorative Background - matching landing page */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Refined gradient orbs - subtle and sophisticated */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-sky-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-sky-200/25 to-blue-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-teal-200/20 to-sky-300/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-purple-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-200/25 to-indigo-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-indigo-200/20 to-purple-300/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
 
         {/* Subtle grid pattern overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0ea5e908_1px,transparent_1px),linear-gradient(to_bottom,#0ea5e908_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#a855f708_1px,transparent_1px),linear-gradient(to_bottom,#a855f708_1px,transparent_1px)] bg-[size:32px_32px]"></div>
       </div>
 
       {/* Header Section */}
@@ -152,7 +152,7 @@ export default function RequestAccessPage() {
         {/* Form Card - matching landing page style */}
         <div className="relative">
           {/* Refined glow effect */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/12 via-sky-500/12 to-teal-500/10 rounded-3xl blur-2xl"></div>
+          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/12 via-indigo-500/12 to-purple-500/10 rounded-3xl blur-2xl"></div>
 
           <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200/60 shadow-2xl shadow-slate-200/50 p-8 sm:p-12">
             {formState === 'success' ? (
@@ -214,7 +214,7 @@ export default function RequestAccessPage() {
 
             {/* Refined corner accents - luxury style */}
             <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-blue-400/60 rounded-tl-2xl"></div>
-            <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-sky-400/60 rounded-br-2xl"></div>
+            <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-purple-400/60 rounded-br-2xl"></div>
           </div>
         </div>
       </div>

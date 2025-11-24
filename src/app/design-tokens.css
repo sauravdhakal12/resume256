@@ -112,9 +112,9 @@
      GRADIENTS
      Reusable gradient definitions
      ============================================ */
-  
-  --gradient-primary: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-secondary));
-  --gradient-primary-hover: linear-gradient(to right, var(--color-brand-primary-hover), var(--color-brand-secondary-hover));
+
+  --gradient-primary: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-accent)); /* blue to purple */
+  --gradient-primary-hover: linear-gradient(to right, var(--color-brand-primary-hover), var(--color-brand-accent-hover)); /* blue-600 to purple-600 */
 
   --gradient-secondary: linear-gradient(to right, var(--color-success), var(--color-brand-tertiary)); /* emerald to teal */
   --gradient-secondary-hover: linear-gradient(to right, var(--color-success-hover), var(--color-brand-tertiary-hover));
@@ -122,10 +122,10 @@
   --gradient-accent: linear-gradient(to right, var(--color-brand-accent), var(--color-brand-quaternary)); /* purple to pink */
   --gradient-accent-hover: linear-gradient(to right, var(--color-brand-accent-hover), var(--color-brand-quaternary-hover));
 
-  --gradient-hero: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-secondary), var(--color-brand-tertiary)); /* blue to sky to teal */
-  
+  --gradient-hero: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-accent), var(--color-brand-quaternary)); /* blue to purple to pink */
+
   /* Decorative gradients */
-  --gradient-glow: linear-gradient(to right, rgba(59, 130, 246, 0.15), rgba(14, 165, 233, 0.15));
+  --gradient-glow: linear-gradient(to right, rgba(59, 130, 246, 0.15), rgba(168, 85, 247, 0.15)); /* blue to purple glow */
   --gradient-overlay: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
   --gradient-shimmer: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
   
