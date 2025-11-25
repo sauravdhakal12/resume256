@@ -154,7 +154,7 @@ export default function ScrambleText({
         });
 
         // After a brief pause, start decrypting
-        if (Date.now() - startTime < 800) { // Brief initial pause
+        if (Date.now() - startTime < 300) { // Brief initial pause - reduced from 800ms to 300ms
           animationRef.current = setTimeout(initialScramble, getRandomDelay(scrambleSpeed, 0.5));
         } else {
           // Move to decrypting phase

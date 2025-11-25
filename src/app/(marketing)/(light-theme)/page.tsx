@@ -34,10 +34,10 @@ export default function Home() {
                       <ScrambleText
                         text="Private"
                         className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600"
-                        scrambleSpeed={50}
-                        encryptSpeed={300}
-                        decryptSpeed={500}
-                        encryptedPause={1500}
+                        scrambleSpeed={30}
+                        encryptSpeed={100}
+                        decryptSpeed={200}
+                        encryptedPause={400}
                       />
                       <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/15 via-indigo-400/15 to-purple-400/15 blur-xl"></div>
                     </span>
