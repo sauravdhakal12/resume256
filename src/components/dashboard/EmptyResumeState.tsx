@@ -15,14 +15,9 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
   if (variant === 'archived') {
     return (
       <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
-        {/* Decorative circles */}
-        <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-br from-blue-400/10 to-purple-400/10 rounded-full blur-2xl pointer-events-none"></div>
-        <div className="absolute bottom-10 right-10 w-40 h-40 bg-gradient-to-br from-purple-400/10 to-pink-400/10 rounded-full blur-2xl pointer-events-none"></div>
-
         <div className="relative flex flex-col items-center space-y-6">
           {/* Premium archive icon */}
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-gray-500 to-gray-600 rounded-full blur-xl opacity-30"></div>
             <div className="relative w-28 h-28 bg-gradient-to-br from-gray-500 via-gray-600 to-gray-700 rounded-3xl flex items-center justify-center shadow-2xl transform hover:scale-110 transition-transform duration-500 hover:rotate-6">
               <svg className="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
