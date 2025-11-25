@@ -13,7 +13,7 @@ const TABS = [
 
 export default function DashboardTabs({ activeTab, archivedCount, onTabChange }: DashboardTabsProps) {
   return (
-    <nav className="flex gap-2 mb-6 select-none border-b border-border" aria-label="Dashboard Tabs">
+    <nav className="flex gap-2 mb-6 select-none" aria-label="Dashboard Tabs">
       {TABS.map(tab => (
         <button
           key={tab.key}
