@@ -47,10 +47,6 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
   // Default 'all' variant - premium design for when user has no resumes
   return (
     <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
-      {/* Decorative circles */}
-      <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-br from-blue-400/10 to-purple-400/10 rounded-full blur-2xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-40 h-40 bg-gradient-to-br from-purple-400/10 to-pink-400/10 rounded-full blur-2xl pointer-events-none"></div>
-
       <div className="relative flex flex-col items-center space-y-6">
         {/* Premium icon */}
         <div className="relative">
