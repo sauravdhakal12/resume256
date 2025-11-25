@@ -168,8 +168,8 @@ export default function AdminDashboard() {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <Loading size="md" />
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <Loading size="lg" />
       </div>
     );
   }
