@@ -176,12 +176,14 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Header Section */}
-      <DashboardHeader
-        hasKey={hasKey}
-        isAdding={isAdding}
-        onAddDemo={handleAddDemoResumes}
-      />
+      {/* Header Section - Only show when user has encryption key */}
+      {hasKey && (
+        <DashboardHeader
+          hasKey={hasKey}
+          isAdding={isAdding}
+          onAddDemo={handleAddDemoResumes}
+        />
+      )}
 
       {/* Tabs for grouping dashboard content - only show when user has resumes */}
       {hasKey && resumes.length > 0 && (

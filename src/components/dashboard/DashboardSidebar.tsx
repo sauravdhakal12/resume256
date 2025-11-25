@@ -23,9 +23,10 @@ interface DashboardSidebarProps {
     displayName: string | null;
     primaryEmail: string | null;
   };
+  hasKey: boolean;
 }
 
-export default function DashboardSidebar({ user }: DashboardSidebarProps) {
+export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps) {
   const pathname = usePathname();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { state, toggleSidebar } = useDashboardState();
@@ -236,17 +237,24 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
         {navItems.map((item, index) => {
           // Use optimistic state for immediate visual feedback
           // When optimistic state is set, ONLY use that - ignore pathname
-          const active = optimisticActiveIndex >= 0 
+          const active = optimisticActiveIndex >= 0
             ? (optimisticActiveIndex === index && !optimisticDevPage)
             : (!optimisticDevPage && isActive(item.href));
+
+          const isDisabled = !hasKey;
+
           return (
             <Link
               key={item.href}
               ref={(el) => {
                 navRefs.current[index] = el;
               }}
-              href={item.href}
-              onClick={() => {
+              href={isDisabled ? '#' : item.href}
+              onClick={(e) => {
+                if (isDisabled) {
+                  e.preventDefault();
+                  return;
+                }
                 // Immediately update UI with optimistic state using flushSync
                 flushSync(() => {
                   setOptimisticActiveIndex(index);
@@ -255,13 +263,14 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
-                ${
-                  active
+                ${isDisabled
+                  ? 'opacity-50 cursor-not-allowed'
+                  : active
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 dark:hover:from-purple-900/20 dark:hover:to-indigo-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
-              title={item.description}
+              title={isDisabled ? 'Set up encryption key first' : item.description}
             >
 
               <span className={`
@@ -330,8 +339,12 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             </div>
             <Link
               ref={(el) => { devNavRefs.current[0] = el; }}
-              href="/dashboard/dev"
-              onClick={() => {
+              href={!hasKey ? '#' : "/dashboard/dev"}
+              onClick={(e) => {
+                if (!hasKey) {
+                  e.preventDefault();
+                  return;
+                }
                 flushSync(() => {
                   setOptimisticDevPage('/dashboard/dev');
                   setOptimisticActiveIndex(-1); // Clear main menu selection
@@ -339,13 +352,14 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
-                ${
-                  (optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
+                ${!hasKey
+                  ? 'opacity-50 cursor-not-allowed'
+                  : (optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
-              title="Feature flag dashboard"
+              title={!hasKey ? 'Set up encryption key first' : "Feature flag dashboard"}
             >
               <span className={`
                 flex-shrink-0 transition-none
@@ -374,8 +388,12 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             {isFeatureEnabled(Feature.COLOR_DEBUG) && (
               <Link
                 ref={(el) => { devNavRefs.current[1] = el; }}
-                href="/dashboard/color-debug"
-                onClick={() => {
+                href={!hasKey ? '#' : "/dashboard/color-debug"}
+                onClick={(e) => {
+                  if (!hasKey) {
+                    e.preventDefault();
+                    return;
+                  }
                   flushSync(() => {
                     setOptimisticDevPage('/dashboard/color-debug');
                     setOptimisticActiveIndex(-1); // Clear main menu selection
@@ -383,13 +401,14 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 }}
               className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
-                ${
-                  (optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
+                ${!hasKey
+                  ? 'opacity-50 cursor-not-allowed'
+                  : (optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                 }
               `}
-              title="Debug color schemes"
+              title={!hasKey ? 'Set up encryption key first' : "Debug color schemes"}
             >
               <span className={`
                 flex-shrink-0 transition-none
@@ -436,8 +455,12 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             {isFeatureEnabled(Feature.AUTO_FILL) && (
               <Link
                 ref={(el) => { devNavRefs.current[2] = el; }}
-                href="/dashboard/test-autofill"
-                onClick={() => {
+                href={!hasKey ? '#' : "/dashboard/test-autofill"}
+                onClick={(e) => {
+                  if (!hasKey) {
+                    e.preventDefault();
+                    return;
+                  }
                   flushSync(() => {
                     setOptimisticDevPage('/dashboard/test-autofill');
                     setOptimisticActiveIndex(-1); // Clear main menu selection
@@ -445,13 +468,14 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 }}
                 className={`
                   group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
-                  ${
-                    (optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
+                  ${!hasKey
+                    ? 'opacity-50 cursor-not-allowed'
+                    : (optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
                       ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                   }
                 `}
-                title="Test autofill functionality"
+                title={!hasKey ? 'Set up encryption key first' : "Test autofill functionality"}
               >
                 <span className={`
                   flex-shrink-0 transition-none
@@ -481,8 +505,12 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             {isFeatureEnabled(Feature.UI_LIBRARY) && (
               <Link
                 ref={(el) => { devNavRefs.current[3] = el; }}
-                href="/dashboard/ui-library"
-                onClick={() => {
+                href={!hasKey ? '#' : "/dashboard/ui-library"}
+                onClick={(e) => {
+                  if (!hasKey) {
+                    e.preventDefault();
+                    return;
+                  }
                   flushSync(() => {
                     setOptimisticDevPage('/dashboard/ui-library');
                     setOptimisticActiveIndex(-1); // Clear main menu selection
@@ -490,13 +518,14 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 }}
                 className={`
                   group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
-                  ${
-                    (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
+                  ${!hasKey
+                    ? 'opacity-50 cursor-not-allowed'
+                    : (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
                       ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
                   }
                 `}
-                title="UI Library"
+                title={!hasKey ? 'Set up encryption key first' : "UI Library"}
               >
                 <span className={`
                   flex-shrink-0 transition-none

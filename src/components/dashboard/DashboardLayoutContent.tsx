@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import DashboardSidebar from './DashboardSidebar';
 import EncryptionLoadingWrapper from '@/components/providers/EncryptionLoadingWrapper';
+import { useEncryption } from '@/lib/crypto/encryption-context';
 
 interface DashboardLayoutContentProps {
   children: React.ReactNode;
@@ -16,11 +17,12 @@ interface DashboardLayoutContentProps {
  * Client-side layout component that handles conditional sidebar rendering
  * Hides dashboard sidebar on edit pages for full-screen experience
  */
-export default function DashboardLayoutContent({ 
-  children, 
-  user 
+export default function DashboardLayoutContent({
+  children,
+  user
 }: DashboardLayoutContentProps) {
   const pathname = usePathname();
+  const { hasKey } = useEncryption();
 
   // Hide dashboard sidebar on edit and new resume pages for full-screen experience
   const isFullScreenPage =
@@ -38,7 +40,7 @@ export default function DashboardLayoutContent({
 
       {/* Sidebar - Hidden on full-screen pages */}
       {!isFullScreenPage && (
-        <DashboardSidebar user={user} />
+        <DashboardSidebar user={user} hasKey={hasKey} />
       )}
 
       {/* Main Content */}
