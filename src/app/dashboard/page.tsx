@@ -183,12 +183,14 @@ export default function AdminDashboard() {
         onAddDemo={handleAddDemoResumes}
       />
 
-      {/* Tabs for grouping dashboard content */}
-      <DashboardTabs
-        activeTab={activeTab}
-        archivedCount={archivedCount}
-        onTabChange={setActiveTab}
-      />
+      {/* Tabs for grouping dashboard content - only show when user has resumes */}
+      {hasKey && resumes.length > 0 && (
+        <DashboardTabs
+          activeTab={activeTab}
+          archivedCount={archivedCount}
+          onTabChange={setActiveTab}
+        />
+      )}
 
       {/* Encryption Key Setup Banner - Show if user has resumes but no key */}
       {!hasKey && hasExistingResumes && (
