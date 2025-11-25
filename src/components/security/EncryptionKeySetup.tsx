@@ -258,7 +258,7 @@ export default function EncryptionKeySetup({
           <div className="relative flex flex-col items-center space-y-6">
             {/* Premium icon */}
             <div className="relative">
-              <div className="relative w-28 h-28 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl flex items-center justify-center shadow-2xl">
+              <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
                 <svg
                   className="w-14 h-14 text-white"
                   fill="none"
@@ -306,7 +306,7 @@ export default function EncryptionKeySetup({
             <div className="flex flex-wrap items-center justify-center gap-3 px-4 mt-2">
               <Button
                 onClick={() => setMode('import')}
-                variant="accent"
+                variant="primary"
                 size="lg"
                 icon={
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

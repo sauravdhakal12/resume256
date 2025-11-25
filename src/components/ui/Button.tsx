@@ -100,8 +100,8 @@ export function Button({
       : 'bg-gradient-accent hover:bg-gradient-accent-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-accent',
 
     outline: disabled || loading
-      ? 'bg-background border-2 border-border text-foreground opacity-60 cursor-not-allowed'
-      : 'bg-background hover:bg-surface border-2 border-border hover:border-brand-primary-light text-foreground shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
+      ? 'bg-transparent border-2 border-border text-foreground opacity-60 cursor-not-allowed'
+      : 'bg-transparent hover:bg-surface border-2 border-border hover:border-brand-primary-light text-foreground shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
 
     ghost: disabled || loading
       ? 'bg-transparent text-muted cursor-not-allowed'
