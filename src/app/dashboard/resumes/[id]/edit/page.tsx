@@ -296,7 +296,7 @@ export default function EditResumePage() {
           <button
             onClick={handleOpenPreview}
             disabled={!previewContent}
-            className="group relative bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-brand-primary dark:text-brand-accent border-2 border-brand-primary dark:border-brand-accent p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
+            className="group relative flex items-center justify-center bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-brand-primary dark:text-brand-accent border-2 border-brand-primary dark:border-brand-accent p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
             title="Preview Resume"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -309,7 +309,7 @@ export default function EditResumePage() {
             <button
               onClick={downloadPdf}
               disabled={downloading}
-              className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
+              className="group relative flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
               aria-label={downloading ? "Generating PDF..." : "Download PDF"}
             >
               {downloading ? (
