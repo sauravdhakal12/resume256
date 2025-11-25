@@ -22,7 +22,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
           {content.contact.email && (
             <a
               href={`mailto:${content.contact.email}`}
-              className="transition-colors font-medium"
+              className="transition-colors font-normal"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -30,14 +30,14 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
               {content.contact.email}
             </a>
           )}
-          {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
-          {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
+          {content.contact.phone && <span className="font-normal">{content.contact.phone}</span>}
+          {content.contact.location && <span className="font-normal">{content.contact.location}</span>}
           {content.contact.linkedin && (
             <a
               href={normalizeUrl(content.contact.linkedin)}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors font-medium"
+              className="transition-colors font-normal"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -50,7 +50,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
               href={normalizeUrl(content.contact.github)}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors font-medium"
+              className="transition-colors font-normal"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -63,7 +63,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
               href={normalizeUrl(content.contact.website)}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors font-medium"
+              className="transition-colors font-normal"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -136,10 +136,10 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
                     <h3 className="text-lg font-bold text-slate-900 leading-tight">
                       {exp.position}
                     </h3>
-                    <p className="font-semibold mt-1" style={{ color: colors.accentText }}>{renderTextWithLinks(exp.company, 'font-semibold')}</p>
+                    <p className="font-bold mt-1" style={{ color: colors.accentText }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
                   </div>
                   <div className="text-right text-sm text-slate-600 ml-4">
-                    <p className="font-medium whitespace-nowrap">{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</p>
+                    <p className="font-normal whitespace-nowrap">{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</p>
                     {exp.location && <p className="mt-0.5">{exp.location}</p>}
                   </div>
                 </div>
@@ -182,15 +182,15 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
                       {edu.degree}
                       {edu.field && ` in ${edu.field}`}
                     </h3>
-                    <p className="text-slate-700 font-medium mt-1">{edu.institution}</p>
+                    <p className="text-slate-700 font-normal mt-1">{edu.institution}</p>
                   </div>
                   <div className="text-right text-sm text-slate-600 ml-4">
-                    <p className="font-medium whitespace-nowrap">{edu.startDate} - {edu.endDate}</p>
+                    <p className="font-normal whitespace-nowrap">{edu.startDate} - {edu.endDate}</p>
                     {edu.location && <p className="mt-0.5">{edu.location}</p>}
                   </div>
                 </div>
                 {edu.gpa && (
-                  <p className="text-sm text-slate-600 mt-2 font-medium">GPA: {edu.gpa}</p>
+                  <p className="text-sm text-slate-600 mt-2 font-normal">GPA: {edu.gpa}</p>
                 )}
               </div>
             ))}
@@ -215,7 +215,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
                       href={normalizeUrl(project.link)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm ml-3 font-medium transition-colors"
+                      className="text-sm ml-3 font-normal transition-colors"
                       style={{ color: colors.accentText }}
                       onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
                       onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
@@ -228,7 +228,7 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
                       href={normalizeUrl(project.github)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm ml-2 font-medium transition-colors"
+                      className="text-sm ml-2 font-normal transition-colors"
                       style={{ color: colors.accentText }}
                       onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
                       onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}

@@ -40,7 +40,7 @@ function TechnologyInput({ skills, onAdd, onRemove }: SkillInputProps) {
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+      <label className="block text-sm font-bold text-gray-700 dark:text-gray-300">
         Technologies Used
       </label>
       {skills.length > 0 && (
@@ -48,7 +48,7 @@ function TechnologyInput({ skills, onAdd, onRemove }: SkillInputProps) {
           {skills.map((tech, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-sm font-medium bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border border-cyan-300 dark:border-cyan-700"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-sm font-normal bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border border-cyan-300 dark:border-cyan-700"
             >
               <span>{tech}</span>
               <button
@@ -172,7 +172,7 @@ export default function ExperienceStep({
             {onAddItem && (
               <button
                 onClick={() => onAddItem('experience')}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 text-white font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 text-white font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -191,7 +191,7 @@ export default function ExperienceStep({
                   <button
                     type="button"
                     onClick={() => removeExperience(effectiveIndex)}
-                    className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2 transition-colors"
+                    className="text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2 transition-colors"
                     title="Remove this position"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -229,7 +229,7 @@ export default function ExperienceStep({
                 />
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                     Start Date
                   </label>
                   <DatePicker
@@ -241,7 +241,7 @@ export default function ExperienceStep({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                     End Date
                   </label>
                   <DatePicker
@@ -260,7 +260,7 @@ export default function ExperienceStep({
                     onChange={(e) => updateExperience(effectiveIndex, 'current', e.target.checked)}
                     className="w-5 h-5 rounded border-2 border-gray-300 dark:border-gray-600 text-orange-600 focus:ring-2 focus:ring-orange-500"
                   />
-                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                  <span className="text-sm font-bold text-gray-700 dark:text-gray-300">
                     I currently work here
                   </span>
                 </label>

@@ -153,13 +153,9 @@
   --text-7xl: 5.96rem;     /* 95px */
   --text-8xl: 7.451rem;    /* 119px */
   
-  /* Font Weights */
-  --font-light: 300;
+  /* Font Weights - Simplified to regular and bold only for clear hierarchy */
   --font-normal: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
   --font-bold: 700;
-  --font-black: 900;
   
   /* Line Heights */
   --leading-none: 1;

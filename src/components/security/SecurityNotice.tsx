@@ -11,7 +11,7 @@ export function SecurityNotice() {
       <div className="flex items-start">
         <AlertTriangle className="h-6 w-6 text-warning mt-0.5 mr-3 flex-shrink-0" />
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-foreground mb-2">
+          <h3 className="text-lg font-bold text-foreground mb-2">
             🔐 Encryption Key Security Notice
           </h3>
           <p className="text-foreground text-sm mb-4">
@@ -24,7 +24,7 @@ export function SecurityNotice() {
             <div className="flex items-start">
               <Lock className="h-5 w-5 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
               <div>
-                <h4 className="font-medium text-yellow-900 text-sm">Device Security</h4>
+                <h4 className="font-normal text-yellow-900 text-sm">Device Security</h4>
                 <ul className="text-yellow-700 text-sm mt-1 space-y-1 list-disc list-inside ml-2">
                   <li>Always lock your device when not in use</li>
                   <li>Use a strong device password or PIN</li>
@@ -37,7 +37,7 @@ export function SecurityNotice() {
             <div className="flex items-start">
               <Shield className="h-5 w-5 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
               <div>
-                <h4 className="font-medium text-yellow-900 text-sm">Key Management</h4>
+                <h4 className="font-normal text-yellow-900 text-sm">Key Management</h4>
                 <ul className="text-yellow-700 text-sm mt-1 space-y-1 list-disc list-inside ml-2">
                   <li>Export and securely backup your encryption key</li>
                   <li>Store backups in a password manager or encrypted storage</li>
@@ -50,7 +50,7 @@ export function SecurityNotice() {
             <div className="flex items-start">
               <Info className="h-5 w-5 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
               <div>
-                <h4 className="font-medium text-yellow-900 text-sm">Important Notes</h4>
+                <h4 className="font-normal text-yellow-900 text-sm">Important Notes</h4>
                 <ul className="text-yellow-700 text-sm mt-1 space-y-1 list-disc list-inside ml-2">
                   <li>If you lose your encryption key, your data cannot be recovered</li>
                   <li>Browser extensions can potentially access IndexedDB</li>
@@ -62,7 +62,7 @@ export function SecurityNotice() {
           </div>
 
           <div className="mt-4 p-3 bg-yellow-100 rounded border border-yellow-300">
-            <p className="text-yellow-900 text-xs font-medium">
+            <p className="text-yellow-900 text-xs font-normal">
               💡 <strong>Best Practice:</strong> For maximum security, use this application on a
               personal device with full-disk encryption enabled, and regularly backup your
               encryption key to a secure password manager.
@@ -80,7 +80,7 @@ export function CompactSecurityNotice() {
       <div className="flex items-start">
         <Info className="h-5 w-5 text-info mt-0.5 mr-2 flex-shrink-0" />
         <div className="flex-1">
-          <h4 className="text-sm font-semibold text-foreground mb-1">
+          <h4 className="text-sm font-bold text-foreground mb-1">
             Zero-Knowledge Encryption
           </h4>
           <p className="text-foreground text-xs">

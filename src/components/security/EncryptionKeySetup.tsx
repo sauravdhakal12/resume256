@@ -102,7 +102,7 @@ export default function EncryptionKeySetup({
             {onCancel && (
               <button
                 onClick={onCancel}
-                className="w-full bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+                className="w-full bg-gray-600 hover:bg-gray-700 text-white font-normal py-2 px-4 rounded-lg transition-colors"
               >
                 Go Back
               </button>
@@ -302,7 +302,7 @@ export default function EncryptionKeySetup({
           <div className="space-y-3">
             <button
               onClick={() => setMode('import')}
-              className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-3 px-4 rounded-lg transition-colors"
+              className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white font-normal py-3 px-4 rounded-lg transition-colors"
             >
               Import Existing Key
             </button>
@@ -311,7 +311,7 @@ export default function EncryptionKeySetup({
               <button
                 onClick={handleGenerateKey}
                 disabled={loading}
-                className="w-full bg-surface hover:bg-muted text-foreground font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full bg-surface hover:bg-muted text-foreground font-normal py-3 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
@@ -326,7 +326,7 @@ export default function EncryptionKeySetup({
 
             {hasExistingResumes && (
               <details className="w-full">
-                <summary className="cursor-pointer text-sm text-muted hover:text-foreground font-medium py-2 text-center">
+                <summary className="cursor-pointer text-sm text-muted hover:text-foreground font-normal py-2 text-center">
                   Advanced: Generate New Key (Not Recommended)
                 </summary>
                 <div className="mt-2 p-3 bg-danger-bg dark:bg-danger-bg-dark/20 border border-danger rounded-lg">
@@ -336,7 +336,7 @@ export default function EncryptionKeySetup({
                   <button
                     onClick={handleGenerateKey}
                     disabled={loading}
-                    className="w-full bg-danger hover:bg-danger-hover text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 text-sm"
+                    className="w-full bg-danger hover:bg-danger-hover text-white font-normal py-2 px-4 rounded-lg transition-colors disabled:opacity-50 text-sm"
                   >
                     {loading ? 'Generating...' : 'I Understand - Generate New Key'}
                   </button>
@@ -347,7 +347,7 @@ export default function EncryptionKeySetup({
             {onCancel && (
               <button
                 onClick={onCancel}
-                className="w-full text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-medium py-2 transition-colors"
+                className="w-full text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-normal py-2 transition-colors"
               >
                 Cancel
               </button>
@@ -388,7 +388,7 @@ export default function EncryptionKeySetup({
                 />
               </svg>
               <div>
-                <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200 mb-1">
+                <p className="text-sm font-normal text-yellow-800 dark:text-yellow-200 mb-1">
                   Important: Save this key securely!
                 </p>
                 <p className="text-sm text-yellow-700 dark:text-yellow-300">
@@ -442,7 +442,7 @@ export default function EncryptionKeySetup({
             <button
               onClick={handleConfirmGenerate}
               disabled={loading || !confirmed}
-              className="flex-1 bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
+              className="flex-1 bg-brand-primary hover:bg-brand-primary-hover text-white font-normal py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
             >
               {loading ? 'Setting up...' : 'Continue'}
             </button>
@@ -454,7 +454,7 @@ export default function EncryptionKeySetup({
                 setError('');
               }}
               disabled={loading}
-              className="px-4 py-2 text-muted hover:text-foreground font-medium transition-colors"
+              className="px-4 py-2 text-muted hover:text-foreground font-normal transition-colors"
             >
               Back
             </button>
@@ -498,7 +498,7 @@ export default function EncryptionKeySetup({
             <button
               onClick={handleImportKey}
               disabled={loading || !importKeyValue.trim()}
-              className="flex-1 bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 bg-brand-primary hover:bg-brand-primary-hover text-white font-normal py-2 px-4 rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -516,7 +516,7 @@ export default function EncryptionKeySetup({
                 setError('');
               }}
               disabled={loading}
-              className="px-4 py-2 text-muted hover:text-foreground font-medium transition-colors"
+              className="px-4 py-2 text-muted hover:text-foreground font-normal transition-colors"
             >
               Back
             </button>

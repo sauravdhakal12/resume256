@@ -53,7 +53,7 @@ function SortableNavItem({ item, isActive, onClick }: SortableNavItemProps) {
       <button
         onClick={onClick}
         className={`
-          w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium
+          w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-normal
           transition-all duration-200
           ${
             isActive
@@ -305,7 +305,7 @@ export default function VerticalProgressTracker({
 
                   {/* Step Info */}
                   <div className="flex-1 min-w-0">
-                    <div className={`text-sm font-semibold transition-colors duration-300 ${
+                    <div className={`text-sm font-bold transition-colors duration-300 ${
                       isCurrent || hasActiveChild
                         ? 'text-purple-700 dark:text-purple-300'
                         : isCompleted
@@ -369,7 +369,7 @@ export default function VerticalProgressTracker({
                     {onAddItem && hasItems && (
                       <button
                         onClick={() => onAddItem(step.id as 'experience' | 'education' | 'projects')}
-                        className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 border border-dashed border-purple-300 dark:border-purple-700"
+                        className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-normal text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 border border-dashed border-purple-300 dark:border-purple-700"
                       >
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />

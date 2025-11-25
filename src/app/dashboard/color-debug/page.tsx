@@ -37,7 +37,7 @@ export default function ColorDebugPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
         <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
           <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
             Color Debug Unavailable
           </h2>
           <p className="text-gray-600 dark:text-gray-400">
@@ -220,7 +220,7 @@ export default function ColorDebugPage() {
       <div className="mb-10">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
-            <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight tracking-tight">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
                 Color Contrast
               </span>
@@ -229,9 +229,9 @@ export default function ColorDebugPage() {
             <p className="text-slate-600 dark:text-slate-400 text-lg">
               {totalSchemes} color scheme{totalSchemes !== 1 ? 's' : ''} across {ALL_TEMPLATES.length} templates •
               {' '}{totalFailed > 0 ? (
-                <span className="font-semibold text-yellow-600 dark:text-yellow-400">{totalFailed} with issues</span>
+                <span className="font-bold text-yellow-600 dark:text-yellow-400">{totalFailed} with issues</span>
               ) : (
-                <span className="font-semibold text-green-600 dark:text-green-400">All passing ✓</span>
+                <span className="font-bold text-green-600 dark:text-green-400">All passing ✓</span>
               )}
             </p>
 
@@ -239,13 +239,13 @@ export default function ColorDebugPage() {
             <div className="flex gap-2 mt-4">
               <a
                 href="/dashboard/design-tokens-debug"
-                className="text-sm px-3 py-1.5 bg-purple-100 hover:bg-purple-200 dark:bg-purple-900/30 dark:hover:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-medium rounded-lg transition-colors"
+                className="text-sm px-3 py-1.5 bg-purple-100 hover:bg-purple-200 dark:bg-purple-900/30 dark:hover:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-normal rounded-lg transition-colors"
               >
                 Design Tokens Debug
               </a>
               <a
                 href="/dashboard/ui-library"
-                className="text-sm px-3 py-1.5 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-medium rounded-lg transition-colors"
+                className="text-sm px-3 py-1.5 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-normal rounded-lg transition-colors"
               >
                 UI Library
               </a>
@@ -255,7 +255,7 @@ export default function ColorDebugPage() {
           {/* Copy Debug Button */}
           <button
             onClick={handleCopyDebug}
-            className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-slate-700 to-slate-900 dark:from-slate-600 dark:to-slate-800 rounded-xl hover:from-slate-800 hover:to-black dark:hover:from-slate-700 dark:hover:to-slate-900 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-slate-700 to-slate-900 dark:from-slate-600 dark:to-slate-800 rounded-xl hover:from-slate-800 hover:to-black dark:hover:from-slate-700 dark:hover:to-slate-900 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
           >
             {copySuccess ? (
               <>
@@ -337,9 +337,9 @@ export default function ColorDebugPage() {
                     <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
                       {validations.length} color scheme{validations.length !== 1 ? 's' : ''} •
                       {' '}{templateFailedCount > 0 ? (
-                        <span className="font-semibold text-yellow-600 dark:text-yellow-400">{templateFailedCount} with issues</span>
+                        <span className="font-bold text-yellow-600 dark:text-yellow-400">{templateFailedCount} with issues</span>
                       ) : (
-                        <span className="font-semibold text-green-600 dark:text-green-400">All passing</span>
+                        <span className="font-bold text-green-600 dark:text-green-400">All passing</span>
                       )}
                     </p>
                   </div>
@@ -418,7 +418,7 @@ export default function ColorDebugPage() {
                                 {validation.schemeName}
                               </h3>
                               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                ID: <code className="font-mono bg-slate-200 dark:bg-slate-700 px-2 py-1 rounded-lg font-semibold">{validation.schemeId}</code>
+                                ID: <code className="font-mono bg-slate-200 dark:bg-slate-700 px-2 py-1 rounded-lg font-bold">{validation.schemeId}</code>
                               </p>
                           </div>
                         </button>
@@ -519,7 +519,7 @@ function ContrastRow({ check }: { check: ContrastCheck }) {
         <span className="font-bold text-base text-slate-800 dark:text-slate-100">
           {check.label}
         </span>
-        <span className={`text-xl font-black ${ratioColor}`}>
+        <span className={`text-xl font-bold ${ratioColor}`}>
           {check.ratio.toFixed(2)}:1
         </span>
       </div>
@@ -528,7 +528,7 @@ function ContrastRow({ check }: { check: ContrastCheck }) {
       <div className="flex gap-4 mb-4">
         {/* Sample text preview */}
         <div
-          className="flex-1 p-4 rounded-xl text-center font-semibold border-2 border-slate-300 dark:border-slate-600 shadow-inner"
+          className="flex-1 p-4 rounded-xl text-center font-bold border-2 border-slate-300 dark:border-slate-600 shadow-inner"
           style={{ backgroundColor: check.background, color: check.foreground }}
         >
           Sample Text Preview
@@ -541,7 +541,7 @@ function ContrastRow({ check }: { check: ContrastCheck }) {
             style={{ backgroundColor: check.foreground }}
             title={check.foreground}
           />
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">on</span>
+          <span className="text-xs font-bold text-slate-500 dark:text-slate-400">on</span>
           <div
             className="w-14 h-14 rounded-xl border-2 border-slate-300 dark:border-slate-600 shadow-md"
             style={{ backgroundColor: check.background }}
@@ -559,7 +559,7 @@ function ContrastRow({ check }: { check: ContrastCheck }) {
       </div>
 
       {/* Color Codes */}
-      <div className="text-xs text-slate-600 dark:text-slate-400 font-mono font-semibold flex gap-4 bg-slate-100 dark:bg-slate-800 p-3 rounded-lg">
+      <div className="text-xs text-slate-600 dark:text-slate-400 font-mono font-bold flex gap-4 bg-slate-100 dark:bg-slate-800 p-3 rounded-lg">
         <span>Foreground: {check.foreground}</span>
         <span>Background: {check.background}</span>
       </div>

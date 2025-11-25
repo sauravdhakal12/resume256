@@ -129,7 +129,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
           bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm
           text-gray-900 dark:text-gray-100
           focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent
-          transition-all duration-300 font-medium
+          transition-all duration-300 font-normal
           flex items-center justify-between gap-2
           ${disabled
             ? 'opacity-50 cursor-not-allowed border-gray-200 dark:border-gray-600'
@@ -210,7 +210,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
                   onClick={() => !isDisabled && handleMonthSelect(index)}
                   disabled={isDisabled}
                   className={`
-                    relative px-3 py-3 rounded-xl font-semibold text-sm
+                    relative px-3 py-3 rounded-xl font-bold text-sm
                     transition-all duration-200
                     ${isSelected
                       ? 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-lg scale-105'
@@ -238,7 +238,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
                 const now = new Date();
                 handleMonthSelect(now.getMonth());
               }}
-              className="w-full px-4 py-2 text-sm font-semibold text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition-all duration-200"
+              className="w-full px-4 py-2 text-sm font-bold text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition-all duration-200"
             >
               This Month
             </button>

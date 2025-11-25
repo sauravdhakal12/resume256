@@ -65,7 +65,7 @@ export default function SummaryStep({
 
             {/* Word Count Indicator */}
             <div className="flex items-center justify-between text-sm">
-              <span className={`font-medium ${
+              <span className={`font-normal ${
                 wordCount === 0 ? 'text-gray-400 dark:text-gray-500' :
                 isGoodLength ? 'text-success' :
                 wordCount < 20 ? 'text-warning' :

@@ -181,7 +181,7 @@ export default function TipPanel({ stepId, isOpen: controlledIsOpen, setIsOpen: 
         <div className="p-6 border-t border-gray-200/50 dark:border-gray-800/50 bg-gradient-to-r from-gray-50 to-gray-50/50 dark:from-gray-800/30 dark:to-gray-800/10">
           <button
             onClick={() => setIsOpen(false)}
-            className="w-full px-4 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg text-sm font-semibold hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 group"
+            className="w-full px-4 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg text-sm font-bold hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 group"
           >
             <span>Got it!</span>
             <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

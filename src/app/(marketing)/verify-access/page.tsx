@@ -133,7 +133,7 @@ function VerifyAccessContent() {
               </h2>
               <p className="text-slate-600 mb-8">{message}</p>
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
-                <h3 className="font-semibold text-slate-900 mb-2">What happens next?</h3>
+                <h3 className="font-bold text-slate-900 mb-2">What happens next?</h3>
                 <ul className="text-left text-slate-600 space-y-2">
                   <li className="flex items-start">
                     <span className="text-blue-600 mr-2">1.</span>
@@ -151,7 +151,7 @@ function VerifyAccessContent() {
               </div>
               <Link
                 href="/"
-                className="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                className="inline-block px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
               >
                 Back to Home
               </Link>
@@ -169,7 +169,7 @@ function VerifyAccessContent() {
               <p className="text-slate-600 mb-8">{message}</p>
               <Link
                 href="/"
-                className="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                className="inline-block px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
               >
                 Back to Home
               </Link>
@@ -188,13 +188,13 @@ function VerifyAccessContent() {
               <div className="space-x-4">
                 <Link
                   href="/request-access"
-                  className="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                  className="inline-block px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
                 >
                   Request Access Again
                 </Link>
                 <Link
                   href="/"
-                  className="inline-block px-6 py-3 bg-slate-200 text-slate-700 font-semibold rounded-lg hover:bg-slate-300 transition-colors"
+                  className="inline-block px-6 py-3 bg-slate-200 text-slate-700 font-bold rounded-lg hover:bg-slate-300 transition-colors"
                 >
                   Back to Home
                 </Link>

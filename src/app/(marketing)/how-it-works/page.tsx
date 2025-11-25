@@ -20,7 +20,7 @@ export default function HowItWorksPage() {
 
       {/* Hero Section */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-border">
-        <h1 className="text-3xl font-bold text-foreground mb-4">
+        <h1 className="text-3xl font-bold text-foreground mb-4 tracking-tight">
           Client-Side Encryption
         </h1>
         <p className="text-lg text-foreground/80 leading-relaxed mb-3">
@@ -45,7 +45,7 @@ export default function HowItWorksPage() {
               1
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">Create Your Resume</h3>
+              <h3 className="text-lg font-bold text-foreground mb-2">Create Your Resume</h3>
               <p className="text-foreground/80">
                 Build your resume using our editor. Choose from 19 professional templates.
               </p>
@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
               2
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">Automatic Encryption</h3>
+              <h3 className="text-lg font-bold text-foreground mb-2">Automatic Encryption</h3>
               <p className="text-foreground/80">
                 Your data is encrypted with AES-256-GCM in your browser before transmission.
                 The encryption happens automatically—you don{"'"}t need to do anything.
@@ -72,7 +72,7 @@ export default function HowItWorksPage() {
               3
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">Secure Storage</h3>
+              <h3 className="text-lg font-bold text-foreground mb-2">Secure Storage</h3>
               <p className="text-foreground/80">
                 Only encrypted data is stored on our servers. We cannot decrypt your resume without your keys.
               </p>
@@ -88,7 +88,7 @@ export default function HowItWorksPage() {
         <div className="space-y-6">
           {/* AES-256-GCM */}
           <div className="border-l-4 border-brand-primary pl-4">
-            <h3 className="text-lg font-semibold text-foreground mb-2">AES-256-GCM Encryption</h3>
+            <h3 className="text-lg font-bold text-foreground mb-2">AES-256-GCM Encryption</h3>
             <p className="text-foreground/80 leading-relaxed mb-2">
               We use Advanced Encryption Standard (AES) with 256-bit keys in Galois/Counter Mode (GCM).
               This is a widely-adopted encryption standard that{"'"}s been extensively tested and reviewed by
@@ -104,7 +104,7 @@ export default function HowItWorksPage() {
 
           {/* Web Crypto API */}
           <div className="border-l-4 border-brand-primary pl-4">
-            <h3 className="text-lg font-semibold text-foreground mb-2">Web Crypto API</h3>
+            <h3 className="text-lg font-bold text-foreground mb-2">Web Crypto API</h3>
             <p className="text-foreground/80 leading-relaxed mb-2">
               All encryption operations use the browser{"'"}s native Web Crypto API, which provides
               cryptographically secure operations. Encryption happens at the hardware level when possible,
@@ -120,7 +120,7 @@ export default function HowItWorksPage() {
 
           {/* Zero-Knowledge Architecture */}
           <div className="border-l-4 border-brand-primary pl-4">
-            <h3 className="text-lg font-semibold text-foreground mb-2">Zero-Knowledge Architecture</h3>
+            <h3 className="text-lg font-bold text-foreground mb-2">Zero-Knowledge Architecture</h3>
             <p className="text-foreground/80 leading-relaxed mb-2">
               Your encryption keys never leave your device. We have zero knowledge of your unencrypted data.
               Even if our servers were compromised, your resume data would remain secure because we only
@@ -143,7 +143,7 @@ export default function HowItWorksPage() {
         <div className="space-y-6">
           {/* FAQ 1 */}
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">
+            <h3 className="text-lg font-bold text-foreground mb-2">
               What happens if I lose my encryption key?
             </h3>
             <p className="text-foreground/80 leading-relaxed">
@@ -156,7 +156,7 @@ export default function HowItWorksPage() {
 
           {/* FAQ 2 */}
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">
+            <h3 className="text-lg font-bold text-foreground mb-2">
               Can Resume256 employees see my resume?
             </h3>
             <p className="text-foreground/80 leading-relaxed">
@@ -169,7 +169,7 @@ export default function HowItWorksPage() {
 
           {/* FAQ 3 */}
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">
+            <h3 className="text-lg font-bold text-foreground mb-2">
               How do shareable links work?
             </h3>
             <p className="text-foreground/80 leading-relaxed">

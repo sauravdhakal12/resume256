@@ -112,7 +112,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                   <h3 className="font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
                   <div className="text-sm text-slate-700">{renderTextWithLinks(exp.company)} | {exp.location}</div>
                 </div>
-                <div className="text-sm text-slate-600 font-medium">
+                <div className="text-sm text-slate-600 font-normal">
                   {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
 
               {exp.technologies && exp.technologies.length > 0 && (
                 <div className="mt-2 text-xs text-slate-600">
-                  <span className="font-semibold" style={{ color: colors.primary }}>Technologies:</span> {exp.technologies.join(', ')}
+                  <span className="font-bold" style={{ color: colors.primary }}>Technologies:</span> {exp.technologies.join(', ')}
                 </div>
               )}
             </div>
@@ -149,7 +149,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                   <h3 className="font-bold" style={{ color: colors.primary }}>{edu.degree} in {edu.field}</h3>
                   <div className="text-sm text-slate-700">{edu.institution} | {edu.location}</div>
                 </div>
-                <div className="text-sm text-slate-600 font-medium">
+                <div className="text-sm text-slate-600 font-normal">
                   {edu.startDate} – {edu.endDate || 'Present'}
                 </div>
               </div>
@@ -222,7 +222,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                           href={normalizeUrl(project.link)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium transition-colors"
+                          className="font-normal transition-colors"
                           style={{ color: 'inherit' }}
                           onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
                           onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -235,7 +235,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                           href={normalizeUrl(project.github)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium transition-colors"
+                          className="font-normal transition-colors"
                           style={{ color: 'inherit' }}
                           onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
                           onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -264,7 +264,7 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
 
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="mt-2 text-xs text-slate-600">
-                    <span className="font-semibold" style={{ color: colors.primary }}>Technologies:</span> {project.technologies.join(', ')}
+                    <span className="font-bold" style={{ color: colors.primary }}>Technologies:</span> {project.technologies.join(', ')}
                   </div>
                 )}
               </div>

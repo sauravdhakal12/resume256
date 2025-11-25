@@ -76,7 +76,7 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
       >
         <div className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
           {selectedTemplate && getTemplateIcon(selectedTemplate)}
-          <span className="font-semibold">{selectedTemplate?.label || 'Select Template'}</span>
+          <span className="font-bold">{selectedTemplate?.label || 'Select Template'}</span>
         </div>
         <svg className="w-4 h-4 text-purple-500 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -98,7 +98,7 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
             <div className="sticky top-0 z-10 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 px-8 py-6 border-b border-purple-500/20">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-3xl font-bold text-white mb-1">Choose Your Template</h2>
+                  <h2 className="text-3xl font-bold text-white mb-1 tracking-tight">Choose Your Template</h2>
                   <p className="text-purple-100">Select the perfect design for your resume</p>
                 </div>
                 <button
@@ -221,7 +221,7 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
                             {template.industries.slice(0, 2).map((industry, idx) => (
                               <span
                                 key={idx}
-                                className={`text-xs px-2 py-0.5 rounded-lg font-medium ${
+                                className={`text-xs px-2 py-0.5 rounded-lg font-normal ${
                                   isSelected
                                     ? 'bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200'
                                     : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'
@@ -231,7 +231,7 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
                               </span>
                             ))}
                             {template.industries.length > 2 && (
-                              <span className={`text-xs px-2 py-0.5 rounded-lg font-medium ${
+                              <span className={`text-xs px-2 py-0.5 rounded-lg font-normal ${
                                 isSelected
                                   ? 'bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200'
                                   : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'

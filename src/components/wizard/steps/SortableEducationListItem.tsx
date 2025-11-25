@@ -79,7 +79,7 @@ export default function SortableEducationListItem({
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <div className="font-semibold text-sm text-gray-900 dark:text-gray-100 truncate">
+        <div className="font-bold text-sm text-gray-900 dark:text-gray-100 truncate">
           {education.degree || 'Untitled Degree'}
           {education.field && ` in ${education.field}`}
         </div>

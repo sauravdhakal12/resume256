@@ -23,7 +23,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
           {content.contact.email && (
             <a
               href={`mailto:${content.contact.email}`}
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -31,14 +31,14 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
               {content.contact.email}
             </a>
           )}
-          {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
-          {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
+          {content.contact.phone && <span className="font-normal">{content.contact.phone}</span>}
+          {content.contact.location && <span className="font-normal">{content.contact.location}</span>}
           {content.contact.linkedin && (
             <a
               href={normalizeUrl(content.contact.linkedin)}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -51,7 +51,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
               href={normalizeUrl(content.contact.github)}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -64,7 +64,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
               href={normalizeUrl(content.contact.website)}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -97,7 +97,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 <h3 className="font-bold text-sm mb-2" style={{ color: colors.primary }}>Technical</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.technical.map((skill, idx) => (
-                    <span key={idx} className="px-3 py-1 text-xs font-semibold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
+                    <span key={idx} className="px-3 py-1 text-xs font-bold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
                       {skill}
                     </span>
                   ))}
@@ -109,7 +109,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 <h3 className="font-bold text-sm mb-2" style={{ color: colors.primary }}>Languages</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.languages.map((skill, idx) => (
-                    <span key={idx} className="px-3 py-1 text-xs font-semibold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
+                    <span key={idx} className="px-3 py-1 text-xs font-bold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
                       {skill}
                     </span>
                   ))}
@@ -121,7 +121,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 <h3 className="font-bold text-sm mb-2" style={{ color: colors.primary }}>Frameworks</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.frameworks.map((skill, idx) => (
-                    <span key={idx} className="px-3 py-1 text-xs font-semibold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
+                    <span key={idx} className="px-3 py-1 text-xs font-bold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
                       {skill}
                     </span>
                   ))}
@@ -133,7 +133,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 <h3 className="font-bold text-sm mb-2" style={{ color: colors.primary }}>Tools</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.tools.map((skill, idx) => (
-                    <span key={idx} className="px-3 py-1 text-xs font-semibold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
+                    <span key={idx} className="px-3 py-1 text-xs font-bold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
                       {skill}
                     </span>
                   ))}
@@ -156,9 +156,9 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <h3 className="text-base font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
-                    <p className="text-slate-800 font-semibold">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
+                    <p className="text-slate-800 font-bold">{renderTextWithLinks(exp.company, 'font-bold')}</p>
                   </div>
-                  <div className="text-right text-sm text-slate-700 font-semibold ml-4">
+                  <div className="text-right text-sm text-slate-700 font-bold ml-4">
                     <p className="whitespace-nowrap">
                       {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                     </p>
@@ -178,7 +178,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 {exp.technologies && exp.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3">
                     {exp.technologies.map((tech, i) => (
-                      <span key={i} className="px-2 py-1 text-xs font-semibold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
+                      <span key={i} className="px-2 py-1 text-xs font-bold border" style={{ backgroundColor: colors.badgeBg, color: colors.badgeText, borderColor: colors.badgeBorder }}>
                         {tech}
                       </span>
                     ))}
@@ -201,7 +201,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
               <div key={project.id} className="p-5 border-l-4" style={{ backgroundColor: colors.badgeBg, borderColor: colors.primary }}>
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="text-base font-bold" style={{ color: colors.primary }}>{project.name}</h3>
-                  <div className="flex gap-3 text-xs font-semibold ml-4">
+                  <div className="flex gap-3 text-xs font-bold ml-4">
                     {project.link && (
                       <a
                         href={normalizeUrl(project.link)}
@@ -230,7 +230,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                     )}
                   </div>
                 </div>
-                <p className="text-slate-700 text-sm mb-3 leading-relaxed font-medium">{project.description}</p>
+                <p className="text-slate-700 text-sm mb-3 leading-relaxed font-normal">{project.description}</p>
                 {project.highlights && project.highlights.length > 0 && (
                   <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
                     {project.highlights.map((highlight, idx) => (
@@ -244,7 +244,7 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3">
                     {project.technologies.map((tech, idx) => (
-                      <span key={idx} className="bg-white text-slate-700 px-2 py-1 text-xs font-semibold border" style={{ borderColor: colors.badgeBorder }}>
+                      <span key={idx} className="bg-white text-slate-700 px-2 py-1 text-xs font-bold border" style={{ borderColor: colors.badgeBorder }}>
                         {tech}
                       </span>
                     ))}
@@ -270,16 +270,16 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
                     <h3 className="text-base font-bold" style={{ color: colors.primary }}>
                       {edu.degree}{edu.field && ` in ${edu.field}`}
                     </h3>
-                    <p className="text-slate-800 font-semibold">{edu.institution}</p>
+                    <p className="text-slate-800 font-bold">{edu.institution}</p>
                   </div>
-                  <div className="text-right text-sm text-slate-700 font-semibold ml-4">
+                  <div className="text-right text-sm text-slate-700 font-bold ml-4">
                     <p className="whitespace-nowrap">
                       {edu.startDate} – {edu.endDate}
                     </p>
                     {edu.location && <p className="mt-0.5 text-xs">{edu.location}</p>}
                   </div>
                 </div>
-                {edu.gpa && <p className="text-slate-700 text-sm mt-1 font-semibold">GPA: {edu.gpa}</p>}
+                {edu.gpa && <p className="text-slate-700 text-sm mt-1 font-bold">GPA: {edu.gpa}</p>}
                 {edu.achievements && edu.achievements.length > 0 && (
                   <ul className="mt-2 space-y-1.5 text-sm text-slate-700 leading-relaxed">
                     {edu.achievements.map((achievement, idx) => (

@@ -275,7 +275,7 @@ export default function SectionNavigation({
           className={`
             group relative flex items-center w-full
             ${isCollapsed ? 'justify-center px-2' : 'px-4'} 
-            py-3 rounded-xl text-sm font-medium 
+            py-3 rounded-xl text-sm font-normal 
             transition-all duration-300 ease-in-out
             ${
               isActive || hasActiveChild
@@ -303,7 +303,7 @@ export default function SectionNavigation({
           {/* Label */}
           <span
             className={`
-              flex-1 text-left font-medium whitespace-nowrap overflow-hidden 
+              flex-1 text-left font-normal whitespace-nowrap overflow-hidden 
               transition-all duration-300
               ${
                 isCollapsed
@@ -404,7 +404,7 @@ export default function SectionNavigation({
                 {onAddItem && (
                   <button
                     onClick={() => onAddItem(section.id as 'experience' | 'education' | 'projects')}
-                    className="flex items-center gap-2 w-full rounded-lg text-xs font-medium px-3 py-2 text-purple-600 dark:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 transition-all duration-200"
+                    className="flex items-center gap-2 w-full rounded-lg text-xs font-normal px-3 py-2 text-purple-600 dark:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 transition-all duration-200"
                     type="button"
                   >
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -474,7 +474,7 @@ export default function SectionNavigation({
                   key={section.id}
                   onClick={() => handleSectionClick(section.id)}
                   className={`
-                    group relative flex items-center w-full px-4 py-3 rounded-xl text-sm font-medium 
+                    group relative flex items-center w-full px-4 py-3 rounded-xl text-sm font-normal 
                     transition-all duration-300 ease-in-out
                     ${
                       isActive
@@ -506,7 +506,7 @@ export default function SectionNavigation({
                     {section.icon}
                   </span>
 
-                  <span className="flex-1 text-left font-medium">
+                  <span className="flex-1 text-left font-normal">
                     {section.label}
                   </span>
 
@@ -594,7 +594,7 @@ export default function SectionNavigation({
         >
           <span
             className={`
-              text-sm font-medium transition-all duration-300 
+              text-sm font-normal transition-all duration-300 
               ${isCollapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[200px] delay-150'}
             `}
           >

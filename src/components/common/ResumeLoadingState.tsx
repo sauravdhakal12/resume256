@@ -55,14 +55,14 @@ export function ResumeLoadingState({ stage, message }: ResumeLoadingStateProps) 
         <div className="relative inline-block mb-6">
           <div className="w-16 h-16 border-4 border-gray-200 dark:border-gray-700 border-t-blue-600 dark:border-t-blue-500 rounded-full animate-spin"></div>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-xs font-semibold text-blue-600 dark:text-blue-500">
+            <div className="text-xs font-bold text-blue-600 dark:text-blue-500">
               {stageInfo.progress}%
             </div>
           </div>
         </div>
 
         {/* Title */}
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+        <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
           {stageInfo.title}{dots}
         </h2>
 

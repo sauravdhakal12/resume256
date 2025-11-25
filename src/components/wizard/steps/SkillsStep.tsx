@@ -53,7 +53,7 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass, i
           {skills.map((skill, idx) => (
             <span
               key={idx}
-              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border-2 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-105 ${colorClass}`}
+              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-normal border-2 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-105 ${colorClass}`}
             >
               <span>{skill}</span>
               <button

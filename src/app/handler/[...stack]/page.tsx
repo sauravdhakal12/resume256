@@ -35,13 +35,13 @@ export default async function Handler(props: HandlerProps) {
                   d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
               </svg>
-              <p className="text-sm font-semibold text-center sm:text-left">
+              <p className="text-sm font-bold text-center sm:text-left">
                 Don&apos;t have access yet?
               </p>
             </div>
             <Link
               href="/request-access"
-              className="inline-flex items-center gap-2 px-5 py-2 bg-white text-blue-600 font-semibold text-sm rounded-full hover:bg-blue-50 transition-all duration-200 hover:scale-105 shadow-lg"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-white text-blue-600 font-bold text-sm rounded-full hover:bg-blue-50 transition-all duration-200 hover:scale-105 shadow-lg"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />

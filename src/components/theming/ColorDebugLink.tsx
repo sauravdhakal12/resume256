@@ -20,7 +20,7 @@ export default function ColorDebugLink() {
   return (
     <Link
       href="/dashboard/color-debug"
-      className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-foreground hover:bg-brand-accent-bg hover:text-brand-accent transition-all duration-200"
+      className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-normal text-foreground hover:bg-brand-accent-bg hover:text-brand-accent transition-all duration-200"
     >
       <svg
         className="w-5 h-5"

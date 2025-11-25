@@ -79,7 +79,7 @@ export function Input({
   const inputId = id || generatedId;
 
   // Base styles
-  const baseStyles = 'border-2 rounded-xl bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-medium';
+  const baseStyles = 'border-2 rounded-xl bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-normal';
 
   // Size styles
   const sizeStyles = {
@@ -109,7 +109,7 @@ export function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-sm font-semibold text-foreground mb-2"
+          className="block text-sm font-bold text-foreground mb-2"
         >
           {label}
         </label>
@@ -199,7 +199,7 @@ export function Textarea({
   const textareaId = id || generatedId;
 
   // Base styles
-  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-medium resize-vertical';
+  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-normal resize-vertical';
 
   // State styles
   const stateStyles = error
@@ -218,7 +218,7 @@ export function Textarea({
       {label && (
         <label
           htmlFor={textareaId}
-          className="block text-sm font-semibold text-foreground mb-2"
+          className="block text-sm font-bold text-foreground mb-2"
         >
           {label}
         </label>
@@ -300,7 +300,7 @@ export function Select({
   const selectId = id || generatedId;
 
   // Base styles
-  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-medium appearance-none cursor-pointer';
+  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-normal appearance-none cursor-pointer';
 
   // State styles
   const stateStyles = error
@@ -319,7 +319,7 @@ export function Select({
       {label && (
         <label
           htmlFor={selectId}
-          className="block text-sm font-semibold text-foreground mb-2"
+          className="block text-sm font-bold text-foreground mb-2"
         >
           {label}
         </label>

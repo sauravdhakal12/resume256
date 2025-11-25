@@ -18,26 +18,26 @@ export default function CompactTemplate({ content }: TemplateProps) {
           <div className="text-right text-xs text-slate-600 space-y-1 leading-relaxed">
             {content.contact.email && (
               <div>
-                <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900 transition-colors font-medium">
+                <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900 transition-colors font-normal">
                   {content.contact.email}
                 </a>
               </div>
             )}
-            {content.contact.phone && <div className="font-medium">{content.contact.phone}</div>}
-            {content.contact.location && <div className="font-medium">{content.contact.location}</div>}
+            {content.contact.phone && <div className="font-normal">{content.contact.phone}</div>}
+            {content.contact.location && <div className="font-normal">{content.contact.location}</div>}
             <div className="flex gap-2.5 justify-end mt-1.5">
               {content.contact.linkedin && (
-                <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
+                <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-bold">
                   {formatUrlForDisplay(content.contact.linkedin)}
                 </a>
               )}
               {content.contact.github && (
-                <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
+                <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-bold">
                   {formatUrlForDisplay(content.contact.github)}
                 </a>
               )}
               {content.contact.website && (
-                <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-semibold">
+                <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-bold">
                   {formatUrlForDisplay(content.contact.website)}
                 </a>
               )}
@@ -98,11 +98,11 @@ export default function CompactTemplate({ content }: TemplateProps) {
                       {edu.degree}
                       {edu.field && ` in ${edu.field}`}
                     </h3>
-                    <p className="text-slate-700 text-xs font-semibold mt-0.5">{edu.institution}</p>
-                    <p className="text-slate-600 text-xs font-medium mt-0.5">
+                    <p className="text-slate-700 text-xs font-bold mt-0.5">{edu.institution}</p>
+                    <p className="text-slate-600 text-xs font-normal mt-0.5">
                       {edu.startDate} - {edu.endDate}
                     </p>
-                    {edu.gpa && <p className="text-slate-600 text-xs font-medium mt-0.5">GPA: {edu.gpa}</p>}
+                    {edu.gpa && <p className="text-slate-600 text-xs font-normal mt-0.5">GPA: {edu.gpa}</p>}
                     {edu.achievements && edu.achievements.length > 0 && (
                       <ul className="mt-1.5 space-y-1 text-xs text-slate-700 leading-relaxed">
                         {edu.achievements.map((achievement, idx) => (
@@ -141,10 +141,10 @@ export default function CompactTemplate({ content }: TemplateProps) {
                     <div className="flex justify-between items-start mb-1">
                       <div>
                         <h3 className="font-bold text-slate-900">{exp.position}</h3>
-                        <p className="text-slate-700 font-semibold text-xs mt-0.5">{renderTextWithLinks(exp.company, 'font-semibold text-xs')}</p>
+                        <p className="text-slate-700 font-bold text-xs mt-0.5">{renderTextWithLinks(exp.company, 'font-bold text-xs')}</p>
                       </div>
                       <div className="text-right text-xs text-slate-600 ml-3">
-                        <p className="whitespace-nowrap font-semibold">
+                        <p className="whitespace-nowrap font-bold">
                           {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                         </p>
                       </div>
@@ -183,12 +183,12 @@ export default function CompactTemplate({ content }: TemplateProps) {
                       <h3 className="font-bold text-slate-900">{project.name}</h3>
                       <div className="flex gap-2.5 text-xs ml-3">
                         {project.link && (
-                          <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
+                          <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-bold transition-colors">
                             Demo
                           </a>
                         )}
                         {project.github && (
-                          <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-semibold transition-colors">
+                          <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:text-sky-800 font-bold transition-colors">
                             Code
                           </a>
                         )}

@@ -123,14 +123,10 @@ module.exports = {
         serif: 'var(--font-serif)',
       },
 
-      // Font Weights
+      // Font Weights - Simplified to regular and bold only
       fontWeight: {
-        light: 'var(--font-light)',
         normal: 'var(--font-normal)',
-        medium: 'var(--font-medium)',
-        semibold: 'var(--font-semibold)',
         bold: 'var(--font-bold)',
-        black: 'var(--font-black)',
       },
       
       // Font Sizes

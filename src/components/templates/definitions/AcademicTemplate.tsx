@@ -164,7 +164,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                 )}
                 {exp.technologies && exp.technologies.length > 0 && (
                   <p className="text-xs text-slate-600 mt-2 italic" style={{ fontFamily: 'serif' }}>
-                    <span className="font-semibold">Technologies:</span> {exp.technologies.join(', ')}
+                    <span className="font-bold">Technologies:</span> {exp.technologies.join(', ')}
                   </p>
                 )}
               </div>
@@ -226,7 +226,7 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
                 )}
                 {project.technologies && project.technologies.length > 0 && (
                   <p className="text-xs text-slate-600 mt-2 italic" style={{ fontFamily: 'serif' }}>
-                    <span className="font-semibold">Methods & Tools:</span> {project.technologies.join(', ')}
+                    <span className="font-bold">Methods & Tools:</span> {project.technologies.join(', ')}
                   </p>
                 )}
               </div>

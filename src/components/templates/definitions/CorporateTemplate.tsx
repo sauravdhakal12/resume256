@@ -23,7 +23,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
           {content.contact.email && (
             <a
               href={`mailto:${content.contact.email}`}
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -31,14 +31,14 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
               {content.contact.email}
             </a>
           )}
-          {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
-          {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
+          {content.contact.phone && <span className="font-normal">{content.contact.phone}</span>}
+          {content.contact.location && <span className="font-normal">{content.contact.location}</span>}
           {content.contact.linkedin && (
             <a
               href={normalizeUrl(content.contact.linkedin)}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -51,7 +51,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
               href={normalizeUrl(content.contact.github)}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -64,7 +64,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
               href={normalizeUrl(content.contact.website)}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium transition-colors"
+              className="font-normal transition-colors"
               style={{ color: 'inherit' }}
               onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
               onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -132,9 +132,9 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <h3 className="text-base font-bold" style={{ fontFamily: 'serif', color: colors.accentText }}>{exp.position}</h3>
-                    <p className="text-slate-800 font-semibold">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
+                    <p className="text-slate-800 font-bold">{renderTextWithLinks(exp.company, 'font-bold')}</p>
                   </div>
-                  <div className="text-right text-sm text-slate-700 font-medium ml-4">
+                  <div className="text-right text-sm text-slate-700 font-normal ml-4">
                     <p className="whitespace-nowrap">
                       {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                     </p>
@@ -153,7 +153,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                 )}
                 {exp.technologies && exp.technologies.length > 0 && (
                   <p className="text-xs text-slate-600 mt-2 ml-4">
-                    <span className="font-semibold">Technologies:</span> {exp.technologies.join(', ')}
+                    <span className="font-bold">Technologies:</span> {exp.technologies.join(', ')}
                   </p>
                 )}
               </div>
@@ -173,7 +173,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
               <div key={project.id}>
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="text-base font-bold" style={{ fontFamily: 'serif', color: colors.accentText }}>{project.name}</h3>
-                  <div className="flex gap-3 text-xs font-semibold ml-4">
+                  <div className="flex gap-3 text-xs font-bold ml-4">
                     {project.link && (
                       <a
                         href={normalizeUrl(project.link)}
@@ -215,7 +215,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                 )}
                 {project.technologies && project.technologies.length > 0 && (
                   <p className="text-xs text-slate-600 mt-2 ml-4">
-                    <span className="font-semibold">Technologies:</span> {project.technologies.join(', ')}
+                    <span className="font-bold">Technologies:</span> {project.technologies.join(', ')}
                   </p>
                 )}
               </div>
@@ -238,9 +238,9 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                     <h3 className="text-base font-bold" style={{ fontFamily: 'serif', color: colors.accentText }}>
                       {edu.degree}{edu.field && ` in ${edu.field}`}
                     </h3>
-                    <p className="text-slate-800 font-semibold">{edu.institution}</p>
+                    <p className="text-slate-800 font-bold">{edu.institution}</p>
                   </div>
-                  <div className="text-right text-sm text-slate-700 font-medium ml-4">
+                  <div className="text-right text-sm text-slate-700 font-normal ml-4">
                     <p className="whitespace-nowrap">
                       {edu.startDate} – {edu.endDate}
                     </p>

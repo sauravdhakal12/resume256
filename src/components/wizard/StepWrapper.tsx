@@ -132,7 +132,7 @@ export default function StepWrapper({
           aria-hidden="true"
         >
           <div className="flex flex-col items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border border-gray-200 dark:border-gray-700">
-            <span className="text-xs font-medium text-gray-600 dark:text-gray-400">
+            <span className="text-xs font-normal text-gray-600 dark:text-gray-400">
               Scroll for more
             </span>
             <svg
@@ -156,7 +156,7 @@ export default function StepWrapper({
             onClick={onBack}
             disabled={isFirst}
             className={`
-              px-6 py-3 rounded-xl font-semibold transition-all duration-200
+              px-6 py-3 rounded-xl font-bold transition-all duration-200
               ${isFirst
                 ? 'invisible'
                 : 'text-gray-700 dark:text-gray-300 border-2 border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -184,7 +184,7 @@ export default function StepWrapper({
               onClick={onNext}
               disabled={nextDisabled}
               className={`
-                px-8 py-3 rounded-xl font-semibold transition-all duration-200 shadow-md
+                px-8 py-3 rounded-xl font-bold transition-all duration-200 shadow-md
                 ${nextDisabled
                   ? 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed'
                   : 'bg-gradient-to-r from-brand-primary to-brand-accent text-white hover:shadow-lg hover:scale-105'

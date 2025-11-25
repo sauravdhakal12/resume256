@@ -96,7 +96,7 @@ export default function DevDashboardPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
         <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
           <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
             Developer Panel Unavailable
           </h2>
           <p className="text-gray-600 dark:text-gray-400">
@@ -139,7 +139,7 @@ export default function DevDashboardPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
                 <Code className="w-6 h-6 text-gray-600 dark:text-gray-400" />
                 Feature Dashboard
               </h1>
@@ -194,18 +194,18 @@ export default function DevDashboardPage() {
                   </svg>
                   {getStateIcon(feature.enabled, feature.state)}
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">
                       {feature.name}
                     </h3>
                     <p className="text-xs mt-0.5">
                       {feature.state === FeatureState.PROD ? (
-                        <span className="text-green-600 dark:text-green-400 font-medium">Production</span>
+                        <span className="text-green-600 dark:text-green-400 font-normal">Production</span>
                       ) : (
-                        <span className="text-orange-600 dark:text-orange-400 font-medium">Dev Only</span>
+                        <span className="text-orange-600 dark:text-orange-400 font-normal">Dev Only</span>
                       )}
                     </p>
                   </div>
-                  <span className={`px-3 py-1 rounded text-xs font-medium ${
+                  <span className={`px-3 py-1 rounded text-xs font-normal ${
                     feature.healthy
                       ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
                       : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
@@ -218,23 +218,23 @@ export default function DevDashboardPage() {
                     {/* Feature Status */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                       <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+                        <p className="text-xs font-normal text-gray-500 dark:text-gray-400 mb-1">
                           Availability
                         </p>
                         <div className="flex items-center gap-2">
                           {feature.state === FeatureState.PROD ? (
-                            <span className="text-green-600 dark:text-green-400 font-medium">
+                            <span className="text-green-600 dark:text-green-400 font-normal">
                               ✓ Production
                             </span>
                           ) : (
-                            <span className="text-orange-600 dark:text-orange-400 font-medium">
+                            <span className="text-orange-600 dark:text-orange-400 font-normal">
                               ✗ Dev Only
                             </span>
                           )}
                         </div>
                       </div>
                       <div className="bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+                        <p className="text-xs font-normal text-gray-500 dark:text-gray-400 mb-1">
                           Environment Variable
                         </p>
                         <code className="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-gray-700 dark:text-gray-300">
@@ -245,7 +245,7 @@ export default function DevDashboardPage() {
                     {/* Dependencies */}
                     {feature.dependencies.length > 0 && (
                       <div className="mt-3 bg-gray-50 dark:bg-gray-900/50 rounded p-3 border border-gray-200 dark:border-gray-700">
-                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">
+                        <p className="text-xs font-normal text-gray-500 dark:text-gray-400 mb-2">
                           Dependencies
                         </p>
                         <div className="space-y-1.5">
@@ -258,12 +258,12 @@ export default function DevDashboardPage() {
                                 {dep.name}
                               </code>
                               {dep.satisfied ? (
-                                <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-medium">
+                                <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-normal">
                                   <CheckCircle className="w-3 h-3" />
                                   Present
                                 </span>
                               ) : (
-                                <span className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400 font-medium">
+                                <span className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400 font-normal">
                                   <XCircle className="w-3 h-3" />
                                   Missing
                                 </span>

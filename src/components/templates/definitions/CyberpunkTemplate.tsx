@@ -125,7 +125,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 <h3 className="font-bold mb-3 font-mono text-sm" style={{ color: colors.skillBadge1Text }}>&gt; CORE_TECH:</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.technical.map((skill, idx) => (
-                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-semibold"
+                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-bold"
                       style={{
                         backgroundColor: colors.skillBadge1Bg,
                         color: colors.skillBadge1Text,
@@ -144,7 +144,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 <h3 className="font-bold mb-3 font-mono text-sm" style={{ color: colors.skillBadge2Text }}>&gt; LANGUAGES:</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.languages.map((skill, idx) => (
-                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-semibold"
+                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-bold"
                       style={{
                         backgroundColor: colors.skillBadge2Bg,
                         color: colors.skillBadge2Text,
@@ -163,7 +163,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 <h3 className="font-bold mb-3 font-mono text-sm" style={{ color: colors.skillBadge3Text }}>&gt; FRAMEWORKS:</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.frameworks.map((skill, idx) => (
-                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-semibold"
+                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-bold"
                       style={{
                         backgroundColor: colors.skillBadge3Bg,
                         color: colors.skillBadge3Text,
@@ -182,7 +182,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 <h3 className="font-bold mb-3 font-mono text-sm" style={{ color: colors.skillBadge4Text }}>&gt; TOOLS:</h3>
                 <div className="flex flex-wrap gap-2">
                   {content.skills.tools.map((skill, idx) => (
-                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-semibold"
+                    <span key={idx} className="px-4 py-2 border-2 font-mono text-sm font-bold"
                       style={{
                         backgroundColor: colors.skillBadge4Bg,
                         color: colors.skillBadge4Text,
@@ -221,7 +221,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 <div className="flex justify-between items-start mb-3">
                   <div>
                     <h3 className="text-lg font-bold leading-tight font-mono" style={{ color: colors.primaryLighter }}>&gt; {exp.position}</h3>
-                    <p className="font-semibold mt-1 font-mono" style={{ color: colors.accent2Dark }}>[{renderTextWithLinks(exp.company, 'font-semibold font-mono')}]</p>
+                    <p className="font-bold mt-1 font-mono" style={{ color: colors.accent2Dark }}>[{renderTextWithLinks(exp.company, 'font-bold font-mono')}]</p>
                   </div>
                   <div className="text-right text-sm text-slate-400 font-mono ml-4">
                     <p className="whitespace-nowrap">
@@ -243,7 +243,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 {exp.technologies && exp.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3">
                     {exp.technologies.map((tech, i) => (
-                      <span key={i} className="px-3 py-1 border text-xs font-mono font-semibold"
+                      <span key={i} className="px-3 py-1 border text-xs font-mono font-bold"
                         style={{
                           backgroundColor: colors.skillBadge1Bg,
                           color: colors.skillBadge1Text,
@@ -319,7 +319,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech, idx) => (
-                      <span key={idx} className="px-3 py-1 border text-xs font-mono font-semibold"
+                      <span key={idx} className="px-3 py-1 border text-xs font-mono font-bold"
                         style={{
                           backgroundColor: colors.skillBadge2Bg,
                           color: colors.skillBadge2Text,
@@ -357,7 +357,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 <h3 className="text-base font-bold leading-tight font-mono" style={{ color: colors.primaryLighter }}>
                   &gt; {edu.degree}{edu.field && ` in ${edu.field}`}
                 </h3>
-                <p className="font-semibold mt-1 font-mono text-sm" style={{ color: colors.accent2Dark }}>[{edu.institution}]</p>
+                <p className="font-bold mt-1 font-mono text-sm" style={{ color: colors.accent2Dark }}>[{edu.institution}]</p>
                 <div className="text-sm text-slate-400 mt-1 font-mono">
                   {edu.startDate} → {edu.endDate}
                   {edu.location && ` | ${edu.location}`}

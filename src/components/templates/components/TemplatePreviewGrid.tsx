@@ -95,7 +95,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
           ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white'
           : 'bg-white border-t border-gray-100'
       }`}>
-        <div className={`font-semibold text-xs mb-0 truncate ${
+        <div className={`font-bold text-xs mb-0 truncate ${
           isSelected ? 'text-white' : 'text-gray-900'
         }`}>{label}</div>
         <div className={`text-[10px] line-clamp-1 ${

@@ -17,7 +17,7 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
     <div className="max-w-4xl mx-auto bg-white p-10 shadow-xl" id="resume-content">
       {/* Header */}
       <header className="mb-8">
-        <h1 className="text-4xl font-bold text-slate-900 mb-2">{content.contact.name}</h1>
+        <h1 className="text-4xl font-bold text-slate-900 mb-2 tracking-tight">{content.contact.name}</h1>
         <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600">
           {content.contact.email && (
             <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900">
@@ -90,7 +90,7 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
                     {exp.startDate} {exp.endDate ? `- ${exp.endDate}` : '- Present'}
                   </span>
                 </div>
-                <p className="text-slate-700 font-semibold mb-2">{renderTextWithLinks(exp.company, 'font-semibold')}</p>
+                <p className="text-slate-700 font-bold mb-2">{renderTextWithLinks(exp.company, 'font-bold')}</p>
                 {exp.location && <p className="text-sm text-slate-600 mb-2">{exp.location}</p>}
                 <ul className="space-y-1 text-slate-700 text-sm ml-4">
                   {exp.description.map((desc, idx) => (
@@ -113,25 +113,25 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
           <div className="grid grid-cols-2 gap-4">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <div>
-                <h3 className="font-semibold text-slate-800 mb-2 text-sm">Technical</h3>
+                <h3 className="font-bold text-slate-800 mb-2 text-sm">Technical</h3>
                 <p className="text-sm text-slate-700">{content.skills.technical.join(', ')}</p>
               </div>
             )}
             {content.skills.languages && content.skills.languages.length > 0 && (
               <div>
-                <h3 className="font-semibold text-slate-800 mb-2 text-sm">Languages</h3>
+                <h3 className="font-bold text-slate-800 mb-2 text-sm">Languages</h3>
                 <p className="text-sm text-slate-700">{content.skills.languages.join(', ')}</p>
               </div>
             )}
             {content.skills.frameworks && content.skills.frameworks.length > 0 && (
               <div>
-                <h3 className="font-semibold text-slate-800 mb-2 text-sm">Frameworks</h3>
+                <h3 className="font-bold text-slate-800 mb-2 text-sm">Frameworks</h3>
                 <p className="text-sm text-slate-700">{content.skills.frameworks.join(', ')}</p>
               </div>
             )}
             {content.skills.tools && content.skills.tools.length > 0 && (
               <div>
-                <h3 className="font-semibold text-slate-800 mb-2 text-sm">Tools</h3>
+                <h3 className="font-bold text-slate-800 mb-2 text-sm">Tools</h3>
                 <p className="text-sm text-slate-700">{content.skills.tools.join(', ')}</p>
               </div>
             )}
@@ -147,7 +147,7 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
             {content.education.map((edu) => (
               <div key={edu.id}>
                 <div className="flex justify-between items-baseline">
-                  <h3 className="font-semibold text-slate-900">{edu.degree}</h3>
+                  <h3 className="font-bold text-slate-900">{edu.degree}</h3>
                   <span className="text-sm text-slate-600">
                     {edu.startDate} {edu.endDate ? `- ${edu.endDate}` : ''}
                   </span>
@@ -168,11 +168,11 @@ export default function FAANGSWETemplate({ content }: TemplateProps) {
           <div className="space-y-4">
             {content.projects.map((project) => (
               <div key={project.id}>
-                <h3 className="font-semibold text-slate-900">{project.name}</h3>
+                <h3 className="font-bold text-slate-900">{project.name}</h3>
                 <p className="text-sm text-slate-700 mb-2">{project.description}</p>
                 {project.technologies.length > 0 && (
                   <p className="text-sm text-slate-600">
-                    <span className="font-semibold">Tech:</span> {project.technologies.join(', ')}
+                    <span className="font-bold">Tech:</span> {project.technologies.join(', ')}
                   </p>
                 )}
               </div>

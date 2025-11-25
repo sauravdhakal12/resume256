@@ -27,17 +27,17 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
           <div className="w-3.5 h-3.5 rounded-full bg-red-500"></div>
           <div className="w-3.5 h-3.5 rounded-full bg-yellow-500"></div>
           <div className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: colors.headerGradientStart || colors.primary }}></div>
-          <span className="ml-2 text-xs text-slate-500 font-semibold">~/resume.sh</span>
+          <span className="ml-2 text-xs text-slate-500 font-bold">~/resume.sh</span>
         </div>
         <div className="space-y-3">
-          <div className="font-semibold" style={{ color: colors.primaryLight }}>
+          <div className="font-bold" style={{ color: colors.primaryLight }}>
             <span className="text-slate-500">$</span> whoami
           </div>
           <h1 className="text-[2rem] font-bold text-white ml-4 tracking-tight">{content.contact.name}</h1>
           <div className="text-sm text-slate-300 ml-4 space-y-2 leading-relaxed">
             {content.contact.email && (
               <div>
-                <span className="font-semibold" style={{ color: colors.primaryLight }}>email:</span>{' '}
+                <span className="font-bold" style={{ color: colors.primaryLight }}>email:</span>{' '}
                 <a href={`mailto:${content.contact.email}`} className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
                   {content.contact.email}
                 </a>
@@ -45,17 +45,17 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             )}
             {content.contact.phone && (
               <div>
-                <span className="font-semibold" style={{ color: colors.primaryLight }}>phone:</span> {content.contact.phone}
+                <span className="font-bold" style={{ color: colors.primaryLight }}>phone:</span> {content.contact.phone}
               </div>
             )}
             {content.contact.location && (
               <div>
-                <span className="font-semibold" style={{ color: colors.primaryLight }}>location:</span> {content.contact.location}
+                <span className="font-bold" style={{ color: colors.primaryLight }}>location:</span> {content.contact.location}
               </div>
             )}
             {content.contact.github && (
               <div>
-                <span className="font-semibold" style={{ color: colors.primaryLight }}>github:</span>{' '}
+                <span className="font-bold" style={{ color: colors.primaryLight }}>github:</span>{' '}
                 <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
                   {formatUrlForDisplay(content.contact.github)}
                 </a>
@@ -63,7 +63,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             )}
             {content.contact.linkedin && (
               <div>
-                <span className="font-semibold" style={{ color: colors.primaryLight }}>linkedin:</span>{' '}
+                <span className="font-bold" style={{ color: colors.primaryLight }}>linkedin:</span>{' '}
                 <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
                   {formatUrlForDisplay(content.contact.linkedin)}
                 </a>
@@ -71,7 +71,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             )}
             {content.contact.website && (
               <div>
-                <span className="font-semibold" style={{ color: colors.primaryLight }}>website:</span>{' '}
+                <span className="font-bold" style={{ color: colors.primaryLight }}>website:</span>{' '}
                 <a href={normalizeUrl(content.contact.website)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors" style={{ color: colors.accent1 }}>
                   {formatUrlForDisplay(content.contact.website)}
                 </a>
@@ -84,7 +84,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
       {/* Summary */}
       {content.summary && (
         <section className="bg-slate-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent1 }}>
-          <div className="mb-3 font-semibold" style={{ color: colors.accent1Dark || colors.accent1 }}>
+          <div className="mb-3 font-bold" style={{ color: colors.accent1Dark || colors.accent1 }}>
             <span className="text-slate-500">$</span> cat about.txt
           </div>
           <p className="text-slate-200 leading-relaxed ml-4">{content.summary}</p>
@@ -94,18 +94,18 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
       {/* Skills - Tech focused */}
       {(content.skills.technical?.length || content.skills.languages?.length || content.skills.frameworks?.length || content.skills.tools?.length) && (
         <section className="bg-slate-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent2 }}>
-          <div className="mb-5 font-semibold" style={{ color: colors.accent2Dark || colors.accent2 }}>
+          <div className="mb-5 font-bold" style={{ color: colors.accent2Dark || colors.accent2 }}>
             <span className="text-slate-500">$</span> ls -la ./skills/
           </div>
           <div className="ml-4 space-y-4 text-sm">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <div>
-                <div className="mb-2 font-semibold" style={{ color: colors.primaryLighter }}>drwxr-xr-x technical/</div>
+                <div className="mb-2 font-bold" style={{ color: colors.primaryLighter }}>drwxr-xr-x technical/</div>
                 <div className="ml-4 flex flex-wrap gap-2.5">
                   {content.skills.technical.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-3.5 py-1.5 rounded-lg border-2 font-medium shadow-sm"
+                      className="px-3.5 py-1.5 rounded-lg border-2 font-normal shadow-sm"
                       style={{
                         backgroundColor: colors.skillBadge1Bg,
                         color: colors.skillBadge1Text,
@@ -120,12 +120,12 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             )}
             {content.skills.languages && content.skills.languages.length > 0 && (
               <div>
-                <div className="mb-2 font-semibold" style={{ color: colors.primaryLighter }}>drwxr-xr-x languages/</div>
+                <div className="mb-2 font-bold" style={{ color: colors.primaryLighter }}>drwxr-xr-x languages/</div>
                 <div className="ml-4 flex flex-wrap gap-2.5">
                   {content.skills.languages.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-3.5 py-1.5 rounded-lg border-2 font-medium shadow-sm"
+                      className="px-3.5 py-1.5 rounded-lg border-2 font-normal shadow-sm"
                       style={{
                         backgroundColor: colors.skillBadge2Bg,
                         color: colors.skillBadge2Text,
@@ -140,12 +140,12 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             )}
             {content.skills.frameworks && content.skills.frameworks.length > 0 && (
               <div>
-                <div className="mb-2 font-semibold" style={{ color: colors.primaryLighter }}>drwxr-xr-x frameworks/</div>
+                <div className="mb-2 font-bold" style={{ color: colors.primaryLighter }}>drwxr-xr-x frameworks/</div>
                 <div className="ml-4 flex flex-wrap gap-2.5">
                   {content.skills.frameworks.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-3.5 py-1.5 rounded-lg border-2 font-medium shadow-sm"
+                      className="px-3.5 py-1.5 rounded-lg border-2 font-normal shadow-sm"
                       style={{
                         backgroundColor: colors.skillBadge3Bg,
                         color: colors.skillBadge3Text,
@@ -160,12 +160,12 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             )}
             {content.skills.tools && content.skills.tools.length > 0 && (
               <div>
-                <div className="mb-2 font-semibold" style={{ color: colors.primaryLighter }}>drwxr-xr-x tools/</div>
+                <div className="mb-2 font-bold" style={{ color: colors.primaryLighter }}>drwxr-xr-x tools/</div>
                 <div className="ml-4 flex flex-wrap gap-2.5">
                   {content.skills.tools.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-3.5 py-1.5 rounded-lg border-2 font-medium shadow-sm"
+                      className="px-3.5 py-1.5 rounded-lg border-2 font-normal shadow-sm"
                       style={{
                         backgroundColor: colors.skillBadge4Bg,
                         color: colors.skillBadge4Text,
@@ -185,19 +185,19 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
       {/* Experience */}
       {content.experience && content.experience.length > 0 && (
         <section className="bg-slate-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent3 }}>
-          <div className="mb-5 font-semibold" style={{ color: colors.accent3Dark || colors.accent3 }}>
+          <div className="mb-5 font-bold" style={{ color: colors.accent3Dark || colors.accent3 }}>
             <span className="text-slate-500">$</span> git log --experience
           </div>
           <div className="ml-4 space-y-7">
             {content.experience.map((exp) => (
               <div key={exp.id} className="border-l-[3px] pl-5" style={{ borderColor: colors.accent3 }}>
-                <div className="text-sm mb-2 font-semibold" style={{ color: colors.primaryLighter }}>
+                <div className="text-sm mb-2 font-bold" style={{ color: colors.primaryLighter }}>
                   commit {exp.id.substring(0, 8)}
                 </div>
                 <div className="mb-3">
                   <h3 className="text-lg font-bold text-white leading-tight">{exp.position}</h3>
-                  <p className="font-semibold mt-1" style={{ color: colors.accent3Dark || colors.accent3 }}>{renderTextWithLinks(exp.company, 'font-semibold')}</p>
-                  <div className="text-xs text-slate-400 mt-1.5 font-medium">
+                  <p className="font-bold mt-1" style={{ color: colors.accent3Dark || colors.accent3 }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
+                  <div className="text-xs text-slate-400 mt-1.5 font-normal">
                     {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                     {exp.location && ` • ${exp.location}`}
                   </div>
@@ -217,7 +217,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                     {exp.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 rounded-lg text-xs border-2 font-medium shadow-sm"
+                        className="px-3 py-1 rounded-lg text-xs border-2 font-normal shadow-sm"
                         style={{
                           backgroundColor: colors.skillBadge4Bg,
                           color: colors.skillBadge4Text,
@@ -238,7 +238,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
       {/* Projects */}
       {content.projects && content.projects.length > 0 && (
         <section className="bg-slate-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent4 }}>
-          <div className="mb-5 font-semibold" style={{ color: colors.accent4Dark || colors.accent4 }}>
+          <div className="mb-5 font-bold" style={{ color: colors.accent4Dark || colors.accent4 }}>
             <span className="text-slate-500">$</span> npm run projects
           </div>
           <div className="ml-4 space-y-5">
@@ -261,7 +261,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                     {project.technologies.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 rounded-lg text-xs border-2 font-medium shadow-sm"
+                        className="px-3 py-1 rounded-lg text-xs border-2 font-normal shadow-sm"
                         style={{
                           backgroundColor: colors.skillBadge1Bg,
                           color: colors.accent4Dark || colors.accent4,
@@ -275,12 +275,12 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                 )}
                 <div className="flex gap-4 text-xs">
                   {project.link && (
-                    <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-semibold" style={{ color: colors.accent1 }}>
+                    <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-bold" style={{ color: colors.accent1 }}>
                       🔗 Demo
                     </a>
                   )}
                   {project.github && (
-                    <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-semibold" style={{ color: colors.accent1 }}>
+                    <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-colors font-bold" style={{ color: colors.accent1 }}>
                       💻 Repository
                     </a>
                   )}
@@ -294,38 +294,38 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
       {/* Education */}
       {content.education && content.education.length > 0 && (
         <section className="bg-slate-900 border-2 rounded-xl p-7 shadow-lg" style={{ borderColor: colors.borderColor }}>
-          <div className="mb-5 font-semibold" style={{ color: colors.accentText }}>
+          <div className="mb-5 font-bold" style={{ color: colors.accentText }}>
             <span className="text-slate-500">$</span> cat education.json
           </div>
           <div className="ml-4 space-y-5">
             {content.education.map((edu, idx) => (
               <div key={edu.id} className="text-sm leading-relaxed">
-                <div className="text-slate-500 font-semibold">{'{'}</div>
+                <div className="text-slate-500 font-bold">{'{'}</div>
                 <div className="ml-4">
                   <div>
-                    <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"degree\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.degree}{edu.field && ` in ${edu.field}`}{"\""}</span>,
+                    <span className="font-bold" style={{ color: colors.accent1 }}>{"\"degree\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.degree}{edu.field && ` in ${edu.field}`}{"\""}</span>,
                   </div>
                   <div>
-                    <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"institution\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.institution}{"\""}</span>,
+                    <span className="font-bold" style={{ color: colors.accent1 }}>{"\"institution\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.institution}{"\""}</span>,
                   </div>
                   <div>
-                    <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"period\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.startDate} - {edu.endDate}{"\""}</span>
+                    <span className="font-bold" style={{ color: colors.accent1 }}>{"\"period\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.startDate} - {edu.endDate}{"\""}</span>
                     {(edu.location || edu.gpa) && ','}
                   </div>
                   {edu.location && (
                     <div>
-                      <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"location\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.location}{"\""}</span>
+                      <span className="font-bold" style={{ color: colors.accent1 }}>{"\"location\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.location}{"\""}</span>
                       {edu.gpa && ','}
                     </div>
                   )}
                   {edu.gpa && (
                     <div>
-                      <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"gpa\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.gpa}{"\""}</span>
+                      <span className="font-bold" style={{ color: colors.accent1 }}>{"\"gpa\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.gpa}{"\""}</span>
                     </div>
                   )}
                   {edu.achievements && edu.achievements.length > 0 && (
                     <div>
-                      <span className="font-semibold" style={{ color: colors.accent1 }}>{"\"achievements\""}</span>: [
+                      <span className="font-bold" style={{ color: colors.accent1 }}>{"\"achievements\""}</span>: [
                       <div className="ml-4">
                         {edu.achievements.map((achievement, i) => (
                           <div key={i}>
@@ -338,7 +338,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                     </div>
                   )}
                 </div>
-                <div className="text-slate-500 font-semibold">{'}'}{idx < content.education.length - 1 && ','}</div>
+                <div className="text-slate-500 font-bold">{'}'}{idx < content.education.length - 1 && ','}</div>
               </div>
             ))}
           </div>

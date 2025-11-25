@@ -39,7 +39,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
         <div className="text-sm text-black space-y-1">
           {content.contact.email && (
             <div>
-              <span className="font-semibold">Email: </span>
+              <span className="font-bold">Email: </span>
               <a href={`mailto:${content.contact.email}`} className="underline">
                 {content.contact.email}
               </a>
@@ -47,19 +47,19 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
           )}
           {content.contact.phone && (
             <div>
-              <span className="font-semibold">Phone: </span>
+              <span className="font-bold">Phone: </span>
               <span>{content.contact.phone}</span>
             </div>
           )}
           {content.contact.location && (
             <div>
-              <span className="font-semibold">Location: </span>
+              <span className="font-bold">Location: </span>
               <span>{content.contact.location}</span>
             </div>
           )}
           {content.contact.linkedin && (
             <div>
-              <span className="font-semibold">LinkedIn: </span>
+              <span className="font-bold">LinkedIn: </span>
               <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="underline">
                 {formatUrlForDisplay(content.contact.linkedin)}
               </a>
@@ -67,7 +67,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
           )}
           {content.contact.github && (
             <div>
-              <span className="font-semibold">GitHub: </span>
+              <span className="font-bold">GitHub: </span>
               <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="underline">
                 {formatUrlForDisplay(content.contact.github)}
               </a>
@@ -115,7 +115,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
 
               {exp.technologies && exp.technologies.length > 0 && (
                 <div className="mt-2 text-sm text-black">
-                  <span className="font-semibold">Technologies Used: </span>
+                  <span className="font-bold">Technologies Used: </span>
                   {exp.technologies.join(', ')}
                 </div>
               )}
@@ -163,31 +163,31 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
         <div className="space-y-2">
           {content.skills.technical && content.skills.technical.length > 0 && (
             <div className="text-sm text-black">
-              <span className="font-semibold">Programming Languages: </span>
+              <span className="font-bold">Programming Languages: </span>
               {content.skills.technical.join(', ')}
             </div>
           )}
           {content.skills.frameworks && content.skills.frameworks.length > 0 && (
             <div className="text-sm text-black">
-              <span className="font-semibold">Frameworks and Libraries: </span>
+              <span className="font-bold">Frameworks and Libraries: </span>
               {content.skills.frameworks.join(', ')}
             </div>
           )}
           {content.skills.tools && content.skills.tools.length > 0 && (
             <div className="text-sm text-black">
-              <span className="font-semibold">Tools and Platforms: </span>
+              <span className="font-bold">Tools and Platforms: </span>
               {content.skills.tools.join(', ')}
             </div>
           )}
           {content.skills.languages && content.skills.languages.length > 0 && (
             <div className="text-sm text-black">
-              <span className="font-semibold">Languages: </span>
+              <span className="font-bold">Languages: </span>
               {content.skills.languages.join(', ')}
             </div>
           )}
           {content.skills.other && content.skills.other.length > 0 && (
             <div className="text-sm text-black">
-              <span className="font-semibold">Other Skills: </span>
+              <span className="font-bold">Other Skills: </span>
               {content.skills.other.join(', ')}
             </div>
           )}
@@ -221,7 +221,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
 
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="mt-1 text-sm text-black">
-                    <span className="font-semibold">Technologies: </span>
+                    <span className="font-bold">Technologies: </span>
                     {project.technologies.join(', ')}
                   </div>
                 )}
@@ -230,7 +230,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
                   <div className="mt-1 text-sm text-black">
                     {project.link && (
                       <div>
-                        <span className="font-semibold">Project Link: </span>
+                        <span className="font-bold">Project Link: </span>
                         <a href={normalizeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="underline">
                           {project.link}
                         </a>
@@ -238,7 +238,7 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
                     )}
                     {project.github && (
                       <div>
-                        <span className="font-semibold">GitHub: </span>
+                        <span className="font-bold">GitHub: </span>
                         <a href={normalizeUrl(project.github)} target="_blank" rel="noopener noreferrer" className="underline">
                           {project.github}
                         </a>

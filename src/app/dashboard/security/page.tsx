@@ -50,7 +50,7 @@ export default function SecuritySettingsPage() {
     <div className="space-y-8">
       {/* Premium heading with gradient */}
       <div className="mb-10">
-        <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight tracking-tight">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500">
             Security
           </span>
@@ -76,7 +76,7 @@ export default function SecuritySettingsPage() {
         {!showKey ? (
           <button
             onClick={handleExportKey}
-            className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 rounded-xl hover:from-blue-700 hover:to-sky-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-blue-600 to-sky-600 rounded-xl hover:from-blue-700 hover:to-sky-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -120,7 +120,7 @@ export default function SecuritySettingsPage() {
               />
               <button
                 onClick={handleCopyKey}
-                className="absolute top-3 right-3 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg border-2 border-slate-300 dark:border-slate-600 text-sm font-semibold transition-all duration-200 shadow-md hover:shadow-lg"
+                className="absolute top-3 right-3 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg border-2 border-slate-300 dark:border-slate-600 text-sm font-bold transition-all duration-200 shadow-md hover:shadow-lg"
               >
                 {copied ? '✓ Copied!' : 'Copy'}
               </button>
@@ -131,7 +131,7 @@ export default function SecuritySettingsPage() {
                 setShowKey(false);
                 setExportedKey('');
               }}
-              className="mt-5 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold transition-colors"
+              className="mt-5 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-bold transition-colors"
             >
               Hide Key
             </button>
@@ -159,7 +159,7 @@ export default function SecuritySettingsPage() {
           {!showDeleteConfirm ? (
             <button
               onClick={() => setShowDeleteConfirm(true)}
-              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -186,7 +186,7 @@ export default function SecuritySettingsPage() {
                   onChange={(e) => setDeleteConfirmChecked(e.target.checked)}
                   className="w-5 h-5 rounded border-2 border-slate-300 dark:border-slate-600 text-red-600 focus:ring-2 focus:ring-red-500 cursor-pointer"
                 />
-                <label htmlFor="deleteKeyConfirm" className="text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                <label htmlFor="deleteKeyConfirm" className="text-sm font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
                   I understand this will permanently delete my encryption key and I cannot recover my encrypted resume data
                 </label>
               </div>
@@ -195,7 +195,7 @@ export default function SecuritySettingsPage() {
                 <button
                   onClick={handleDeleteKey}
                   disabled={!deleteConfirmChecked}
-                  className="px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
+                  className="px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
                 >
                   Confirm Delete
                 </button>
@@ -204,7 +204,7 @@ export default function SecuritySettingsPage() {
                     setShowDeleteConfirm(false);
                     setDeleteConfirmChecked(false);
                   }}
-                  className="px-6 py-3 text-base font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg"
+                  className="px-6 py-3 text-base font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg"
                 >
                   Cancel
                 </button>
@@ -223,7 +223,7 @@ export default function SecuritySettingsPage() {
           {!showDeleteResumesConfirm ? (
             <button
               onClick={() => setShowDeleteResumesConfirm(true)}
-              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -250,7 +250,7 @@ export default function SecuritySettingsPage() {
                   disabled={isDeleting}
                   className="w-5 h-5 rounded border-2 border-slate-300 dark:border-slate-600 text-red-600 focus:ring-2 focus:ring-red-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                 />
-                <label htmlFor="deleteResumesConfirm" className="text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                <label htmlFor="deleteResumesConfirm" className="text-sm font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
                   I understand this will permanently delete all my resumes and share links
                 </label>
               </div>
@@ -259,7 +259,7 @@ export default function SecuritySettingsPage() {
                 <button
                   onClick={handleDeleteAllResumes}
                   disabled={!deleteResumesConfirmChecked || isDeleting}
-                  className="px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
+                  className="px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
                 >
                   {isDeleting ? 'Deleting...' : 'Confirm Delete All Resumes'}
                 </button>
@@ -269,7 +269,7 @@ export default function SecuritySettingsPage() {
                     setDeleteResumesConfirmChecked(false);
                   }}
                   disabled={isDeleting}
-                  className="px-6 py-3 text-base font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-6 py-3 text-base font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Cancel
                 </button>
@@ -294,7 +294,7 @@ export default function SecuritySettingsPage() {
           {!showDeleteAccountConfirm ? (
             <button
               onClick={() => setShowDeleteAccountConfirm(true)}
-              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              className="group relative inline-flex items-center justify-center px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6" />
@@ -321,7 +321,7 @@ export default function SecuritySettingsPage() {
                   disabled={isDeleting}
                   className="w-5 h-5 rounded border-2 border-slate-300 dark:border-slate-600 text-red-600 focus:ring-2 focus:ring-red-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                 />
-                <label htmlFor="deleteAccountConfirm" className="text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                <label htmlFor="deleteAccountConfirm" className="text-sm font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
                   I understand this will permanently delete my account and all associated data
                 </label>
               </div>
@@ -330,7 +330,7 @@ export default function SecuritySettingsPage() {
                 <button
                   onClick={handleDeleteAccount}
                   disabled={!deleteAccountConfirmChecked || isDeleting}
-                  className="px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
+                  className="px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-red-600 to-pink-600 rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:transform-none"
                 >
                   {isDeleting ? 'Deleting...' : 'Confirm Delete Account'}
                 </button>
@@ -340,7 +340,7 @@ export default function SecuritySettingsPage() {
                     setDeleteAccountConfirmChecked(false);
                   }}
                   disabled={isDeleting}
-                  className="px-6 py-3 text-base font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-6 py-3 text-base font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Cancel
                 </button>

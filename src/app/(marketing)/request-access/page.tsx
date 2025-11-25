@@ -175,7 +175,7 @@ export default function RequestAccessPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
+                  <label htmlFor="email" className="block text-sm font-normal text-slate-700 mb-2">
                     Email Address
                   </label>
                   <input

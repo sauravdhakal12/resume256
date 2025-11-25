@@ -105,7 +105,7 @@ export function Tabs({
         {items.map(item => (
           <button
             key={item.key}
-            className={`relative px-5 py-3 font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-accent/30 rounded-t-lg
+            className={`relative px-5 py-3 font-bold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-accent/30 rounded-t-lg
               ${activeKey === item.key
                 ? 'text-brand-accent dark:text-brand-accent-light border-b-2 border-brand-accent dark:border-brand-accent-light -mb-[2px]'
                 : 'text-muted-dark dark:text-muted-light hover:text-foreground dark:hover:text-foreground hover:bg-surface-hover dark:hover:bg-gray-800/50'

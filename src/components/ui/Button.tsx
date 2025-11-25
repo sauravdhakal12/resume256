@@ -83,7 +83,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   // Base styles - always applied
-  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-normal ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2';
+  const baseStyles = 'inline-flex items-center justify-center font-bold rounded-xl transition-all duration-normal ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2';
 
   // Variant styles
   const variantStyles = {
@@ -116,11 +116,11 @@ export function Button({
       : 'bg-muted hover:bg-muted-light text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-muted',
   };
 
-  // Size styles - increased padding for better height
+  // Size styles - meets 48pt minimum touch target (WCAG 2.1 Level AAA)
   const sizeStyles = {
-    sm: 'px-4 py-2 text-sm gap-2',
-    md: 'px-6 py-3 text-base gap-2',
-    lg: 'px-8 py-4 text-lg gap-3',
+    sm: 'px-4 py-3 text-sm gap-2',      // ~48px height
+    md: 'px-6 py-3.5 text-base gap-2',  // ~52px height
+    lg: 'px-8 py-4 text-lg gap-3',      // ~56px height
   };
 
   // Width styles

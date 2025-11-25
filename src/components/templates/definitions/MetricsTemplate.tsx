@@ -126,9 +126,9 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
               <div className="flex justify-between items-baseline mb-1">
                 <div>
                   <h3 className="text-base font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
-                  <div className="text-sm text-slate-700 font-medium">{renderTextWithLinks(exp.company, 'font-medium')} • {exp.location}</div>
+                  <div className="text-sm text-slate-700 font-normal">{renderTextWithLinks(exp.company, 'font-normal')} • {exp.location}</div>
                 </div>
-                <div className="text-sm text-slate-600 font-semibold">
+                <div className="text-sm text-slate-600 font-bold">
                   {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                           href={normalizeUrl(project.link)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold transition-colors"
+                          className="font-bold transition-colors"
                           style={{ color: 'inherit' }}
                           onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
                           onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -196,7 +196,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                           href={normalizeUrl(project.github)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold transition-colors"
+                          className="font-bold transition-colors"
                           style={{ color: 'inherit' }}
                           onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
                           onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -259,7 +259,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                 {content.skills.technical.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="text-xs text-white px-2.5 py-1 rounded font-medium"
+                    className="text-xs text-white px-2.5 py-1 rounded font-normal"
                     style={{ backgroundColor: colors.primaryDark }}
                   >
                     {skill}
@@ -275,7 +275,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                 {content.skills.frameworks.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="text-xs text-white px-2.5 py-1 rounded font-medium"
+                    className="text-xs text-white px-2.5 py-1 rounded font-normal"
                     style={{ backgroundColor: colors.primary }}
                   >
                     {skill}
@@ -291,7 +291,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                 {content.skills.tools.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="text-xs text-white px-2.5 py-1 rounded font-medium"
+                    className="text-xs text-white px-2.5 py-1 rounded font-normal"
                     style={{ backgroundColor: colors.primaryLight }}
                   >
                     {skill}
@@ -316,7 +316,7 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
                   <span className="font-bold" style={{ color: colors.primary }}>{edu.degree} in {edu.field}</span>
                   <span className="text-sm text-slate-700 ml-2">• {edu.institution}</span>
                 </div>
-                <div className="text-sm text-slate-600 font-semibold">
+                <div className="text-sm text-slate-600 font-bold">
                   {edu.startDate} – {edu.endDate || 'Present'}
                 </div>
               </div>

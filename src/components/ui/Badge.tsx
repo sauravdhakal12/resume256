@@ -73,7 +73,7 @@ export function Badge({
   children,
 }: BadgeProps) {
   // Base styles
-  const baseStyles = 'inline-flex items-center font-semibold rounded-md transition-all duration-fast whitespace-nowrap';
+  const baseStyles = 'inline-flex items-center font-bold rounded-md transition-all duration-fast whitespace-nowrap';
 
   // Size styles (using design tokens where possible)
   const sizeStyles = {

@@ -63,7 +63,7 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass, s
           {skills.map((skill, idx) => (
             <span
               key={idx}
-              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border-2 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-105 ${colorClass}`}
+              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-normal border-2 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-105 ${colorClass}`}
             >
               <span>{skill}</span>
               <button
@@ -619,7 +619,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-2">
+                <label className="block text-sm font-bold text-foreground mb-2">
                   Start Date
                 </label>
                 <DatePicker
@@ -630,7 +630,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-2">
+                <label className="block text-sm font-bold text-foreground mb-2">
                   End Date
                 </label>
                 <DatePicker
@@ -650,7 +650,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                   onChange={(e) => updateExperience(index, 'current', e.target.checked)}
                   className="w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 transition-all duration-200"
                 />
-                <span className="text-sm font-semibold text-foreground">Current Position</span>
+                <span className="text-sm font-bold text-foreground">Current Position</span>
               </label>
             </div>
             <BulletPointEditor
@@ -673,7 +673,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             <button
               type="button"
               onClick={() => removeExperience(index)}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
             >
               <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -750,7 +750,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-2">
+                <label className="block text-sm font-bold text-foreground mb-2">
                   Start Date
                 </label>
                 <DatePicker
@@ -761,7 +761,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-2">
+                <label className="block text-sm font-bold text-foreground mb-2">
                   End Date
                 </label>
                 <DatePicker
@@ -793,7 +793,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             <button
               type="button"
               onClick={() => removeEducation(index)}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
             >
               <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -887,7 +887,7 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             <button
               type="button"
               onClick={() => removeProject(index)}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
             >
               <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

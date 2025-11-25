@@ -58,7 +58,7 @@ export default async function AccountStatusPage() {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl font-bold text-center text-foreground mb-4">
+            <h1 className="text-3xl font-bold text-center text-foreground mb-4 tracking-tight">
               Account Pending Deletion
             </h1>
 
@@ -84,7 +84,7 @@ export default async function AccountStatusPage() {
                     />
                   </svg>
                   <div className="flex-1">
-                    <p className="font-semibold text-yellow-900 dark:text-yellow-200 mb-2">
+                    <p className="font-bold text-yellow-900 dark:text-yellow-200 mb-2">
                       What happens next:
                     </p>
                     <ul className="space-y-2 text-sm text-yellow-800 dark:text-yellow-300">
@@ -120,14 +120,14 @@ export default async function AccountStatusPage() {
                     />
                   </svg>
                   <div className="flex-1">
-                    <p className="font-semibold text-foreground mb-2">
+                    <p className="font-bold text-foreground mb-2">
                       Changed your mind?
                     </p>
                     <p className="text-sm text-foreground">
                       If you would like to cancel the deletion, please contact our support team at{' '}
                       <a
                         href={`mailto:${supportEmail}`}
-                        className="font-semibold underline hover:text-info"
+                        className="font-bold underline hover:text-info"
                       >
                         {supportEmail}
                       </a>
@@ -178,7 +178,7 @@ export default async function AccountStatusPage() {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl font-bold text-center text-foreground mb-4">
+            <h1 className="text-3xl font-bold text-center text-foreground mb-4 tracking-tight">
               Account Suspended
             </h1>
 
@@ -190,7 +190,7 @@ export default async function AccountStatusPage() {
 
               {bannedReason && (
                 <div className="bg-danger-bg dark:bg-danger-bg-dark/20 border border-danger rounded-lg p-4">
-                  <p className="font-semibold text-foreground mb-2">Reason:</p>
+                  <p className="font-bold text-foreground mb-2">Reason:</p>
                   <p className="text-sm text-foreground">{bannedReason}</p>
                 </div>
               )}
@@ -211,14 +211,14 @@ export default async function AccountStatusPage() {
                     />
                   </svg>
                   <div className="flex-1">
-                    <p className="font-semibold text-blue-900 dark:text-blue-200 mb-2">
+                    <p className="font-bold text-blue-900 dark:text-blue-200 mb-2">
                       Need help?
                     </p>
                     <p className="text-sm text-blue-800 dark:text-blue-300">
                       If you believe this is a mistake, please contact our support team at{' '}
                       <a
                         href={`mailto:${supportEmail}`}
-                        className="font-semibold underline hover:text-blue-600 dark:hover:text-blue-400"
+                        className="font-bold underline hover:text-blue-600 dark:hover:text-blue-400"
                       >
                         {supportEmail}
                       </a>

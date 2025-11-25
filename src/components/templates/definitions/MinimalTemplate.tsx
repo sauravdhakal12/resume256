@@ -11,15 +11,15 @@ export default function MinimalTemplate({ content }: TemplateProps) {
     <div className="max-w-3xl mx-auto bg-white p-14 shadow-xl" id="resume-content">
       {/* Header */}
       <header className="mb-10 text-center">
-        <h1 className="text-[3.25rem] font-light text-slate-900 mb-5 tracking-tight leading-none">
+        <h1 className="text-[3.25rem] font-normal text-slate-900 mb-5 tracking-tight leading-none">
           {content.contact.name}
         </h1>
         <div className="flex justify-center flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
-          {content.contact.email && <span className="font-medium">{content.contact.email}</span>}
+          {content.contact.email && <span className="font-normal">{content.contact.email}</span>}
           {content.contact.phone && <span className="text-slate-400">•</span>}
-          {content.contact.phone && <span className="font-medium">{content.contact.phone}</span>}
+          {content.contact.phone && <span className="font-normal">{content.contact.phone}</span>}
           {content.contact.location && <span className="text-slate-400">•</span>}
-          {content.contact.location && <span className="font-medium">{content.contact.location}</span>}
+          {content.contact.location && <span className="font-normal">{content.contact.location}</span>}
         </div>
         {(content.contact.linkedin || content.contact.github || content.contact.website) && (
           <div className="flex justify-center flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500 mt-1">
@@ -28,7 +28,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                 href={normalizeUrl(content.contact.linkedin)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-slate-900 transition-colors font-medium"
+                className="hover:text-slate-900 transition-colors font-normal"
               >
                 {formatUrlForDisplay(content.contact.linkedin)}
               </a>
@@ -38,7 +38,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                 href={normalizeUrl(content.contact.github)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-slate-900 transition-colors font-medium"
+                className="hover:text-slate-900 transition-colors font-normal"
               >
                 {formatUrlForDisplay(content.contact.github)}
               </a>
@@ -48,7 +48,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
                 href={normalizeUrl(content.contact.website)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-slate-900 transition-colors font-medium"
+                className="hover:text-slate-900 transition-colors font-normal"
               >
                 {formatUrlForDisplay(content.contact.website)}
               </a>
@@ -76,12 +76,12 @@ export default function MinimalTemplate({ content }: TemplateProps) {
             {content.experience.map((exp) => (
               <div key={exp.id}>
                 <div className="flex justify-between items-baseline mb-2">
-                  <h3 className="text-lg font-semibold text-slate-900">{exp.position}</h3>
-                  <span className="text-sm text-slate-500 font-medium whitespace-nowrap ml-4">
+                  <h3 className="text-lg font-bold text-slate-900">{exp.position}</h3>
+                  <span className="text-sm text-slate-500 font-normal whitespace-nowrap ml-4">
                     {exp.startDate} — {exp.current ? 'Present' : exp.endDate}
                   </span>
                 </div>
-                <p className="text-slate-600 font-medium mb-3">{renderTextWithLinks(exp.company, 'font-medium')}</p>
+                <p className="text-slate-600 font-normal mb-3">{renderTextWithLinks(exp.company, 'font-normal')}</p>
                 {exp.description && exp.description.length > 0 && (
                   <ul className="space-y-2 text-slate-700 text-sm leading-relaxed">
                     {exp.description.map((item, idx) => (
@@ -110,15 +110,15 @@ export default function MinimalTemplate({ content }: TemplateProps) {
             {content.education.map((edu) => (
               <div key={edu.id}>
                 <div className="flex justify-between items-baseline">
-                  <h3 className="text-lg font-semibold text-slate-900">
+                  <h3 className="text-lg font-bold text-slate-900">
                     {edu.degree}
                     {edu.field && ` in ${edu.field}`}
                   </h3>
-                  <span className="text-sm text-slate-500 font-medium whitespace-nowrap ml-4">
+                  <span className="text-sm text-slate-500 font-normal whitespace-nowrap ml-4">
                     {edu.startDate} — {edu.endDate}
                   </span>
                 </div>
-                <p className="text-slate-600 font-medium mt-1">{edu.institution}</p>
+                <p className="text-slate-600 font-normal mt-1">{edu.institution}</p>
               </div>
             ))}
           </div>
@@ -134,25 +134,25 @@ export default function MinimalTemplate({ content }: TemplateProps) {
           <div className="space-y-3 text-sm">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <p className="text-slate-700 leading-relaxed">
-                <span className="font-semibold text-slate-900">Technical:</span>{' '}
+                <span className="font-bold text-slate-900">Technical:</span>{' '}
                 {content.skills.technical.join(' • ')}
               </p>
             )}
             {content.skills.languages && content.skills.languages.length > 0 && (
               <p className="text-slate-700 leading-relaxed">
-                <span className="font-semibold text-slate-900">Languages:</span>{' '}
+                <span className="font-bold text-slate-900">Languages:</span>{' '}
                 {content.skills.languages.join(' • ')}
               </p>
             )}
             {content.skills.frameworks && content.skills.frameworks.length > 0 && (
               <p className="text-slate-700 leading-relaxed">
-                <span className="font-semibold text-slate-900">Frameworks:</span>{' '}
+                <span className="font-bold text-slate-900">Frameworks:</span>{' '}
                 {content.skills.frameworks.join(' • ')}
               </p>
             )}
             {content.skills.tools && content.skills.tools.length > 0 && (
               <p className="text-slate-700 leading-relaxed">
-                <span className="font-semibold text-slate-900">Tools:</span>{' '}
+                <span className="font-bold text-slate-900">Tools:</span>{' '}
                 {content.skills.tools.join(' • ')}
               </p>
             )}
@@ -169,7 +169,7 @@ export default function MinimalTemplate({ content }: TemplateProps) {
           <div className="space-y-6">
             {content.projects.map((project) => (
               <div key={project.id}>
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                <h3 className="text-lg font-bold text-slate-900 mb-2">
                   {project.name}
                   {(project.link || project.github) && (
                     <span className="text-sm font-normal text-slate-500 ml-3">

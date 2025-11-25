@@ -57,7 +57,7 @@ export default function UIShowcasePage() {
               <div className="space-y-8">
                 {/* Variants */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Variants</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Variants</h3>
                   <ButtonGroup>
                     <Button variant="primary">Primary</Button>
                     <Button variant="secondary">Secondary</Button>
@@ -73,7 +73,7 @@ export default function UIShowcasePage() {
 
                 {/* Sizes */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Sizes</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Sizes</h3>
                   <ButtonGroup>
                     <Button variant="primary" size="sm">Small</Button>
                     <Button variant="primary" size="md">Medium</Button>
@@ -85,7 +85,7 @@ export default function UIShowcasePage() {
 
                 {/* States */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">States</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">States</h3>
                   <ButtonGroup>
                     <Button variant="primary">Normal</Button>
                     <Button variant="primary" loading>Loading</Button>
@@ -154,7 +154,7 @@ export default function UIShowcasePage() {
               <div className="space-y-8">
                 {/* Variants - Solid */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Variants (Solid)</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Variants (Solid)</h3>
                   <BadgeGroup>
                     <Badge variant="primary">Primary</Badge>
                     <Badge variant="secondary">Secondary</Badge>
@@ -170,7 +170,7 @@ export default function UIShowcasePage() {
 
                 {/* Styles */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Styles</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Styles</h3>
                   <BadgeGroup>
                     <Badge variant="success" style="solid">Solid</Badge>
                     <Badge variant="success" style="outline">Outline</Badge>
@@ -182,7 +182,7 @@ export default function UIShowcasePage() {
 
                 {/* Sizes */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Sizes</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Sizes</h3>
                   <BadgeGroup>
                     <Badge variant="primary" size="sm">Small</Badge>
                     <Badge variant="primary" size="md">Medium</Badge>
@@ -194,7 +194,7 @@ export default function UIShowcasePage() {
 
                 {/* Special Badges */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Special Badges</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Special Badges</h3>
                   <BadgeGroup>
                     <StatusBadge variant="success">Online</StatusBadge>
                     <StatusBadge variant="warning">Away</StatusBadge>
@@ -271,7 +271,7 @@ export default function UIShowcasePage() {
               <div className="space-y-8">
                 {/* Brand Colors */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Brand Colors</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Brand Colors</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div>
                       <div className="h-20 rounded-lg bg-brand-primary mb-2"></div>
@@ -300,7 +300,7 @@ export default function UIShowcasePage() {
 
                 {/* Semantic Colors */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Semantic Colors</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Semantic Colors</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div>
                       <div className="h-20 rounded-lg bg-success mb-2"></div>
@@ -329,7 +329,7 @@ export default function UIShowcasePage() {
 
                 {/* Gradients */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Gradients</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Gradients</h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                       <div className="h-20 rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 mb-2"></div>
@@ -363,7 +363,7 @@ export default function UIShowcasePage() {
               <div className="space-y-8">
                 {/* Font Sizes */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Font Sizes</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Font Sizes</h3>
                   <div className="space-y-3">
                     <div className="flex items-baseline gap-4">
                       <span className="text-xs font-mono w-24">text-xs</span>
@@ -402,14 +402,14 @@ export default function UIShowcasePage() {
 
                 {/* Font Weights */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Font Weights</h3>
+                  <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Font Weights</h3>
                   <div className="space-y-2">
-                    <p className="font-light">font-light (300) - The quick brown fox</p>
+                    <p className="font-normal">font-normal (300) - The quick brown fox</p>
                     <p className="font-normal">font-normal (400) - The quick brown fox</p>
-                    <p className="font-medium">font-medium (500) - The quick brown fox</p>
-                    <p className="font-semibold">font-semibold (600) - The quick brown fox</p>
+                    <p className="font-normal">font-normal (500) - The quick brown fox</p>
+                    <p className="font-bold">font-bold (600) - The quick brown fox</p>
                     <p className="font-bold">font-bold (700) - The quick brown fox</p>
-                    <p className="font-black">font-black (900) - The quick brown fox</p>
+                    <p className="font-bold">font-bold (900) - The quick brown fox</p>
                   </div>
                 </div>
               </div>
@@ -489,7 +489,7 @@ export default function UIShowcasePage() {
         <div className="mb-12">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
-              <h1 className="text-4xl sm:text-5xl font-black mb-4 tracking-tight">
+              <h1 className="text-4xl sm:text-5xl font-bold mb-4 tracking-tight tracking-tight">
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
                   UI Library
                 </span>
@@ -503,13 +503,13 @@ export default function UIShowcasePage() {
             <div className="flex gap-2">
               <a
                 href="/dashboard/design-tokens-debug"
-                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
               >
                 Debug Tokens
               </a>
               <a
                 href="/dashboard/color-debug"
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
               >
                 Color Debug
               </a>

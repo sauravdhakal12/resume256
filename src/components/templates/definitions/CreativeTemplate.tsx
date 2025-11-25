@@ -24,7 +24,7 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
         <div className="absolute -top-32 -right-32 w-64 h-64 bg-white opacity-10 rounded-full"></div>
         <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-white opacity-10 rounded-full"></div>
         <div className="relative z-10">
-          <h1 className="text-5xl font-extrabold mb-4 tracking-tight">{content.contact.name}</h1>
+          <h1 className="text-5xl font-bold mb-4 tracking-tight">{content.contact.name}</h1>
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {content.contact.email && (
               <a href={`mailto:${content.contact.email}`} className="hover:underline">
@@ -87,12 +87,12 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
           <div className="space-y-4">
             {content.skills.technical && content.skills.technical.length > 0 && (
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Technical</h3>
+                <h3 className="font-bold text-gray-800 mb-2 text-sm uppercase tracking-wide">Technical</h3>
                 <div className="flex flex-wrap gap-2">
 {content.skills.technical.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      className="px-4 py-2 rounded-full text-sm font-normal"
                       style={{
                         backgroundColor: colors.skillBadge1Bg,
                         color: colors.skillBadge1Text,
@@ -112,12 +112,12 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
             )}
             {content.skills.languages && content.skills.languages.length > 0 && (
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Languages</h3>
+                <h3 className="font-bold text-gray-800 mb-2 text-sm uppercase tracking-wide">Languages</h3>
                 <div className="flex flex-wrap gap-2">
 {content.skills.languages.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      className="px-4 py-2 rounded-full text-sm font-normal"
                       style={{
                         backgroundColor: colors.skillBadge2Bg,
                         color: colors.skillBadge2Text,
@@ -136,12 +136,12 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
             )}
             {content.skills.frameworks && content.skills.frameworks.length > 0 && (
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Frameworks</h3>
+                <h3 className="font-bold text-gray-800 mb-2 text-sm uppercase tracking-wide">Frameworks</h3>
                 <div className="flex flex-wrap gap-2">
 {content.skills.frameworks.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      className="px-4 py-2 rounded-full text-sm font-normal"
                       style={{
                         backgroundColor: colors.skillBadge3Bg,
                         color: colors.skillBadge3Text,
@@ -160,12 +160,12 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
             )}
             {content.skills.tools && content.skills.tools.length > 0 && (
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2 text-sm uppercase tracking-wide">Tools</h3>
+                <h3 className="font-bold text-gray-800 mb-2 text-sm uppercase tracking-wide">Tools</h3>
                 <div className="flex flex-wrap gap-2">
 {content.skills.tools.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-4 py-2 rounded-full text-sm font-medium"
+                      className="px-4 py-2 rounded-full text-sm font-normal"
                       style={{
                         backgroundColor: colors.skillBadge4Bg,
                         color: colors.skillBadge4Text,
@@ -206,9 +206,9 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
                 <div className="absolute -left-2 top-0 w-4 h-4 rounded-full" style={{ backgroundColor: colors.primary }}></div>
                 <div className="mb-2">
                   <h3 className="text-xl font-bold text-gray-900">{exp.position}</h3>
-                  <p className="text-lg font-semibold" style={{ color: colors.primary }}>{renderTextWithLinks(exp.company, 'font-semibold')}</p>
+                  <p className="text-lg font-bold" style={{ color: colors.primary }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
                   <div className="flex flex-wrap gap-2 text-sm text-gray-600 mt-1">
-                    <span className="font-medium">
+                    <span className="font-normal">
                       {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                     </span>
                     {exp.location && <span>• {exp.location}</span>}
@@ -229,7 +229,7 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
 {exp.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-2 py-1 rounded text-xs font-medium"
+                        className="px-2 py-1 rounded text-xs font-normal"
                         style={{
                           backgroundColor: colors.badgeBg,
                           color: colors.badgeText,
@@ -276,7 +276,7 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
 {project.technologies.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="bg-white px-2 py-1 rounded text-xs font-medium"
+                        className="bg-white px-2 py-1 rounded text-xs font-normal"
                         style={{
                           color: colors.accentText,
                           boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
@@ -294,7 +294,7 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
                       href={normalizeUrl(project.link)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:underline font-medium"
+                      className="hover:underline font-normal"
                       style={{ color: colors.primary }}
                     >
                       Live
@@ -305,7 +305,7 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
                       href={normalizeUrl(project.github)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:underline font-medium"
+                      className="hover:underline font-normal"
                       style={{ color: colors.primary }}
                     >
                       Code
@@ -339,7 +339,7 @@ style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0
                   {edu.degree}
                   {edu.field && ` in ${edu.field}`}
                 </h3>
-                <p className="font-semibold" style={{ color: colors.accent3 }}>{edu.institution}</p>
+                <p className="font-bold" style={{ color: colors.accent3 }}>{edu.institution}</p>
                 <div className="flex flex-wrap gap-2 text-sm text-gray-600 mt-1">
                   <span>{edu.startDate} - {edu.endDate}</span>
                   {edu.location && <span>• {edu.location}</span>}

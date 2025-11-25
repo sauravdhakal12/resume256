@@ -475,7 +475,7 @@ export default function ResumeWizard({
                       </svg>
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-white">
+                      <h3 className="text-sm font-bold text-white">
                         Live Preview
                       </h3>
                       <p className="text-xs text-purple-100 mt-0.5">
@@ -496,14 +496,14 @@ export default function ResumeWizard({
                           text-white rounded-lg transition-all duration-200
                           group border border-white/20 hover:border-white/40
                           shadow-lg hover:shadow-xl
-                          font-medium text-sm
+                          font-normal text-sm
                           hover:scale-105 active:scale-95
                         "
                         aria-label={`View ${tips.length} tips for this step`}
                         title={`View ${tips.length} tips for this step`}
                       >
                         {getTipsIcon(currentStepId)}
-                        <span className="font-semibold">{tips.length} Tips</span>
+                        <span className="font-bold">{tips.length} Tips</span>
                         <svg className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                         </svg>

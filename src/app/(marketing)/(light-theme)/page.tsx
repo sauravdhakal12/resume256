@@ -29,7 +29,7 @@ export default function Home() {
               <div className="space-y-6">
                 {/* Heading with Signature Animation */}
                 <h1 className="relative">
-                  <div className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none">
+                  <div className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none">
                     <span className="relative inline-block">
                       <ScrambleText
                         text="Private"
@@ -47,7 +47,7 @@ export default function Home() {
 
                 {/* Elegant Subheading with Inline Link */}
                 <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">
-                  Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 font-semibold hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 transition-all duration-300 cursor-pointer">Privately.</Link>
+                  Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 font-bold hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 transition-all duration-300 cursor-pointer">Privately.</Link>
                 </p>
 
                 {/* Streamlined CTA Buttons */}
@@ -104,13 +104,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-center">
             <div>
-              <h3 className="text-slate-100 font-semibold mb-4">Resume256</h3>
+              <h3 className="text-slate-100 font-bold mb-4">Resume256</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
                 Encrypted resume management with AES-256-GCM protection. You own your data and encryption keys. Create, customize, and share your resume with complete control.
               </p>
             </div>
             <div>
-              <h3 className="text-slate-100 font-semibold mb-4">Features</h3>
+              <h3 className="text-slate-100 font-bold mb-4">Features</h3>
               <ul className="space-y-2 text-sm text-slate-400">
                 <li>End-to-End Encryption</li>
                 <li>Multiple Resume Versions</li>
@@ -120,7 +120,7 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="text-slate-100 font-semibold mb-4">Security</h3>
+              <h3 className="text-slate-100 font-bold mb-4">Security</h3>
               <ul className="space-y-2 text-sm text-slate-400">
                 <li>
                   <Link href="/how-it-works" className="hover:text-slate-200 transition-colors underline">

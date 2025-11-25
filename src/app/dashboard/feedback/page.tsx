@@ -129,7 +129,7 @@ export default function FeedbackPage() {
     <div className="space-y-8">
       {/* Header */}
       <div className="mb-10">
-        <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight tracking-tight">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500">
             Send
           </span>
@@ -171,7 +171,7 @@ export default function FeedbackPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Step 1: Scope Selection */}
             <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+              <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">
                 What is your feedback about?
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -193,7 +193,7 @@ export default function FeedbackPage() {
                       )}
                     </div>
                     <div className="text-left">
-                      <div className="font-semibold text-slate-900 dark:text-slate-100">General</div>
+                      <div className="font-bold text-slate-900 dark:text-slate-100">General</div>
                       <div className="text-sm text-slate-600 dark:text-slate-400">Overall product feedback</div>
                     </div>
                   </div>
@@ -217,7 +217,7 @@ export default function FeedbackPage() {
                       )}
                     </div>
                     <div className="text-left">
-                      <div className="font-semibold text-slate-900 dark:text-slate-100">Template-Specific</div>
+                      <div className="font-bold text-slate-900 dark:text-slate-100">Template-Specific</div>
                       <div className="text-sm text-slate-600 dark:text-slate-400">Feedback about a template</div>
                     </div>
                   </div>
@@ -228,7 +228,7 @@ export default function FeedbackPage() {
             {/* Template Selector (conditional) */}
             {scope === 'template' && (
               <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
                   Which template? {!selectedTemplate && <span className="text-red-500">*</span>}
                 </label>
                 {selectedTemplate ? (
@@ -246,7 +246,7 @@ export default function FeedbackPage() {
                       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                       </svg>
-                      <span className="font-semibold">Select a template</span>
+                      <span className="font-bold">Select a template</span>
                     </div>
                     <svg className="w-4 h-4 text-blue-500 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -258,7 +258,7 @@ export default function FeedbackPage() {
 
             {/* Step 2: Category Selection */}
             <div>
-              <label htmlFor="category" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="category" className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
                 Category
               </label>
               <select
@@ -279,7 +279,7 @@ export default function FeedbackPage() {
 
             {/* Subject */}
             <div>
-              <label htmlFor="subject" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="subject" className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
                 Subject
               </label>
               <input
@@ -296,7 +296,7 @@ export default function FeedbackPage() {
 
             {/* Message */}
             <div>
-              <label htmlFor="message" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="message" className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
                 Message
               </label>
               <textarea
@@ -355,7 +355,7 @@ export default function FeedbackPage() {
             <div className="sticky top-0 z-10 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 px-8 py-6 border-b border-purple-500/20">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-3xl font-bold text-white mb-1">Choose Your Template</h2>
+                  <h2 className="text-3xl font-bold text-white mb-1 tracking-tight">Choose Your Template</h2>
                   <p className="text-purple-100">Select the template you want to give feedback about</p>
                 </div>
                 <button
@@ -472,7 +472,7 @@ export default function FeedbackPage() {
                             {template.industries.slice(0, 2).map((industry, idx) => (
                               <span
                                 key={idx}
-                                className={`text-xs px-2 py-0.5 rounded-lg font-medium ${
+                                className={`text-xs px-2 py-0.5 rounded-lg font-normal ${
                                   isSelected
                                     ? 'bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200'
                                     : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'
@@ -482,7 +482,7 @@ export default function FeedbackPage() {
                               </span>
                             ))}
                             {template.industries.length > 2 && (
-                              <span className={`text-xs px-2 py-0.5 rounded-lg font-medium ${
+                              <span className={`text-xs px-2 py-0.5 rounded-lg font-normal ${
                                 isSelected
                                   ? 'bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200'
                                   : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'

@@ -30,10 +30,10 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
     >
       {/* Header */}
       <header className="text-white p-8" style={{ background: `linear-gradient(135deg, ${colors.sidebarBgFrom} 0%, ${colors.sidebarBgTo} 100%)` }}>
-        <h1 className="text-[2.5rem] font-light tracking-wide mb-1">
+        <h1 className="text-[2.5rem] font-normal tracking-wide mb-1">
           {content.contact.name.split(' ')[0]} <span className="font-bold">{content.contact.name.split(' ').slice(1).join(' ')}</span>
         </h1>
-        <div className="flex flex-wrap gap-3 text-sm font-light">
+        <div className="flex flex-wrap gap-3 text-sm font-normal">
           {content.contact.email && (
             <a href={`mailto:${content.contact.email}`} className="hover:text-slate-300">
               {content.contact.email}
@@ -87,7 +87,7 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
             <div className="space-y-3">
               {content.skills.technical && content.skills.technical.length > 0 && (
                 <div className="text-sm">
-                  <div className="font-semibold text-slate-700 mb-1">Languages</div>
+                  <div className="font-bold text-slate-700 mb-1">Languages</div>
                   <div className="text-slate-600 text-xs leading-relaxed">
                     {content.skills.technical.join(' • ')}
                   </div>
@@ -95,7 +95,7 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
               )}
               {content.skills.frameworks && content.skills.frameworks.length > 0 && (
                 <div className="text-sm">
-                  <div className="font-semibold text-slate-700 mb-1">Frameworks</div>
+                  <div className="font-bold text-slate-700 mb-1">Frameworks</div>
                   <div className="text-slate-600 text-xs leading-relaxed">
                     {content.skills.frameworks.join(' • ')}
                   </div>
@@ -103,7 +103,7 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
               )}
               {content.skills.tools && content.skills.tools.length > 0 && (
                 <div className="text-sm">
-                  <div className="font-semibold text-slate-700 mb-1">Tools</div>
+                  <div className="font-bold text-slate-700 mb-1">Tools</div>
                   <div className="text-slate-600 text-xs leading-relaxed">
                     {content.skills.tools.join(' • ')}
                   </div>
@@ -154,7 +154,7 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
                   </ul>
                   {exp.technologies && exp.technologies.length > 0 && (
                     <div className="mt-2 text-xs text-slate-500">
-                      <span className="font-semibold">Tech:</span> {exp.technologies.join(', ')}
+                      <span className="font-bold">Tech:</span> {exp.technologies.join(', ')}
                     </div>
                   )}
                 </div>
@@ -201,7 +201,7 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
                     )}
                     {project.technologies && project.technologies.length > 0 && (
                       <div className="mt-2 text-xs text-slate-500">
-                        <span className="font-semibold">Tech:</span> {project.technologies.join(', ')}
+                        <span className="font-bold">Tech:</span> {project.technologies.join(', ')}
                       </div>
                     )}
                   </div>

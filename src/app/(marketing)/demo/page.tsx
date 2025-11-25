@@ -129,7 +129,7 @@ function DemoPageContent() {
         rightContent={
           <div className="text-white/80 text-sm">
             <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
-              <span className="font-semibold text-white">{TEMPLATE_METADATA.length}</span> Templates
+              <span className="font-bold text-white">{TEMPLATE_METADATA.length}</span> Templates
             </div>
           </div>
         }

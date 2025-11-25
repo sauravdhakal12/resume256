@@ -22,10 +22,10 @@ export default function ProgressTracker({
       {/* Compact Progress Bar */}
       <div className="mb-3">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
+          <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
             Step {currentStepIndex + 1} of {steps.length}
           </span>
-          <span className="text-xs font-semibold text-brand-primary">
+          <span className="text-xs font-bold text-brand-primary">
             {Math.round(progress)}% Complete
           </span>
         </div>

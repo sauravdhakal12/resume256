@@ -88,7 +88,7 @@ export default function ImportResumePage() {
   return (
     <div className="max-w-3xl mx-auto">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-8">
-        <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-gray-100">Import Resume from PDF</h1>
+        <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-gray-100 tracking-tight">Import Resume from PDF</h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
           Upload a PDF resume and we{"'"}ll automatically extract the information for you.
           You can review and edit the data before saving.
@@ -129,7 +129,7 @@ export default function ImportResumePage() {
 
           {file ? (
             <div className="mb-4">
-              <p className="text-lg font-medium text-gray-900 dark:text-gray-100">{file.name}</p>
+              <p className="text-lg font-normal text-gray-900 dark:text-gray-100">{file.name}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 {(file.size / 1024).toFixed(2)} KB
               </p>
@@ -143,7 +143,7 @@ export default function ImportResumePage() {
           ) : (
             <>
               <p className="text-lg mb-2 text-gray-900 dark:text-gray-100">
-                <span className="font-medium">Drop your PDF here</span> or click to browse
+                <span className="font-normal">Drop your PDF here</span> or click to browse
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
                 Maximum file size: 5MB
@@ -170,7 +170,7 @@ export default function ImportResumePage() {
           <button
             onClick={handleImport}
             disabled={!file || loading}
-            className="flex-1 bg-green-600 dark:bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-700 dark:hover:bg-green-600 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors font-medium"
+            className="flex-1 bg-green-600 dark:bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-700 dark:hover:bg-green-600 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors font-normal"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -199,14 +199,14 @@ export default function ImportResumePage() {
 
           <Link
             href="/dashboard"
-            className="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-medium text-gray-900 dark:text-gray-100"
+            className="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-normal text-gray-900 dark:text-gray-100"
           >
             Cancel
           </Link>
         </div>
 
         <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-lg">
-          <h3 className="font-medium text-blue-900 dark:text-blue-300 mb-2">💡 Tips for best results:</h3>
+          <h3 className="font-normal text-blue-900 dark:text-blue-300 mb-2">💡 Tips for best results:</h3>
           <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
             <li>• Use a well-formatted PDF with clear section headers</li>
             <li>• Ensure text is selectable (not scanned images)</li>

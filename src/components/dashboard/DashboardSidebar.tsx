@@ -254,7 +254,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 });
               }}
               className={`
-                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                 ${
                   active
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
@@ -277,7 +277,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
               {/* Text content - always rendered but with opacity transition */}
               <span className={`
-                flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
+                flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
                   ? 'opacity-0 max-w-0 pointer-events-none'
                   : 'opacity-100 max-w-[200px]'
@@ -338,7 +338,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 });
               }}
               className={`
-                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                 ${
                   (optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
@@ -362,7 +362,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
               {/* Text content with smooth transition */}
               <span className={`
-                flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
+                flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
                   ? 'opacity-0 max-w-0 pointer-events-none'
                   : 'opacity-100 max-w-[200px]'
@@ -382,7 +382,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                   });
                 }}
               className={`
-                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
+                group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                 ${
                   (optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
                     ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
@@ -406,7 +406,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
               {/* Text content with smooth transition */}
               <span className={`
-                flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
+                flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
                   ? 'opacity-0 max-w-0 pointer-events-none'
                   : 'opacity-100 max-w-[200px]'
@@ -444,7 +444,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                   });
                 }}
                 className={`
-                  group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
+                  group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                   ${
                     (optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
                       ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
@@ -468,7 +468,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
                 {/* Text content with smooth transition */}
                 <span className={`
-                  flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
+                  flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                   ${isCollapsed
                     ? 'opacity-0 max-w-0 pointer-events-none'
                     : 'opacity-100 max-w-[200px]'
@@ -489,7 +489,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                   });
                 }}
                 className={`
-                  group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-medium transition-none
+                  group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                   ${
                     (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
                       ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
@@ -513,7 +513,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
 
                 {/* Text content with smooth transition */}
                 <span className={`
-                  flex-1 font-medium whitespace-nowrap overflow-hidden transition-none
+                  flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                   ${isCollapsed
                     ? 'opacity-0 max-w-0 pointer-events-none'
                     : 'opacity-100 max-w-[200px]'
@@ -536,7 +536,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
           title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          <span className={`text-sm font-medium transition-none ${isCollapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[200px]'}`}>
+          <span className={`text-sm font-normal transition-none ${isCollapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[200px]'}`}>
             {isCollapsed ? '' : 'Collapse'}
           </span>
           <svg className="w-5 h-5 transition-none flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -558,7 +558,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             title={isCollapsed ? user?.displayName || 'User' : undefined}
           >
             <div className="flex-shrink-0">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-semibold transition-none">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-bold transition-none">
                 {user?.displayName?.charAt(0).toUpperCase() || 'U'}
               </div>
             </div>
@@ -571,7 +571,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
                 : 'opacity-100 max-w-[200px]'
               }
             `}>
-              <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate whitespace-nowrap">
+              <p className="text-sm font-normal text-gray-900 dark:text-gray-100 truncate whitespace-nowrap">
                 {user?.displayName || 'User'}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400 truncate whitespace-nowrap">

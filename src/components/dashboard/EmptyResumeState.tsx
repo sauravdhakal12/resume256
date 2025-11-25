@@ -37,7 +37,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
             <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
               No Archived Resumes
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-lg font-light leading-relaxed">
+            <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
               Archive resumes you&apos;re not actively using to keep your workspace organized.<br />
               You can restore them anytime.
             </p>
@@ -72,7 +72,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
           <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
             Your Canvas Awaits
           </h3>
-          <p className="text-gray-600 dark:text-gray-400 text-lg font-light leading-relaxed">
+          <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
             Begin your journey to the perfect resume.<br />
             Every masterpiece starts with a single step.
           </p>

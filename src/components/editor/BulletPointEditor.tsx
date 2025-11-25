@@ -115,20 +115,20 @@ export default function BulletPointEditor({
                     onChange={(e) => setEditingText(e.target.value)}
                     onKeyDown={handleEditKeyDown}
                     rows={2}
-                    className="w-full border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 font-medium resize-vertical text-sm border-purple-300 dark:border-purple-600 focus:ring-purple-500"
+                    className="w-full border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 font-normal resize-vertical text-sm border-purple-300 dark:border-purple-600 focus:ring-purple-500"
                   />
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={saveEdit}
-                      className="px-3 py-1 text-xs font-semibold bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200"
+                      className="px-3 py-1 text-xs font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200"
                     >
                       Save
                     </button>
                     <button
                       type="button"
                       onClick={cancelEdit}
-                      className="px-3 py-1 text-xs font-semibold bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors duration-200"
+                      className="px-3 py-1 text-xs font-bold bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors duration-200"
                     >
                       Cancel
                     </button>

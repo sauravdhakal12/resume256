@@ -45,7 +45,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                 <div>
                   <a
                     href={`mailto:${content.contact.email}`}
-                    className="transition-colors break-words font-medium"
+                    className="transition-colors break-words font-normal"
                     style={{ color: 'inherit' }}
                     onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
                     onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -54,15 +54,15 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                   </a>
                 </div>
               )}
-              {content.contact.phone && <div className="font-medium">{content.contact.phone}</div>}
-              {content.contact.location && <div className="font-medium">{content.contact.location}</div>}
+              {content.contact.phone && <div className="font-normal">{content.contact.phone}</div>}
+              {content.contact.location && <div className="font-normal">{content.contact.location}</div>}
               {content.contact.linkedin && (
                 <div>
                   <a
                     href={normalizeUrl(content.contact.linkedin)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors font-medium"
+                    className="transition-colors font-normal"
                     style={{ color: 'inherit' }}
                     onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
                     onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -77,7 +77,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                     href={normalizeUrl(content.contact.github)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors font-medium"
+                    className="transition-colors font-normal"
                     style={{ color: 'inherit' }}
                     onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
                     onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -92,7 +92,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                     href={normalizeUrl(content.contact.website)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors font-medium"
+                    className="transition-colors font-normal"
                     style={{ color: 'inherit' }}
                     onMouseEnter={(e) => e.currentTarget.style.color = colors.primaryLighter}
                     onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
@@ -222,7 +222,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                       <h3 className="text-lg font-bold text-slate-900 leading-tight">{exp.position}</h3>
                       <div className="flex justify-between items-baseline mt-1">
                         <p className="font-bold" style={{ color: colors.accentText }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
-                        <p className="text-sm text-slate-600 font-semibold whitespace-nowrap ml-4">
+                        <p className="text-sm text-slate-600 font-bold whitespace-nowrap ml-4">
                           {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                         </p>
                       </div>
@@ -243,7 +243,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                         {exp.technologies.map((tech, idx) => (
                           <span
                             key={idx}
-                            className="px-3 py-1 rounded-md text-xs font-semibold border"
+                            className="px-3 py-1 rounded-md text-xs font-bold border"
                             style={{
                               backgroundColor: colors.badgeBg,
                               color: colors.badgeText,
@@ -288,7 +288,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                     {project.technologies && project.technologies.length > 0 && (
                       <div className="mb-3 flex flex-wrap gap-2">
                         {project.technologies.map((tech, idx) => (
-                          <span key={idx} className="bg-slate-100 text-slate-800 px-3 py-1 rounded-md text-xs font-semibold border border-slate-200">
+                          <span key={idx} className="bg-slate-100 text-slate-800 px-3 py-1 rounded-md text-xs font-bold border border-slate-200">
                             {tech}
                           </span>
                         ))}
@@ -346,10 +346,10 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                     </h3>
                     <div className="flex justify-between items-baseline mt-1">
                       <p className="font-bold" style={{ color: colors.accentText }}>{edu.institution}</p>
-                      <p className="text-sm text-slate-600 font-semibold whitespace-nowrap ml-4">{edu.startDate} - {edu.endDate}</p>
+                      <p className="text-sm text-slate-600 font-bold whitespace-nowrap ml-4">{edu.startDate} - {edu.endDate}</p>
                     </div>
                     {edu.location && <p className="text-sm text-slate-600 mt-0.5">{edu.location}</p>}
-                    {edu.gpa && <p className="text-sm text-slate-700 mt-2 font-medium">GPA: {edu.gpa}</p>}
+                    {edu.gpa && <p className="text-sm text-slate-700 mt-2 font-normal">GPA: {edu.gpa}</p>}
                     {edu.achievements && edu.achievements.length > 0 && (
                       <ul className="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed">
                         {edu.achievements.map((achievement, idx) => (

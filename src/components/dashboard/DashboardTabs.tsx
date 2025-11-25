@@ -17,7 +17,7 @@ export default function DashboardTabs({ activeTab, archivedCount, onTabChange }:
       {TABS.map(tab => (
         <button
           key={tab.key}
-          className={`relative px-5 py-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-accent/30
+          className={`relative px-5 py-2 rounded-xl font-bold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-accent/30
             ${activeTab === tab.key ? 'bg-gradient-accent text-white shadow-lg scale-105' : 'bg-white/70 dark:bg-gray-800/70 text-gray-900 dark:text-gray-100 hover:bg-brand-accent-bg dark:hover:bg-brand-accent-bg-dark/30'}`}
           aria-current={activeTab === tab.key ? 'page' : undefined}
           onClick={() => onTabChange(tab.key as 'all' | 'archived')}

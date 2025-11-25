@@ -135,7 +135,7 @@ export default function ShareLinksModal({
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+              <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                 Share Links
               </h2>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -186,7 +186,7 @@ export default function ShareLinksModal({
                 )}
                 <button
                   onClick={handleCreateLink}
-                  className="px-4 py-2 text-sm bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg whitespace-nowrap transition-colors font-medium"
+                  className="px-4 py-2 text-sm bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg whitespace-nowrap transition-colors font-normal"
                 >
                   {showAliasInput ? 'Create Link' : '+ New Link'}
                 </button>
@@ -244,7 +244,7 @@ export default function ShareLinksModal({
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
                             {link.label && (
-                              <div className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
+                              <div className="text-sm font-normal text-gray-900 dark:text-gray-100 mb-1">
                                 {link.label}
                               </div>
                             )}
@@ -291,7 +291,7 @@ export default function ShareLinksModal({
                                   window.open(fullUrl, '_blank');
                                 }
                               }}
-                              className="flex-1 px-4 py-2 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                              className="flex-1 px-4 py-2 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-normal rounded-lg transition-colors flex items-center justify-center gap-2"
                               title="Open link in new tab"
                             >
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -302,7 +302,7 @@ export default function ShareLinksModal({
 
                             <button
                               onClick={() => handleCopyLink(link.token)}
-                              className="flex-1 px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                              className="flex-1 px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-white text-sm font-normal rounded-lg transition-colors flex items-center justify-center gap-2"
                               title="Copy link to clipboard"
                             >
                               {copiedToken === link.token ? (
@@ -347,7 +347,7 @@ export default function ShareLinksModal({
           <div className="p-6 border-t border-gray-200 dark:border-gray-700">
             <button
               onClick={onClose}
-              className="w-full px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg transition-colors font-medium"
+              className="w-full px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg transition-colors font-normal"
             >
               Close
             </button>

@@ -38,7 +38,7 @@ export default function SortableNavItem({
       onClick={onClick}
       type="button"
       className={`
-        group relative flex items-center gap-2 w-full rounded-lg text-xs font-medium
+        group relative flex items-center gap-2 w-full rounded-lg text-xs font-normal
         transition-all duration-200 cursor-grab active:cursor-grabbing
         ${isDragging ? 'opacity-50 z-50' : ''}
         ${
