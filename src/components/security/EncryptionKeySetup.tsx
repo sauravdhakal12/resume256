@@ -379,18 +379,10 @@ export default function EncryptionKeySetup({
   if (mode === 'generate') {
     return (
       <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
-        {/* Animated background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5 animate-pulse pointer-events-none"></div>
-
-        {/* Floating gradient orbs */}
-        <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-br from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-10 right-10 w-40 h-40 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-
         <div className="relative flex flex-col items-center space-y-6">
-          {/* Premium icon with animation */}
+          {/* Premium icon */}
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur-xl opacity-30 animate-pulse"></div>
-            <div className="relative w-28 h-28 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl flex items-center justify-center shadow-2xl transform hover:scale-110 transition-transform duration-500 hover:rotate-6">
+            <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
               <svg
                 className="w-14 h-14 text-white"
                 fill="none"
@@ -446,7 +438,6 @@ export default function EncryptionKeySetup({
           <div className="max-w-2xl w-full mx-4">
             <div className="relative">
               <Textarea
-                label="Your Encryption Key"
                 value={generatedKey}
                 readOnly
                 rows={4}
@@ -486,7 +477,7 @@ export default function EncryptionKeySetup({
             <Button
               onClick={handleConfirmGenerate}
               disabled={!confirmed}
-              variant="accent"
+              variant="primary"
               size="lg"
               loading={loading}
               icon={
