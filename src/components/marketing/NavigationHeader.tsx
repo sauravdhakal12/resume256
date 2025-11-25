@@ -17,7 +17,7 @@ export default function NavigationHeader({
   rightContent,
 }: NavigationHeaderProps) {
   return (
-    <div className="relative bg-gradient-to-r from-brand-primary via-brand-primary-hover to-brand-secondary dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 px-6 py-6 border-b border-brand-primary-dark/50 dark:border-gray-700 shadow-xl overflow-hidden">
+    <div className="relative bg-gradient-to-r from-blue-500 via-purple-500 to-purple-600 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 px-6 py-6 border-b border-purple-700/50 dark:border-gray-700 shadow-xl overflow-hidden">
       {/* Decorative background pattern */}
       <div className="absolute inset-0 opacity-10 dark:opacity-5">
         <div className="absolute inset-0" style={{

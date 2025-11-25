@@ -120,12 +120,11 @@ function DemoPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-white via-purple-50/30 to-purple-50/40 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
       {/* Header */}
       <NavigationHeader
         title="Resume256 Demo"
         backHref={fromDashboard ? "/dashboard" : "/"}
-        subtitle={`Choose from ${TEMPLATE_METADATA.length} professional templates • Click to preview`}
         rightContent={
           <div className="text-white/80 text-sm">
             <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
