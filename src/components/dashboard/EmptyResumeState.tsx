@@ -54,8 +54,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
       <div className="relative flex flex-col items-center space-y-6">
         {/* Premium icon */}
         <div className="relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur-xl opacity-30"></div>
-          <div className="relative w-28 h-28 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl flex items-center justify-center shadow-2xl transform hover:scale-110 transition-transform duration-500 hover:rotate-6">
+          <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
             <svg className="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
@@ -73,7 +72,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
         </div>
 
         <Button
-          variant="accent"
+          variant="primary"
           size="lg"
           href="/dashboard/resumes/new"
           className="mt-4"
