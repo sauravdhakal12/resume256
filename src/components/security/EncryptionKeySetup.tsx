@@ -275,33 +275,35 @@ export default function EncryptionKeySetup({
               </div>
             </div>
 
-            <div className="space-y-3 max-w-md">
-              <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
-                Secure Your Resumes
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
-                Your resume data will be encrypted in your browser before being sent to the server.<br />
-                You need an encryption key to access your data.
-              </p>
-            </div>
+            <div className="space-y-4 max-w-md">
+              <div className="space-y-3">
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
+                  Secure Your Resumes
+                </h2>
+                <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
+                  Your resume data will be encrypted in your browser before being sent to the server.<br />
+                  You need an encryption key to access your data.
+                </p>
+              </div>
 
-            {hasExistingResumes && (
-              <div className="mb-2 p-4 bg-warning-bg dark:bg-warning-bg-dark/20 border-2 border-warning rounded-lg max-w-md w-full">
-                <div className="flex items-start gap-2">
-                  <svg className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
-                  <div className="text-left">
-                    <p className="text-sm font-bold text-foreground mb-1">
-                      ⚠️ You have existing resumes!
-                    </p>
-                    <p className="text-sm text-foreground">
-                      <strong>Do NOT generate a new key.</strong> Import your existing key to access your resumes.
-                    </p>
+              {hasExistingResumes && (
+                <div className="p-4 bg-blue-50/50 dark:bg-blue-900/10 border border-blue-200/50 dark:border-blue-800/30 rounded-lg">
+                  <div className="flex items-start gap-2">
+                    <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div className="text-left">
+                      <p className="text-sm font-bold text-foreground mb-1">
+                        You have existing resumes
+                      </p>
+                      <p className="text-sm text-muted">
+                        Import your existing key to access your resumes.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 px-4 mt-2">
               <Button
@@ -334,26 +336,23 @@ export default function EncryptionKeySetup({
               )}
 
               {hasExistingResumes && (
-                <details className="max-w-md w-full">
-                  <summary className="cursor-pointer text-sm text-muted hover:text-foreground font-normal py-2 text-center">
-                    Advanced: Generate New Key (Not Recommended)
-                  </summary>
-                  <div className="mt-2 p-3 bg-danger-bg dark:bg-danger-bg-dark/20 border border-danger rounded-lg">
-                    <p className="text-xs text-foreground mb-2">
-                      ⚠️ <strong>Warning:</strong> This will make your existing resumes permanently inaccessible!
+                <div className="max-w-md w-full mt-4">
+                  <div className="p-3 bg-gray-50/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/30 rounded-lg">
+                    <p className="text-xs text-muted mb-3 text-center">
+                      Need to start fresh? Generating a new key will make existing resumes inaccessible.
                     </p>
                     <Button
                       onClick={handleGenerateKey}
-                      variant="danger"
+                      variant="ghost"
                       size="md"
                       fullWidth
                       loading={loading}
                     >
-                      I Understand - Generate New Key
+                      Generate New Key
                     </Button>
+                  </div>
                 </div>
-              </details>
-            )}
+              )}
 
             {onCancel && (
               <Button
