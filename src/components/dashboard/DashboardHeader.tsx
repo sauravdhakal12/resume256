@@ -19,7 +19,7 @@ export default function DashboardHeader({
       {/* Decorative gradient background */}
       <div className="absolute inset-0 bg-gradient-to-r from-brand-primary/5 via-brand-accent/5 to-brand-secondary/5 rounded-3xl blur-3xl -z-10 pointer-events-none"></div>
 
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-6 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl px-8 py-6 border border-white/20 dark:border-gray-700/50 shadow-xl">
+      <div className="flex justify-between items-center gap-6 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl px-8 py-6 border border-white/20 dark:border-gray-700/50 shadow-xl">
         <div className="flex-1">
           <h2 className="text-3xl font-bold bg-gradient-to-r from-foreground via-foreground/90 to-foreground bg-clip-text text-transparent tracking-tight">
             Your Resumes
@@ -27,7 +27,7 @@ export default function DashboardHeader({
         </div>
 
         {/* Premium Action Buttons */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex gap-3">
           <Button
             variant="primary"
             size="sm"

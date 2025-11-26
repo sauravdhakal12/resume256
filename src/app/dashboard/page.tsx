@@ -221,7 +221,7 @@ export default function AdminDashboard() {
       {displayedResumes.length === 0 && hasKey ? (
         <EmptyResumeState variant={activeTab} />
       ) : displayedResumes.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-fade-in">
+        <div className="grid lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-fade-in">
           {displayedResumes.map((resume, index) => (
             <div
               key={resume.id}

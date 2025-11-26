@@ -489,7 +489,7 @@ export default function UIShowcasePage() {
         <div className="mb-12">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
-              <h1 className="text-4xl sm:text-5xl font-bold mb-4 tracking-tight tracking-tight">
+              <h1 className="text-5xl font-bold mb-4 tracking-tight">
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
                   UI Library
                 </span>

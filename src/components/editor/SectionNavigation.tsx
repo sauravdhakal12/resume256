@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useScrollSpy } from '@/lib/hooks/use-scroll-spy';
 import { ResumeContent, Experience, Education, Project } from '@/lib/types';
 import DashboardLogo from '@/components/dashboard/DashboardLogo';
-import { DndContext, closestCenter, DragEndEvent, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { DndContext, closestCenter, DragEndEvent, MouseSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import SortableNavItem from './SortableNavItem';
 
@@ -23,21 +23,6 @@ interface SectionNavigationProps {
    * Resume content to calculate counts for nested sections
    */
   content?: ResumeContent;
-
-  /**
-   * Mobile mode - renders as a modal overlay
-   */
-  mobileMode?: boolean;
-
-  /**
-   * Mobile menu open state (only used in mobile mode)
-   */
-  isMobileOpen?: boolean;
-
-  /**
-   * Callback to close mobile menu
-   */
-  onMobileClose?: () => void;
 
   /**
    * Callback when items are reordered via drag and drop
@@ -78,9 +63,6 @@ export default function SectionNavigation({
   isCollapsed,
   onToggle,
   content,
-  mobileMode = false,
-  isMobileOpen = false,
-  onMobileClose,
   onReorder,
   onAddItem,
 }: SectionNavigationProps) {
@@ -90,17 +72,11 @@ export default function SectionNavigation({
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0 });
   const navContainerRef = useRef<HTMLDivElement | null>(null);
 
-  // Drag and drop sensors
+  // Drag and drop sensors (desktop only)
   const sensors = useSensors(
     useSensor(MouseSensor, {
       activationConstraint: {
         distance: 5,
-      },
-    }),
-    useSensor(TouchSensor, {
-      activationConstraint: {
-        delay: 100,
-        tolerance: 5,
       },
     })
   );
@@ -222,28 +198,22 @@ export default function SectionNavigation({
 
   const handleSectionClick = (sectionId: string) => {
     scrollToSection(sectionId);
-    // Close mobile menu after navigation
-    if (mobileMode && onMobileClose) {
-      onMobileClose();
-    }
   };
 
-  // Update indicator position when active section changes (desktop)
+  // Update indicator position when active section changes
   useEffect(() => {
-    if (mobileMode) return;
-    
     // Find the parent section index (not nested item)
-    const activeIndex = sections.findIndex(s => 
+    const activeIndex = sections.findIndex(s =>
       s.id === activeSection || s.items?.some(item => item.id === activeSection)
     );
-    
+
     if (activeIndex === -1) return;
-    
+
     const button = sectionRefs.current[activeIndex];
     const container = navContainerRef.current;
-    
+
     if (!button || !container) return;
-    
+
     const containerRect = container.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
 
@@ -251,7 +221,7 @@ export default function SectionNavigation({
       top: buttonRect.top - containerRect.top,
       height: buttonRect.height,
     });
-  }, [activeSection, mobileMode, expandedSections, sections]);
+  }, [activeSection, expandedSections, sections]);
 
   // Render a navigation section with optional nested items
   const renderNavSection = (section: NavSection, isCollapsed = false, sectionIndex?: number) => {
@@ -421,121 +391,17 @@ export default function SectionNavigation({
     );
   };
 
-  // Mobile mode - render as overlay drawer
-  if (mobileMode) {
-    return (
-      <>
-        {/* Backdrop */}
-        {isMobileOpen && (
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
-            onClick={onMobileClose}
-          />
-        )}
-
-        {/* Mobile Drawer */}
-        <aside
-          className={`
-            fixed top-0 left-0 bottom-0 w-64
-            bg-gradient-to-b from-white via-purple-50/30 to-white dark:from-gray-900 dark:via-purple-900/10 dark:to-gray-900
-            border-r border-purple-200/50 dark:border-purple-700/30 
-            flex flex-col
-            z-50
-            transform transition-transform duration-300 ease-in-out
-            lg:hidden
-            ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'}
-          `}
-        >
-          {/* Gradient accent */}
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 opacity-60"></div>
-
-          {/* Header with logo and close button */}
-          <div className="flex-shrink-0 px-4 py-4 border-b border-purple-200/50 dark:border-purple-700/30">
-            <div className="flex items-center justify-between">
-              <DashboardLogo size="sm" showText={true} />
-              <button
-                onClick={onMobileClose}
-                className="p-2 rounded-lg hover:bg-purple-100/50 dark:hover:bg-purple-900/30 text-gray-600 dark:text-gray-400 transition-colors"
-                aria-label="Close menu"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Navigation Items */}
-          <nav className="flex-1 pt-4 px-3 space-y-1 overflow-y-auto">
-            {sections.map((section) => {
-              const isActive = activeSection === section.id;
-              return (
-                <button
-                  key={section.id}
-                  onClick={() => handleSectionClick(section.id)}
-                  className={`
-                    group relative flex items-center w-full px-4 py-3 rounded-xl text-sm font-normal 
-                    transition-all duration-300 ease-in-out
-                    ${
-                      isActive
-                        ? 'bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/40 dark:to-indigo-900/40 text-purple-700 dark:text-purple-300 shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 scale-[1.02]'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 dark:hover:from-purple-900/20 dark:hover:to-indigo-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
-                    }
-                  `}
-                >
-                  <div
-                    className={`
-                      absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 
-                      bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 
-                      rounded-r-full shadow-lg shadow-purple-500/50
-                      transition-all duration-300
-                      ${isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}
-                    `}
-                  ></div>
-
-                  <span
-                    className={`
-                      flex-shrink-0 mr-3.5 transition-all duration-300
-                      ${
-                        isActive
-                          ? 'text-purple-600 dark:text-purple-400 scale-110'
-                          : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
-                      }
-                    `}
-                  >
-                    {section.icon}
-                  </span>
-
-                  <span className="flex-1 text-left font-normal">
-                    {section.label}
-                  </span>
-
-                  {section.count !== undefined && section.count > 0 && (
-                    <span className="ml-auto flex-shrink-0 min-w-[20px] h-5 px-1.5 flex items-center justify-center bg-gradient-to-br from-purple-500 to-indigo-500 text-white text-xs font-bold rounded-full shadow-md shadow-purple-500/30">
-                      {section.count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        </aside>
-      </>
-    );
-  }
-
-  // Desktop mode - fixed sidebar
+  // Desktop sidebar
   return (
     <aside
       className={`
         ${isCollapsed ? 'w-20' : 'w-64'}
         bg-gradient-to-b from-white via-purple-50/30 to-white dark:from-gray-900 dark:via-purple-900/10 dark:to-gray-900
-        border-r border-purple-200/50 dark:border-purple-700/30 
-        flex flex-col h-screen 
+        border-r border-purple-200/50 dark:border-purple-700/30
+        flex flex-col h-screen
         fixed left-0 top-0 z-40
         transition-[width] duration-300 ease-in-out
         overflow-hidden
-        hidden lg:flex
       `}
     >
       {/* Gradient accent on left edge */}

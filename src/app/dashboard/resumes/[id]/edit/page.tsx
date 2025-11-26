@@ -36,7 +36,6 @@ export default function EditResumePage() {
 
   // Section navigation sidebar state
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Resume editor logic with SWR optimization
   const {
@@ -241,7 +240,7 @@ export default function EditResumePage() {
 
   return (
     <div className="h-screen flex bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
-      {/* Desktop Section Navigation Sidebar */}
+      {/* Section Navigation Sidebar */}
       <SectionNavigation
         isCollapsed={sidebarCollapsed}
         onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -250,46 +249,15 @@ export default function EditResumePage() {
         onAddItem={handleAddItem}
       />
 
-      {/* Mobile Section Navigation Drawer */}
-      <SectionNavigation
-        isCollapsed={false}
-        onToggle={() => {}}
-        content={previewContent || undefined}
-        mobileMode={true}
-        isMobileOpen={mobileMenuOpen}
-        onMobileClose={() => setMobileMenuOpen(false)}
-        onReorder={handleReorder}
-        onAddItem={handleAddItem}
-      />
-
       {/* Main Content Area */}
-      <div 
+      <div
         className={`flex-1 flex flex-col transition-all duration-300 ${
-          sidebarCollapsed ? 'lg:ml-20' : 'lg:ml-64'
+          sidebarCollapsed ? 'ml-20' : 'ml-64'
         }`}
       >
-        {/* Mobile Menu Button - Fixed bottom-left */}
-        <button
-          onClick={() => setMobileMenuOpen(true)}
-          className="
-            fixed bottom-6 z-50 lg:hidden
-            left-6
-            w-14 h-14 
-            bg-gradient-to-br from-purple-600 to-indigo-600 
-            hover:from-purple-700 hover:to-indigo-700
-            text-white rounded-full shadow-2xl shadow-purple-500/50
-            flex items-center justify-center
-            transition-all duration-300 hover:scale-110
-          "
-          aria-label="Open section menu"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
 
       {/* Premium Header */}
-      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 py-5 sticky top-0 z-50 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
+      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-6 py-5 sticky top-0 z-50 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
         {/* Floating Action Buttons */}
         <div className="absolute top-full mt-6 right-6 flex flex-col gap-3">
           {/* Preview Button */}
