@@ -39,7 +39,7 @@ export default function MobileNotSupported({ children }: { children: React.React
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-purple-200/50 dark:border-purple-700/30 p-8 text-center">
             {/* Logo */}
             <div className="flex justify-center mb-8">
-              <DashboardLogo size="lg" showText={true} />
+              <DashboardLogo size="lg" showText={false} />
             </div>
 
             {/* Message */}
