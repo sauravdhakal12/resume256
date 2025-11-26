@@ -3,11 +3,27 @@
 import { useEffect, useState } from 'react';
 import DashboardLogo from './DashboardLogo';
 
+interface MobileNotSupportedProps {
+  children: React.ReactNode;
+  /**
+   * Custom title for the blocking screen (default: "Desktop Only")
+   */
+  title?: string;
+  /**
+   * Custom message for the blocking screen
+   */
+  message?: string;
+}
+
 /**
  * Component that detects mobile devices and shows a "not supported" message
  * Blocks access to the dashboard on mobile devices
  */
-export default function MobileNotSupported({ children }: { children: React.ReactNode }) {
+export default function MobileNotSupported({
+  children,
+  title = "Desktop Only",
+  message = "Resume256 dashboard is designed for desktop use only. Please access this application from a desktop or laptop computer for the best experience."
+}: MobileNotSupportedProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [isClient, setIsClient] = useState(false);
 
@@ -44,10 +60,10 @@ export default function MobileNotSupported({ children }: { children: React.React
 
             {/* Message */}
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-              Desktop Only
+              {title}
             </h1>
             <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-              Resume256 dashboard is designed for desktop use only. Please access this application from a desktop or laptop computer for the best experience.
+              {message}
             </p>
 
             {/* Info */}

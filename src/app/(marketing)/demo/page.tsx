@@ -13,6 +13,7 @@ import NavigationHeader from '@/components/marketing/NavigationHeader';
 import TemplatePreviewGrid from '@/components/templates/components/TemplatePreviewGrid';
 import TemplateInfoPanel from '@/components/templates/components/TemplateInfoPanel';
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
+import MobileNotSupported from '@/components/dashboard/MobileNotSupported';
 
 function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: ResumeTheme; colorScheme: string }) {
   const [downloading, setDownloading] = useState(false);
@@ -120,61 +121,66 @@ function DemoPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-purple-50/30 to-purple-50/40 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
-      {/* Header */}
-      <NavigationHeader
-        title="Resume256 Demo"
-        backHref={fromDashboard ? "/dashboard" : "/"}
-        rightContent={
-          <div className="text-white/80 text-sm">
-            <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
-              <span className="font-bold text-white">{TEMPLATE_METADATA.length}</span> Templates
+    <MobileNotSupported
+      title="Desktop Required"
+      message="Resume256 demo is optimized for desktop viewing. Please access this page from a desktop or laptop computer to explore our resume templates."
+    >
+      <div className="min-h-screen bg-gradient-to-br from-white via-purple-50/30 to-purple-50/40 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
+        {/* Header */}
+        <NavigationHeader
+          title="Resume256 Demo"
+          backHref={fromDashboard ? "/dashboard" : "/"}
+          rightContent={
+            <div className="text-white/80 text-sm">
+              <div className="px-3 py-1.5 bg-white/10 rounded-lg backdrop-blur-sm border border-white/20">
+                <span className="font-bold text-white">{TEMPLATE_METADATA.length}</span> Templates
+              </div>
             </div>
+          }
+        />
+
+        {/* Floating Download Button - DEV mode only (controlled by PDF_DEMO feature flag) */}
+        {isFeatureEnabled(Feature.PDF_DEMO) && (
+          <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
+        )}
+
+        {/* Main Content - Vertical Layout */}
+        <div className="flex h-[calc(100vh-120px)]">
+          {/* Left Sidebar - Vertical Template Scroller */}
+          <div className="w-72 flex-shrink-0 border-r border-border bg-surface/50 backdrop-blur-sm">
+            <TemplatePreviewGrid
+              selectedTheme={selectedTheme}
+              onSelectTheme={setSelectedTheme}
+              vertical={true}
+            />
           </div>
-        }
-      />
 
-      {/* Floating Download Button - DEV mode only (controlled by PDF_DEMO feature flag) */}
-      {isFeatureEnabled(Feature.PDF_DEMO) && (
-        <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
-      )}
+          {/* Right Side - Template Preview */}
+          <div className="flex-1 overflow-auto bg-background">
+            <div className="p-8">
+              {/* Template Info Panel */}
+              <div className="max-w-4xl mx-auto mb-6">
+                <TemplateInfoPanel theme={selectedTheme} />
+              </div>
 
-      {/* Main Content - Vertical Layout */}
-      <div className="flex h-[calc(100vh-120px)]">
-        {/* Left Sidebar - Vertical Template Scroller */}
-        <div className="w-72 flex-shrink-0 border-r border-border bg-surface/50 backdrop-blur-sm">
-          <TemplatePreviewGrid
-            selectedTheme={selectedTheme}
-            onSelectTheme={setSelectedTheme}
-            vertical={true}
-          />
-        </div>
+              {/* Horizontal Color Scheme Selector - Demo Only */}
+              <div className="mb-6 max-w-4xl mx-auto">
+                <HorizontalColorSchemePicker
+                  templateTheme={selectedTheme}
+                  selectedScheme={colorScheme}
+                  onSchemeChange={setColorScheme}
+                />
+              </div>
 
-        {/* Right Side - Template Preview */}
-        <div className="flex-1 overflow-auto bg-background">
-          <div className="p-8">
-            {/* Template Info Panel */}
-            <div className="max-w-4xl mx-auto mb-6">
-              <TemplateInfoPanel theme={selectedTheme} />
-            </div>
-
-            {/* Horizontal Color Scheme Selector - Demo Only */}
-            <div className="mb-6 max-w-4xl mx-auto">
-              <HorizontalColorSchemePicker
-                templateTheme={selectedTheme}
-                selectedScheme={colorScheme}
-                onSchemeChange={setColorScheme}
-              />
-            </div>
-
-            {/* Template Preview */}
-            <div className="flex items-center justify-center">
-              {renderTemplate(selectedTheme)}
+              {/* Template Preview */}
+              <div className="flex items-center justify-center">
+                {renderTemplate(selectedTheme)}
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </MobileNotSupported>
   );
 }
 
