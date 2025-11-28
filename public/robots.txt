@@ -1,0 +1,29 @@
+# Resume256 - Robots.txt
+# https://www.robotstxt.org/
+
+# Allow all crawlers
+User-agent: *
+
+# Allow public pages
+Allow: /
+Allow: /demo
+Allow: /how-it-works
+Allow: /privacy
+Allow: /terms
+
+# Disallow private and dynamic routes
+Disallow: /dashboard
+Disallow: /dashboard/*
+Disallow: /r/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /handler/
+Disallow: /pdf-render/
+Disallow: /preview-render/
+Disallow: /account-status
+Disallow: /verify-access
+Disallow: /request-access
+
+# Sitemap location
+Sitemap: https://resume256.com/sitemap.xml
+
