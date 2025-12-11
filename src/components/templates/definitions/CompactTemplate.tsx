@@ -164,6 +164,42 @@ export default function CompactTemplate({ content }: TemplateProps) {
                         <span className="font-bold">Tech:</span> {exp.technologies.join(', ')}
                       </p>
                     )}
+                    {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
+                      <div className="mt-1.5 text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1 leading-relaxed">
+                        {exp.teamSize && (
+                          <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
+                        )}
+                        {exp.appSize && (
+                          <span><span className="font-bold">Scale:</span> {exp.appSize}</span>
+                        )}
+                        {exp.companyUrl && (
+                          <span>
+                            <span className="font-bold">Contract:</span>{' '}
+                            <a 
+                              href={normalizeUrl(exp.companyUrl)} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="hover:underline text-slate-700"
+                            >
+                              {exp.companyUrl}
+                            </a>
+                          </span>
+                        )}
+                        {exp.projectUrl && (
+                          <span>
+                            <span className="font-bold">Project:</span>{' '}
+                            <a 
+                              href={normalizeUrl(exp.projectUrl)} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="hover:underline text-slate-700"
+                            >
+                              {exp.projectUrl}
+                            </a>
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

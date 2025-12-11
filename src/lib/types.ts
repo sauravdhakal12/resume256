@@ -54,6 +54,10 @@ export interface Experience {
   current: boolean;
   description: string[];
   technologies?: string[];
+  teamSize?: number;
+  companyUrl?: string;
+  appSize?: string;
+  projectUrl?: string;
 }
 
 export interface Skills {

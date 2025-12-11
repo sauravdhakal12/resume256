@@ -54,7 +54,11 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
           generateString(140, 33),
           generateString(130, 34)
         ],
-        technologies: [generateString(7, 35), generateString(12, 36), generateString(12, 37), generateString(8, 38), generateString(6, 39), generateString(8, 40)]
+        technologies: [generateString(7, 35), generateString(12, 36), generateString(12, 37), generateString(8, 38), generateString(6, 39), generateString(8, 40)],
+        teamSize: 12,
+        companyUrl: 'https://acmecorp.com',
+        appSize: '500+ screens',
+        projectUrl: 'https://app.acmecorp.com'
       },
       {
         id: 'exp-2',
@@ -70,7 +74,10 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
           generateString(100, 46),
           generateString(100, 47)
         ],
-        technologies: [generateString(7, 48), generateString(12, 49), generateString(12, 50), generateString(8, 51), generateString(6, 52)]
+        technologies: [generateString(7, 48), generateString(12, 49), generateString(12, 50), generateString(8, 51), generateString(6, 52)],
+        teamSize: 8,
+        companyUrl: 'https://techstartup.io',
+        appSize: '200K users'
       },
       {
         id: 'exp-3',
@@ -85,7 +92,10 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
           generateString(80, 57),
           generateString(70, 58)
         ],
-        technologies: [generateString(12, 59), generateString(6, 60), generateString(12, 61), generateString(8, 62), generateString(12, 63)]
+        technologies: [generateString(12, 59), generateString(6, 60), generateString(12, 61), generateString(8, 62), generateString(12, 63)],
+        teamSize: 5,
+        appSize: '50 screens',
+        projectUrl: 'https://github.com/sample/project'
       }
     ],
     education: [
@@ -155,7 +165,11 @@ export const demoResumeContent: ResumeContent = {
         'Mentored team of 5 junior engineers, conducting code reviews and technical training sessions',
         'Reduced API response time by 60% through database optimization and caching strategies'
       ],
-      technologies: ['React', 'Node.js', 'PostgreSQL', 'Redis', 'AWS', 'Docker']
+      technologies: ['React', 'Node.js', 'PostgreSQL', 'Redis', 'AWS', 'Docker'],
+      teamSize: 12,
+      companyUrl: 'https://acmecorp.com',
+      appSize: '500+ screens',
+      projectUrl: 'https://app.acmecorp.com'
     },
     {
       id: 'exp-2',
@@ -171,7 +185,10 @@ export const demoResumeContent: ResumeContent = {
         'Implemented automated testing suite achieving 85% code coverage',
         'Collaborated with product team to define technical requirements and roadmap'
       ],
-      technologies: ['React', 'Express', 'MongoDB', 'Jest', 'AWS']
+      technologies: ['React', 'Express', 'MongoDB', 'Jest', 'AWS'],
+      teamSize: 8,
+      companyUrl: 'https://techstartup.io',
+      appSize: '200K users'
     },
     {
       id: 'exp-3',
@@ -186,7 +203,10 @@ export const demoResumeContent: ResumeContent = {
         'Created responsive websites using HTML, CSS, JavaScript, and PHP',
         'Participated in daily standups and sprint planning meetings'
       ],
-      technologies: ['JavaScript', 'PHP', 'WordPress', 'MySQL', 'jQuery']
+      technologies: ['JavaScript', 'PHP', 'WordPress', 'MySQL', 'jQuery'],
+      teamSize: 5,
+      appSize: '50 screens',
+      projectUrl: 'https://github.com/digitalagency/portfolio'
     }
   ],
   education: [

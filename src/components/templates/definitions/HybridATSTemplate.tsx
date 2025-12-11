@@ -131,6 +131,44 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
                   <span className="font-bold" style={{ color: colors.primary }}>Technologies:</span> {exp.technologies.join(', ')}
                 </div>
               )}
+              {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
+                <div className="mt-2 text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+                  {exp.teamSize && (
+                    <span><span className="font-bold" style={{ color: colors.primary }}>Team:</span> {exp.teamSize}</span>
+                  )}
+                  {exp.appSize && (
+                    <span><span className="font-bold" style={{ color: colors.primary }}>Scale:</span> {exp.appSize}</span>
+                  )}
+                  {exp.companyUrl && (
+                    <span>
+                      <span className="font-bold" style={{ color: colors.primary }}>Contract:</span>{' '}
+                      <a 
+                        href={normalizeUrl(exp.companyUrl)} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        style={{ color: colors.accent }}
+                        className="hover:underline"
+                      >
+                        {exp.companyUrl}
+                      </a>
+                    </span>
+                  )}
+                  {exp.projectUrl && (
+                    <span>
+                      <span className="font-bold" style={{ color: colors.primary }}>Project:</span>{' '}
+                      <a 
+                        href={normalizeUrl(exp.projectUrl)} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        style={{ color: colors.accent }}
+                        className="hover:underline"
+                      >
+                        {exp.projectUrl}
+                      </a>
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -254,6 +254,44 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                     ))}
                   </div>
                 )}
+                {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
+                  <div className="mt-3 text-xs font-mono flex flex-wrap gap-x-3 gap-y-1" style={{ color: colors.text }}>
+                    {exp.teamSize && (
+                      <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
+                    )}
+                    {exp.appSize && (
+                      <span><span className="font-bold">Scale:</span> {exp.appSize}</span>
+                    )}
+                    {exp.companyUrl && (
+                      <span>
+                        <span className="font-bold">Contract:</span>{' '}
+                        <a 
+                          href={normalizeUrl(exp.companyUrl)} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          style={{ color: colors.primary }}
+                          className="hover:underline"
+                        >
+                          {exp.companyUrl}
+                        </a>
+                      </span>
+                    )}
+                    {exp.projectUrl && (
+                      <span>
+                        <span className="font-bold">Project:</span>{' '}
+                        <a 
+                          href={normalizeUrl(exp.projectUrl)} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          style={{ color: colors.primary }}
+                          className="hover:underline"
+                        >
+                          {exp.projectUrl}
+                        </a>
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>

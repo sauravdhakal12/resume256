@@ -105,6 +105,42 @@ export default function ClassicATSTemplate({ content }: TemplateProps) {
                   </li>
                 ))}
               </ul>
+              {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
+                <div className="mt-2 text-sm text-black ml-4 flex flex-wrap gap-x-3 gap-y-1">
+                  {exp.teamSize && (
+                    <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
+                  )}
+                  {exp.appSize && (
+                    <span><span className="font-bold">Scale:</span> {exp.appSize}</span>
+                  )}
+                  {exp.companyUrl && (
+                    <span>
+                      <span className="font-bold">Contract:</span>{' '}
+                      <a 
+                        href={normalizeUrl(exp.companyUrl)} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="underline"
+                      >
+                        {exp.companyUrl}
+                      </a>
+                    </span>
+                  )}
+                  {exp.projectUrl && (
+                    <span>
+                      <span className="font-bold">Project:</span>{' '}
+                      <a 
+                        href={normalizeUrl(exp.projectUrl)} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="underline"
+                      >
+                        {exp.projectUrl}
+                      </a>
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
