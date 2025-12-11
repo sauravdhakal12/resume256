@@ -2,7 +2,7 @@
 
 import React, { useRef, Suspense } from 'react';
 import { ResumeTheme } from '@/lib/types';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { getDemoContentForTemplate } from '@/lib/demo-personas';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
 import Loading from '@/components/common/Loading';
@@ -72,7 +72,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
                   transformOrigin: 'top center'
                 }}
               >
-                {React.createElement(getTemplateComponent(theme), { content: demoResumeContent })}
+                {React.createElement(getTemplateComponent(theme), { content: getDemoContentForTemplate(theme) })}
               </div>
             </Suspense>
           ) : (

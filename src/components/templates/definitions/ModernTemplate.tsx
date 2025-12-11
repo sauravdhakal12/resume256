@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -11,6 +13,8 @@ interface TemplateProps {
 export default function ModernTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to ocean if not specified)
   const colors = getColorScheme('modern', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('modern');
+  
   return (
     <div
       className="max-w-4xl mx-auto bg-white p-10 shadow-xl"
@@ -27,38 +31,55 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
           backgroundClip: 'padding-box'
         }}
       >
-        <h1 className="text-[2.75rem] font-bold mb-1 tracking-tight leading-tight">{content.contact.name}</h1>
-        {content.contact.title && (
-          <p className="text-lg opacity-90 mb-3 font-medium">{content.contact.title}</p>
-        )}
-        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-          {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:opacity-80 transition-opacity font-normal">
-              {content.contact.email}
-            </a>
-          )}
-          {content.contact.phone && <span className="font-normal">{content.contact.phone}</span>}
-          {content.contact.location && <span className="font-normal">{content.contact.location}</span>}
-          {content.contact.linkedin && (
-            <a
-              href={normalizeUrl(content.contact.linkedin)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:opacity-80 transition-opacity font-normal"
-            >
-              {formatUrlForDisplay(content.contact.linkedin)}
-            </a>
-          )}
-          {content.contact.github && (
-            <a
-              href={normalizeUrl(content.contact.github)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:opacity-80 transition-opacity font-normal"
-            >
-              {formatUrlForDisplay(content.contact.github)}
-            </a>
-          )}
+        <div className="flex items-center justify-between gap-6">
+          <div className="flex-1">
+            <h1 className="text-[2.75rem] font-bold mb-1 tracking-tight leading-tight">{content.contact.name}</h1>
+            {content.contact.title && (
+              <p className="text-lg opacity-90 mb-3 font-medium">{content.contact.title}</p>
+            )}
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {content.contact.email && (
+                <a href={`mailto:${content.contact.email}`} className="hover:opacity-80 transition-opacity font-normal">
+                  {content.contact.email}
+                </a>
+              )}
+              {content.contact.phone && <span className="font-normal">{content.contact.phone}</span>}
+              {content.contact.location && <span className="font-normal">{content.contact.location}</span>}
+              {content.contact.linkedin && (
+                <a
+                  href={normalizeUrl(content.contact.linkedin)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:opacity-80 transition-opacity font-normal"
+                >
+                  {formatUrlForDisplay(content.contact.linkedin)}
+                </a>
+              )}
+              {content.contact.github && (
+                <a
+                  href={normalizeUrl(content.contact.github)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:opacity-80 transition-opacity font-normal"
+                >
+                  {formatUrlForDisplay(content.contact.github)}
+                </a>
+              )}
+            </div>
+          </div>
+          {/* Profile Photo */}
+          <ProfilePhotoDisplay
+            photo={content.contact.profilePhoto}
+            name={content.contact.name}
+            config={photoConfig}
+            showPlaceholder={true}
+            placeholderPrimaryColor={colors.sidebarBgFrom}
+            placeholderSecondaryColor={colors.sidebarBgTo}
+            style={{
+              border: '3px solid rgba(255, 255, 255, 0.9)',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+            }}
+          />
         </div>
       </header>
 

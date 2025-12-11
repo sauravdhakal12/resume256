@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -11,16 +13,35 @@ interface TemplateProps {
 export default function ConsultingTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to charcoal if not specified)
   const colors = getColorScheme('consulting', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('consulting');
+  
   return (
     <div className="max-w-4xl mx-auto bg-white p-11 shadow-2xl" id="resume-content">
       {/* Consulting-style Header - Clean and Sophisticated */}
       <header className="mb-8">
-        <h1 className="text-[2.75rem] font-bold mb-1 tracking-tight leading-tight" style={{ color: colors.primary }}>
-          {content.contact.name}
-        </h1>
-        {content.contact.title && (
-          <p className="text-lg text-slate-600 mb-2 font-medium">{content.contact.title}</p>
-        )}
+        <div className="flex items-start justify-between gap-6">
+          <div className="flex-1">
+            <h1 className="text-[2.75rem] font-bold mb-1 tracking-tight leading-tight" style={{ color: colors.primary }}>
+              {content.contact.name}
+            </h1>
+            {content.contact.title && (
+              <p className="text-lg text-slate-600 mb-2 font-medium">{content.contact.title}</p>
+            )}
+          </div>
+          {/* Profile Photo */}
+          <ProfilePhotoDisplay
+            photo={content.contact.profilePhoto}
+            name={content.contact.name}
+            config={photoConfig}
+            showPlaceholder={true}
+            placeholderPrimaryColor={colors.primary}
+            placeholderSecondaryColor={colors.primaryDark || colors.primary}
+            style={{
+              border: `2px solid ${colors.primary}`,
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            }}
+          />
+        </div>
 
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700 border-t-2 pt-3" style={{ borderColor: colors.primary }}>
           {content.contact.email && (

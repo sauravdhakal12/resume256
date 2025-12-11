@@ -385,6 +385,7 @@ export default function EditResumePage() {
                 onCancel={handleCancel}
                 onChange={handleContentChange}
                 hideActions
+                theme={theme}
               />
             </div>
           </div>

@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -11,6 +13,8 @@ interface TemplateProps {
 export default function ExecutiveTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to amber if not specified)
   const colors = getColorScheme('executive', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('executive');
+  
   return (
     <div className="max-w-4xl mx-auto bg-white shadow-2xl" id="resume-content">
       {/* Elegant header with sidebar layout */}
@@ -22,6 +26,22 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
             background: `linear-gradient(to bottom, ${colors.sidebarBgFrom}, ${colors.sidebarBgTo})`
           }}
         >
+          {/* Profile Photo */}
+          <div className="mb-6 flex justify-center">
+            <ProfilePhotoDisplay
+              photo={content.contact.profilePhoto}
+              name={content.contact.name}
+              config={photoConfig}
+              showPlaceholder={true}
+              placeholderPrimaryColor={colors.primary}
+              placeholderSecondaryColor={colors.primaryDark}
+              style={{
+                border: `3px solid ${colors.primary}`,
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)',
+              }}
+            />
+          </div>
+          
           <div className="mb-10">
             <h1 className="text-[1.75rem] font-bold mb-1 leading-tight tracking-tight">{content.contact.name}</h1>
             {content.contact.title && (

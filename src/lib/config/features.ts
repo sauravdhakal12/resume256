@@ -37,6 +37,7 @@ export enum Feature {
   UI_LIBRARY = 'ui_library',
   DESIGN_TOKENS_DEBUG = 'design_tokens_debug',
   REQUEST_ACCESS = 'request_access',
+  PROFILE_PHOTO = 'profile_photo',
 }
 
 /**
@@ -135,6 +136,14 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     description: 'Alpha access request functionality for landing page',
     defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_REQUEST_ACCESS',
+    dependencies: [],
+  },
+  [Feature.PROFILE_PHOTO]: {
+    id: Feature.PROFILE_PHOTO,
+    name: 'Profile Photo',
+    description: 'Profile photo upload for supported resume templates',
+    defaultState: FeatureState.PROD,
+    envVar: 'NEXT_PUBLIC_FEATURE_PROFILE_PHOTO',
     dependencies: [],
   },
 };

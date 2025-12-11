@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -11,6 +13,8 @@ interface TemplateProps {
 export default function CreativeTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to vibrant if not specified)
   const colors = getColorScheme('creative', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('creative');
+  
   return (
     <div className="max-w-4xl mx-auto bg-white p-8 shadow-xl" id="resume-content" style={{ isolation: 'isolate' }}>
       {/* Header with creative design */}
@@ -23,12 +27,26 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
       >
         <div className="absolute -top-32 -right-32 w-64 h-64 bg-white opacity-10 rounded-full"></div>
         <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-white opacity-10 rounded-full"></div>
-        <div className="relative z-10">
-          <h1 className="text-5xl font-bold mb-1 tracking-tight">{content.contact.name}</h1>
-          {content.contact.title && (
-            <p className="text-lg opacity-90 mb-3 font-medium">{content.contact.title}</p>
-          )}
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <div className="relative z-10 flex items-center gap-6">
+          {/* Profile Photo */}
+          <ProfilePhotoDisplay
+            photo={content.contact.profilePhoto}
+            name={content.contact.name}
+            config={photoConfig}
+            showPlaceholder={true}
+            placeholderPrimaryColor={colors.headerGradientStart}
+            placeholderSecondaryColor={colors.headerGradientEnd}
+            style={{
+              border: '4px solid rgba(255, 255, 255, 0.9)',
+              boxShadow: '0 8px 20px rgba(0, 0, 0, 0.25)',
+            }}
+          />
+          <div className="flex-1">
+            <h1 className="text-5xl font-bold mb-1 tracking-tight">{content.contact.name}</h1>
+            {content.contact.title && (
+              <p className="text-lg opacity-90 mb-3 font-medium">{content.contact.title}</p>
+            )}
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {content.contact.email && (
               <a href={`mailto:${content.contact.email}`} className="hover:underline">
                 {content.contact.email}
@@ -51,6 +69,7 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
                 {formatUrlForDisplay(content.contact.website)}
               </a>
             )}
+            </div>
           </div>
         </div>
       </header>

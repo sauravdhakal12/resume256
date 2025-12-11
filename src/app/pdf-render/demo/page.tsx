@@ -22,7 +22,7 @@ import HybridATSTemplate from '@/components/templates/definitions/HybridATSTempl
 import MetricsTemplate from '@/components/templates/definitions/MetricsTemplate';
 import SimpleATSTemplate from '@/components/templates/definitions/SimpleATSTemplate';
 import { ResumeTheme } from '@/lib/types';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { getDemoContentForTemplate } from '@/lib/demo-personas';
 
 function PDFRenderDemoContent() {
   const searchParams = useSearchParams();
@@ -30,7 +30,7 @@ function PDFRenderDemoContent() {
   const colorScheme = searchParams.get('colorScheme') ?? undefined;
   const theme = (themeParam || 'professional') as ResumeTheme;
 
-  const content = demoResumeContent;
+  const content = getDemoContentForTemplate(theme);
 
   let templateComponent;
   switch (theme) {

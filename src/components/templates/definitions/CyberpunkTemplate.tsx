@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -11,6 +13,7 @@ interface TemplateProps {
 export default function CyberpunkTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to neon-pink if not specified)
   const colors = getColorScheme('cyberpunk', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('cyberpunk');
 
   return (
     <div className="max-w-4xl mx-auto bg-slate-950 text-cyan-100 p-10 shadow-2xl border-2" id="resume-content"
@@ -29,24 +32,35 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
           <div className="absolute top-3/4 left-0 w-full h-px" style={{ backgroundColor: colors.accent2 }}></div>
         </div>
 
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.primary }}></div>
-            <h1 className="text-[3rem] font-bold text-transparent bg-clip-text tracking-tight leading-tight uppercase"
-              style={{
-                backgroundImage: `linear-gradient(to right, ${colors.primaryLight}, ${colors.accent2Dark}, ${colors.primaryLight})`,
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text'
-              }}>
-              {content.contact.name}
-            </h1>
-            <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.accent2 }}></div>
-          </div>
-          {content.contact.title && (
-            <p className="text-sm font-mono mb-3 ml-5" style={{ color: colors.accent2Dark }}>&gt;&gt; {content.contact.title}</p>
-          )}
+        <div className="relative z-10 flex items-center gap-6">
+          {/* Profile Photo with neon glow */}
+          <ProfilePhotoDisplay
+            photo={content.contact.profilePhoto}
+            name={content.contact.name}
+            config={photoConfig}
+            style={{
+              border: `3px solid ${colors.primary}`,
+              boxShadow: `0 0 20px ${colors.primary}80, 0 0 40px ${colors.primary}40`,
+            }}
+          />
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.primary }}></div>
+              <h1 className="text-[3rem] font-bold text-transparent bg-clip-text tracking-tight leading-tight uppercase"
+                style={{
+                  backgroundImage: `linear-gradient(to right, ${colors.primaryLight}, ${colors.accent2Dark}, ${colors.primaryLight})`,
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text'
+                }}>
+                {content.contact.name}
+              </h1>
+              <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.accent2 }}></div>
+            </div>
+            {content.contact.title && (
+              <p className="text-sm font-mono mb-3 ml-5" style={{ color: colors.accent2Dark }}>&gt;&gt; {content.contact.title}</p>
+            )}
 
-          <div className="flex flex-wrap gap-4 text-sm font-mono">
+            <div className="flex flex-wrap gap-4 text-sm font-mono">
             {content.contact.email && (
               <a href={`mailto:${content.contact.email}`} className="transition-colors border-b"
                 style={{
@@ -84,6 +98,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                 {formatUrlForDisplay(content.contact.website)}
               </a>
             )}
+            </div>
           </div>
         </div>
       </header>

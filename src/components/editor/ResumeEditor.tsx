@@ -1,11 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ResumeContent, Experience, Education, Project } from '@/lib/types';
+import { ResumeContent, Experience, Education, Project, ResumeTheme, ProfilePhoto } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 import DatePicker from '@/components/common/DatePicker';
 import { Input, Textarea } from '@/components/ui';
 import BulletPointEditor from './BulletPointEditor';
+import ProfilePhotoUploader from './ProfilePhotoUploader';
+import { Feature, isFeatureEnabled } from '@/lib/config/features';
+import { templateSupportsProfilePhoto } from '@/lib/template-metadata';
 
 interface ResumeEditorProps {
   initialContent?: ResumeContent;
@@ -13,6 +16,7 @@ interface ResumeEditorProps {
   onCancel: () => void;
   onChange?: (content: ResumeContent) => void;
   hideActions?: boolean;
+  theme?: ResumeTheme; // Current template theme for feature detection
 }
 
 interface SkillInputProps {
@@ -116,7 +120,12 @@ export default function ResumeEditor({
   onCancel,
   onChange,
   hideActions = false,
+  theme = 'professional',
 }: ResumeEditorProps) {
+  // Check if profile photo feature is enabled and template supports it
+  const showProfilePhotoUploader = isFeatureEnabled(Feature.PROFILE_PHOTO) && 
+    templateSupportsProfilePhoto(theme);
+
   const [content, setContent] = useState<ResumeContent>(
     initialContent || {
       contact: {
@@ -161,6 +170,14 @@ export default function ResumeEditor({
     const newContent = {
       ...content,
       contact: { ...content.contact, [field]: value },
+    };
+    updateContent(newContent);
+  };
+
+  const updateProfilePhoto = (photo: ProfilePhoto | undefined) => {
+    const newContent = {
+      ...content,
+      contact: { ...content.contact, profilePhoto: photo },
     };
     updateContent(newContent);
   };
@@ -500,6 +517,17 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             className="md:col-span-2"
           />
         </div>
+        
+        {/* Profile Photo Uploader - only shown for supported templates */}
+        {showProfilePhotoUploader && (
+          <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <ProfilePhotoUploader
+              photo={content.contact.profilePhoto}
+              theme={theme}
+              onPhotoChange={updateProfilePhoto}
+            />
+          </div>
+        )}
       </section>
 
       {/* Premium Summary Section */}

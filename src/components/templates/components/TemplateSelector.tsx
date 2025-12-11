@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { ResumeTheme } from '@/lib/types';
 import { TEMPLATE_METADATA, TemplateMetadata } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { getDemoContentForTemplate } from '@/lib/demo-personas';
 import Loading from '@/components/common/Loading';
 
 interface TemplateSelectorProps {
@@ -176,7 +176,7 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
                                   transformOrigin: 'top center'
                                 }}
                               >
-                                {React.createElement(getTemplateComponent(template.value), { content: demoResumeContent })}
+                                {React.createElement(getTemplateComponent(template.value), { content: getDemoContentForTemplate(template.value) })}
                               </div>
                             </Suspense>
                           </div>

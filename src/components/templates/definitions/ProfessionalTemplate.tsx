@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -11,17 +13,31 @@ interface TemplateProps {
 export default function ProfessionalTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to teal if not specified)
   const colors = getColorScheme('professional', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('professional');
+  
   return (
     <div className="max-w-4xl mx-auto bg-white p-10 shadow-xl" id="resume-content">
       {/* Header */}
       <header className="border-b-[3px] pb-5 mb-8" style={{ borderColor: colors.borderColor }}>
-        <h1 className="text-[2.75rem] font-bold text-slate-900 mb-1 tracking-tight leading-tight">
-          {content.contact.name}
-        </h1>
-        {content.contact.title && (
-          <p className="text-lg text-slate-600 mb-3 font-medium">{content.contact.title}</p>
-        )}
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
+        <div className="flex items-start gap-6">
+          {/* Profile Photo */}
+          <ProfilePhotoDisplay
+            photo={content.contact.profilePhoto}
+            name={content.contact.name}
+            config={photoConfig}
+            style={{
+              border: `3px solid ${colors.primary}`,
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
+            }}
+          />
+          <div className="flex-1">
+            <h1 className="text-[2.75rem] font-bold text-slate-900 mb-1 tracking-tight leading-tight">
+              {content.contact.name}
+            </h1>
+            {content.contact.title && (
+              <p className="text-lg text-slate-600 mb-3 font-medium">{content.contact.title}</p>
+            )}
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
           {content.contact.email && (
             <a
               href={`mailto:${content.contact.email}`}
@@ -74,6 +90,8 @@ export default function ProfessionalTemplate({ content, colorScheme }: TemplateP
               {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
+            </div>
+          </div>
         </div>
       </header>
 

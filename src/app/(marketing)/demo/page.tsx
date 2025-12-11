@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { getDemoContentForTemplate } from '@/lib/demo-personas';
 import Loading from '@/components/common/Loading';
 import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
@@ -115,7 +115,7 @@ function DemoPageContent() {
           <Loading size="lg" color="text-brand-primary" />
         </div>
       }>
-        <TemplateComponent content={demoResumeContent} colorScheme={colorScheme} />
+        <TemplateComponent content={getDemoContentForTemplate(theme)} colorScheme={colorScheme} />
       </Suspense>
     );
   };

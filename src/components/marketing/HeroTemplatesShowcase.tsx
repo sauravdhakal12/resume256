@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { ResumeTheme } from "@/lib/types";
-import { demoResumeContent } from "@/lib/demo-resumes";
+import { getDemoContentForTemplate } from "@/lib/demo-personas";
 
 // Eagerly import all templates for hero showcase - predictable cycling, better UX
 import ExecutiveTemplate from "@/components/templates/definitions/ExecutiveTemplate";
@@ -82,7 +82,7 @@ const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
             {/* Each template renders at its natural width; we scale the whole canvas down */}
             {/* The inner container has a white background to avoid transparency artifacts */}
             <div className="bg-white">
-              <TemplateComponent content={demoResumeContent} />
+              <TemplateComponent content={getDemoContentForTemplate(theme)} />
             </div>
           </div>
         </div>

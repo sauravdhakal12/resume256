@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { getColorScheme } from '@/lib/resume-colors';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -22,6 +24,7 @@ interface TemplateProps {
  */
 export default function SidebarProTemplate({ content, colorScheme }: TemplateProps) {
   const colors = getColorScheme('sidebarpro', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('sidebarpro');
 
   return (
     <div
@@ -30,29 +33,43 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
     >
       {/* Header */}
       <header className="text-white p-8" style={{ background: `linear-gradient(135deg, ${colors.sidebarBgFrom} 0%, ${colors.sidebarBgTo} 100%)` }}>
-        <h1 className="text-[2.5rem] font-normal tracking-wide mb-1">
-          {content.contact.name.split(' ')[0]} <span className="font-bold">{content.contact.name.split(' ').slice(1).join(' ')}</span>
-        </h1>
-        {content.contact.title && (
-          <p className="text-base opacity-90 mb-2 font-medium">{content.contact.title}</p>
-        )}
-        <div className="flex flex-wrap gap-3 text-sm font-normal">
-          {content.contact.email && (
-            <a href={`mailto:${content.contact.email}`} className="hover:text-slate-300">
-              {content.contact.email}
-            </a>
-          )}
-          {content.contact.phone && <span>{content.contact.phone}</span>}
-          {content.contact.linkedin && (
-            <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
-              {formatUrlForDisplay(content.contact.linkedin)}
-            </a>
-          )}
-          {content.contact.github && (
-            <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
-              {formatUrlForDisplay(content.contact.github)}
-            </a>
-          )}
+        <div className="flex items-center gap-6">
+          {/* Profile Photo */}
+          <ProfilePhotoDisplay
+            photo={content.contact.profilePhoto}
+            name={content.contact.name}
+            config={photoConfig}
+            style={{
+              border: '3px solid rgba(255, 255, 255, 0.8)',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+            }}
+          />
+          <div className="flex-1">
+            <h1 className="text-[2.5rem] font-normal tracking-wide mb-1">
+              {content.contact.name.split(' ')[0]} <span className="font-bold">{content.contact.name.split(' ').slice(1).join(' ')}</span>
+            </h1>
+            {content.contact.title && (
+              <p className="text-base opacity-90 mb-2 font-medium">{content.contact.title}</p>
+            )}
+            <div className="flex flex-wrap gap-3 text-sm font-normal">
+              {content.contact.email && (
+                <a href={`mailto:${content.contact.email}`} className="hover:text-slate-300">
+                  {content.contact.email}
+                </a>
+              )}
+              {content.contact.phone && <span>{content.contact.phone}</span>}
+              {content.contact.linkedin && (
+                <a href={normalizeUrl(content.contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
+                  {formatUrlForDisplay(content.contact.linkedin)}
+                </a>
+              )}
+              {content.contact.github && (
+                <a href={normalizeUrl(content.contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
+                  {formatUrlForDisplay(content.contact.github)}
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 

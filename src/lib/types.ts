@@ -34,6 +34,14 @@ export interface ResumeContent {
   projects: Project[];
 }
 
+// Profile photo data for supported templates
+export interface ProfilePhoto {
+  data: string; // Base64-encoded image data (data URL format)
+  mimeType: 'image/jpeg' | 'image/png' | 'image/webp';
+  width?: number; // Original width for aspect ratio
+  height?: number; // Original height for aspect ratio
+}
+
 export interface ContactInfo {
   name: string;
   title?: string; // Professional title/headline (e.g., "Senior Software Engineer")
@@ -43,6 +51,7 @@ export interface ContactInfo {
   linkedin?: string;
   github?: string;
   website?: string;
+  profilePhoto?: ProfilePhoto; // Optional profile photo (only for templates that support it)
 }
 
 export interface Experience {

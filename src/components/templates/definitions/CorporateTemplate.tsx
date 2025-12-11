@@ -2,6 +2,8 @@ import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
+import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
+import { getTemplatePhotoConfig } from '@/lib/template-metadata';
 
 interface TemplateProps {
   content: ResumeContent;
@@ -11,18 +13,35 @@ interface TemplateProps {
 export default function CorporateTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to charcoal if not specified)
   const colors = getColorScheme('corporate', colorScheme);
+  const photoConfig = getTemplatePhotoConfig('corporate');
+  
   return (
     <div className="max-w-4xl mx-auto bg-white p-12 shadow-2xl" id="resume-content">
       {/* Corporate Header - Conservative and Professional */}
       <header className="pb-6 mb-8 border-b-4" style={{ borderColor: colors.primary }}>
-        <h1 className="text-[2.5rem] font-bold mb-1 tracking-tight leading-tight" style={{ fontFamily: 'serif', color: colors.sectionHeaderText }}>
-          {content.contact.name}
-        </h1>
-        {content.contact.title && (
-          <p className="text-lg text-slate-600 mb-3 font-medium" style={{ fontFamily: 'serif' }}>{content.contact.title}</p>
-        )}
+        <div className="flex items-start gap-6">
+          {/* Profile Photo */}
+          <ProfilePhotoDisplay
+            photo={content.contact.profilePhoto}
+            name={content.contact.name}
+            config={photoConfig}
+            showPlaceholder={true}
+            placeholderPrimaryColor={colors.primary}
+            placeholderSecondaryColor={colors.primaryDark || colors.primary}
+            style={{
+              border: `2px solid ${colors.primary}`,
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            }}
+          />
+          <div className="flex-1">
+            <h1 className="text-[2.5rem] font-bold mb-1 tracking-tight leading-tight" style={{ fontFamily: 'serif', color: colors.sectionHeaderText }}>
+              {content.contact.name}
+            </h1>
+            {content.contact.title && (
+              <p className="text-lg text-slate-600 mb-3 font-medium" style={{ fontFamily: 'serif' }}>{content.contact.title}</p>
+            )}
 
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
           {content.contact.email && (
             <a
               href={`mailto:${content.contact.email}`}
@@ -75,6 +94,8 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
               {formatUrlForDisplay(content.contact.website)}
             </a>
           )}
+            </div>
+          </div>
         </div>
       </header>
 

@@ -7,7 +7,7 @@ import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { ResumeTheme } from '@/lib/types';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
 import { getTemplateComponent } from '@/lib/template-registry';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { getDemoContentForTemplate } from '@/lib/demo-personas';
 import Loading from '@/components/common/Loading';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
@@ -432,7 +432,7 @@ export default function FeedbackPage() {
                                   transformOrigin: 'top center'
                                 }}
                               >
-                                {React.createElement(getTemplateComponent(template.value), { content: demoResumeContent })}
+                                {React.createElement(getTemplateComponent(template.value), { content: getDemoContentForTemplate(template.value) })}
                               </div>
                             </Suspense>
                           </div>
