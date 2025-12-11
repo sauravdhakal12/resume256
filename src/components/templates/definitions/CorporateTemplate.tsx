@@ -171,7 +171,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                           href={normalizeUrl(exp.companyUrl)} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          style={{ color: colors.accent }}
+                          style={{ color: colors.accentText }}
                           className="hover:underline"
                         >
                           {exp.companyUrl}
@@ -185,7 +185,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
                           href={normalizeUrl(exp.projectUrl)} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          style={{ color: colors.accent }}
+                          style={{ color: colors.accentText }}
                           className="hover:underline"
                         >
                           {exp.projectUrl}
