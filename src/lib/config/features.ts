@@ -134,7 +134,7 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     id: Feature.REQUEST_ACCESS,
     name: 'Request Access',
     description: 'Alpha access request functionality for landing page',
-    defaultState: FeatureState.DEV,
+    defaultState: FeatureState.PROD,
     envVar: 'NEXT_PUBLIC_FEATURE_REQUEST_ACCESS',
     dependencies: [],
   },
