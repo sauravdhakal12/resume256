@@ -180,16 +180,6 @@ function DemoPageContent() {
               {/* Template Info Panel */}
               <div className="max-w-4xl mx-auto mb-6">
                 <TemplateInfoPanel theme={selectedTheme} />
-                {/* Persona indicator */}
-                {currentPersonaData && (
-                  <div className="mt-3 flex items-center gap-2 text-sm text-muted">
-                    <span className="text-xs uppercase tracking-wider text-muted/70">Demo persona:</span>
-                    <span className="px-2 py-0.5 bg-brand-primary/10 text-brand-primary rounded-full text-xs font-medium">
-                      {getPersonaDisplayName(currentPersonaData.persona)}
-                    </span>
-                    <span className="text-xs text-muted/50">(refreshes on page reload)</span>
-                  </div>
-                )}
               </div>
 
               {/* Horizontal Color Scheme Selector - Demo Only */}
