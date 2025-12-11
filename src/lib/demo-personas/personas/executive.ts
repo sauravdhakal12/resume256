@@ -2,6 +2,7 @@ import { ResumeContent } from '../../types';
 
 /**
  * PERSONA: Executive (Michael Thompson)
+ * Age: ~50 years old (born ~1975)
  * Best for: Executive, Leadership, Consulting templates
  */
 export const executiveContent: ResumeContent = {
@@ -17,7 +18,7 @@ export const executiveContent: ResumeContent = {
       mimeType: 'image/webp',
     },
   },
-  summary: 'Visionary technology executive with 15+ years leading digital transformation and engineering excellence at Fortune 500 companies. Proven track record of building high-performing teams, driving innovation, and delivering technology strategies that create competitive advantage. Board member and industry thought leader.',
+  summary: 'Visionary technology executive with 25+ years leading digital transformation and engineering excellence at Fortune 500 companies. Proven track record of building high-performing teams, driving innovation, and delivering technology strategies that create competitive advantage. Board member, industry thought leader, and veteran of the dot-com era through cloud revolution.',
   skills: {
     technical: ['Enterprise Architecture', 'Cloud Strategy', 'AI/ML', 'Cybersecurity'],
     frameworks: ['TOGAF', 'SAFe', 'ITIL', 'DevOps', 'Zero Trust'],
@@ -30,47 +31,63 @@ export const executiveContent: ResumeContent = {
       company: 'Enterprise Corp',
       position: 'Chief Technology Officer',
       location: 'Boston, MA',
-      startDate: 'Jan 2019',
+      startDate: 'Jan 2018',
       current: true,
       description: [
-        'Lead 300-person technology organization with $75M annual budget across 4 global offices',
-        'Spearheaded cloud transformation saving $15M annually while improving system uptime to 99.99%',
-        'Drove AI/ML initiative generating $50M in new revenue through predictive analytics products',
-        'Served on M&A technical due diligence team for 3 acquisitions totaling $500M'
+        'Lead 400-person technology organization with $95M annual budget across 5 global offices',
+        'Spearheaded cloud transformation saving $20M annually while improving system uptime to 99.99%',
+        'Drove AI/ML initiative generating $75M in new revenue through predictive analytics products',
+        'Served on M&A technical due diligence team for 5 acquisitions totaling $800M'
       ],
-      teamSize: 300,
+      teamSize: 400,
     },
     {
       id: 'exec-exp-2',
       company: 'TechGiant Inc.',
       position: 'VP of Engineering',
       location: 'San Francisco, CA',
-      startDate: 'Mar 2014',
-      endDate: 'Dec 2018',
+      startDate: 'Mar 2010',
+      endDate: 'Dec 2017',
       current: false,
       description: [
-        'Built and scaled engineering organization from 50 to 200 engineers during hypergrowth phase',
-        'Architected platform serving 10M+ daily active users with 99.9% availability',
+        'Built and scaled engineering organization from 80 to 350 engineers during hypergrowth phase',
+        'Architected platform serving 25M+ daily active users with 99.9% availability',
         'Established engineering excellence program reducing production incidents by 70%',
         'Led successful SOC 2 Type II certification and enterprise security initiatives'
       ],
-      teamSize: 200,
+      teamSize: 350,
     },
     {
       id: 'exec-exp-3',
-      company: 'Startup Ventures',
+      company: 'Digital Innovations LLC',
       position: 'Director of Engineering',
       location: 'Seattle, WA',
-      startDate: 'Jun 2009',
-      endDate: 'Feb 2014',
+      startDate: 'Jun 2004',
+      endDate: 'Feb 2010',
       current: false,
       description: [
-        'Joined as first engineering hire and built core platform from ground up',
-        'Grew engineering team from 1 to 40 while maintaining startup velocity',
-        'Led technology strategy through Series A-C funding rounds ($45M total raised)',
-        'Successfully guided company through acquisition by Fortune 500 company'
+        'Led engineering team through critical growth phase from startup to mid-market leader',
+        'Grew engineering team from 15 to 80 engineers across 3 product lines',
+        'Led technology strategy through Series B-D funding rounds ($120M total raised)',
+        'Successfully guided company through IPO preparation and eventual acquisition'
       ],
-      teamSize: 40,
+      teamSize: 80,
+    },
+    {
+      id: 'exec-exp-4',
+      company: 'NetSolutions Inc.',
+      position: 'Senior Software Architect',
+      location: 'Chicago, IL',
+      startDate: 'Aug 1999',
+      endDate: 'May 2004',
+      current: false,
+      description: [
+        'Designed and built enterprise-scale distributed systems serving Fortune 100 clients',
+        'Survived and thrived through dot-com bust by focusing on sustainable business technology',
+        'Promoted from Software Engineer to Senior Architect within 3 years',
+        'Mentored team of 12 engineers and established code review best practices'
+      ],
+      teamSize: 12,
     }
   ],
   education: [
@@ -79,11 +96,12 @@ export const executiveContent: ResumeContent = {
       institution: 'MIT Sloan School of Management',
       degree: 'Master of Business Administration',
       location: 'Cambridge, MA',
-      startDate: 'Sep 2007',
-      endDate: 'Jun 2009',
+      startDate: 'Sep 2002',
+      endDate: 'Jun 2004',
       achievements: [
         'Patrick J. McGovern Scholar',
-        'Technology Leadership Certificate'
+        'Technology Leadership Certificate',
+        'Completed Executive Education while working full-time'
       ]
     },
     {
@@ -92,12 +110,13 @@ export const executiveContent: ResumeContent = {
       degree: 'Bachelor of Science',
       field: 'Computer Science',
       location: 'Pittsburgh, PA',
-      startDate: 'Sep 2001',
-      endDate: 'May 2005',
+      startDate: 'Sep 1993',
+      endDate: 'May 1997',
       gpa: '3.8',
       achievements: [
         'Graduated with University Honors',
-        'Undergraduate Research Award'
+        'Undergraduate Research Award',
+        'Dean\'s List all semesters'
       ]
     }
   ],
@@ -108,9 +127,20 @@ export const executiveContent: ResumeContent = {
       description: 'Led company-wide migration from on-premise infrastructure to cloud-native architecture',
       technologies: ['AWS', 'Kubernetes', 'Terraform', 'CI/CD'],
       highlights: [
-        '$15M annual cost savings',
+        '$20M annual cost savings',
         '99.99% uptime achieved',
         'Featured in CIO Magazine'
+      ]
+    },
+    {
+      id: 'exec-proj-2',
+      name: 'AI Center of Excellence',
+      description: 'Founded and scaled internal AI/ML center of excellence driving company-wide innovation',
+      technologies: ['TensorFlow', 'PyTorch', 'MLOps', 'Data Engineering'],
+      highlights: [
+        '15 production ML models deployed',
+        '$75M revenue generated',
+        'Published in Harvard Business Review'
       ]
     }
   ]
