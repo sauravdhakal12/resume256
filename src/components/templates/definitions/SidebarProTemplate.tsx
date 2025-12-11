@@ -138,7 +138,10 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
                   <div className="flex justify-between items-start mb-1">
                     <div>
                       <h3 className="font-bold text-slate-900">{exp.position}</h3>
-                      <div className="text-sm text-slate-700 italic">{renderTextWithLinks(exp.company, 'italic')} | {exp.location}</div>
+                      <div className="text-sm text-slate-700 italic">
+                        {renderTextWithLinks(exp.company, 'italic')}
+                        {exp.location && <> | {exp.location}</>}
+                      </div>
                     </div>
                     <div className="text-xs text-slate-500 text-right whitespace-nowrap ml-4">
                       {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
