@@ -33,9 +33,6 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
             photo={content.contact.profilePhoto}
             name={content.contact.name}
             config={photoConfig}
-            showPlaceholder={true}
-            placeholderPrimaryColor={colors.headerGradientStart}
-            placeholderSecondaryColor={colors.headerGradientEnd}
             style={{
               border: '4px solid rgba(255, 255, 255, 0.9)',
               boxShadow: '0 8px 20px rgba(0, 0, 0, 0.25)',

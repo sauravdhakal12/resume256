@@ -32,9 +32,6 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
               photo={content.contact.profilePhoto}
               name={content.contact.name}
               config={photoConfig}
-              showPlaceholder={true}
-              placeholderPrimaryColor={colors.primary}
-              placeholderSecondaryColor={colors.primaryDark}
               style={{
                 border: `3px solid ${colors.primary}`,
                 boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)',

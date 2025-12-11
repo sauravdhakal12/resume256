@@ -25,9 +25,6 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
             photo={content.contact.profilePhoto}
             name={content.contact.name}
             config={photoConfig}
-            showPlaceholder={true}
-            placeholderPrimaryColor={colors.primary}
-            placeholderSecondaryColor={colors.primaryDark || colors.primary}
             style={{
               border: `2px solid ${colors.primary}`,
               boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
