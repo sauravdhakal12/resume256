@@ -230,7 +230,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
                   </div>
                 )}
                 {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
-                  <div className="mt-3 text-xs flex flex-wrap gap-x-3 gap-y-1" style={{ color: colors.text }}>
+                  <div className="mt-3 text-xs flex flex-wrap gap-x-3 gap-y-1 text-gray-600">
                     {exp.teamSize && (
                       <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
                     )}

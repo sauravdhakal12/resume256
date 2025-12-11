@@ -255,7 +255,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
                   </div>
                 )}
                 {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
-                  <div className="mt-3 text-xs font-mono flex flex-wrap gap-x-3 gap-y-1" style={{ color: colors.text }}>
+                  <div className="mt-3 text-xs font-mono flex flex-wrap gap-x-3 gap-y-1 text-slate-400">
                     {exp.teamSize && (
                       <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
                     )}
