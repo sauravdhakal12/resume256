@@ -156,7 +156,7 @@ export default function ProfilePhotoUploader({
           aria-label="Upload profile photo"
         />
 
-        {photo ? (
+        {photo?.data ? (
           /* Photo Preview */
           <div className="flex flex-col items-center gap-4">
             <div className={`relative w-24 h-24 overflow-hidden ${shapeClass} shadow-lg border-2 border-white dark:border-gray-700`}>
@@ -165,6 +165,10 @@ export default function ProfilePhotoUploader({
                 src={photo.data}
                 alt="Profile photo preview"
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  // If image fails to load, hide it and show placeholder
+                  e.currentTarget.style.display = 'none';
+                }}
               />
             </div>
             <div className="flex gap-2">

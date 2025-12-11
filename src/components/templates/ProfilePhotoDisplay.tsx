@@ -20,7 +20,8 @@ export default function ProfilePhotoDisplay({
   className = '',
   style,
 }: ProfilePhotoDisplayProps) {
-  if (!photo) {
+  // Don't render if no photo or no photo data
+  if (!photo?.data) {
     return null;
   }
 
@@ -62,6 +63,10 @@ export default function ProfilePhotoDisplay({
           height: '100%',
           objectFit: 'cover',
           display: 'block',
+        }}
+        onError={(e) => {
+          // Hide broken images gracefully
+          e.currentTarget.parentElement!.style.display = 'none';
         }}
       />
     </div>
