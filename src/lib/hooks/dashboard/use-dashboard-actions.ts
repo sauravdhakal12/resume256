@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { ResumeListItem, ResumeTheme } from '@/lib/types';
 import { useToast } from '@/components/common/ToastContainer';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { getDemoContentForTemplate } from '@/lib/demo-personas';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getResumeKeySecurely, deleteResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64, decryptResumeTitle } from '@/lib/crypto/encryption';
@@ -60,17 +60,20 @@ export function useDashboardActions({
       // Pick a random theme from template metadata
       const randomTemplate = TEMPLATE_METADATA[Math.floor(Math.random() * TEMPLATE_METADATA.length)];
       const title = `Demo Resume - ${randomTemplate.label}`;
+      
+      // Get the appropriate demo persona content for the selected template
+      // (each template has a best-fit persona mapped in TEMPLATE_PERSONA_MAP)
+      const demoContent = getDemoContentForTemplate(randomTemplate.value);
 
-      const newResume = await createEncryptedResume(title, demoResumeContent, randomTemplate.value, false);
+      const newResume = await createEncryptedResume(title, demoContent, randomTemplate.value, false);
 
-      // Decrypt the title before adding to state
-      const decryptedTitle = await decryptResumeTitle(
-        { ciphertext: newResume.title, iv: newResume.title_iv || '' },
-        encryptionKey
-      );
-
-      // Add the new resume to the list with decrypted title
-      setResumes(prevResumes => [{...newResume, title: decryptedTitle}, ...prevResumes]);
+      // Add the new resume to the list with decrypted title and content
+      // (the API returns encrypted data, but we already have the plaintext)
+      setResumes(prevResumes => [{
+        ...newResume,
+        title: title,
+        content: demoContent as unknown as string, // Store decrypted content for thumbnail preview
+      }, ...prevResumes]);
     } catch (error) {
       console.error('Error adding demo resume:', error);
       showToast('Failed to add demo resume', 'error');
