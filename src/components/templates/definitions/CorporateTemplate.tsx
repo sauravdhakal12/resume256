@@ -100,7 +100,7 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
       {content.summary && (
         <section className="mb-8">
           <h2 className="text-lg font-bold mb-4 uppercase tracking-wider border-b-2 pb-2" style={{ fontFamily: 'serif', color: colors.sectionHeaderText, borderColor: colors.borderColor }}>
-            Executive Summary
+            Professional Summary
           </h2>
           <p className="text-slate-800 leading-relaxed">{content.summary}</p>
         </section>

@@ -220,7 +220,7 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
                 className="text-xl font-bold text-slate-900 mb-4 pb-2 border-b-[3px]"
                 style={{ borderColor: colors.borderColor }}
               >
-                Executive Summary
+                Professional Summary
               </h2>
               <p className="text-slate-700 leading-relaxed text-[15px]">{content.summary}</p>
             </section>

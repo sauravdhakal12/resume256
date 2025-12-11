@@ -96,11 +96,11 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
         </div>
       </header>
 
-      {/* Professional Profile */}
+      {/* Professional Summary */}
       {content.summary && (
         <section className="mb-8 p-6 border-l-4" style={{ backgroundColor: colors.badgeBg, borderColor: colors.primary }}>
           <h2 className="text-base font-bold mb-3 uppercase tracking-wider" style={{ color: colors.primary }}>
-            Professional Profile
+            Professional Summary
           </h2>
           <p className="text-slate-800 leading-relaxed">{content.summary}</p>
         </section>

@@ -126,7 +126,7 @@ export default function CompactTemplate({ content }: TemplateProps) {
           {content.summary && (
             <section>
               <h2 className="text-base font-bold text-slate-900 mb-3 uppercase tracking-wider border-b-2 border-slate-300 pb-1.5">
-                Summary
+                Professional Summary
               </h2>
               <p className="text-slate-700 leading-relaxed">{content.summary}</p>
             </section>
