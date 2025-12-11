@@ -26,6 +26,7 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
   return {
     contact: {
       name: generateString(14, 0), // No spaces for name
+      title: generateString(28, 100), // Professional title
       email: generateString(28, 1),
       phone: generateString(21, 2),
       location: generateString(18, 3),
@@ -137,6 +138,7 @@ export function generateStableEncryptedContent(seed: string): ResumeContent {
 export const demoResumeContent: ResumeContent = {
   contact: {
     name: 'Alex Johnson',
+    title: 'Senior Full-Stack Engineer',
     email: 'resume256@protonmail.com',
     phone: '+1 (555) 123-4567',
     location: 'San Francisco, CA',

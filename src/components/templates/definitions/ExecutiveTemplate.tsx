@@ -23,7 +23,10 @@ export default function ExecutiveTemplate({ content, colorScheme }: TemplateProp
           }}
         >
           <div className="mb-10">
-            <h1 className="text-[1.75rem] font-bold mb-3 leading-tight tracking-tight">{content.contact.name}</h1>
+            <h1 className="text-[1.75rem] font-bold mb-1 leading-tight tracking-tight">{content.contact.name}</h1>
+            {content.contact.title && (
+              <p className="text-sm opacity-90 mb-2 font-medium">{content.contact.title}</p>
+            )}
             <div
               className="h-1.5 w-20 rounded-full mb-6"
               style={{

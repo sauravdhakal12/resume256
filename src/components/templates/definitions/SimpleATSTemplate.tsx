@@ -31,9 +31,12 @@ export default function SimpleATSTemplate({ content }: TemplateProps) {
     >
       {/* Header - Ultra Simple */}
       <header className="mb-6">
-        <h1 className="text-[1.75rem] font-bold text-black mb-3">
+        <h1 className="text-[1.75rem] font-bold text-black mb-1">
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <div className="text-sm text-black mb-2">{content.contact.title}</div>
+        )}
         <div className="text-sm text-black space-y-0.5">
           {content.contact.email && <div>{content.contact.email}</div>}
           {content.contact.phone && <div>{content.contact.phone}</div>}

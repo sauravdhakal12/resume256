@@ -11,9 +11,12 @@ export default function MinimalTemplate({ content }: TemplateProps) {
     <div className="max-w-3xl mx-auto bg-white p-14 shadow-xl" id="resume-content">
       {/* Header */}
       <header className="mb-10 text-center">
-        <h1 className="text-[3.25rem] font-normal text-slate-900 mb-5 tracking-tight leading-none">
+        <h1 className="text-[3.25rem] font-normal text-slate-900 mb-2 tracking-tight leading-none">
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <p className="text-lg text-slate-600 mb-4 font-medium">{content.contact.title}</p>
+        )}
         <div className="flex justify-center flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
           {content.contact.email && <span className="font-normal">{content.contact.email}</span>}
           {content.contact.phone && <span className="text-slate-400">•</span>}

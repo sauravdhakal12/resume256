@@ -24,7 +24,10 @@ export default function CreativeTemplate({ content, colorScheme }: TemplateProps
         <div className="absolute -top-32 -right-32 w-64 h-64 bg-white opacity-10 rounded-full"></div>
         <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-white opacity-10 rounded-full"></div>
         <div className="relative z-10">
-          <h1 className="text-5xl font-bold mb-4 tracking-tight">{content.contact.name}</h1>
+          <h1 className="text-5xl font-bold mb-1 tracking-tight">{content.contact.name}</h1>
+          {content.contact.title && (
+            <p className="text-lg opacity-90 mb-3 font-medium">{content.contact.title}</p>
+          )}
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {content.contact.email && (
               <a href={`mailto:${content.contact.email}`} className="hover:underline">

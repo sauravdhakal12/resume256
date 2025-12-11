@@ -27,7 +27,10 @@ export default function ModernTemplate({ content, colorScheme }: TemplateProps) 
           backgroundClip: 'padding-box'
         }}
       >
-        <h1 className="text-[2.75rem] font-bold mb-4 tracking-tight leading-tight">{content.contact.name}</h1>
+        <h1 className="text-[2.75rem] font-bold mb-1 tracking-tight leading-tight">{content.contact.name}</h1>
+        {content.contact.title && (
+          <p className="text-lg opacity-90 mb-3 font-medium">{content.contact.title}</p>
+        )}
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {content.contact.email && (
             <a href={`mailto:${content.contact.email}`} className="hover:opacity-80 transition-opacity font-normal">

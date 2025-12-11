@@ -30,7 +30,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
         </div>
 
         <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-2">
             <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.primary }}></div>
             <h1 className="text-[3rem] font-bold text-transparent bg-clip-text tracking-tight leading-tight uppercase"
               style={{
@@ -42,6 +42,9 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
             </h1>
             <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.accent2 }}></div>
           </div>
+          {content.contact.title && (
+            <p className="text-sm font-mono mb-3 ml-5" style={{ color: colors.accent2Dark }}>&gt;&gt; {content.contact.title}</p>
+          )}
 
           <div className="flex flex-wrap gap-4 text-sm font-mono">
             {content.contact.email && (

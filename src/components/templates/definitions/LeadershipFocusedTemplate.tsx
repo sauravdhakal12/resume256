@@ -17,7 +17,10 @@ export default function LeadershipFocusedTemplate({ content }: TemplateProps) {
     <div className="max-w-4xl mx-auto bg-white p-10 shadow-xl" id="resume-content">
       {/* Header */}
       <header className="mb-8 pb-6 border-b-2 border-slate-300">
-        <h1 className="text-4xl font-bold text-slate-900 mb-3 tracking-tight">{content.contact.name}</h1>
+        <h1 className="text-4xl font-bold text-slate-900 mb-1 tracking-tight">{content.contact.name}</h1>
+        {content.contact.title && (
+          <p className="text-lg text-slate-600 mb-2 font-medium">{content.contact.title}</p>
+        )}
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
           {content.contact.email && (
             <a href={`mailto:${content.contact.email}`} className="hover:text-slate-900">

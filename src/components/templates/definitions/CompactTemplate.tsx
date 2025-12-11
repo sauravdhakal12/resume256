@@ -14,6 +14,9 @@ export default function CompactTemplate({ content }: TemplateProps) {
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-[2rem] font-bold text-slate-900 tracking-tight leading-tight">{content.contact.name}</h1>
+            {content.contact.title && (
+              <p className="text-sm text-slate-600 mt-1 font-medium">{content.contact.title}</p>
+            )}
           </div>
           <div className="text-right text-xs text-slate-600 space-y-1 leading-relaxed">
             {content.contact.email && (

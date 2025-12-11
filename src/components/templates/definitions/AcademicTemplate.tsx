@@ -16,9 +16,12 @@ export default function AcademicTemplate({ content, colorScheme }: TemplateProps
     <div className="max-w-4xl mx-auto bg-white p-12 shadow-2xl" id="resume-content">
       {/* Academic Header - Traditional and Formal */}
       <header className="text-center pb-6 mb-8 border-b-2" style={{ borderColor: colors.borderColor }}>
-        <h1 className="text-[2.5rem] font-bold text-slate-900 mb-3 tracking-tight leading-tight" style={{ fontFamily: 'serif' }}>
+        <h1 className="text-[2.5rem] font-bold text-slate-900 mb-1 tracking-tight leading-tight" style={{ fontFamily: 'serif' }}>
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <p className="text-lg text-slate-600 mb-2 font-medium" style={{ fontFamily: 'serif' }}>{content.contact.title}</p>
+        )}
         
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-slate-700" style={{ fontFamily: 'serif' }}>
           {content.contact.email && (

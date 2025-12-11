@@ -33,6 +33,9 @@ export default function SidebarProTemplate({ content, colorScheme }: TemplatePro
         <h1 className="text-[2.5rem] font-normal tracking-wide mb-1">
           {content.contact.name.split(' ')[0]} <span className="font-bold">{content.contact.name.split(' ').slice(1).join(' ')}</span>
         </h1>
+        {content.contact.title && (
+          <p className="text-base opacity-90 mb-2 font-medium">{content.contact.title}</p>
+        )}
         <div className="flex flex-wrap gap-3 text-sm font-normal">
           {content.contact.email && (
             <a href={`mailto:${content.contact.email}`} className="hover:text-slate-300">

@@ -108,6 +108,7 @@ function extractResumeData(text: string): ResumeContent {
 function extractContact(text: string, lines: string[]): ResumeContent['contact'] {
   const contact: ResumeContent['contact'] = {
     name: '',
+    title: '',
     email: '',
     phone: '',
     location: '',
@@ -119,6 +120,30 @@ function extractContact(text: string, lines: string[]): ResumeContent['contact']
   // Extract name (usually first line or prominent)
   if (lines.length > 0) {
     contact.name = lines[0];
+  }
+
+  // Extract professional title (usually second line, contains job-related keywords)
+  // Look for title in first 5 lines, after name
+  const titleKeywords = [
+    'engineer', 'developer', 'designer', 'manager', 'director', 'analyst',
+    'architect', 'consultant', 'specialist', 'lead', 'senior', 'junior',
+    'associate', 'executive', 'administrator', 'coordinator', 'officer',
+    'scientist', 'researcher', 'professor', 'instructor', 'teacher',
+    'full-stack', 'frontend', 'backend', 'software', 'data', 'product',
+    'marketing', 'sales', 'operations', 'finance', 'hr', 'human resources'
+  ];
+  
+  for (let i = 1; i < Math.min(5, lines.length); i++) {
+    const line = lines[i].toLowerCase();
+    // Skip lines that look like contact info
+    if (line.includes('@') || line.match(/\d{3}[-.\s]?\d{3}/) || line.includes('linkedin') || line.includes('github')) {
+      continue;
+    }
+    // Check if line looks like a job title
+    if (titleKeywords.some(keyword => line.includes(keyword))) {
+      contact.title = lines[i];
+      break;
+    }
   }
 
   // Extract email

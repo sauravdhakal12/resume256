@@ -121,6 +121,7 @@ export default function ResumeEditor({
     initialContent || {
       contact: {
         name: '',
+        title: '',
         email: '',
         phone: '',
         location: '',
@@ -446,6 +447,13 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             onChange={(e) => updateContact('name', e.target.value)}
             fullWidth
             required
+          />
+          <Input
+            type="text"
+            placeholder="Professional Title (e.g., Senior Software Engineer)"
+            value={content.contact.title || ''}
+            onChange={(e) => updateContact('title', e.target.value)}
+            fullWidth
           />
           <Input
             type="email"

@@ -15,9 +15,12 @@ export default function ConsultingTemplate({ content, colorScheme }: TemplatePro
     <div className="max-w-4xl mx-auto bg-white p-11 shadow-2xl" id="resume-content">
       {/* Consulting-style Header - Clean and Sophisticated */}
       <header className="mb-8">
-        <h1 className="text-[2.75rem] font-bold mb-3 tracking-tight leading-tight" style={{ color: colors.primary }}>
+        <h1 className="text-[2.75rem] font-bold mb-1 tracking-tight leading-tight" style={{ color: colors.primary }}>
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <p className="text-lg text-slate-600 mb-2 font-medium">{content.contact.title}</p>
+        )}
 
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700 border-t-2 pt-3" style={{ borderColor: colors.primary }}>
           {content.contact.email && (

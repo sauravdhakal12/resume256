@@ -37,9 +37,12 @@ export default function HybridATSTemplate({ content, colorScheme }: TemplateProp
     >
       {/* Header with subtle styling */}
       <header className="mb-6 pb-4 border-b-2" style={{ borderColor: colors.borderColor }}>
-        <h1 className="text-[2.25rem] font-bold mb-2 tracking-tight" style={{ color: colors.sectionHeaderText }}>
+        <h1 className="text-[2.25rem] font-bold mb-1 tracking-tight" style={{ color: colors.sectionHeaderText }}>
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <p className="text-base text-slate-600 mb-2 font-medium">{content.contact.title}</p>
+        )}
         <div className="flex flex-wrap gap-2 text-sm text-slate-600">
           {content.contact.email && (
             <a

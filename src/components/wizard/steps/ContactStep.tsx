@@ -70,6 +70,16 @@ export default function ContactStep({
 
             <div>
               <Input
+                type="text"
+                placeholder="Professional Title (e.g., Senior Software Engineer)"
+                value={content.contact.title || ''}
+                onChange={(e) => updateContact('title', e.target.value)}
+                fullWidth
+              />
+            </div>
+
+            <div>
+              <Input
                 type="email"
                 placeholder="Email Address"
                 value={content.contact.email}

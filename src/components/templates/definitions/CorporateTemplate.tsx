@@ -15,9 +15,12 @@ export default function CorporateTemplate({ content, colorScheme }: TemplateProp
     <div className="max-w-4xl mx-auto bg-white p-12 shadow-2xl" id="resume-content">
       {/* Corporate Header - Conservative and Professional */}
       <header className="pb-6 mb-8 border-b-4" style={{ borderColor: colors.primary }}>
-        <h1 className="text-[2.5rem] font-bold mb-4 tracking-tight leading-tight" style={{ fontFamily: 'serif', color: colors.sectionHeaderText }}>
+        <h1 className="text-[2.5rem] font-bold mb-1 tracking-tight leading-tight" style={{ fontFamily: 'serif', color: colors.sectionHeaderText }}>
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <p className="text-lg text-slate-600 mb-3 font-medium" style={{ fontFamily: 'serif' }}>{content.contact.title}</p>
+        )}
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
           {content.contact.email && (

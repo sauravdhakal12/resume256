@@ -36,6 +36,7 @@ export interface ResumeContent {
 
 export interface ContactInfo {
   name: string;
+  title?: string; // Professional title/headline (e.g., "Senior Software Engineer")
   email: string;
   phone?: string;
   location?: string;

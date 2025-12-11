@@ -34,6 +34,11 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
             <span className="text-slate-500">$</span> whoami
           </div>
           <h1 className="text-[2rem] font-bold text-white ml-4 tracking-tight">{content.contact.name}</h1>
+          {content.contact.title && (
+            <div className="text-sm ml-4" style={{ color: colors.accent1 }}>
+              <span className="font-bold" style={{ color: colors.primaryLight }}>title:</span> {content.contact.title}
+            </div>
+          )}
           <div className="text-sm text-slate-300 ml-4 space-y-2 leading-relaxed">
             {content.contact.email && (
               <div>

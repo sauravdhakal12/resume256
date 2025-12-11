@@ -27,9 +27,12 @@ export default function ClassicATSTemplate({ content }: TemplateProps) {
     >
       {/* Header - Centered */}
       <header className="text-center mb-8 pb-2">
-        <h1 className="text-[2rem] font-bold uppercase tracking-wide mb-2 text-black" style={{ fontVariant: 'small-caps' }}>
+        <h1 className="text-[2rem] font-bold uppercase tracking-wide mb-1 text-black" style={{ fontVariant: 'small-caps' }}>
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <p className="text-base text-black mb-2">{content.contact.title}</p>
+        )}
         <div className="flex flex-wrap justify-center gap-2 text-sm text-black">
           {content.contact.phone && <span>{content.contact.phone}</span>}
           {content.contact.phone && content.contact.email && <span>|</span>}

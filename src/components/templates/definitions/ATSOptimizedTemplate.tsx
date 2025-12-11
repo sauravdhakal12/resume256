@@ -33,9 +33,15 @@ export default function ATSOptimizedTemplate({ content }: TemplateProps) {
     >
       {/* Header - Simple and Clean */}
       <header className="mb-6">
-        <h1 className="text-[2rem] font-bold text-black mb-2">
+        <h1 className="text-[2rem] font-bold text-black mb-1">
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <div className="text-base text-black mb-2">
+            <span className="font-bold">Title: </span>
+            <span>{content.contact.title}</span>
+          </div>
+        )}
         <div className="text-sm text-black space-y-1">
           {content.contact.email && (
             <div>

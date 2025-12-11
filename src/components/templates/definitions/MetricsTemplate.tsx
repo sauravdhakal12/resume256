@@ -53,9 +53,12 @@ export default function MetricsTemplate({ content, colorScheme }: TemplateProps)
     >
       {/* Header */}
       <header className="mb-6 pb-4 border-b-2" style={{ borderColor: colors.borderColor }}>
-        <h1 className="text-[2.5rem] font-bold mb-2" style={{ color: colors.primaryDark }}>
+        <h1 className="text-[2.5rem] font-bold mb-1" style={{ color: colors.primaryDark }}>
           {content.contact.name}
         </h1>
+        {content.contact.title && (
+          <p className="text-base text-slate-600 mb-2 font-medium">{content.contact.title}</p>
+        )}
         <div className="flex flex-wrap gap-2 text-sm text-slate-600">
           {content.contact.email && (
             <a

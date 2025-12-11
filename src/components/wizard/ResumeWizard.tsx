@@ -197,6 +197,7 @@ export default function ResumeWizard({
     initialContent || {
       contact: {
         name: '',
+        title: '',
         email: '',
         phone: '',
         location: '',
