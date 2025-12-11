@@ -278,6 +278,64 @@ export default function ExperienceStep({
                   onAdd={addTechnology}
                   onRemove={removeTechnology}
                 />
+
+                {/* Additional Details Section */}
+                <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                  <h4 className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-4">
+                    Additional Details (Optional)
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                        Team Size
+                      </label>
+                      <Input
+                        type="number"
+                        placeholder="e.g., 5"
+                        value={content.experience[effectiveIndex].teamSize ?? ''}
+                        onChange={(e) => updateExperience(effectiveIndex, 'teamSize', e.target.value ? parseInt(e.target.value, 10) : undefined)}
+                        fullWidth
+                        min={1}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                        Scale / App Size
+                      </label>
+                      <Input
+                        type="text"
+                        placeholder="e.g., 1M+ users, 200 screens"
+                        value={content.experience[effectiveIndex].appSize ?? ''}
+                        onChange={(e) => updateExperience(effectiveIndex, 'appSize', e.target.value || undefined)}
+                        fullWidth
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                        Contract / Company URL
+                      </label>
+                      <Input
+                        type="url"
+                        placeholder="https://client.com"
+                        value={content.experience[effectiveIndex].companyUrl ?? ''}
+                        onChange={(e) => updateExperience(effectiveIndex, 'companyUrl', e.target.value || undefined)}
+                        fullWidth
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                        Project URL
+                      </label>
+                      <Input
+                        type="url"
+                        placeholder="https://project.example.com"
+                        value={content.experience[effectiveIndex].projectUrl ?? ''}
+                        onChange={(e) => updateExperience(effectiveIndex, 'projectUrl', e.target.value || undefined)}
+                        fullWidth
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </div>
