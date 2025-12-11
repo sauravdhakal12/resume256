@@ -3,6 +3,9 @@
 import { StepComponentProps } from '../types';
 import StepWrapper from '../StepWrapper';
 import { Input } from '@/components/ui';
+import ProfilePhotoUploader from '@/components/editor/ProfilePhotoUploader';
+import { ProfilePhoto } from '@/lib/types';
+import { templateSupportsProfilePhoto } from '@/lib/template-metadata';
 
 export default function ContactStep({
   content,
@@ -13,6 +16,7 @@ export default function ContactStep({
   isLast,
   tipsOpen,
   setTipsOpen,
+  theme = 'professional',
 }: StepComponentProps) {
   const updateContact = (field: string, value: string) => {
     onUpdate({
@@ -20,6 +24,15 @@ export default function ContactStep({
       contact: { ...content.contact, [field]: value },
     });
   };
+
+  const updateProfilePhoto = (photo: ProfilePhoto | undefined) => {
+    onUpdate({
+      ...content,
+      contact: { ...content.contact, profilePhoto: photo },
+    });
+  };
+
+  const showProfilePhotoUploader = templateSupportsProfilePhoto(theme);
 
   const isValid = content.contact.name.trim() !== '' && content.contact.email.trim() !== '';
 
@@ -55,6 +68,17 @@ export default function ContactStep({
         {/* Form */}
         <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50">
           <div className="space-y-5">
+            {/* Profile Photo Uploader - only shown for supported templates */}
+            {showProfilePhotoUploader && (
+              <div className="pb-4 border-b border-gray-200 dark:border-gray-700">
+                <ProfilePhotoUploader
+                  photo={content.contact.profilePhoto}
+                  theme={theme}
+                  onPhotoChange={updateProfilePhoto}
+                />
+              </div>
+            )}
+
             {/* Required Fields */}
             <div>
               <Input

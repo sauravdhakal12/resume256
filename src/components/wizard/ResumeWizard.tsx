@@ -108,6 +108,7 @@ const WIZARD_STEPS: WizardStep[] = [
 function isResumeContentEmpty(content: ResumeContent): boolean {
   return (
     !content.contact.name &&
+    !content.contact.profilePhoto &&
     !content.summary &&
     content.experience.length === 0 &&
     content.education.length === 0 &&
