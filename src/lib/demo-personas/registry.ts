@@ -7,6 +7,7 @@ import {
   consultantContent,
   marketingDirectorContent,
   executiveContent,
+  healthcareProfessionalContent,
 } from './personas';
 
 /**
@@ -19,6 +20,7 @@ export const DEMO_PERSONAS: Record<DemoPersona, ResumeContent> = {
   'consultant': consultantContent,
   'marketing-director': marketingDirectorContent,
   'executive': executiveContent,
+  'healthcare-professional': healthcareProfessionalContent,
 };
 
 /**
@@ -55,4 +57,41 @@ export const TEMPLATE_PERSONA_MAP: Record<ResumeTheme, DemoPersona> = {
   
   // Academic - Consultant (structured approach)
   'academic': 'consultant',
+};
+
+/**
+ * Map each template to ALL suitable personas (for random selection)
+ * Each template can work well with multiple persona types
+ */
+export const TEMPLATE_SUITABLE_PERSONAS: Record<ResumeTheme, DemoPersona[]> = {
+  // ATS-optimized templates - Technical professionals
+  'faaangswe': ['software-engineer', 'product-manager'],
+  'atsoptimized': ['software-engineer', 'product-manager', 'consultant', 'healthcare-professional'],
+  'hybridats': ['software-engineer', 'product-manager', 'consultant'],
+  'simpleats': ['software-engineer', 'product-manager', 'consultant', 'healthcare-professional'],
+  'classicats': ['software-engineer', 'product-manager', 'consultant', 'healthcare-professional'],
+  'technical': ['software-engineer', 'ux-designer'],
+  
+  // Creative/Design templates - Creative professionals
+  'creative': ['ux-designer', 'marketing-director'],
+  'modern': ['ux-designer', 'marketing-director', 'product-manager'],
+  'sidebarpro': ['ux-designer', 'consultant', 'healthcare-professional'],
+  'cyberpunk': ['ux-designer', 'software-engineer'],
+  
+  // Business/Corporate templates - Business professionals
+  'consulting': ['consultant', 'executive', 'healthcare-professional'],
+  'corporate': ['marketing-director', 'executive', 'consultant', 'healthcare-professional'],
+  'professional': ['marketing-director', 'executive', 'consultant', 'healthcare-professional'],
+  
+  // Leadership/Executive templates - Leaders
+  'executive': ['executive', 'healthcare-professional', 'marketing-director'],
+  'leadership': ['executive', 'healthcare-professional', 'marketing-director', 'consultant'],
+  'metrics': ['product-manager', 'software-engineer', 'marketing-director'],
+  
+  // Minimal/Compact - Versatile
+  'minimal': ['product-manager', 'software-engineer', 'consultant', 'healthcare-professional'],
+  'compact': ['product-manager', 'software-engineer', 'consultant'],
+  
+  // Academic - Structured professionals
+  'academic': ['consultant', 'healthcare-professional', 'software-engineer'],
 };

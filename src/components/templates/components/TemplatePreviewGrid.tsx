@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useRef, Suspense } from 'react';
-import { ResumeTheme } from '@/lib/types';
-import { getDemoContentForTemplate } from '@/lib/demo-personas';
+import { ResumeTheme, ResumeContent } from '@/lib/types';
+import { getDemoContentForTemplate, type DemoPersona } from '@/lib/demo-personas';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
 import Loading from '@/components/common/Loading';
 
 const templates = TEMPLATE_METADATA;
+
+// Type for persona cache passed from parent
+type PersonaCache = Record<string, { content: ResumeContent; persona: DemoPersona }>;
 
 interface TemplatePreviewThumbnailProps {
   theme: ResumeTheme;
@@ -16,12 +19,16 @@ interface TemplatePreviewThumbnailProps {
   industries: string[];
   isSelected: boolean;
   onClick: () => void;
+  personaContent?: ResumeContent; // Optional: use random persona content if provided
 }
 
 // Memoize thumbnail to prevent re-renders when siblings change
-const TemplatePreviewThumbnail = React.memo(({ theme, label, description, industries, isSelected, onClick }: TemplatePreviewThumbnailProps) => {
+const TemplatePreviewThumbnail = React.memo(({ theme, label, description, industries, isSelected, onClick, personaContent }: TemplatePreviewThumbnailProps) => {
   const [isVisible, setIsVisible] = React.useState(false);
   const thumbnailRef = React.useRef<HTMLButtonElement>(null);
+  
+  // Use provided persona content or fall back to fixed content
+  const content = personaContent || getDemoContentForTemplate(theme);
 
   // Only render template when visible in viewport
   React.useEffect(() => {
@@ -72,7 +79,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
                   transformOrigin: 'top center'
                 }}
               >
-                {React.createElement(getTemplateComponent(theme), { content: getDemoContentForTemplate(theme) })}
+                {React.createElement(getTemplateComponent(theme), { content })}
               </div>
             </Suspense>
           ) : (
@@ -144,7 +151,8 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
 }, (prevProps, nextProps) => {
   // Only re-render if these specific props change
   return prevProps.theme === nextProps.theme &&
-         prevProps.isSelected === nextProps.isSelected;
+         prevProps.isSelected === nextProps.isSelected &&
+         prevProps.personaContent === nextProps.personaContent;
 });
 
 TemplatePreviewThumbnail.displayName = 'TemplatePreviewThumbnail';
@@ -153,9 +161,10 @@ interface TemplatePreviewGridProps {
   selectedTheme: ResumeTheme;
   onSelectTheme: (theme: ResumeTheme) => void;
   vertical?: boolean;
+  personaCache?: PersonaCache; // Optional: random persona content for each template
 }
 
-export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vertical = false }: TemplatePreviewGridProps) {
+export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vertical = false, personaCache }: TemplatePreviewGridProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right' | 'up' | 'down') => {
@@ -195,6 +204,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vert
                 industries={template.industries}
                 isSelected={selectedTheme === template.value}
                 onClick={() => onSelectTheme(template.value)}
+                personaContent={personaCache?.[template.value]?.content}
               />
             </div>
           ))}
@@ -231,6 +241,7 @@ export default function TemplatePreviewGrid({ selectedTheme, onSelectTheme, vert
               industries={template.industries}
               isSelected={selectedTheme === template.value}
               onClick={() => onSelectTheme(template.value)}
+              personaContent={personaCache?.[template.value]?.content}
             />
           </div>
         ))}

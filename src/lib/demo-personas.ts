@@ -13,11 +13,14 @@ export {
   // Registry
   DEMO_PERSONAS,
   TEMPLATE_PERSONA_MAP,
+  TEMPLATE_SUITABLE_PERSONAS,
   
   // Helper functions
   getPersonaForTemplate,
+  getRandomPersonaForTemplate,
   getPersonaContent,
   getDemoContentForTemplate,
+  getRandomDemoContentForTemplate,
   getAllPersonas,
   getPersonaDisplayName,
   
@@ -28,6 +31,7 @@ export {
   consultantContent,
   marketingDirectorContent,
   executiveContent,
+  healthcareProfessionalContent,
   
   // Default export for backward compatibility
   demoResumeContent,

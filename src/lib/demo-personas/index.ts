@@ -15,13 +15,15 @@
 export type { DemoPersona } from './types';
 
 // Registry
-export { DEMO_PERSONAS, TEMPLATE_PERSONA_MAP } from './registry';
+export { DEMO_PERSONAS, TEMPLATE_PERSONA_MAP, TEMPLATE_SUITABLE_PERSONAS } from './registry';
 
 // Helper functions
 export {
   getPersonaForTemplate,
+  getRandomPersonaForTemplate,
   getPersonaContent,
   getDemoContentForTemplate,
+  getRandomDemoContentForTemplate,
   getAllPersonas,
   getPersonaDisplayName,
 } from './helpers';
@@ -34,6 +36,7 @@ export {
   consultantContent,
   marketingDirectorContent,
   executiveContent,
+  healthcareProfessionalContent,
 } from './personas';
 
 // Default export for backward compatibility

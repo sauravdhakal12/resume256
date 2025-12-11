@@ -10,3 +10,4 @@ export { uxDesignerContent } from './ux-designer';
 export { consultantContent } from './consultant';
 export { marketingDirectorContent } from './marketing-director';
 export { executiveContent } from './executive';
+export { healthcareProfessionalContent } from './healthcare-professional';

@@ -9,4 +9,5 @@ export type DemoPersona =
   | 'ux-designer'
   | 'consultant'
   | 'marketing-director'
-  | 'executive';
+  | 'executive'
+  | 'healthcare-professional';

@@ -1,14 +1,14 @@
 'use client';
 
-import React, { useCallback, useState, useEffect, Suspense } from 'react';
+import React, { useCallback, useState, useEffect, Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { getDemoContentForTemplate } from '@/lib/demo-personas';
+import { getRandomDemoContentForTemplate, getPersonaDisplayName, type DemoPersona } from '@/lib/demo-personas';
 import Loading from '@/components/common/Loading';
 import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
-import { ResumeTheme } from '@/lib/types';
+import { ResumeTheme, ResumeContent } from '@/lib/types';
 import NavigationHeader from '@/components/marketing/NavigationHeader';
 import TemplatePreviewGrid from '@/components/templates/components/TemplatePreviewGrid';
 import TemplateInfoPanel from '@/components/templates/components/TemplateInfoPanel';
@@ -95,6 +95,23 @@ function DemoPageContent() {
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('');
   
+  // Store random persona content for each template (generated once on mount)
+  const [personaCache, setPersonaCache] = useState<Record<string, { content: ResumeContent; persona: DemoPersona }>>({});
+  
+  // Generate random personas for all templates on initial mount
+  useEffect(() => {
+    const cache: Record<string, { content: ResumeContent; persona: DemoPersona }> = {};
+    TEMPLATE_METADATA.forEach(({ value }) => {
+      cache[value] = getRandomDemoContentForTemplate(value);
+    });
+    setPersonaCache(cache);
+  }, []);
+  
+  // Get content for current theme (from cache or generate new)
+  const currentPersonaData = useMemo(() => {
+    return personaCache[selectedTheme] || getRandomDemoContentForTemplate(selectedTheme);
+  }, [personaCache, selectedTheme]);
+  
   // Update color scheme when theme changes
   useEffect(() => {
     const config = TEMPLATE_COLOR_CONFIGS[selectedTheme];
@@ -109,13 +126,14 @@ function DemoPageContent() {
 
   const renderTemplate = (theme: ResumeTheme) => {
     const TemplateComponent = getTemplateComponent(theme);
+    const personaData = personaCache[theme] || getRandomDemoContentForTemplate(theme);
     return (
       <Suspense fallback={
         <div className="w-full h-[1056px] flex items-center justify-center bg-transparent rounded-lg shadow-sm">
           <Loading size="lg" color="text-brand-primary" />
         </div>
       }>
-        <TemplateComponent content={getDemoContentForTemplate(theme)} colorScheme={colorScheme} />
+        <TemplateComponent content={personaData.content} colorScheme={colorScheme} />
       </Suspense>
     );
   };
@@ -152,6 +170,7 @@ function DemoPageContent() {
               selectedTheme={selectedTheme}
               onSelectTheme={setSelectedTheme}
               vertical={true}
+              personaCache={personaCache}
             />
           </div>
 
@@ -161,6 +180,16 @@ function DemoPageContent() {
               {/* Template Info Panel */}
               <div className="max-w-4xl mx-auto mb-6">
                 <TemplateInfoPanel theme={selectedTheme} />
+                {/* Persona indicator */}
+                {currentPersonaData && (
+                  <div className="mt-3 flex items-center gap-2 text-sm text-muted">
+                    <span className="text-xs uppercase tracking-wider text-muted/70">Demo persona:</span>
+                    <span className="px-2 py-0.5 bg-brand-primary/10 text-brand-primary rounded-full text-xs font-medium">
+                      {getPersonaDisplayName(currentPersonaData.persona)}
+                    </span>
+                    <span className="text-xs text-muted/50">(refreshes on page reload)</span>
+                  </div>
+                )}
               </div>
 
               {/* Horizontal Color Scheme Selector - Demo Only */}
