@@ -8,11 +8,11 @@ export const marketingDirectorContent: ResumeContent = {
   contact: {
     name: 'Jessica Williams',
     title: 'Director of Marketing',
-    email: 'jessica.williams@email.com',
+    email: 'jessica.williams@resume256.com',
     phone: '+1 (555) 567-8901',
     location: 'New York, NY',
-    linkedin: 'linkedin.com/in/jessicawilliams',
-    website: 'jessicawilliams.co',
+    linkedin: 'linkedin.com/company/resume256',
+    website: 'resume256.com',
     profilePhoto: {
       data: '/demo-avatars/Jessica Williams.webp',
       mimeType: 'image/webp',

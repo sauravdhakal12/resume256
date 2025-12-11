@@ -8,12 +8,12 @@ export const softwareEngineerContent: ResumeContent = {
   contact: {
     name: 'Alex Johnson',
     title: 'Senior Full-Stack Engineer',
-    email: 'alex.johnson@email.com',
+    email: 'alex.johnson@resume256.com',
     phone: '+1 (555) 123-4567',
     location: 'San Francisco, CA',
-    linkedin: 'linkedin.com/in/alexjohnson',
-    github: 'github.com/alexjohnson',
-    website: 'alexjohnson.dev',
+    linkedin: 'linkedin.com/company/resume256',
+    github: 'github.com/resume256',
+    website: 'resume256.com',
     profilePhoto: {
       data: '/demo-avatars/Alex Johnson.webp',
       mimeType: 'image/webp',

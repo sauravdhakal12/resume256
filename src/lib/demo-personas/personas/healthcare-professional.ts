@@ -11,11 +11,11 @@ export const healthcareProfessionalContent: ResumeContent = {
   contact: {
     name: 'Maya Williams',
     title: 'Family Nurse Practitioner',
-    email: 'maya.williams@email.com',
+    email: 'maya.williams@resume256.com',
     phone: '+1 (555) 847-2390',
     location: 'Atlanta, GA',
-    linkedin: 'linkedin.com/in/mayawilliamsnp',
-    website: 'mayawilliamsnp.com',
+    linkedin: 'linkedin.com/company/resume256',
+    website: 'resume256.com',
     profilePhoto: {
       data: '/demo-avatars/Maya Williams.webp',
       mimeType: 'image/webp',

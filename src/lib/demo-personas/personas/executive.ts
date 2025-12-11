@@ -9,10 +9,10 @@ export const executiveContent: ResumeContent = {
   contact: {
     name: 'Michael Thompson',
     title: 'Chief Technology Officer',
-    email: 'michael.thompson@email.com',
+    email: 'michael.thompson@resume256.com',
     phone: '+1 (555) 678-9012',
     location: 'Boston, MA',
-    linkedin: 'linkedin.com/in/michaelthompson',
+    linkedin: 'linkedin.com/company/resume256',
     profilePhoto: {
       data: '/demo-avatars/Michael Thompson.webp',
       mimeType: 'image/webp',

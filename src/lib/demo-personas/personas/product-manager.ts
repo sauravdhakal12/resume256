@@ -8,11 +8,11 @@ export const productManagerContent: ResumeContent = {
   contact: {
     name: 'Sarah Chen',
     title: 'Senior Product Manager',
-    email: 'sarah.chen@email.com',
+    email: 'sarah.chen@resume256.com',
     phone: '+1 (555) 234-5678',
     location: 'Seattle, WA',
-    linkedin: 'linkedin.com/in/sarahchen',
-    website: 'sarahchen.io',
+    linkedin: 'linkedin.com/company/resume256',
+    website: 'resume256.com',
     profilePhoto: {
       data: '/demo-avatars/Sarah Chen.webp',
       mimeType: 'image/webp',

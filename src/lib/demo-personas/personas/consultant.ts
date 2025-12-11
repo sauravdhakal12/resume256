@@ -8,10 +8,10 @@ export const consultantContent: ResumeContent = {
   contact: {
     name: 'David Park',
     title: 'Senior Management Consultant',
-    email: 'david.park@email.com',
+    email: 'david.park@resume256.com',
     phone: '+1 (555) 456-7890',
     location: 'Chicago, IL',
-    linkedin: 'linkedin.com/in/davidpark',
+    linkedin: 'linkedin.com/company/resume256',
     profilePhoto: {
       data: '/demo-avatars/David Park.webp',
       mimeType: 'image/webp',

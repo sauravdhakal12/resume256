@@ -8,11 +8,11 @@ export const uxDesignerContent: ResumeContent = {
   contact: {
     name: 'Maya Rodriguez',
     title: 'Senior UX/UI Designer',
-    email: 'maya.rodriguez@email.com',
+    email: 'maya.rodriguez@resume256.com',
     phone: '+1 (555) 345-6789',
     location: 'Los Angeles, CA',
-    linkedin: 'linkedin.com/in/mayarodriguez',
-    website: 'mayarodriguez.design',
+    linkedin: 'linkedin.com/company/resume256',
+    website: 'resume256.com',
     profilePhoto: {
       data: '/demo-avatars/Maya Rodriguez.webp',
       mimeType: 'image/webp',
