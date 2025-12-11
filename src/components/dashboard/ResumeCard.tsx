@@ -13,6 +13,7 @@ interface ResumeCardProps {
   onDuplicate: (id: string, title: string) => void;
   onArchive: (id: string, isArchived: boolean) => void;
   onDelete: (id: string) => void;
+  onExport: (id: string) => void;
 }
 
 /**
@@ -28,6 +29,7 @@ function ResumeCard({
   onDuplicate,
   onArchive,
   onDelete,
+  onExport,
 }: ResumeCardProps) {
   return (
     <div
@@ -56,6 +58,21 @@ function ResumeCard({
           colorScheme={resume.color_scheme}
           content={resume.content as unknown as ResumeContent}
         />
+
+        {/* Export JSON button - shown on hover at top-left */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onExport(resume.id);
+          }}
+          className="absolute top-3 left-3 bg-gradient-to-r from-info to-brand-accent text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg backdrop-blur-sm z-10 border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:scale-105"
+          title="Export as JSON"
+        >
+          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span className="font-medium">JSON</span>
+        </button>
 
         {/* Premium hover overlay with glassmorphism */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">

@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui';
 import HeroTemplatesShowcase from '@/components/marketing/HeroTemplatesShowcase';
 import ScrambleText from '@/components/marketing/ScrambleText';
-import { Feature, isFeatureEnabled } from '@/lib/config/features';
 
 export default function Home() {
   return (

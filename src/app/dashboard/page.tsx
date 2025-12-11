@@ -14,6 +14,8 @@ import Loading from '@/components/common/Loading';
 import { useDashboardActions } from '@/lib/hooks/dashboard/use-dashboard-actions';
 import { useShareLinks } from '@/lib/hooks/dashboard/use-share-links';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
+import { createResume256Json, downloadJson } from '@/lib/json-export-import';
+import { ResumeContent } from '@/lib/types';
 
 export default function AdminDashboard() {
   const pathname = usePathname();
@@ -93,6 +95,30 @@ export default function AdminDashboard() {
     resumes,
     setResumes,
   });
+
+  // Handle JSON export
+  const handleExportJson = useCallback((resumeId: string) => {
+    const resume = resumes.find(r => r.id === resumeId);
+    if (!resume) {
+      console.error('Resume not found');
+      return;
+    }
+
+    try {
+      const jsonData = createResume256Json(
+        resume.title,
+        resume.content as unknown as ResumeContent,
+        resume.theme,
+        resume.color_scheme
+      );
+      
+      // Create filename from title (sanitized)
+      const filename = resume.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      downloadJson(jsonData, `resume256_${filename}`);
+    } catch (error) {
+      console.error('Error exporting resume:', error);
+    }
+  }, [resumes]);
 
   // Check if user has any resumes (without decryption) on mount
   // Only needed when user doesn't have encryption key yet
@@ -240,6 +266,7 @@ export default function AdminDashboard() {
                 onDuplicate={duplicateResume}
                 onArchive={archiveResume}
                 onDelete={handleDeleteClick}
+                onExport={handleExportJson}
               />
             </div>
           ))}

@@ -15,7 +15,6 @@ import {
   deriveUserPassword,
 } from '@/lib/crypto/secure-key-storage';
 import { copyToClipboard } from '@/lib/utils/clipboard';
-import Loading from '@/components/common/Loading';
 import { Textarea, Button } from '@/components/ui';
 
 interface EncryptionKeySetupProps {
