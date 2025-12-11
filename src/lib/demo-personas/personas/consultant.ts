@@ -13,8 +13,8 @@ export const consultantContent: ResumeContent = {
     location: 'Chicago, IL',
     linkedin: 'linkedin.com/in/davidpark',
     profilePhoto: {
-      data: '/demo-avatars/David Park.png',
-      mimeType: 'image/png',
+      data: '/demo-avatars/David Park.webp',
+      mimeType: 'image/webp',
     },
   },
   summary: 'Results-driven management consultant with 9+ years advising C-suite executives on strategic transformation and operational excellence. Track record of delivering $200M+ in client value across financial services, healthcare, and technology sectors. McKinsey-trained with expertise in organizational design and change management.',

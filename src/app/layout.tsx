@@ -30,6 +30,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Preload demo avatars for faster landing page template showcase */}
+        <link rel="preload" href="/demo-avatars/Michael Thompson.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Jessica Williams.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Alex Johnson.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Sarah Chen.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Maya Rodriguez.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/David Park.webp" as="image" type="image/webp" />
+      </head>
       <body
         className={`${inter.variable} antialiased`}
       >

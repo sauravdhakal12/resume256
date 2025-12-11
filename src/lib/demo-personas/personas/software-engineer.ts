@@ -15,8 +15,8 @@ export const softwareEngineerContent: ResumeContent = {
     github: 'github.com/alexjohnson',
     website: 'alexjohnson.dev',
     profilePhoto: {
-      data: '/demo-avatars/Alex Johnson.png',
-      mimeType: 'image/png',
+      data: '/demo-avatars/Alex Johnson.webp',
+      mimeType: 'image/webp',
     },
   },
   summary: 'Experienced full-stack software engineer with 8+ years of expertise in building scalable web applications. Specialized in React, Node.js, and cloud architecture. Passionate about clean code, performance optimization, and mentoring junior developers.',

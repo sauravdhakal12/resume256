@@ -14,8 +14,8 @@ export const uxDesignerContent: ResumeContent = {
     linkedin: 'linkedin.com/in/mayarodriguez',
     website: 'mayarodriguez.design',
     profilePhoto: {
-      data: '/demo-avatars/Maya Rodriguez.png',
-      mimeType: 'image/png',
+      data: '/demo-avatars/Maya Rodriguez.webp',
+      mimeType: 'image/webp',
     },
   },
   summary: 'Award-winning UX/UI designer with 6+ years crafting intuitive digital experiences for Fortune 500 companies and innovative startups. Specialized in design systems, user research, and accessible design. Passionate about creating products that delight users while achieving business goals.',

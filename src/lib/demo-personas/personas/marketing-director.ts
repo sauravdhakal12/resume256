@@ -14,8 +14,8 @@ export const marketingDirectorContent: ResumeContent = {
     linkedin: 'linkedin.com/in/jessicawilliams',
     website: 'jessicawilliams.co',
     profilePhoto: {
-      data: '/demo-avatars/Jessica Williams.png',
-      mimeType: 'image/png',
+      data: '/demo-avatars/Jessica Williams.webp',
+      mimeType: 'image/webp',
     },
   },
   summary: 'Dynamic marketing leader with 10+ years driving brand growth and revenue for B2B and B2C companies. Expertise in digital marketing, brand strategy, and demand generation. Successfully launched campaigns that generated $100M+ in pipeline and increased brand awareness by 300%.',

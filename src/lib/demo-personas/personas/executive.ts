@@ -13,8 +13,8 @@ export const executiveContent: ResumeContent = {
     location: 'Boston, MA',
     linkedin: 'linkedin.com/in/michaelthompson',
     profilePhoto: {
-      data: '/demo-avatars/Michael Thompson.png',
-      mimeType: 'image/png',
+      data: '/demo-avatars/Michael Thompson.webp',
+      mimeType: 'image/webp',
     },
   },
   summary: 'Visionary technology executive with 15+ years leading digital transformation and engineering excellence at Fortune 500 companies. Proven track record of building high-performing teams, driving innovation, and delivering technology strategies that create competitive advantage. Board member and industry thought leader.',

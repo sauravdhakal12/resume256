@@ -14,8 +14,8 @@ export const productManagerContent: ResumeContent = {
     linkedin: 'linkedin.com/in/sarahchen',
     website: 'sarahchen.io',
     profilePhoto: {
-      data: '/demo-avatars/Sarah Chen.png',
-      mimeType: 'image/png',
+      data: '/demo-avatars/Sarah Chen.webp',
+      mimeType: 'image/webp',
     },
   },
   summary: 'Strategic product manager with 7+ years driving product vision and execution at high-growth tech companies. Proven track record of launching products that generated $50M+ in revenue. Expert in data-driven decision making, user research, and cross-functional team leadership.',
