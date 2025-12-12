@@ -4,6 +4,8 @@ import { renderTextWithLinks } from '@/lib/utils/linkify';
 import MainHeading from './MainHeading';
 import { ExecutiveColors } from './types';
 
+import { useAnimation } from '@/lib/animations/animation-context';
+
 interface ExperienceSectionProps {
     experience: Experience[];
     colors: ExecutiveColors;
@@ -19,8 +21,8 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
         <section className="mb-9">
             <MainHeading title="Professional Experience" colors={colors} />
             <div className="space-y-7">
-                {experience.map((exp) => (
-                    <ExperienceItem key={exp.id} experience={exp} colors={colors} />
+                {experience.map((exp, idx) => (
+                    <ExperienceItem key={exp.id} experience={exp} colors={colors} index={idx} />
                 ))}
             </div>
         </section>
@@ -30,11 +32,18 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
 interface ExperienceItemProps {
     experience: Experience;
     colors: ExecutiveColors;
+    index?: number;
 }
 
-function ExperienceItem({ experience: exp, colors }: ExperienceItemProps) {
+function ExperienceItem({ experience: exp, colors, index = 0 }: ExperienceItemProps) {
+    const { getAnimationProps } = useAnimation();
+    const animProps = getAnimationProps('item', { index });
+
     return (
-        <div>
+        <div
+            className={animProps.className}
+            style={animProps.style}
+        >
             <div className="mb-3">
                 <h3 className="text-lg font-bold text-slate-900 leading-tight">{exp.position}</h3>
                 <div className="flex justify-between items-baseline mt-1">
@@ -104,7 +113,10 @@ interface ExperienceMetadataProps {
     colors: ExecutiveColors;
 }
 
+import { AnimatedLink } from '@/components/animations';
+
 function ExperienceMetadata({ experience: exp, colors }: ExperienceMetadataProps) {
+    const { enabled } = useAnimation();
     const hasMetadata = exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl;
     if (!hasMetadata) return null;
 
@@ -117,31 +129,31 @@ function ExperienceMetadata({ experience: exp, colors }: ExperienceMetadataProps
                 <span><span className="font-bold">Scale:</span> {exp.appSize}</span>
             )}
             {exp.companyUrl && (
-                <span>
-                    <span className="font-bold">Contract:</span>{' '}
-                    <a
+                <span style={{ color: colors.primary }}>
+                    <span className="font-bold text-slate-600">Contract:</span>{' '}
+                    <AnimatedLink
                         href={normalizeUrl(exp.companyUrl)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: colors.primary }}
+                        external
+                        enabled={enabled}
                         className="hover:underline"
+                        hoverColor={colors.accentTextHover}
                     >
                         {exp.companyUrl}
-                    </a>
+                    </AnimatedLink>
                 </span>
             )}
             {exp.projectUrl && (
-                <span>
-                    <span className="font-bold">Project:</span>{' '}
-                    <a
+                <span style={{ color: colors.primary }}>
+                    <span className="font-bold text-slate-600">Project:</span>{' '}
+                    <AnimatedLink
                         href={normalizeUrl(exp.projectUrl)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: colors.primary }}
+                        external
+                        enabled={enabled}
                         className="hover:underline"
+                        hoverColor={colors.accentTextHover}
                     >
                         {exp.projectUrl}
-                    </a>
+                    </AnimatedLink>
                 </span>
             )}
         </div>

@@ -2,6 +2,8 @@ import { Project } from '@/lib/types';
 import { normalizeUrl } from '@/lib/utils/format-url';
 import MainHeading from './MainHeading';
 import { ExecutiveColors } from './types';
+import { useAnimation } from '@/lib/animations/animation-context';
+import { AnimatedLink } from '@/components/animations';
 
 interface ProjectsSectionProps {
     projects: Project[];
@@ -18,8 +20,8 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
         <section className="mb-9">
             <MainHeading title="Key Projects" colors={colors} />
             <div className="space-y-6">
-                {projects.map((project) => (
-                    <ProjectItem key={project.id} project={project} colors={colors} />
+                {projects.map((project, idx) => (
+                    <ProjectItem key={project.id} project={project} colors={colors} index={idx} />
                 ))}
             </div>
         </section>
@@ -29,11 +31,15 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
 interface ProjectItemProps {
     project: Project;
     colors: ExecutiveColors;
+    index?: number;
 }
 
-function ProjectItem({ project, colors }: ProjectItemProps) {
+function ProjectItem({ project, colors, index = 0 }: ProjectItemProps) {
+    const { getAnimationProps } = useAnimation();
+    const animProps = getAnimationProps('item', { index });
+
     return (
-        <div>
+        <div className={animProps.className} style={animProps.style}>
             <h3 className="text-lg font-bold text-slate-900 leading-tight">{project.name}</h3>
             <p className="text-slate-700 text-sm mb-3 mt-1 leading-relaxed">{project.description}</p>
             <ProjectHighlights highlights={project.highlights} colors={colors} />
@@ -88,35 +94,33 @@ interface ProjectLinksProps {
 }
 
 function ProjectLinks({ link, github, colors }: ProjectLinksProps) {
+    const { enabled } = useAnimation();
+
     if (!link && !github) return null;
 
     return (
         <div className="flex gap-4 text-sm">
             {link && (
-                <a
+                <AnimatedLink
                     href={normalizeUrl(link)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold transition-colors"
-                    style={{ color: colors.accentText }}
-                    onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
-                    onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                    external
+                    enabled={enabled}
+                    className="font-bold"
+                    hoverColor={colors.accentTextHover}
                 >
                     View Project →
-                </a>
+                </AnimatedLink>
             )}
             {github && (
-                <a
+                <AnimatedLink
                     href={normalizeUrl(github)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold transition-colors"
-                    style={{ color: colors.accentText }}
-                    onMouseEnter={(e) => e.currentTarget.style.color = colors.accentTextHover}
-                    onMouseLeave={(e) => e.currentTarget.style.color = colors.accentText}
+                    external
+                    enabled={enabled}
+                    className="font-bold"
+                    hoverColor={colors.accentTextHover}
                 >
                     Source Code →
-                </a>
+                </AnimatedLink>
             )}
         </div>
     );

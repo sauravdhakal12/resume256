@@ -2,6 +2,8 @@ import { Education } from '@/lib/types';
 import MainHeading from './MainHeading';
 import { ExecutiveColors } from './types';
 
+import { useAnimation } from '@/lib/animations/animation-context';
+
 interface EducationSectionProps {
     education: Education[];
     colors: ExecutiveColors;
@@ -17,8 +19,8 @@ export default function EducationSection({ education, colors }: EducationSection
         <section>
             <MainHeading title="Education" colors={colors} />
             <div className="space-y-5">
-                {education.map((edu) => (
-                    <EducationItem key={edu.id} education={edu} colors={colors} />
+                {education.map((edu, idx) => (
+                    <EducationItem key={edu.id} education={edu} colors={colors} index={idx} />
                 ))}
             </div>
         </section>
@@ -28,11 +30,15 @@ export default function EducationSection({ education, colors }: EducationSection
 interface EducationItemProps {
     education: Education;
     colors: ExecutiveColors;
+    index?: number;
 }
 
-function EducationItem({ education: edu, colors }: EducationItemProps) {
+function EducationItem({ education: edu, colors, index = 0 }: EducationItemProps) {
+    const { getAnimationProps } = useAnimation();
+    const animProps = getAnimationProps('item', { index });
+
     return (
-        <div>
+        <div className={animProps.className} style={animProps.style}>
             <h3 className="text-lg font-bold text-slate-900 leading-tight">
                 {edu.degree}
                 {edu.field && ` in ${edu.field}`}

@@ -38,24 +38,38 @@ interface SkillCategoryProps {
     colors: ExecutiveColors;
 }
 
+import { useAnimation } from '@/lib/animations/animation-context';
+
 function SkillCategory({ label, skills, colors }: SkillCategoryProps) {
+    const { getAnimationProps } = useAnimation();
+
     if (!skills || skills.length === 0) return null;
 
     return (
         <div>
             <h3
-                className="font-bold mb-3 text-xs uppercase tracking-wider"
-                style={{ color: colors.primaryLighter }}
+                className={`font-bold mb-3 text-xs uppercase tracking-wider ${getAnimationProps('item').className}`}
+                style={{
+                    color: colors.primaryLighter,
+                    ...getAnimationProps('item', { delay: 0 }).style
+                }}
             >
                 {label}
             </h3>
             <div className="space-y-2">
-                {skills.map((skill, idx) => (
-                    <div key={idx} className="text-slate-200 leading-relaxed flex items-start">
-                        <span className="mr-2 leading-relaxed" style={{ color: colors.bulletColor }}>▸</span>
-                        <span className="flex-1">{skill}</span>
-                    </div>
-                ))}
+                {skills.map((skill, idx) => {
+                    const animProps = getAnimationProps('item', { index: idx });
+                    return (
+                        <div
+                            key={idx}
+                            className={`text-slate-200 leading-relaxed flex items-start ${animProps.className}`}
+                            style={animProps.style}
+                        >
+                            <span className="mr-2 leading-relaxed" style={{ color: colors.bulletColor }}>▸</span>
+                            <span className="flex-1">{skill}</span>
+                        </div>
+                    );
+                })}
             </div>
         </div>
     );
