@@ -32,12 +32,12 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* Preload demo avatars for faster landing page template showcase */}
-        <link rel="preload" href="/demo-avatars/Michael Thompson.webp" as="image" type="image/webp" />
-        <link rel="preload" href="/demo-avatars/Jessica Williams.webp" as="image" type="image/webp" />
-        <link rel="preload" href="/demo-avatars/Alex Johnson.webp" as="image" type="image/webp" />
-        <link rel="preload" href="/demo-avatars/Sarah Chen.webp" as="image" type="image/webp" />
-        <link rel="preload" href="/demo-avatars/Maya Rodriguez.webp" as="image" type="image/webp" />
-        <link rel="preload" href="/demo-avatars/David Park.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Michael%20Thompson.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Jessica%20Williams.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Alex%20Johnson.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Sarah%20Chen.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/Maya%20Rodriguez.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/demo-avatars/David%20Park.webp" as="image" type="image/webp" />
       </head>
       <body
         className={`${inter.variable} antialiased`}
