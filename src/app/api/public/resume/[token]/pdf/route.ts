@@ -138,14 +138,14 @@ export async function GET(
     }
 
     // Wait for the resume container to be present
-    await page.waitForSelector('#resume-content', { timeout: 15000 }).catch(() => {});
+    await page.waitForSelector('#resume-content', { timeout: 15000 }).catch(() => { });
 
     // Wait for fonts to be ready and any Tailwind CDN runtime to finish
     try {
       await page.evaluate(() => {
         // Disable animations/transitions and force background printing
         const style = document.createElement('style');
-        style.textContent = '*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}';
+        style.textContent = '*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact} [class*="resume-animate-"] { opacity: 1 !important; transform: none !important; }';
         document.head.appendChild(style);
 
         const container = document.getElementById('resume-content');
@@ -158,7 +158,7 @@ export async function GET(
 
       // Wait for fonts separately
       await page.evaluateHandle('document.fonts.ready');
-    } catch {}
+    } catch { }
 
     // Give layout a moment to settle
     await new Promise((r) => setTimeout(r, 800));
@@ -173,7 +173,7 @@ export async function GET(
           return !!bg && bg !== 'none';
         });
       }, { timeout: 15000 });
-    } catch {}
+    } catch { }
 
     // Measure precise content size
     const dimensions = await page.evaluate(() => {
