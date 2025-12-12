@@ -15,7 +15,7 @@ import TemplateInfoPanel from '@/components/templates/components/TemplateInfoPan
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
 import MobileNotSupported from '@/components/dashboard/MobileNotSupported';
 
-function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: ResumeTheme; colorScheme: string }) {
+function DemoFloatingControls({ selectedTheme, colorScheme, currentPersona }: { selectedTheme: ResumeTheme; colorScheme: string; currentPersona?: DemoPersona }) {
   const [downloading, setDownloading] = useState(false);
 
   const handleDownload = useCallback(async () => {
@@ -41,49 +41,89 @@ function DemoPdfDownload({ selectedTheme, colorScheme }: { selectedTheme: Resume
     }
   }, [selectedTheme, colorScheme]);
 
+  const handlePreview = useCallback(() => {
+    const params = new URLSearchParams();
+    params.set('theme', selectedTheme);
+    if (colorScheme) params.set('colorScheme', colorScheme);
+    if (currentPersona) params.set('persona', currentPersona);
+    params.set('preview', 'true');
+
+    window.open(`/pdf-render/demo?${params.toString()}`, '_blank');
+  }, [selectedTheme, colorScheme, currentPersona]);
+
   return (
-    <div className="fixed top-32 right-6 z-50">
-      <button
-        onClick={handleDownload}
-        disabled={downloading}
-        className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-        aria-label={downloading ? "Generating PDF..." : "Download PDF"}
-      >
-        {downloading ? (
-          <svg
-            className="w-5 h-5 animate-spin"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
+    <div className="fixed top-32 right-6 z-50 flex flex-col gap-3">
+      {isFeatureEnabled(Feature.PDF_DEMO) && (
+        <button
+          onClick={handleDownload}
+          disabled={downloading}
+          className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+          aria-label={downloading ? "Generating PDF..." : "Download PDF"}
+          title="Download PDF"
+        >
+          {downloading ? (
+            <svg
+              className="w-5 h-5 animate-spin"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              />
+            </svg>
+          ) : (
+            <svg
+              className="w-5 h-5"
+              fill="none"
               stroke="currentColor"
-              strokeWidth="4"
-            />
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            />
-          </svg>
-        ) : (
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-            />
-          </svg>
-        )}
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              />
+            </svg>
+          )}
+        </button>
+      )}
+
+      <button
+        onClick={handlePreview}
+        className="group relative bg-white hover:bg-gray-50 text-gray-700 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 border border-border"
+        aria-label="Preview in new tab"
+        title="Preview in new tab"
+      >
+        <svg
+          className="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+          />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+          />
+        </svg>
       </button>
     </div>
   );
@@ -94,10 +134,10 @@ function DemoPageContent() {
   const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('');
-  
+
   // Store random persona content for each template (generated once on mount)
   const [personaCache, setPersonaCache] = useState<Record<string, { content: ResumeContent; persona: DemoPersona }>>({});
-  
+
   // Generate random personas for all templates on initial mount
   useEffect(() => {
     const cache: Record<string, { content: ResumeContent; persona: DemoPersona }> = {};
@@ -106,12 +146,12 @@ function DemoPageContent() {
     });
     setPersonaCache(cache);
   }, []);
-  
+
   // Get content for current theme (from cache or generate new)
   const currentPersonaData = useMemo(() => {
     return personaCache[selectedTheme] || getRandomDemoContentForTemplate(selectedTheme);
   }, [personaCache, selectedTheme]);
-  
+
   // Update color scheme when theme changes
   useEffect(() => {
     const config = TEMPLATE_COLOR_CONFIGS[selectedTheme];
@@ -157,10 +197,12 @@ function DemoPageContent() {
           }
         />
 
-        {/* Floating Download Button - DEV mode only (controlled by PDF_DEMO feature flag) */}
-        {isFeatureEnabled(Feature.PDF_DEMO) && (
-          <DemoPdfDownload selectedTheme={selectedTheme} colorScheme={colorScheme} />
-        )}
+        {/* Floating Controls */}
+        <DemoFloatingControls
+          selectedTheme={selectedTheme}
+          colorScheme={colorScheme}
+          currentPersona={currentPersonaData.persona}
+        />
 
         {/* Main Content - Vertical Layout */}
         <div className="flex h-[calc(100vh-120px)]">

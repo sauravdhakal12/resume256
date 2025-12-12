@@ -22,7 +22,7 @@ import HybridATSTemplate from '@/components/templates/definitions/HybridATSTempl
 import MetricsTemplate from '@/components/templates/definitions/MetricsTemplate';
 import SimpleATSTemplate from '@/components/templates/definitions/SimpleATSTemplate';
 import { ResumeTheme } from '@/lib/types';
-import { getDemoContentForTemplate } from '@/lib/demo-personas';
+import { getDemoContentForTemplate, getPersonaContent, type DemoPersona } from '@/lib/demo-personas';
 
 function PDFRenderDemoContent() {
   const searchParams = useSearchParams();
@@ -30,7 +30,12 @@ function PDFRenderDemoContent() {
   const colorScheme = searchParams.get('colorScheme') ?? undefined;
   const theme = (themeParam || 'professional') as ResumeTheme;
 
-  const content = getDemoContentForTemplate(theme);
+  const personaParam = searchParams.get('persona');
+  const persona = personaParam as DemoPersona | null;
+
+  const content = persona
+    ? getPersonaContent(persona)
+    : getDemoContentForTemplate(theme);
 
   let templateComponent;
   switch (theme) {
@@ -110,6 +115,23 @@ function PDFRenderDemoContent() {
             @media print { html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } #resume-content a { color: inherit !important; text-decoration: underline !important; } }
           `
         }} />
+        {searchParams.get('preview') === 'true' && (
+          <style suppressHydrationWarning dangerouslySetInnerHTML={{
+            __html: `
+              html {
+                background-color: #333;
+                display: flex;
+                justify-content: center;
+                min-height: 100vh;
+                padding: 40px 0;
+              }
+              body {
+                background: white;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+              }
+            `
+          }} />
+        )}
       </head>
       <body suppressHydrationWarning>
         {templateComponent}
