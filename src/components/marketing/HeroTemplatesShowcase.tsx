@@ -45,8 +45,8 @@ const themes: { value: ResumeTheme; label: string }[] = [
   { value: "modern", label: "Modern" },
 ];
 
-// Template component map
-const templateComponents: Record<ResumeTheme, React.ComponentType<{ content: ResumeContent; colorScheme?: string }>> = {
+// Template component map (allow animationEnabled prop for all, like /demo)
+const templateComponents: Record<ResumeTheme, React.ComponentType<{ content: ResumeContent; colorScheme?: string; animationEnabled?: boolean }>> = {
   executive: ExecutiveTemplate,
   professional: ProfessionalTemplate,
   classicats: ClassicATSTemplate,
