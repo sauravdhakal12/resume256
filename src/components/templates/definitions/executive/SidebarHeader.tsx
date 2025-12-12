@@ -43,9 +43,10 @@ export default function SidebarHeader({ contact, colors }: SidebarHeaderProps) {
                     <p className="text-sm opacity-90 mb-2 font-medium">{contact.title}</p>
                 )}
                 <div
-                    className="h-1.5 w-20 rounded-full mb-6"
+                    className={`h-1.5 w-20 rounded-full mb-6 ${getAnimationProps('border', { delay: 0.3 }).className}`}
                     style={{
-                        background: `linear-gradient(to right, ${colors.primary}, ${colors.primaryDark})`
+                        background: `linear-gradient(to right, ${colors.primary}, ${colors.primaryDark})`,
+                        ...getAnimationProps('border', { delay: 0.3 }).style
                     }}
                 ></div>
             </div>
