@@ -40,7 +40,7 @@
     var(--resume-border-color-2, #14b8a6),
     var(--resume-border-color-1, #0f766e)
   );
-  animation: resume-border-spin 3s linear infinite;
+  animation: resume-border-spin 8s linear infinite;
   z-index: 0;
 }
 
