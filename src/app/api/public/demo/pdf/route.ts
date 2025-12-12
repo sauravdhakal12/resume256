@@ -120,12 +120,12 @@ export async function GET(request: NextRequest) {
       throw new Error(`Failed to load page: ${response?.status()}`);
     }
 
-    await page.waitForSelector('#resume-content', { timeout: 15000 }).catch(() => {});
+    await page.waitForSelector('#resume-content', { timeout: 15000 }).catch(() => { });
 
     try {
       await page.evaluate(() => {
         const style = document.createElement('style');
-        style.textContent = '*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}';
+        style.textContent = '*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact} [class*="resume-animate-"] { opacity: 1 !important; transform: none !important; }';
         document.head.appendChild(style);
         const container = document.getElementById('resume-content');
         if (container) {
@@ -137,7 +137,7 @@ export async function GET(request: NextRequest) {
 
       // Wait for fonts separately
       await page.evaluateHandle('document.fonts.ready');
-    } catch {}
+    } catch { }
 
     await new Promise((r) => setTimeout(r, 800));
 
