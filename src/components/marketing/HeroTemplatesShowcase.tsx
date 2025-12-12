@@ -72,7 +72,6 @@ const templateComponents: Record<ResumeTheme, React.ComponentType<{ content: Res
 // Memoize TemplatePreview to prevent unnecessary re-renders
 const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
   const TemplateComponent = templateComponents[theme] || ProfessionalTemplate;
-  
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
@@ -82,7 +81,7 @@ const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
             {/* Each template renders at its natural width; we scale the whole canvas down */}
             {/* The inner container has a white background to avoid transparency artifacts */}
             <div className="bg-white">
-              <TemplateComponent content={getDemoContentForTemplate(theme)} />
+              <TemplateComponent content={getDemoContentForTemplate(theme)} animationEnabled={false} />
             </div>
           </div>
         </div>
