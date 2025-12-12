@@ -1,0 +1,192 @@
+/**
+ * Base Resume Animations
+ * 
+ * Core animation keyframes and utility classes shared across all templates.
+ * These animations are designed to be subtle and professional.
+ */
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+/* Fade in with upward movement - for sections */
+@keyframes resume-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in with downward movement - for headers */
+@keyframes resume-fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from left - for list items */
+@keyframes resume-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale in with fade - for photos and icons */
+@keyframes resume-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Grow horizontally - for borders and lines */
+@keyframes resume-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Grow vertically - for accent bars */
+@keyframes resume-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   Animation Classes
+   ========================================================================== */
+
+/* Section animation - fade in up */
+.resume-animate-section {
+  animation: resume-fade-in-up 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+/* Header animation - fade in down */
+.resume-animate-header {
+  animation: resume-fade-in-down 0.6s ease-out forwards;
+}
+
+/* Item animation - slide in from left */
+.resume-animate-item {
+  animation: resume-slide-in-left 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* Photo/icon animation - scale in */
+.resume-animate-scale {
+  animation: resume-scale-in 0.5s ease-out forwards;
+}
+
+/* Border animation - grow horizontally */
+.resume-animate-border {
+  animation: resume-grow-x 0.5s ease-out forwards;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Accent bar animation - grow vertically */
+.resume-animate-accent {
+  animation: resume-grow-y 0.5s ease-out forwards;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* ==========================================================================
+   Hover Effects
+   ========================================================================== */
+
+/* Subtle lift on hover for cards/items */
+.resume-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resume-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Animated underline for links */
+.resume-link-animated {
+  position: relative;
+}
+
+.resume-link-animated::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.2s ease;
+}
+
+.resume-link-animated:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Accessibility & Print
+   ========================================================================== */
+
+/* Disable animations for print */
+@media print {
+  .resume-animate-section,
+  .resume-animate-header,
+  .resume-animate-item,
+  .resume-animate-scale,
+  .resume-animate-border,
+  .resume-animate-accent {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .resume-animate-section,
+  .resume-animate-header,
+  .resume-animate-item,
+  .resume-animate-scale,
+  .resume-animate-border,
+  .resume-animate-accent {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .resume-hover-lift:hover {
+    transform: none;
+  }
+  
+  .resume-link-animated::after {
+    transition: none;
+  }
+}

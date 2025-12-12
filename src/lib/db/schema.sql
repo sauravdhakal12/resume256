@@ -27,6 +27,7 @@ CREATE TABLE resumes (
   parent_resume_id UUID REFERENCES resumes(id) ON DELETE SET NULL,
   theme TEXT DEFAULT 'professional',
   color_scheme TEXT DEFAULT NULL,
+  animation_enabled BOOLEAN DEFAULT TRUE,
   view_count INTEGER DEFAULT 0
 );
 
@@ -51,6 +52,7 @@ COMMENT ON COLUMN resumes.is_shareable IS 'Whether the resume uses per-resume en
 COMMENT ON COLUMN resumes.is_public IS 'Whether the resume is publicly accessible';
 COMMENT ON COLUMN resumes.private_token IS 'Unique token for accessing the resume';
 COMMENT ON COLUMN resumes.color_scheme IS 'Color scheme ID for templates that support color customization (e.g., amber, navy, emerald)';
+COMMENT ON COLUMN resumes.animation_enabled IS 'Whether animations are enabled for this resume preview (default: true)';
 COMMENT ON COLUMN resumes.view_count IS 'Number of times the resume has been viewed';
 
 -- Share links table for managing multiple share links per resume

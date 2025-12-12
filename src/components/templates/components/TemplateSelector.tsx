@@ -176,7 +176,10 @@ export default function TemplateSelector({ selectedTheme, onThemeChange }: Templ
                                   transformOrigin: 'top center'
                                 }}
                               >
-                                {React.createElement(getTemplateComponent(template.value), { content: getDemoContentForTemplate(template.value) })}
+                                {React.createElement(getTemplateComponent(template.value), { 
+                                  content: getDemoContentForTemplate(template.value),
+                                  animationEnabled: false  // Disable for static previews in selector
+                                })}
                               </div>
                             </Suspense>
                           </div>

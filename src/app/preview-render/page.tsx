@@ -97,7 +97,8 @@ export default function PreviewRenderPage() {
             >
               {React.createElement(getTemplateComponent(theme as ResumeTheme), {
                 content: resumeData,
-                colorScheme: colorScheme || undefined
+                colorScheme: colorScheme || undefined,
+                animationEnabled: true
               })}
             </div>
           </Suspense>

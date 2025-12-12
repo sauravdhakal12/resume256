@@ -4,6 +4,7 @@ import { lazy, ComponentType } from 'react';
 type TemplateComponent = ComponentType<{
   content: ResumeContent;
   colorScheme?: string;
+  animationEnabled?: boolean;
 }>;
 
 /**

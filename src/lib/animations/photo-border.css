@@ -1,0 +1,98 @@
+/**
+ * Photo Border Animations
+ * 
+ * Rotating gradient border effect for profile photos.
+ * Uses conic gradient with color scheme colors passed via CSS custom properties.
+ */
+
+/* Rotation keyframe */
+@keyframes resume-border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Rotating Gradient Border
+   ========================================================================== */
+
+.resume-photo-border-rotate {
+  position: relative;
+  border-radius: 50%;
+  padding: 4px;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.resume-photo-border-rotate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--resume-border-color-1, #0f766e),
+    var(--resume-border-color-2, #14b8a6),
+    var(--resume-border-color-3, #5eead4),
+    var(--resume-border-color-2, #14b8a6),
+    var(--resume-border-color-1, #0f766e)
+  );
+  animation: resume-border-spin 8s linear infinite;
+  z-index: 0;
+}
+
+/* Inner container for the photo */
+.resume-photo-inner {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  background: white;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Static Border (when animation disabled)
+   ========================================================================== */
+
+.resume-photo-border-static {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Accessibility & Print
+   ========================================================================== */
+
+/* Disable rotation for print */
+@media print {
+  .resume-photo-border-rotate::before {
+    animation: none !important;
+  }
+  
+  .resume-photo-border-rotate {
+    background: var(--resume-border-color-1, #0f766e);
+    padding: 3px;
+  }
+  
+  .resume-photo-border-rotate::before {
+    display: none;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .resume-photo-border-rotate::before {
+    animation: none !important;
+  }
+  
+  .resume-photo-border-rotate {
+    background: var(--resume-border-color-1, #0f766e);
+    padding: 3px;
+  }
+  
+  .resume-photo-border-rotate::before {
+    display: none;
+  }
+}

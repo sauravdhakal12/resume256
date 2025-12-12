@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import ResumeWizard from '@/components/wizard/ResumeWizard';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { demoResumeContent } from '@/lib/demo-personas';
 import { Feature, isFeatureEnabled, getFeatureStatusMessage } from '@/lib/config/features';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';

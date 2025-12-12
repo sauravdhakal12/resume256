@@ -432,7 +432,10 @@ export default function FeedbackPage() {
                                   transformOrigin: 'top center'
                                 }}
                               >
-                                {React.createElement(getTemplateComponent(template.value), { content: getDemoContentForTemplate(template.value) })}
+                                {React.createElement(getTemplateComponent(template.value), { 
+                                  content: getDemoContentForTemplate(template.value),
+                                  animationEnabled: false  // Disable for static previews
+                                })}
                               </div>
                             </Suspense>
                           </div>

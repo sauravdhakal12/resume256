@@ -79,7 +79,10 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
                   transformOrigin: 'top center'
                 }}
               >
-                {React.createElement(getTemplateComponent(theme), { content })}
+                {React.createElement(getTemplateComponent(theme), { 
+                  content,
+                  animationEnabled: false  // Disable for grid thumbnails
+                })}
               </div>
             </Suspense>
           ) : (

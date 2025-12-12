@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "./design-tokens.css";
 
+/* Resume animation system - modular CSS files */
+@import "../lib/animations/base.css";
+@import "../lib/animations/photo-border.css";
+
 :root {
   --background: var(--color-background);
   --foreground: var(--color-foreground);

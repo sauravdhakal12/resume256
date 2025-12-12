@@ -34,8 +34,8 @@ export class ResumeDatabase {
    */
   static async getAllResumes(ownerId: string, includeArchived = false): Promise<ResumeListItem[]> {
     const result = includeArchived
-      ? await sql`SELECT id, owner_id, title, title_iv, content, content_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
-      : await sql`SELECT id, owner_id, title, title_iv, content, content_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
+      ? await sql`SELECT id, owner_id, title, title_iv, content, content_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, animation_enabled, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} ORDER BY updated_at DESC`
+      : await sql`SELECT id, owner_id, title, title_iv, content, content_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, animation_enabled, is_shareable, view_count FROM resumes WHERE owner_id = ${ownerId} AND is_archived = false ORDER BY updated_at DESC`;
 
     return result.rows.map(this.mapRowToResumeListItem);
   }
@@ -76,7 +76,8 @@ export class ResumeDatabase {
         private_token,
         parent_resume_id,
         theme,
-        color_scheme
+        color_scheme,
+        animation_enabled
       )
       VALUES (
         ${newId},
@@ -89,7 +90,8 @@ export class ResumeDatabase {
         ${privateToken},
         ${id},
         ${original.theme},
-        ${original.color_scheme}
+        ${original.color_scheme},
+        ${original.animation_enabled}
       )
       RETURNING *
     `;
@@ -102,7 +104,7 @@ export class ResumeDatabase {
    */
   static async getResumeVersions(parentId: string, ownerId: string): Promise<ResumeListItem[]> {
     const result = await sql`
-      SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, is_shareable, view_count
+      SELECT id, owner_id, title, title_iv, created_at, updated_at, is_archived, is_public, private_token, parent_resume_id, theme, color_scheme, animation_enabled, is_shareable, view_count
       FROM resumes
       WHERE parent_resume_id = ${parentId} AND owner_id = ${ownerId}
       ORDER BY created_at DESC
@@ -131,6 +133,7 @@ export class ResumeDatabase {
       parent_resume_id: row.parent_resume_id,
       theme: row.theme || 'professional',
       color_scheme: row.color_scheme || null,
+      animation_enabled: row.animation_enabled ?? true,
       is_shareable: row.is_shareable || false,
       view_count: row.view_count || 0,
     };
@@ -156,6 +159,7 @@ export class ResumeDatabase {
       parent_resume_id: row.parent_resume_id,
       theme: row.theme || 'professional',
       color_scheme: row.color_scheme || null,
+      animation_enabled: row.animation_enabled ?? true,
       is_shareable: row.is_shareable || false,
       view_count: row.view_count || 0,
     };
@@ -206,6 +210,7 @@ export class ResumeDatabase {
       isShareable?: boolean;
       theme?: ResumeTheme;
       colorScheme?: string;
+      animationEnabled?: boolean;
     }
   ): Promise<Resume | null> {
     const fields: string[] = [];
@@ -249,6 +254,11 @@ export class ResumeDatabase {
     if (updates.colorScheme !== undefined) {
       fields.push(`color_scheme = $${paramIndex++}`);
       values.push(updates.colorScheme ?? null);
+    }
+
+    if (updates.animationEnabled !== undefined) {
+      fields.push(`animation_enabled = $${paramIndex++}`);
+      values.push(updates.animationEnabled);
     }
 
     if (fields.length === 0) {

@@ -20,6 +20,7 @@ export interface Resume {
   parent_resume_id: string | null;
   theme: ResumeTheme;
   color_scheme: string | null; // Color scheme ID for templates that support customization
+  animation_enabled: boolean; // Whether animations are enabled for this resume preview
   is_shareable: boolean; // Whether resume uses per-resume key for sharing
   view_count: number; // Number of times the resume has been viewed
 }
@@ -118,6 +119,7 @@ export interface UpdateResumeRequest {
   isShareable?: boolean;
   theme?: ResumeTheme;
   colorScheme?: string;
+  animationEnabled?: boolean;
 }
 
 export interface ResumeListItem {
@@ -135,6 +137,7 @@ export interface ResumeListItem {
   parent_resume_id: string | null;
   theme: ResumeTheme;
   color_scheme: string | null; // Color scheme ID for templates that support customization
+  animation_enabled: boolean; // Whether animations are enabled for this resume preview
   is_shareable: boolean; // Whether resume uses per-resume encryption key
   view_count: number; // Number of times the resume has been viewed
 }

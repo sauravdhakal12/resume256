@@ -146,7 +146,7 @@ function PDFRenderContent() {
       break;
     case 'professional':
     default:
-      templateComponent = <ProfessionalTemplate content={content} colorScheme={colorScheme} />;
+      templateComponent = <ProfessionalTemplate content={content} colorScheme={colorScheme} animationEnabled={false} />;
   }
 
   return (

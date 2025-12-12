@@ -133,7 +133,7 @@ function DemoPageContent() {
           <Loading size="lg" color="text-brand-primary" />
         </div>
       }>
-        <TemplateComponent content={personaData.content} colorScheme={colorScheme} />
+        <TemplateComponent content={personaData.content} colorScheme={colorScheme} animationEnabled={true} />
       </Suspense>
     );
   };

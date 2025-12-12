@@ -1,14 +1,9 @@
-import { ResumeContent } from '@/lib/types';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import ProfilePhotoDisplay from '../ProfilePhotoDisplay';
 import { getTemplatePhotoConfig } from '@/lib/template-metadata';
-
-interface TemplateProps {
-  content: ResumeContent;
-  colorScheme?: string | null;
-}
+import { TemplateProps } from '../types';
 
 export default function ExecutiveTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to amber if not specified)

@@ -106,6 +106,7 @@ export default function PublicResumePage() {
     const theme = resume?.theme || 'professional';
     const content = resume.content as unknown as ResumeContent;
     const colorScheme = resume?.color_scheme || undefined;
+    const animationEnabled = resume?.animation_enabled ?? true;
 
     return (
       <Suspense fallback={
@@ -115,7 +116,8 @@ export default function PublicResumePage() {
       }>
         {React.createElement(getTemplateComponent(theme), {
           content,
-          colorScheme
+          colorScheme,
+          animationEnabled
         })}
       </Suspense>
     );

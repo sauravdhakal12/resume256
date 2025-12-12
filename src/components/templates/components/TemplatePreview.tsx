@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 import { ResumeTheme, ResumeContent } from '@/lib/types';
 import { getTemplateComponent } from '@/lib/template-registry';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { demoResumeContent } from '@/lib/demo-personas';
 import Loading from '@/components/common/Loading';
 
 interface TemplatePreviewProps {
@@ -37,7 +37,8 @@ export default function TemplatePreview({
         <div className="origin-top-left" style={{ transform: 'scale(0.35)', width: '286%' }}>
           {React.createElement(getTemplateComponent(theme), {
             content: contentToRender,
-            colorScheme: colorSchemeValue
+            colorScheme: colorSchemeValue,
+            animationEnabled: true
           })}
         </div>
       </Suspense>

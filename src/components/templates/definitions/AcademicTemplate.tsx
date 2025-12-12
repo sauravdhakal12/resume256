@@ -1,12 +1,7 @@
-import { ResumeContent } from '@/lib/types';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
 import { getColorScheme } from '@/lib/resume-colors';
-
-interface TemplateProps {
-  content: ResumeContent;
-  colorScheme?: string | null;
-}
+import { TemplateProps } from '../types';
 
 export default function AcademicTemplate({ content, colorScheme }: TemplateProps) {
   // Get the color scheme (defaults to navy if not specified)

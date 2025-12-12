@@ -1,10 +1,6 @@
-import { ResumeContent } from '@/lib/types';
 import { renderTextWithLinks } from '@/lib/utils/linkify';
 import { formatUrlForDisplay, normalizeUrl } from '@/lib/utils/format-url';
-
-interface TemplateProps {
-  content: ResumeContent;
-}
+import { TemplateProps } from '../types';
 
 export default function CompactTemplate({ content }: TemplateProps) {
   return (

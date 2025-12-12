@@ -13,7 +13,7 @@ import EducationStep from './steps/EducationStep';
 import ProjectsStep from './steps/ProjectsStep';
 import StyleStep from './steps/StyleStep';
 import LiveResumePreview from '@/components/editor/LiveResumePreview';
-import { demoResumeContent } from '@/lib/demo-resumes';
+import { demoResumeContent } from '@/lib/demo-personas';
 import { wizardTips } from './wizardTips';
 import { v4 as uuidv4 } from 'uuid';
 
