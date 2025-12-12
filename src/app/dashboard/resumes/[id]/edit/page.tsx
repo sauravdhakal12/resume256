@@ -46,6 +46,8 @@ export default function EditResumePage() {
     setTheme,
     colorScheme,
     setColorScheme,
+    animationEnabled,
+    setAnimationEnabled,
     loading,
     saving,
     previewContent,
@@ -75,7 +77,7 @@ export default function EditResumePage() {
     if (previewWindow && !previewWindow.closed) {
       previewWindow.postMessage({
         type: 'SET_RESUME',
-        payload: { content, theme, colorScheme }
+        payload: { content, theme, colorScheme, animationEnabled }
       }, '*');
     }
   };
@@ -107,10 +109,10 @@ export default function EditResumePage() {
     if (previewWindow && !previewWindow.closed && previewContent) {
       previewWindow.postMessage({
         type: 'SET_RESUME',
-        payload: { content: previewContent, theme, colorScheme }
+        payload: { content: previewContent, theme, colorScheme, animationEnabled }
       }, '*');
     }
-  }, [theme, colorScheme, previewWindow, previewContent]);
+  }, [theme, colorScheme, animationEnabled, previewWindow, previewContent]);
 
   // Listen for PREVIEW_READY message from popup
   useEffect(() => {
@@ -124,14 +126,14 @@ export default function EditResumePage() {
         // Send initial content when preview is ready
         previewWindow.postMessage({
           type: 'SET_RESUME',
-          payload: { content: previewContent, theme, colorScheme }
+          payload: { content: previewContent, theme, colorScheme, animationEnabled }
         }, '*');
       }
     };
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [previewWindow, previewContent, theme, colorScheme]);
+  }, [previewWindow, previewContent, theme, colorScheme, animationEnabled]);
 
   const handleOpenPreview = () => {
     if (!previewContent) {
@@ -350,6 +352,31 @@ export default function EditResumePage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            {/* Animation Toggle (Professional template) */}
+            {theme === 'professional' && (
+              <button
+                type="button"
+                onClick={() => setAnimationEnabled(!animationEnabled)}
+                aria-pressed={animationEnabled}
+                className={`group relative flex items-center gap-2 px-4 py-2.5 backdrop-blur-sm border rounded-2xl transition-all duration-300 hover:shadow-xl hover:scale-105 ${
+                  animationEnabled
+                    ? 'bg-gradient-to-r from-emerald-50/80 to-teal-50/80 dark:from-emerald-900/30 dark:to-teal-900/30 border-emerald-200/60 dark:border-emerald-700/60'
+                    : 'bg-white/60 dark:bg-gray-800/60 border-gray-200/60 dark:border-gray-700/60'
+                }`}
+                title={animationEnabled ? 'Animations: On' : 'Animations: Off'}
+              >
+                <svg className={`w-4 h-4 ${animationEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-500 dark:text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span className={`text-sm font-bold ${animationEnabled ? 'text-emerald-800 dark:text-emerald-200' : 'text-gray-700 dark:text-gray-200'}`}>
+                  Anim
+                </span>
+                <span className={`text-xs font-normal ${animationEnabled ? 'text-emerald-700/70 dark:text-emerald-300/70' : 'text-gray-500 dark:text-gray-400'}`}>
+                  {animationEnabled ? 'On' : 'Off'}
+                </span>
+              </button>
+            )}
+
             {/* Premium Save Button */}
             <Button
               variant="primary"

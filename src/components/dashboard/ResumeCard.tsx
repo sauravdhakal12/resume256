@@ -56,6 +56,7 @@ function ResumeCard({
         <TemplatePreview
           theme={resume.theme}
           colorScheme={resume.color_scheme}
+          animationEnabled={resume.animation_enabled ?? true}
           content={resume.content as unknown as ResumeContent}
         />
 

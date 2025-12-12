@@ -148,7 +148,8 @@ export function useEncryptedResumes() {
     content: ResumeContent,
     theme?: string,
     shareable: boolean = false,
-    colorScheme?: string
+    colorScheme?: string,
+    animationEnabled: boolean = true
   ) => {
     // For shareable resumes, we generate a new key per resume
     // For non-shareable resumes, we use the master key from IndexedDB
@@ -173,6 +174,7 @@ export function useEncryptedResumes() {
         encryptedContent,
         theme,
         colorScheme,
+        animationEnabled,
         isShareable: shareable,
       }),
     });
@@ -252,7 +254,7 @@ export function useEncryptedResumes() {
     id: string,
     title: string,
     content: ResumeContent,
-    otherUpdates?: { isArchived?: boolean; isPublic?: boolean; theme?: string; colorScheme?: string }
+    otherUpdates?: { isArchived?: boolean; isPublic?: boolean; theme?: string; colorScheme?: string; animationEnabled?: boolean }
   ) => {
     if (!encryptionKey) {
       throw new Error('Encryption key not available');

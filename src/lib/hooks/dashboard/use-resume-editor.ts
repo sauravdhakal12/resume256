@@ -14,7 +14,7 @@ interface UseResumeEditorOptions {
     id: string,
     title: string,
     content: ResumeContent,
-    options?: { theme?: ResumeTheme; colorScheme?: string }
+    options?: { theme?: ResumeTheme; colorScheme?: string; animationEnabled?: boolean }
   ) => Promise<void>;
   hasKey: boolean;
   encryptionKey: CryptoKey | null;
@@ -32,6 +32,8 @@ interface UseResumeEditorReturn {
   setTheme: (theme: ResumeTheme) => void;
   colorScheme: string;
   setColorScheme: (scheme: string) => void;
+  animationEnabled: boolean;
+  setAnimationEnabled: (enabled: boolean) => void;
   loading: boolean;
   saving: boolean;
   previewContent: ResumeContent | null;
@@ -66,6 +68,7 @@ export function useResumeEditor({
   const [title, setTitle] = useState('');
   const [theme, setTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('amber');
+  const [animationEnabled, setAnimationEnabled] = useState<boolean>(true);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [previewContent, setPreviewContent] = useState<ResumeContent | null>(null);
@@ -75,6 +78,7 @@ export function useResumeEditor({
   const initialContentRef = useRef<string>('');
   const initialThemeRef = useRef<ResumeTheme>('professional');
   const initialColorSchemeRef = useRef<string>('amber');
+  const initialAnimationEnabledRef = useRef<boolean>(true);
   const autoSaveTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Stable refs for callbacks
@@ -121,10 +125,12 @@ export function useResumeEditor({
 
         setTheme(resumeTheme);
         setColorScheme(validColorScheme.id);
+        setAnimationEnabled((dataSource as Resume).animation_enabled ?? true);
         setPreviewContent(dataSource.content as ResumeContent);
         initialContentRef.current = JSON.stringify(dataSource.content);
         initialThemeRef.current = resumeTheme;
         initialColorSchemeRef.current = validColorScheme.id;
+        initialAnimationEnabledRef.current = (dataSource as Resume).animation_enabled ?? true;
 
         // Get encryption key for PDF generation
         let keyToExport: CryptoKey | null = null;
@@ -188,11 +194,12 @@ export function useResumeEditor({
 
       setSaving(true);
       try {
-        await updateEncryptedResume(resumeId, title, content, { theme, colorScheme });
+        await updateEncryptedResume(resumeId, title, content, { theme, colorScheme, animationEnabled });
         setDirty(false);
         initialContentRef.current = JSON.stringify(content);
         initialThemeRef.current = theme;
         initialColorSchemeRef.current = colorScheme;
+        initialAnimationEnabledRef.current = animationEnabled;
       } catch (error) {
         console.error('Error updating resume:', error);
         if (!isAutoSave) {
@@ -205,7 +212,7 @@ export function useResumeEditor({
         setSaving(false);
       }
     },
-    [title, hasKey, resumeId, updateEncryptedResume, showToast, theme, colorScheme]
+    [title, hasKey, resumeId, updateEncryptedResume, showToast, theme, colorScheme, animationEnabled]
   );
 
   // Save current content
@@ -219,7 +226,8 @@ export function useResumeEditor({
     // Check if theme or colorScheme has changed
     const themeChanged = theme !== initialThemeRef.current;
     const colorSchemeChanged = colorScheme !== initialColorSchemeRef.current;
-    const hasChanges = dirty || themeChanged || colorSchemeChanged;
+    const animationChanged = animationEnabled !== initialAnimationEnabledRef.current;
+    const hasChanges = dirty || themeChanged || colorSchemeChanged || animationChanged;
 
     // Don't auto-save if no changes or already saving
     if (!hasChanges || saving || !previewContent) {
@@ -242,7 +250,7 @@ export function useResumeEditor({
         clearTimeout(autoSaveTimerRef.current);
       }
     };
-  }, [dirty, theme, colorScheme, saving, previewContent, handleSave]);
+  }, [dirty, theme, colorScheme, animationEnabled, saving, previewContent, handleSave]);
 
   // Keyboard shortcut for save (Cmd/Ctrl+S)
   useEffect(() => {
@@ -270,6 +278,8 @@ export function useResumeEditor({
     setTheme,
     colorScheme,
     setColorScheme,
+    animationEnabled,
+    setAnimationEnabled,
     loading,
     saving,
     previewContent,

@@ -19,6 +19,7 @@ interface CreateNewViewState {
   title: string;
   theme: ResumeTheme;
   colorScheme: string;
+  animationEnabled: boolean;
   previewContent: ResumeContent | null;
   importedContent: ResumeContent | null;
   showImportNotice: boolean;
@@ -50,6 +51,7 @@ const defaultCreateNewState: CreateNewViewState = {
   title: '',
   theme: DEFAULT_THEME,
   colorScheme: TEMPLATE_COLOR_CONFIGS[DEFAULT_THEME].defaultScheme,
+  animationEnabled: true,
   previewContent: null,
   importedContent: null,
   showImportNotice: false,

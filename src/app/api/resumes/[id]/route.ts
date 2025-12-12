@@ -136,6 +136,7 @@ export async function PATCH(
       isShareable: body.isShareable,
       theme: body.theme,
       colorScheme: body.colorScheme,
+      animationEnabled: body.animationEnabled,
     });
 
     if (!resume) {

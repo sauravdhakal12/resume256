@@ -11,6 +11,7 @@ export default function PreviewRenderPage() {
   const [resumeData, setResumeData] = useState<ResumeContent | null>(null);
   const [theme, setTheme] = useState<string>('professional');
   const [colorScheme, setColorScheme] = useState<string | null>(null);
+  const [animationEnabled, setAnimationEnabled] = useState<boolean>(true);
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export default function PreviewRenderPage() {
         setResumeData(event.data.payload.content);
         setTheme(event.data.payload.theme || 'professional');
         setColorScheme(event.data.payload.colorScheme || null);
+        setAnimationEnabled(event.data.payload.animationEnabled ?? true);
       }
     };
 
@@ -98,7 +100,7 @@ export default function PreviewRenderPage() {
               {React.createElement(getTemplateComponent(theme as ResumeTheme), {
                 content: resumeData,
                 colorScheme: colorScheme || undefined,
-                animationEnabled: true
+                animationEnabled,
               })}
             </div>
           </Suspense>

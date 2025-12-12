@@ -263,8 +263,8 @@ export default function AutofillTestPage() {
                 onChange={handleContentChange}
                 onThemeChange={setTheme}
                 onColorSchemeChange={setColorScheme}
-                onComplete={(content) => {
-                  console.log('Wizard complete - form submitted:', content);
+                onComplete={(content, theme, colorScheme, animationEnabled) => {
+                  console.log('Wizard complete - form submitted:', { content, theme, colorScheme, animationEnabled });
                   alert('Test complete! Check console for form data.');
                 }}
                 layout="vertical"

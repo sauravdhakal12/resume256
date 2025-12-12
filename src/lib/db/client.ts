@@ -175,7 +175,8 @@ export class ResumeDatabase {
     parentResumeId?: string,
     theme: ResumeTheme = 'professional',
     isShareable: boolean = false,
-    colorScheme?: string
+    colorScheme?: string,
+    animationEnabled: boolean = true
   ): Promise<Resume> {
     const privateToken = uuidv4();
     const id = uuidv4();
@@ -183,12 +184,12 @@ export class ResumeDatabase {
     const result = await sql`
       INSERT INTO resumes (
         id, owner_id, title, content, title_iv, content_iv,
-        is_shareable, private_token, parent_resume_id, theme, color_scheme
+        is_shareable, private_token, parent_resume_id, theme, color_scheme, animation_enabled
       )
       VALUES (
         ${id}, ${ownerId}, ${encryptedTitle.ciphertext}, ${encryptedContent.ciphertext},
         ${encryptedTitle.iv}, ${encryptedContent.iv},
-        ${isShareable}, ${privateToken}, ${parentResumeId || null}, ${theme}, ${colorScheme || null}
+        ${isShareable}, ${privateToken}, ${parentResumeId || null}, ${theme}, ${colorScheme || null}, ${animationEnabled}
       )
       RETURNING *
     `;

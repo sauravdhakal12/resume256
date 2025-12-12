@@ -17,8 +17,10 @@ export interface StepComponentProps {
   isLast: boolean;
   theme?: ResumeTheme;
   colorScheme?: string;
+  animationEnabled?: boolean;
   onThemeChange?: (theme: ResumeTheme) => void;
   onColorSchemeChange?: (colorScheme: string) => void;
+  onAnimationEnabledChange?: (enabled: boolean) => void;
   tipsOpen?: boolean;
   setTipsOpen?: (open: boolean) => void;
   selectedItemId?: string;

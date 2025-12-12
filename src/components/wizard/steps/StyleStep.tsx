@@ -13,8 +13,10 @@ export default function StyleStep({
   isLast,
   theme = 'professional',
   colorScheme = 'default',
+  animationEnabled = true,
   onThemeChange,
   onColorSchemeChange,
+  onAnimationEnabledChange,
   tipsOpen,
   setTipsOpen,
 }: StepComponentProps) {
@@ -78,6 +80,43 @@ export default function StyleStep({
                 onColorSchemeChange?.(newScheme);
               }}
             />
+          </div>
+        )}
+
+        {/* Animation Toggle (Professional template) */}
+        {theme === 'professional' && (
+          <div>
+            <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">
+              Animations
+            </label>
+            <button
+              type="button"
+              onClick={() => onAnimationEnabledChange?.(!animationEnabled)}
+              aria-pressed={animationEnabled}
+              className={`
+                w-full flex items-center justify-between px-4 py-3 rounded-2xl border transition-all duration-200
+                ${animationEnabled
+                  ? 'bg-gradient-to-r from-brand-accent-bg to-brand-primary-bg border-brand-accent/30 text-gray-900 dark:text-gray-100'
+                  : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300'
+                }
+                hover:shadow-lg
+              `}
+            >
+              <div className="flex items-center gap-3">
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${animationEnabled ? 'bg-brand-accent text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-500'}`}>
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div className="text-left">
+                  <div className="font-bold text-sm">{animationEnabled ? 'On' : 'Off'}</div>
+                  <div className="text-xs opacity-80">Subtle motion in the live preview (PDF export stays static)</div>
+                </div>
+              </div>
+              <div className={`w-12 h-7 rounded-full transition-colors duration-200 ${animationEnabled ? 'bg-brand-accent' : 'bg-gray-300 dark:bg-gray-700'}`}>
+                <div className={`w-6 h-6 bg-white rounded-full shadow transform transition-transform duration-200 mt-0.5 ${animationEnabled ? 'translate-x-5' : 'translate-x-0.5'}`} />
+              </div>
+            </button>
           </div>
         )}
       </div>

@@ -7,6 +7,7 @@ import Loading from '@/components/common/Loading';
 interface TemplatePreviewProps {
   theme: ResumeTheme;
   colorScheme?: string | null;
+  animationEnabled?: boolean;
   content?: ResumeContent | null;
 }
 
@@ -16,6 +17,7 @@ interface TemplatePreviewProps {
 export default function TemplatePreview({
   theme,
   colorScheme,
+  animationEnabled = true,
   content,
 }: TemplatePreviewProps) {
   // Validate that content is a proper ResumeContent object
@@ -38,7 +40,7 @@ export default function TemplatePreview({
           {React.createElement(getTemplateComponent(theme), {
             content: contentToRender,
             colorScheme: colorSchemeValue,
-            animationEnabled: true
+            animationEnabled,
           })}
         </div>
       </Suspense>

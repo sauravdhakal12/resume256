@@ -7,6 +7,7 @@ interface LiveResumePreviewProps {
   content: ResumeContent;
   theme: ResumeTheme;
   colorScheme?: string | null;
+  animationEnabled?: boolean;
   resumeToken?: string;
   encryptionKey?: string;
   resumeTitle?: string;
@@ -16,6 +17,7 @@ export default function LiveResumePreview({
   content,
   theme,
   colorScheme,
+  animationEnabled = true,
 }: LiveResumePreviewProps) {
   const [isReady, setIsReady] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -24,8 +26,8 @@ export default function LiveResumePreview({
   // Memoize message payload to avoid object recreation on every render
   const messagePayload = useMemo(() => ({
     type: 'SET_RESUME' as const,
-    payload: { content, theme, colorScheme },
-  }), [content, theme, colorScheme]);
+    payload: { content, theme, colorScheme, animationEnabled },
+  }), [content, theme, colorScheme, animationEnabled]);
 
   // Send resume data to iframe whenever content, theme, or colorScheme changes
   useEffect(() => {

@@ -21,11 +21,13 @@ interface ResumeWizardProps {
   initialContent?: ResumeContent;
   initialTheme?: ResumeTheme;
   initialColorScheme?: string;
+  initialAnimationEnabled?: boolean;
   onChange?: (content: ResumeContent) => void;
   onThemeChange?: (theme: ResumeTheme) => void;
   onColorSchemeChange?: (colorScheme: string) => void;
+  onAnimationEnabledChange?: (enabled: boolean) => void;
   onStepChange?: (stepIndex: number) => void;
-  onComplete?: (content: ResumeContent, theme: ResumeTheme, colorScheme: string) => void;
+  onComplete?: (content: ResumeContent, theme: ResumeTheme, colorScheme: string, animationEnabled: boolean) => void;
   layout?: 'horizontal' | 'vertical';
 }
 
@@ -181,9 +183,11 @@ export default function ResumeWizard({
   initialContent,
   initialTheme = 'professional',
   initialColorScheme = 'default',
+  initialAnimationEnabled = true,
   onChange,
   onThemeChange,
   onColorSchemeChange,
+  onAnimationEnabledChange,
   onStepChange,
   onComplete,
   layout = 'horizontal',
@@ -192,6 +196,7 @@ export default function ResumeWizard({
   const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
   const [theme, setTheme] = useState<ResumeTheme>(initialTheme);
   const [colorScheme, setColorScheme] = useState<string>(initialColorScheme);
+  const [animationEnabled, setAnimationEnabled] = useState<boolean>(initialAnimationEnabled);
   const [tipsOpen, setTipsOpen] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState<string | undefined>(undefined);
   const [content, setContent] = useState<ResumeContent>(
@@ -243,6 +248,11 @@ export default function ResumeWizard({
     onColorSchemeChange?.(colorScheme);
   }, [colorScheme, onColorSchemeChange]);
 
+  // Notify parent of animation toggle changes
+  useEffect(() => {
+    onAnimationEnabledChange?.(animationEnabled);
+  }, [animationEnabled, onAnimationEnabledChange]);
+
   // Notify parent of step changes
   useEffect(() => {
     onStepChange?.(currentStepIndex);
@@ -260,6 +270,10 @@ export default function ResumeWizard({
     setColorScheme(newColorScheme);
   }, []);
 
+  const handleAnimationEnabledChange = useCallback((enabled: boolean) => {
+    setAnimationEnabled(enabled);
+  }, []);
+
   const handleNext = useCallback(() => {
     // Mark current step as completed
     setCompletedSteps(prev => new Set([...prev, currentStepIndex]));
@@ -267,10 +281,10 @@ export default function ResumeWizard({
     if (currentStepIndex < WIZARD_STEPS.length - 1) {
       setCurrentStepIndex(prev => prev + 1);
     } else {
-      // Wizard complete - pass content, theme, and colorScheme
-      onComplete?.(content, theme, colorScheme);
+      // Wizard complete - pass content, theme, colorScheme, and animation preference
+      onComplete?.(content, theme, colorScheme, animationEnabled);
     }
-  }, [currentStepIndex, content, theme, colorScheme, onComplete]);
+  }, [currentStepIndex, content, theme, colorScheme, animationEnabled, onComplete]);
 
   const handleBack = useCallback(() => {
     if (currentStepIndex > 0) {
@@ -410,8 +424,10 @@ export default function ResumeWizard({
       isLast,
       theme,
       colorScheme,
+      animationEnabled,
       onThemeChange: handleThemeChange,
       onColorSchemeChange: handleColorSchemeChange,
+      onAnimationEnabledChange: handleAnimationEnabledChange,
       tipsOpen,
       setTipsOpen,
       selectedItemId,
@@ -523,6 +539,7 @@ export default function ResumeWizard({
                       content={isResumeContentEmpty(content) ? demoResumeContent : content}
                       theme={theme}
                       colorScheme={colorScheme}
+                      animationEnabled={animationEnabled}
                     />
                   </div>
                 </div>

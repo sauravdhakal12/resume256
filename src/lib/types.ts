@@ -108,6 +108,7 @@ export interface CreateResumeRequest {
   parentResumeId?: string;
   theme?: ResumeTheme;
   colorScheme?: string;
+  animationEnabled?: boolean;
   isShareable?: boolean; // Whether to use per-resume encryption key
 }
 

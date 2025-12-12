@@ -124,7 +124,8 @@ export async function POST(request: NextRequest) {
       body.parentResumeId,
       body.theme || 'professional',
       body.isShareable || false,
-      body.colorScheme
+      body.colorScheme,
+      body.animationEnabled ?? true
     );
     return NextResponse.json(resume, { status: 201 });
   } catch (error) {

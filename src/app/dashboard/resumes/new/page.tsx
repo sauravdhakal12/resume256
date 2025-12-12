@@ -20,6 +20,7 @@ export default function NewResumePage() {
   const [title, setTitle] = useState(() => state.createNewView.title);
   const [theme, setTheme] = useState<ResumeTheme>(() => state.createNewView.theme);
   const [colorScheme, setColorScheme] = useState<string>(() => state.createNewView.colorScheme);
+  const [animationEnabled, setAnimationEnabled] = useState<boolean>(() => state.createNewView.animationEnabled);
   const [saving, setSaving] = useState(false);
   const [importedContent, setImportedContent] = useState<ResumeContent | null>(() => state.createNewView.importedContent);
   const [showImportNotice, setShowImportNotice] = useState(() => state.createNewView.showImportNotice);
@@ -37,23 +38,24 @@ export default function NewResumePage() {
       title,
       theme,
       colorScheme,
+      animationEnabled,
       previewContent,
       importedContent,
       showImportNotice,
       activeTab: 'editor', // No longer needed but keep for compatibility
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, theme, colorScheme, previewContent, importedContent, showImportNotice]);
+  }, [title, theme, colorScheme, animationEnabled, previewContent, importedContent, showImportNotice]);
 
   // Update preview window when theme or colorScheme changes
   useEffect(() => {
     if (previewWindow && !previewWindow.closed && previewContent) {
       previewWindow.postMessage({
         type: 'SET_RESUME',
-        payload: { content: previewContent, theme, colorScheme }
+        payload: { content: previewContent, theme, colorScheme, animationEnabled }
       }, '*');
     }
-  }, [theme, colorScheme, previewWindow, previewContent]);
+  }, [theme, colorScheme, animationEnabled, previewWindow, previewContent]);
 
   useEffect(() => {
     // Check if we're coming from import
@@ -83,7 +85,7 @@ export default function NewResumePage() {
     if (previewWindow && !previewWindow.closed) {
       previewWindow.postMessage({
         type: 'SET_RESUME',
-        payload: { content, theme, colorScheme }
+        payload: { content, theme, colorScheme, animationEnabled }
       }, '*');
     }
   };
@@ -100,14 +102,14 @@ export default function NewResumePage() {
         // Send initial content when preview is ready
         previewWindow.postMessage({
           type: 'SET_RESUME',
-          payload: { content: previewContent, theme, colorScheme }
+          payload: { content: previewContent, theme, colorScheme, animationEnabled }
         }, '*');
       }
     };
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [previewWindow, previewContent, theme, colorScheme]);
+  }, [previewWindow, previewContent, theme, colorScheme, animationEnabled]);
 
   const _handleOpenPreview = () => {
     if (!previewContent) {
@@ -125,7 +127,7 @@ export default function NewResumePage() {
     }
   };
 
-  const handleWizardComplete = async (content: ResumeContent, finalTheme: ResumeTheme, finalColorScheme: string) => {
+  const handleWizardComplete = async (content: ResumeContent, finalTheme: ResumeTheme, finalColorScheme: string, finalAnimationEnabled: boolean) => {
     if (!title.trim()) {
       showToast('Please enter a resume title', 'error');
       return;
@@ -138,7 +140,7 @@ export default function NewResumePage() {
 
     setSaving(true);
     try {
-      await createEncryptedResume(title, content, finalTheme, false, finalColorScheme);
+      await createEncryptedResume(title, content, finalTheme, false, finalColorScheme, finalAnimationEnabled);
       // Reset the form state in context after successful save
       resetCreateNewView();
       showToast('Resume created successfully!', 'success');
@@ -153,7 +155,7 @@ export default function NewResumePage() {
 
   const saveCurrent = () => {
     if (previewContent) {
-      handleWizardComplete(previewContent, theme, colorScheme);
+      handleWizardComplete(previewContent, theme, colorScheme, animationEnabled);
     }
   };
 
@@ -268,9 +270,11 @@ export default function NewResumePage() {
                   initialContent={previewContent ?? undefined}
                   initialTheme={theme}
                   initialColorScheme={colorScheme}
+                  initialAnimationEnabled={animationEnabled}
                   onChange={handleContentChange}
                   onThemeChange={setTheme}
                   onColorSchemeChange={setColorScheme}
+                  onAnimationEnabledChange={setAnimationEnabled}
                   onStepChange={setCurrentWizardStep}
                   onComplete={handleWizardComplete}
                   layout="vertical"
