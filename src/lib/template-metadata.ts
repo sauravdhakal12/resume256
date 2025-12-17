@@ -201,6 +201,16 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
     supportsProfilePhoto: true,
     photoConfig: { position: 'header-left', shape: 'circle', maxSize: { width: 120, height: 120 } },
   },
+  {
+    value: 'impact',
+    label: 'Impact',
+    description: 'High-impact design for hiring managers',
+    industries: ['Tech', 'Startups', 'Creative', 'Executive', 'General'],
+    bestFor: ['Job seekers wanting to stand out', 'Modern professionals', 'Impact-focused roles'],
+    characteristics: ['Bold typography', 'High contrast', 'Modern layout', 'Visual hierarchy'],
+    supportsProfilePhoto: true,
+    photoConfig: { position: 'header-left', shape: 'rounded', maxSize: { width: 140, height: 140 } },
+  },
 ];
 
 /**

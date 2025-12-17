@@ -22,6 +22,7 @@ import MetricsTemplate from "@/components/templates/definitions/MetricsTemplate"
 import CompactTemplate from "@/components/templates/definitions/CompactTemplate";
 import CreativeTemplate from "@/components/templates/definitions/CreativeTemplate";
 import ModernTemplate from "@/components/templates/definitions/ModernTemplate";
+import ImpactTemplate from "@/components/templates/definitions/ImpactTemplate";
 import { ResumeContent } from "@/lib/types";
 
 // Best templates for hero showcase - ordered by relevance and professionalism
@@ -64,6 +65,7 @@ const templateComponents: Record<ResumeTheme, React.ComponentType<{ content: Res
   compact: CompactTemplate,
   creative: CreativeTemplate,
   modern: ModernTemplate,
+  impact: ImpactTemplate,
   // Fallback for templates not in hero showcase
   technical: ProfessionalTemplate,
   cyberpunk: ProfessionalTemplate,

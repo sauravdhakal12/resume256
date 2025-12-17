@@ -31,6 +31,7 @@ const templates = {
   hybridats: lazy(() => import('@/components/templates/definitions/HybridATSTemplate')),
   metrics: lazy(() => import('@/components/templates/definitions/MetricsTemplate')),
   simpleats: lazy(() => import('@/components/templates/definitions/SimpleATSTemplate')),
+  impact: lazy(() => import('@/components/templates/definitions/ImpactTemplate')),
 } as const;
 
 /**

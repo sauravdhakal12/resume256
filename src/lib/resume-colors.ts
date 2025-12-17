@@ -13,7 +13,8 @@ import {
   HYBRIDATS_COLOR_SCHEMES,
   ACADEMIC_COLOR_SCHEMES,
   TECHNICAL_COLOR_SCHEMES,
-  CYBERPUNK_COLOR_SCHEMES
+  CYBERPUNK_COLOR_SCHEMES,
+  IMPACT_COLOR_SCHEMES
 } from './schemes/index';
 
 /**
@@ -154,6 +155,11 @@ export const TEMPLATE_COLOR_CONFIGS: Record<ResumeTheme, TemplateColorConfig> = 
     defaultScheme: '',
     availableSchemes: [],
   },
+  impact: {
+    supportsCustomColors: true,
+    defaultScheme: 'electric-blue',
+    availableSchemes: IMPACT_COLOR_SCHEMES,
+  },
 };
 
 /**
@@ -167,17 +173,17 @@ export function getColorScheme(
   schemeId?: string | null
 ): ColorScheme {
   const config = TEMPLATE_COLOR_CONFIGS[templateTheme];
-  
+
   if (!config.supportsCustomColors) {
     // Return a default scheme for templates that don't support colors
     return EXECUTIVE_COLOR_SCHEMES[0];
   }
-  
+
   // Find the requested scheme or use default
-  const scheme = config.availableSchemes.find(s => s.id === schemeId) 
+  const scheme = config.availableSchemes.find(s => s.id === schemeId)
     || config.availableSchemes.find(s => s.id === config.defaultScheme)
     || config.availableSchemes[0];
-  
+
   return scheme;
 }
 
@@ -711,6 +717,10 @@ export function validateColorScheme(scheme: ColorScheme, templateTheme: ResumeTh
       break;
     case 'cyberpunk':
       checks = validateCyberpunkScheme(scheme);
+      break;
+    case 'impact':
+      // Impact uses similar validation to modern/professional but with higher contrast focus
+      checks = validateModernScheme(scheme);
       break;
     default:
       // For templates without color customization, use basic checks

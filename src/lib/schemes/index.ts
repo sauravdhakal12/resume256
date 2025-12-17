@@ -87,6 +87,10 @@ import { neonGreen } from './cyberpunk/neon-green';
 import { synthwave } from './cyberpunk/synthwave';
 import { vaporwave } from './cyberpunk/vaporwave';
 
+// Impact template schemes
+import { IMPACT_COLOR_SCHEMES } from './impact';
+export { IMPACT_COLOR_SCHEMES };
+
 /**
  * Professional template color schemes
  */
