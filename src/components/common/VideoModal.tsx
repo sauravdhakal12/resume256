@@ -45,14 +45,14 @@ export default function VideoModal({ videoUrl, isOpen, onClose }: VideoModalProp
 
     return (
         <div
-            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in"
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
             onClick={onClose}
             role="dialog"
             aria-modal="true"
             aria-label="Video introduction"
         >
             <div
-                className="relative w-full max-w-4xl bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden animate-scale-in"
+                className="relative w-full max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden animate-scale-in"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Close Button */}
@@ -79,7 +79,7 @@ export default function VideoModal({ videoUrl, isOpen, onClose }: VideoModalProp
                         ) : (
                             <iframe
                                 className="absolute inset-0 w-full h-full"
-                                src={embedUrl}
+                                src={`${embedUrl}${embedUrl.includes('?') ? '&' : '?'}autoplay=1`}
                                 title="Video introduction"
                                 frameBorder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
