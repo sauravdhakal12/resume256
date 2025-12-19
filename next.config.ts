@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
               "img-src 'self' data: https:",
               "font-src 'self' data:",
               "connect-src 'self' https://vercel.live https://api.stack-auth.com https://app.stack-auth.com https://1.1.1.1", // Vercel Live + Stack Auth API
-              "frame-src 'self'", // Allow same-origin iframes (for preview)
+              "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com", // Allow same-origin iframes and video platforms
               "frame-ancestors 'self'", // Allow embedding in same-origin iframes
               "base-uri 'self'",
               "form-action 'self'",
