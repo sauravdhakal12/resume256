@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ImpactProps } from './types';
 import { ContactInfo } from '@/lib/types';
 import ProfilePhotoDisplay from '@/components/templates/ProfilePhotoDisplay';
@@ -7,6 +7,8 @@ import { AnimatedLink, AnimatedPhoto } from '@/components/animations';
 import { useAnimation } from '@/lib/animations/animation-context';
 import { normalizeUrl, formatUrlForDisplay } from '@/lib/utils/format-url';
 import { getTemplatePhotoConfig } from '@/lib/template-metadata';
+import VideoPlayButton from '@/components/templates/components/VideoPlayButton';
+import VideoModal from '@/components/common/VideoModal';
 
 interface HeaderProps extends ImpactProps {
     contact: ContactInfo;
@@ -15,6 +17,7 @@ interface HeaderProps extends ImpactProps {
 export default function Header({ contact, colors }: HeaderProps) {
     const { enabled, getAnimationProps } = useAnimation();
     const headerAnimProps = getAnimationProps('header');
+    const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
     const IconWrapper = ({ children }: { children: React.ReactNode }) => (
         <span
@@ -49,6 +52,20 @@ export default function Header({ contact, colors }: HeaderProps) {
                 </div>
             )}
 
+            {/* Video Play Button - Shows when profilePhoto is not present but video is */}
+            {!contact.profilePhoto && contact.videoUrl && (
+                <div className="flex-shrink-0">
+                    <VideoPlayButton
+                        onClick={() => setIsVideoModalOpen(true)}
+                        colors={{
+                            primary: colors.primary,
+                            primaryLight: colors.primaryLight,
+                        }}
+                        size="lg"
+                    />
+                </div>
+            )}
+
             <div className="flex-grow">
                 <h1 className="text-5xl font-extrabold tracking-tight text-gray-900 mb-2">
                     {contact.name}
@@ -63,6 +80,25 @@ export default function Header({ contact, colors }: HeaderProps) {
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-y-2 gap-x-8 text-sm text-gray-600">
+                    {/* Video Introduction Button - Shows in contact grid when profile photo is present */}
+                    {contact.profilePhoto && contact.videoUrl && (
+                        <div
+                            className={enabled ? 'resume-animate-item' : 'flex items-center'}
+                            style={enabled ? { animationDelay: '0.05s' } : {}}
+                        >
+                            <div className="flex items-center gap-2">
+                                <VideoPlayButton
+                                    onClick={() => setIsVideoModalOpen(true)}
+                                    colors={{
+                                        primary: colors.primary,
+                                        primaryLight: colors.primaryLight,
+                                    }}
+                                    size="sm"
+                                />
+                                <span className="text-xs text-gray-500">Video Introduction</span>
+                            </div>
+                        </div>
+                    )}
                     {contact.email && (
                         <div
                             className={enabled ? 'resume-animate-item' : 'flex items-center'}
@@ -159,6 +195,15 @@ export default function Header({ contact, colors }: HeaderProps) {
                     )}
                 </div>
             </div>
+
+            {/* Video Modal */}
+            {contact.videoUrl && (
+                <VideoModal
+                    videoUrl={contact.videoUrl}
+                    isOpen={isVideoModalOpen}
+                    onClose={() => setIsVideoModalOpen(false)}
+                />
+            )}
         </header>
     );
 }

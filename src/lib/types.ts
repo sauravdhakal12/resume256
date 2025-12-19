@@ -53,6 +53,7 @@ export interface ContactInfo {
   github?: string;
   website?: string;
   profilePhoto?: ProfilePhoto; // Optional profile photo (only for templates that support it)
+  videoUrl?: string; // Optional video introduction URL (YouTube, Vimeo, Loom, etc.)
 }
 
 export interface Experience {

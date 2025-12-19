@@ -123,7 +123,7 @@ export default function ResumeEditor({
   theme = 'professional',
 }: ResumeEditorProps) {
   // Check if profile photo feature is enabled and template supports it
-  const showProfilePhotoUploader = isFeatureEnabled(Feature.PROFILE_PHOTO) && 
+  const showProfilePhotoUploader = isFeatureEnabled(Feature.PROFILE_PHOTO) &&
     templateSupportsProfilePhoto(theme);
 
   const [content, setContent] = useState<ResumeContent>(
@@ -203,7 +203,7 @@ export default function ResumeEditor({
     updateContent(newContent);
   };
 
-const updateExperience = <K extends keyof Experience>(index: number, field: K, value: Experience[K]) => {
+  const updateExperience = <K extends keyof Experience>(index: number, field: K, value: Experience[K]) => {
     const updated = [...content.experience];
     updated[index] = { ...updated[index], [field]: value };
     const newContent = { ...content, experience: updated };
@@ -239,7 +239,7 @@ const updateExperience = <K extends keyof Experience>(index: number, field: K, v
     updateContent(newContent);
   };
 
-const updateEducation = <K extends keyof Education>(index: number, field: K, value: Education[K]) => {
+  const updateEducation = <K extends keyof Education>(index: number, field: K, value: Education[K]) => {
     const updated = [...content.education];
     updated[index] = { ...updated[index], [field]: value };
     const newContent = { ...content, education: updated };
@@ -303,7 +303,7 @@ const updateEducation = <K extends keyof Education>(index: number, field: K, val
     updateContent(newContent);
   };
 
-const updateProject = <K extends keyof Project>(index: number, field: K, value: Project[K]) => {
+  const updateProject = <K extends keyof Project>(index: number, field: K, value: Project[K]) => {
     const updated = [...content.projects];
     updated[index] = { ...updated[index], [field]: value };
     const newContent = { ...content, projects: updated };
@@ -516,8 +516,20 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
             fullWidth
             className="md:col-span-2"
           />
+          <div className="md:col-span-2">
+            <Input
+              type="url"
+              placeholder="Video Introduction URL (e.g., https://youtube.com/watch?v=...)"
+              value={content.contact.videoUrl || ''}
+              onChange={(e) => updateContact('videoUrl', e.target.value)}
+              fullWidth
+            />
+            <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+              Optional: Add a video introduction from YouTube, Vimeo, Loom, or a direct link
+            </p>
+          </div>
         </div>
-        
+
         {/* Profile Photo Uploader - only shown for supported templates */}
         {showProfilePhotoUploader && (
           <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
@@ -621,8 +633,8 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           </button>
         </div>
         {content.experience.map((exp, index) => (
-          <div 
-            key={exp.id} 
+          <div
+            key={exp.id}
             id={`experience-${exp.id}`}
             className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300 scroll-mt-6"
           >
@@ -786,8 +798,8 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           </button>
         </div>
         {content.education.map((edu, index) => (
-          <div 
-            key={edu.id} 
+          <div
+            key={edu.id}
             id={`education-${edu.id}`}
             className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300 scroll-mt-6"
           >
@@ -904,8 +916,8 @@ const updateProject = <K extends keyof Project>(index: number, field: K, value: 
           </button>
         </div>
         {content.projects.map((project, index) => (
-          <div 
-            key={project.id} 
+          <div
+            key={project.id}
             id={`project-${project.id}`}
             className="mb-5 p-5 border-2 border-gray-200 dark:border-gray-600 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 dark:from-gray-700/30 dark:to-gray-800/30 backdrop-blur-sm hover:shadow-md transition-all duration-300 scroll-mt-6"
           >
