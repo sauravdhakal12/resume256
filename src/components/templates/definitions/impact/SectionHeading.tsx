@@ -1,5 +1,6 @@
 import React from 'react';
 import { ImpactProps } from './types';
+import { useAnimation } from '@/lib/animations/animation-context';
 
 interface SectionHeadingProps extends ImpactProps {
     title: string;
@@ -8,6 +9,10 @@ interface SectionHeadingProps extends ImpactProps {
 }
 
 export default function SectionHeading({ title, colors, className = '', showDivider = true }: SectionHeadingProps) {
+    const { getAnimationProps } = useAnimation();
+    const accentAnim = getAnimationProps('accent');
+    const borderAnim = getAnimationProps('border');
+
     return (
         <div className={`mb-6 ${className}`}>
             <h2
@@ -15,16 +20,17 @@ export default function SectionHeading({ title, colors, className = '', showDivi
                 style={{ color: colors.sectionHeaderText }}
             >
                 <span
-                    className="w-1.5 h-6 rounded-full"
-                    style={{ backgroundColor: colors.primary }}
+                    className={`w-1.5 h-6 rounded-full ${accentAnim.className}`}
+                    style={{ backgroundColor: colors.primary, ...accentAnim.style }}
                 />
                 {title}
             </h2>
             {showDivider && (
                 <div
-                    className="h-0.5 w-full opacity-30"
+                    className={`h-0.5 w-full opacity-30 ${borderAnim.className}`}
                     style={{
-                        background: `linear-gradient(to right, ${colors.primary}, transparent)`
+                        background: `linear-gradient(to right, ${colors.primary}, transparent)`,
+                        ...borderAnim.style
                     }}
                 />
             )}

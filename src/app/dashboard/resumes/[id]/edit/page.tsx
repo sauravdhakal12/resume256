@@ -17,6 +17,7 @@ import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
 import Loading from '@/components/common/Loading';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
+import { TEMPLATES_WITH_ANIMATION_SUPPORT } from '@/lib/template-metadata';
 import { v4 as uuidv4 } from 'uuid';
 
 export default function EditResumePage() {
@@ -253,172 +254,170 @@ export default function EditResumePage() {
 
       {/* Main Content Area */}
       <div
-        className={`flex-1 flex flex-col transition-all duration-300 ${
-          sidebarCollapsed ? 'ml-20' : 'ml-64'
-        }`}
+        className={`flex-1 flex flex-col transition-all duration-300 ${sidebarCollapsed ? 'ml-20' : 'ml-64'
+          }`}
       >
 
-      {/* Premium Header */}
-      <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-6 py-5 sticky top-0 z-50 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
-        {/* Floating Action Buttons */}
-        <div className="absolute top-full mt-6 right-6 flex flex-col gap-3">
-          {/* Preview Button */}
-          <button
-            onClick={handleOpenPreview}
-            disabled={!previewContent}
-            className="group relative flex items-center justify-center bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-brand-primary dark:text-brand-accent border-2 border-brand-primary dark:border-brand-accent p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
-            title="Preview Resume"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </button>
-
-          {/* Download Button */}
-          {resume?.private_token && (
+        {/* Premium Header */}
+        <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-6 py-5 sticky top-0 z-50 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
+          {/* Floating Action Buttons */}
+          <div className="absolute top-full mt-6 right-6 flex flex-col gap-3">
+            {/* Preview Button */}
             <button
-              onClick={downloadPdf}
-              disabled={downloading}
-              className="group relative flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
-              aria-label={downloading ? "Generating PDF..." : "Download PDF"}
+              onClick={handleOpenPreview}
+              disabled={!previewContent}
+              className="group relative flex items-center justify-center bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-brand-primary dark:text-brand-accent border-2 border-brand-primary dark:border-brand-accent p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
+              title="Preview Resume"
             >
-              {downloading ? (
-                <svg
-                  className="w-6 h-6 animate-spin"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-              )}
-            </button>
-          )}
-        </div>
-        
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0 flex-1">
-            <button
-              type="button"
-              onClick={handleCancel}
-              className="group shrink-0 inline-flex items-center gap-2 text-sm font-normal text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors duration-200"
-              aria-label="Go back"
-            >
-              <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </button>
 
-            {/* Premium Title Input */}
-            <div className="relative flex-1 max-w-xl">
-              <Input
-                type="text"
-                placeholder="Resume Title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-                fullWidth
-                className="text-lg font-normal"
-              />
-            </div>
-
-            {/* Premium Template Selector - Desktop */}
-            <div className="hidden lg:flex items-center gap-3">
-              <TemplateSelector
-                selectedTheme={theme}
-                onThemeChange={handleThemeChange}
-              />
-              {/* Color Scheme Picker */}
-              <ColorSchemePicker
-                templateTheme={theme}
-                selectedScheme={colorScheme}
-                onSchemeChange={setColorScheme}
-              />
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            {/* Animation Toggle (Professional template) */}
-            {theme === 'professional' && (
+            {/* Download Button */}
+            {resume?.private_token && (
               <button
-                type="button"
-                onClick={() => setAnimationEnabled(!animationEnabled)}
-                aria-pressed={animationEnabled}
-                className={`group relative flex items-center gap-2 px-4 py-2.5 backdrop-blur-sm border rounded-2xl transition-all duration-300 hover:shadow-xl hover:scale-105 ${
-                  animationEnabled
-                    ? 'bg-gradient-to-r from-emerald-50/80 to-teal-50/80 dark:from-emerald-900/30 dark:to-teal-900/30 border-emerald-200/60 dark:border-emerald-700/60'
-                    : 'bg-white/60 dark:bg-gray-800/60 border-gray-200/60 dark:border-gray-700/60'
-                }`}
-                title={animationEnabled ? 'Animations: On' : 'Animations: Off'}
+                onClick={downloadPdf}
+                disabled={downloading}
+                className="group relative flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-105"
+                aria-label={downloading ? "Generating PDF..." : "Download PDF"}
               >
-                <svg className={`w-4 h-4 ${animationEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-500 dark:text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                <span className={`text-sm font-bold ${animationEnabled ? 'text-emerald-800 dark:text-emerald-200' : 'text-gray-700 dark:text-gray-200'}`}>
-                  Anim
-                </span>
-                <span className={`text-xs font-normal ${animationEnabled ? 'text-emerald-700/70 dark:text-emerald-300/70' : 'text-gray-500 dark:text-gray-400'}`}>
-                  {animationEnabled ? 'On' : 'Off'}
-                </span>
+                {downloading ? (
+                  <svg
+                    className="w-6 h-6 animate-spin"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
+                  </svg>
+                ) : (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                )}
               </button>
             )}
+          </div>
 
-            {/* Premium Save Button */}
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={saveCurrent}
-              disabled={saving || !previewContent}
-              loading={saving}
-              className="hover:scale-105"
-              icon={
-                !saving && (
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4 min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={handleCancel}
+                className="group shrink-0 inline-flex items-center gap-2 text-sm font-normal text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors duration-200"
+                aria-label="Go back"
+              >
+                <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+              </button>
+
+              {/* Premium Title Input */}
+              <div className="relative flex-1 max-w-xl">
+                <Input
+                  type="text"
+                  placeholder="Resume Title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  required
+                  fullWidth
+                  className="text-lg font-normal"
+                />
+              </div>
+
+              {/* Premium Template Selector - Desktop */}
+              <div className="hidden lg:flex items-center gap-3">
+                <TemplateSelector
+                  selectedTheme={theme}
+                  onThemeChange={handleThemeChange}
+                />
+                {/* Color Scheme Picker */}
+                <ColorSchemePicker
+                  templateTheme={theme}
+                  selectedScheme={colorScheme}
+                  onSchemeChange={setColorScheme}
+                />
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              {/* Animation Toggle (Professional template) */}
+              {TEMPLATES_WITH_ANIMATION_SUPPORT.includes(theme) && (
+                <button
+                  type="button"
+                  onClick={() => setAnimationEnabled(!animationEnabled)}
+                  aria-pressed={animationEnabled}
+                  className={`group relative flex items-center gap-2 px-4 py-2.5 backdrop-blur-sm border rounded-2xl transition-all duration-300 hover:shadow-xl hover:scale-105 ${animationEnabled
+                    ? 'bg-gradient-to-r from-emerald-50/80 to-teal-50/80 dark:from-emerald-900/30 dark:to-teal-900/30 border-emerald-200/60 dark:border-emerald-700/60'
+                    : 'bg-white/60 dark:bg-gray-800/60 border-gray-200/60 dark:border-gray-700/60'
+                    }`}
+                  title={animationEnabled ? 'Animations: On' : 'Animations: Off'}
+                >
+                  <svg className={`w-4 h-4 ${animationEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-500 dark:text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
-                )
-              }
-            >
-              Save
-            </Button>
+                  <span className={`text-sm font-bold ${animationEnabled ? 'text-emerald-800 dark:text-emerald-200' : 'text-gray-700 dark:text-gray-200'}`}>
+                    Anim
+                  </span>
+                  <span className={`text-xs font-normal ${animationEnabled ? 'text-emerald-700/70 dark:text-emerald-300/70' : 'text-gray-500 dark:text-gray-400'}`}>
+                    {animationEnabled ? 'On' : 'Off'}
+                  </span>
+                </button>
+              )}
+
+              {/* Premium Save Button */}
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={saveCurrent}
+                disabled={saving || !previewContent}
+                loading={saving}
+                className="hover:scale-105"
+                icon={
+                  !saving && (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  )
+                }
+              >
+                Save
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Full-width editor layout */}
-      <div className="flex-1 overflow-y-auto pt-6 pb-6">
-        <div className="flex flex-col items-center px-4 sm:px-6 lg:px-8 min-h-full">
-          {/* Centered container with max-width */}
-          <div className="w-full max-w-4xl flex flex-col flex-1">
-            {/* Editor - natural height */}
-            <div className="flex-1 min-h-0">
-              <ResumeEditor
-                initialContent={previewContent || (resume.content as unknown as ResumeContent)}
-                onSave={handleSave}
-                onCancel={handleCancel}
-                onChange={handleContentChange}
-                hideActions
-                theme={theme}
-              />
+        {/* Full-width editor layout */}
+        <div className="flex-1 overflow-y-auto pt-6 pb-6">
+          <div className="flex flex-col items-center px-4 sm:px-6 lg:px-8 min-h-full">
+            {/* Centered container with max-width */}
+            <div className="w-full max-w-4xl flex flex-col flex-1">
+              {/* Editor - natural height */}
+              <div className="flex-1 min-h-0">
+                <ResumeEditor
+                  initialContent={previewContent || (resume.content as unknown as ResumeContent)}
+                  onSave={handleSave}
+                  onCancel={handleCancel}
+                  onChange={handleContentChange}
+                  hideActions
+                  theme={theme}
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
     </div>
   );
 }

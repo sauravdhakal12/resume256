@@ -5,6 +5,7 @@ import StepWrapper from '../StepWrapper';
 import TemplateSelector from '@/components/templates/components/TemplateSelector';
 import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
 import { supportsColorCustomization, TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
+import { templateSupportsAnimations } from '@/lib/template-metadata';
 
 export default function StyleStep({
   onNext,
@@ -83,8 +84,8 @@ export default function StyleStep({
           </div>
         )}
 
-        {/* Animation Toggle (Professional template) */}
-        {theme === 'professional' && (
+        {/* Animation Toggle */}
+        {templateSupportsAnimations(theme) && (
           <div>
             <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">
               Animations

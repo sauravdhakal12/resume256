@@ -275,3 +275,20 @@ export function getTemplatesForIndustry(industry: string): TemplateMetadata[] {
     return bMatches - aMatches;
   });
 }
+
+/**
+ * Templates that support animations
+ * Add templates here as they get animation support
+ */
+export const TEMPLATES_WITH_ANIMATION_SUPPORT: ResumeTheme[] = [
+  'professional',
+  'executive',
+  'impact',
+];
+
+/**
+ * Check if a template supports animations
+ */
+export function templateSupportsAnimations(theme: ResumeTheme): boolean {
+  return TEMPLATES_WITH_ANIMATION_SUPPORT.includes(theme);
+}

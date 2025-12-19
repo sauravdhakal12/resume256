@@ -2,19 +2,24 @@ import React from 'react';
 import { ImpactProps } from './types';
 import SectionHeading from './SectionHeading';
 import { Skills } from '@/lib/types';
+import { useAnimation } from '@/lib/animations/animation-context';
 
 interface SkillsSectionProps extends ImpactProps {
     skills: Skills;
 }
 
 export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
+    const { getAnimationProps } = useAnimation();
+    const sectionAnim = getAnimationProps('section');
     const hasSkills = Object.values(skills).some(arr => arr && arr.length > 0);
     if (!hasSkills) return null;
 
-    const SkillCategory = ({ title, items }: { title: string, items?: string[] }) => {
+    const SkillCategory = ({ title, items, index }: { title: string, items?: string[], index: number }) => {
+        const categoryAnimProps = getAnimationProps('item', { index });
+
         if (!items || items.length === 0) return null;
         return (
-            <div>
+            <div className={categoryAnimProps.className} style={categoryAnimProps.style}>
                 <h3 className="text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">
                     {title}
                 </h3>
@@ -37,14 +42,14 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
     };
 
     return (
-        <section className="mb-8">
+        <section className={`mb-8 ${sectionAnim.className}`} style={sectionAnim.style}>
             <SectionHeading title="Skills" colors={colors} className="mb-6" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-                <SkillCategory title="Technical" items={skills.technical} />
-                <SkillCategory title="Languages" items={skills.languages} />
-                <SkillCategory title="Frameworks" items={skills.frameworks} />
-                <SkillCategory title="Tools" items={skills.tools} />
+                <SkillCategory title="Technical" items={skills.technical} index={0} />
+                <SkillCategory title="Languages" items={skills.languages} index={1} />
+                <SkillCategory title="Frameworks" items={skills.frameworks} index={2} />
+                <SkillCategory title="Tools" items={skills.tools} index={3} />
             </div>
         </section>
     );
