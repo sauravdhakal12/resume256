@@ -21,6 +21,7 @@ import ATSOptimizedTemplate from '@/components/templates/definitions/ATSOptimize
 import HybridATSTemplate from '@/components/templates/definitions/HybridATSTemplate';
 import MetricsTemplate from '@/components/templates/definitions/MetricsTemplate';
 import SimpleATSTemplate from '@/components/templates/definitions/SimpleATSTemplate';
+import ImpactTemplate from '@/components/templates/definitions/ImpactTemplate';
 import { ResumeTheme } from '@/lib/types';
 import { getDemoContentForTemplate, getPersonaContent, type DemoPersona } from '@/lib/demo-personas';
 
@@ -92,6 +93,9 @@ function PDFRenderDemoContent() {
       break;
     case 'simpleats':
       templateComponent = <SimpleATSTemplate content={content} />;
+      break;
+    case 'impact':
+      templateComponent = <ImpactTemplate content={content} colorScheme={colorScheme} animationEnabled={true} />;
       break;
     case 'professional':
     default:
