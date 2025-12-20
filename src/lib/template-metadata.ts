@@ -33,6 +33,16 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
     photoConfig: { position: 'header-left', shape: 'circle', maxSize: { width: 120, height: 120 } },
   },
   {
+    value: 'impact',
+    label: 'Impact',
+    description: 'High-impact design for hiring managers',
+    industries: ['Tech', 'Startups', 'Creative', 'Executive', 'General'],
+    bestFor: ['Job seekers wanting to stand out', 'Modern professionals', 'Impact-focused roles'],
+    characteristics: ['Bold typography', 'High contrast', 'Modern layout', 'Visual hierarchy'],
+    supportsProfilePhoto: true,
+    photoConfig: { position: 'header-left', shape: 'rounded', maxSize: { width: 140, height: 140 } },
+  },
+  {
     value: 'executive',
     label: 'Executive',
     description: 'Sophisticated sidebar layout',
@@ -200,16 +210,6 @@ export const TEMPLATE_METADATA: TemplateMetadata[] = [
     characteristics: ['Experimental', 'Neon colors', 'Not recommended for job applications'],
     supportsProfilePhoto: true,
     photoConfig: { position: 'header-left', shape: 'circle', maxSize: { width: 120, height: 120 } },
-  },
-  {
-    value: 'impact',
-    label: 'Impact',
-    description: 'High-impact design for hiring managers',
-    industries: ['Tech', 'Startups', 'Creative', 'Executive', 'General'],
-    bestFor: ['Job seekers wanting to stand out', 'Modern professionals', 'Impact-focused roles'],
-    characteristics: ['Bold typography', 'High contrast', 'Modern layout', 'Visual hierarchy'],
-    supportsProfilePhoto: true,
-    photoConfig: { position: 'header-left', shape: 'rounded', maxSize: { width: 140, height: 140 } },
   },
 ];
 
