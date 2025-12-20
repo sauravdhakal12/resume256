@@ -27,12 +27,34 @@ import { getDemoContentForTemplate, getPersonaContent, type DemoPersona } from '
 
 function PDFRenderDemoContent() {
   const searchParams = useSearchParams();
-  const themeParam = searchParams.get('theme');
-  const colorScheme = searchParams.get('colorScheme') ?? undefined;
-  const theme = (themeParam || 'professional') as ResumeTheme;
 
-  const personaParam = searchParams.get('persona');
-  const persona = personaParam as DemoPersona | null;
+  // Decode obfuscated params (new format) or fall back to legacy params
+  const encodedData = searchParams.get('d');
+  let theme: ResumeTheme = 'professional';
+  let colorScheme: string | undefined;
+  let persona: DemoPersona | null = null;
+  let isPreview = false;
+
+  if (encodedData) {
+    try {
+      // Reverse the string after Base64 decode to get original JSON
+      const reversed = atob(encodedData);
+      const json = reversed.split('').reverse().join('');
+      const decoded = JSON.parse(json);
+      theme = decoded.t || 'professional';
+      colorScheme = decoded.c;
+      persona = decoded.p || null;
+      isPreview = !!decoded.v;
+    } catch {
+      // Invalid encoded data, use defaults
+    }
+  } else {
+    // Legacy format support
+    theme = (searchParams.get('theme') || 'professional') as ResumeTheme;
+    colorScheme = searchParams.get('colorScheme') ?? undefined;
+    persona = searchParams.get('persona') as DemoPersona | null;
+    isPreview = searchParams.get('preview') === 'true';
+  }
 
   const content = persona
     ? getPersonaContent(persona)
@@ -119,7 +141,7 @@ function PDFRenderDemoContent() {
             @media print { html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } #resume-content a { color: inherit !important; text-decoration: underline !important; } }
           `
         }} />
-        {searchParams.get('preview') === 'true' && (
+        {isPreview && (
           <style suppressHydrationWarning dangerouslySetInnerHTML={{
             __html: `
               html {

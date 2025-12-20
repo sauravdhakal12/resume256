@@ -42,13 +42,18 @@ function DemoFloatingControls({ selectedTheme, colorScheme, currentPersona }: { 
   }, [selectedTheme, colorScheme]);
 
   const handlePreview = useCallback(() => {
-    const params = new URLSearchParams();
-    params.set('theme', selectedTheme);
-    if (colorScheme) params.set('colorScheme', colorScheme);
-    if (currentPersona) params.set('persona', currentPersona);
-    params.set('preview', 'true');
+    // Use short keys and reverse string to make decoding non-obvious
+    const params = {
+      t: selectedTheme,
+      c: colorScheme || undefined,
+      p: currentPersona || undefined,
+      v: 1,
+    };
+    const json = JSON.stringify(params);
+    const reversed = json.split('').reverse().join('');
+    const encoded = btoa(reversed);
 
-    window.open(`/pdf-render/demo?${params.toString()}`, '_blank');
+    window.open(`/pdf-render/demo?d=${encoded}`, '_blank');
   }, [selectedTheme, colorScheme, currentPersona]);
 
   return (
