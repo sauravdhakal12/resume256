@@ -227,11 +227,6 @@ function DemoPageContent() {
           {/* Right Side - Template Preview */}
           <div ref={scrollContainerRef} className="flex-1 overflow-auto bg-background">
             <div className="p-8">
-              {/* Template Info Panel */}
-              <div className="max-w-4xl mx-auto mb-6">
-                <TemplateInfoPanel theme={selectedTheme} />
-              </div>
-
               {/* Horizontal Color Scheme Selector - Demo Only */}
               <div className="mb-6 max-w-4xl mx-auto">
                 <HorizontalColorSchemePicker
