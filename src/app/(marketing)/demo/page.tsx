@@ -134,6 +134,7 @@ function DemoPageContent() {
   const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('');
+  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
 
   // Store random persona content for each template (generated once on mount)
   const [personaCache, setPersonaCache] = useState<Record<string, { content: ResumeContent; persona: DemoPersona }>>({});
@@ -159,6 +160,13 @@ function DemoPageContent() {
       setColorScheme(config.defaultScheme);
     } else {
       setColorScheme(TEMPLATE_COLOR_CONFIGS['professional'].defaultScheme || '');
+    }
+  }, [selectedTheme]);
+
+  // Scroll to top when theme changes
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, [selectedTheme]);
 
@@ -217,7 +225,7 @@ function DemoPageContent() {
           </div>
 
           {/* Right Side - Template Preview */}
-          <div className="flex-1 overflow-auto bg-background">
+          <div ref={scrollContainerRef} className="flex-1 overflow-auto bg-background">
             <div className="p-8">
               {/* Template Info Panel */}
               <div className="max-w-4xl mx-auto mb-6">
