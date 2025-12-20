@@ -24,6 +24,7 @@ import SimpleATSTemplate from '@/components/templates/definitions/SimpleATSTempl
 import ImpactTemplate from '@/components/templates/definitions/ImpactTemplate';
 import { ResumeTheme } from '@/lib/types';
 import { getDemoContentForTemplate, getPersonaContent, type DemoPersona } from '@/lib/demo-personas';
+import { getFontById, type FontId, getAllFontClassNames } from '@/lib/fonts';
 
 function PDFRenderDemoContent() {
   const searchParams = useSearchParams();
@@ -32,6 +33,7 @@ function PDFRenderDemoContent() {
   const encodedData = searchParams.get('d');
   let theme: ResumeTheme = 'professional';
   let colorScheme: string | undefined;
+  let fontId: FontId = 'inter';
   let persona: DemoPersona | null = null;
   let isPreview = false;
 
@@ -43,6 +45,7 @@ function PDFRenderDemoContent() {
       const decoded = JSON.parse(json);
       theme = decoded.t || 'professional';
       colorScheme = decoded.c;
+      fontId = decoded.f || 'inter';
       persona = decoded.p || null;
       isPreview = !!decoded.v;
     } catch {
@@ -52,6 +55,7 @@ function PDFRenderDemoContent() {
     // Legacy format support
     theme = (searchParams.get('theme') || 'professional') as ResumeTheme;
     colorScheme = searchParams.get('colorScheme') ?? undefined;
+    fontId = (searchParams.get('font') || 'inter') as FontId;
     persona = searchParams.get('persona') as DemoPersona | null;
     isPreview = searchParams.get('preview') === 'true';
   }
@@ -135,6 +139,9 @@ function PDFRenderDemoContent() {
           __html: `
             * { box-sizing: border-box; }
             html, body { margin: 0; padding: 0; background: white; font-family: system-ui, -apple-system, sans-serif; }
+            @media (prefers-color-scheme: dark) {
+              html, body { background: #2d2d32; }
+            }
             body { width: fit-content; height: fit-content; }
             #resume-content { width: 210mm !important; max-width: 210mm !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
             #resume-content a { color: inherit; text-decoration: underline; }
@@ -145,11 +152,16 @@ function PDFRenderDemoContent() {
           <style suppressHydrationWarning dangerouslySetInnerHTML={{
             __html: `
               html {
-                background-color: #333;
+                background-color: white;
                 display: flex;
                 justify-content: center;
                 min-height: 100vh;
                 padding: 40px 0;
+              }
+              @media (prefers-color-scheme: dark) {
+                html {
+                  background-color: #2d2d32;
+                }
               }
               body {
                 background: white;
@@ -159,8 +171,10 @@ function PDFRenderDemoContent() {
           }} />
         )}
       </head>
-      <body suppressHydrationWarning>
-        {templateComponent}
+      <body suppressHydrationWarning className={getAllFontClassNames()}>
+        <div className={getFontById(fontId).className} style={{ fontFamily: `var(${getFontById(fontId).variable})` }}>
+          {templateComponent}
+        </div>
       </body>
     </html>
   );

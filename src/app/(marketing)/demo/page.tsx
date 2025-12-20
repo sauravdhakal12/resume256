@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { getRandomDemoContentForTemplate, getPersonaDisplayName, type DemoPersona } from '@/lib/demo-personas';
 import Loading from '@/components/common/Loading';
 import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
+import HorizontalFontPicker from '@/components/theming/HorizontalFontPicker';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
@@ -14,8 +15,9 @@ import TemplatePreviewGrid from '@/components/templates/components/TemplatePrevi
 import TemplateInfoPanel from '@/components/templates/components/TemplateInfoPanel';
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
 import MobileNotSupported from '@/components/dashboard/MobileNotSupported';
+import { getFontById, type FontId, getAllFontClassNames } from '@/lib/fonts';
 
-function DemoFloatingControls({ selectedTheme, colorScheme, currentPersona }: { selectedTheme: ResumeTheme; colorScheme: string; currentPersona?: DemoPersona }) {
+function DemoFloatingControls({ selectedTheme, colorScheme, selectedFont, currentPersona }: { selectedTheme: ResumeTheme; colorScheme: string; selectedFont: string; currentPersona?: DemoPersona }) {
   const [downloading, setDownloading] = useState(false);
 
   const handleDownload = useCallback(async () => {
@@ -46,6 +48,7 @@ function DemoFloatingControls({ selectedTheme, colorScheme, currentPersona }: { 
     const params = {
       t: selectedTheme,
       c: colorScheme || undefined,
+      f: selectedFont || undefined,
       p: currentPersona || undefined,
       v: 1,
     };
@@ -54,7 +57,7 @@ function DemoFloatingControls({ selectedTheme, colorScheme, currentPersona }: { 
     const encoded = btoa(reversed);
 
     window.open(`/pdf-render/demo?d=${encoded}`, '_blank');
-  }, [selectedTheme, colorScheme, currentPersona]);
+  }, [selectedTheme, colorScheme, selectedFont, currentPersona]);
 
   return (
     <div className="fixed top-32 right-6 z-50 flex flex-col gap-3">
@@ -139,6 +142,7 @@ function DemoPageContent() {
   const fromDashboard = searchParams.get('from') === 'dashboard';
   const [selectedTheme, setSelectedTheme] = useState<ResumeTheme>('professional');
   const [colorScheme, setColorScheme] = useState<string>('');
+  const [selectedFont, setSelectedFont] = useState<FontId>('inter');
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
 
   // Store random persona content for each template (generated once on mount)
@@ -180,13 +184,17 @@ function DemoPageContent() {
   const renderTemplate = (theme: ResumeTheme) => {
     const TemplateComponent = getTemplateComponent(theme);
     const personaData = personaCache[theme] || getRandomDemoContentForTemplate(theme);
+    const currentFont = getFontById(selectedFont);
+
     return (
       <Suspense fallback={
         <div className="w-full h-[1056px] flex items-center justify-center bg-transparent rounded-lg shadow-sm">
           <Loading size="lg" color="text-brand-primary" />
         </div>
       }>
-        <TemplateComponent content={personaData.content} colorScheme={colorScheme} animationEnabled={true} />
+        <div className={currentFont.className} style={{ fontFamily: `var(${currentFont.variable})` }}>
+          <TemplateComponent content={personaData.content} colorScheme={colorScheme} animationEnabled={true} />
+        </div>
       </Suspense>
     );
   };
@@ -196,7 +204,7 @@ function DemoPageContent() {
       title="Desktop Required"
       message="Resume256 demo is optimized for desktop viewing. Please access this page from a desktop or laptop computer to explore our resume templates."
     >
-      <div className="min-h-screen bg-gradient-to-br from-white via-purple-50/30 to-purple-50/40 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
+      <div className="min-h-screen bg-gradient-to-br from-white via-purple-50/30 to-purple-50/40 dark:from-[#2d2d32] dark:via-[#2d2d32] dark:to-[#2d2d32]">
         {/* Header */}
         <NavigationHeader
           title="Resume256 Demo"
@@ -214,6 +222,7 @@ function DemoPageContent() {
         <DemoFloatingControls
           selectedTheme={selectedTheme}
           colorScheme={colorScheme}
+          selectedFont={selectedFont}
           currentPersona={currentPersonaData.persona}
         />
 
@@ -230,14 +239,21 @@ function DemoPageContent() {
           </div>
 
           {/* Right Side - Template Preview */}
-          <div ref={scrollContainerRef} className="flex-1 overflow-auto bg-background">
+          <div ref={scrollContainerRef} className={`flex-1 overflow-auto bg-background dark:bg-[#2d2d32] ${getAllFontClassNames()}`}>
             <div className="p-8">
-              {/* Horizontal Color Scheme Selector - Demo Only */}
-              <div className="mb-6 max-w-4xl mx-auto">
+              {/* Customization Controls */}
+              <div className="mb-6 max-w-4xl mx-auto space-y-4">
+                {/* Color Scheme Picker */}
                 <HorizontalColorSchemePicker
                   templateTheme={selectedTheme}
                   selectedScheme={colorScheme}
                   onSchemeChange={setColorScheme}
+                />
+
+                {/* Font Picker */}
+                <HorizontalFontPicker
+                  selectedFont={selectedFont}
+                  onFontChange={setSelectedFont}
                 />
               </div>
 
