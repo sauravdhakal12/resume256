@@ -27,21 +27,21 @@ import { ResumeContent } from "@/lib/types";
 
 // Best templates for hero showcase - ordered by relevance and professionalism
 const themes: { value: ResumeTheme; label: string }[] = [
-  { value: "executive", label: "Executive" },
-  { value: "professional", label: "Professional" },
-  { value: "classicats", label: "Classic ATS" },
   { value: "sidebarpro", label: "Sidebar Pro" },
-  { value: "atsoptimized", label: "ATS Optimized" },
-  { value: "minimal", label: "Minimal" },
+  { value: "professional", label: "Professional" },
+  { value: "compact", label: "Compact" },
   { value: "corporate", label: "Corporate" },
   { value: "consulting", label: "Consulting" },
+  { value: "executive", label: "Executive" },
+  { value: "classicats", label: "Classic ATS" },
+  { value: "atsoptimized", label: "ATS Optimized" },
+  { value: "minimal", label: "Minimal" },
   { value: "academic", label: "Academic" },
   { value: "faaangswe", label: "FAANG SWE" },
   { value: "leadership", label: "Leadership Focused" },
   { value: "hybridats", label: "Hybrid ATS" },
   { value: "simpleats", label: "Simple ATS" },
   { value: "metrics", label: "Metrics Focused" },
-  { value: "compact", label: "Compact" },
   { value: "creative", label: "Creative" },
   { value: "modern", label: "Modern" },
 ];
