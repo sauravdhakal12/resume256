@@ -28,7 +28,6 @@ export enum FeatureState {
  * Feature identifiers
  */
 export enum Feature {
-  AI = 'ai',
   PDF_DEMO = 'pdf_demo',
   DEV_PANEL = 'dev_panel',
   PDF_IMPORT = 'pdf_import',
@@ -66,14 +65,6 @@ export interface FeatureCheckResult {
 // ============================================================================
 
 export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
-  [Feature.AI]: {
-    id: Feature.AI,
-    name: 'AI Assistant',
-    description: 'Gemini-powered conversational resume builder and content enhancement',
-    defaultState: FeatureState.DEV,
-    envVar: 'NEXT_PUBLIC_FEATURE_AI',
-    dependencies: ['GEMINI_API_KEY', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN'],
-  },
   [Feature.PDF_DEMO]: {
     id: Feature.PDF_DEMO,
     name: 'Demo PDF Generation',
@@ -169,9 +160,9 @@ export function isLocalEnvironment(): boolean {
 
   // Client-side check (less reliable, but catches localhost)
   if (typeof window !== 'undefined') {
-    return window.location.hostname === 'localhost' || 
-           window.location.hostname === '127.0.0.1' ||
-           window.location.hostname.endsWith('.local');
+    return window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.hostname.endsWith('.local');
   }
 
   // Default to false (assume production if we can't determine)
@@ -183,8 +174,8 @@ export function isLocalEnvironment(): boolean {
  */
 export function isProductionEnvironment(): boolean {
   if (typeof process !== 'undefined') {
-    return process.env.NODE_ENV === 'production' && 
-           process.env.VERCEL_ENV === 'production';
+    return process.env.NODE_ENV === 'production' &&
+      process.env.VERCEL_ENV === 'production';
   }
   return false;
 }
@@ -199,14 +190,14 @@ export function isProductionEnvironment(): boolean {
  */
 function getFeatureStateFromEnv(feature: Feature): FeatureState | null {
   const config = FEATURE_CONFIGS[feature];
-  
+
   // Try to get from process.env (works on server and client if NEXT_PUBLIC_)
   let envValue: string | undefined;
-  
+
   if (typeof process !== 'undefined' && process.env) {
     envValue = process.env[config.envVar];
   }
-  
+
   // Client-side fallback: check window if process.env doesn't have it
   // This shouldn't be needed if env vars are properly prefixed with NEXT_PUBLIC_
   if (!envValue && typeof window !== 'undefined') {
@@ -220,7 +211,7 @@ function getFeatureStateFromEnv(feature: Feature): FeatureState | null {
   }
 
   const normalized = envValue.toLowerCase().trim();
-  
+
   switch (normalized) {
     case 'true':
     case '1':
@@ -243,7 +234,7 @@ function getFeatureStateFromEnv(feature: Feature): FeatureState | null {
  */
 export function getFeatureState(feature: Feature): FeatureState {
   const config = FEATURE_CONFIGS[feature];
-  
+
   // Check environment variable first
   const envState = getFeatureStateFromEnv(feature);
   if (envState !== null) {
@@ -309,8 +300,8 @@ export function checkFeatureAccess(feature: Feature): FeatureCheckResult {
     return {
       enabled: isLocal,
       state,
-      reason: isLocal 
-        ? undefined 
+      reason: isLocal
+        ? undefined
         : `${config.name} is only available in development environments`,
     };
   }
@@ -322,7 +313,7 @@ export function checkFeatureAccess(feature: Feature): FeatureCheckResult {
  */
 export function checkFeatureDependencies(feature: Feature): string[] {
   const config = FEATURE_CONFIGS[feature];
-  
+
   if (!config.dependencies || config.dependencies.length === 0) {
     return [];
   }
@@ -397,7 +388,7 @@ export function getAllFeaturesHealth(): FeatureHealth[] {
  */
 export function createFeatureDisabledResponse(feature: Feature): Response {
   const check = checkFeatureAccess(feature);
-  
+
   return new Response(
     JSON.stringify({
       error: 'Not Found',

@@ -92,16 +92,6 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
         </svg>
       ),
     },
-    ...(isFeatureEnabled(Feature.AI) ? [{
-      name: 'AI Assistant',
-      href: '/dashboard/resumes/new-ai',
-      description: 'Create resume with AI assistance',
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-        </svg>
-      ),
-    }] : []),
     {
       name: 'Security',
       href: '/dashboard/security',
@@ -244,326 +234,326 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
             }}
           />
 
-        {navItems.map((item, index) => {
-          // Use optimistic state for immediate visual feedback
-          // When optimistic state is set, ONLY use that - ignore pathname
-          const active = optimisticActiveIndex >= 0
-            ? (optimisticActiveIndex === index && !optimisticDevPage)
-            : (!optimisticDevPage && isActive(item.href));
+          {navItems.map((item, index) => {
+            // Use optimistic state for immediate visual feedback
+            // When optimistic state is set, ONLY use that - ignore pathname
+            const active = optimisticActiveIndex >= 0
+              ? (optimisticActiveIndex === index && !optimisticDevPage)
+              : (!optimisticDevPage && isActive(item.href));
 
-          const isDisabled = !hasKey;
+            const isDisabled = !hasKey;
 
-          return (
-            <Link
-              key={item.href}
-              ref={(el) => {
-                navRefs.current[index] = el;
-              }}
-              href={isDisabled ? '#' : item.href}
-              onClick={(e) => {
-                if (isDisabled) {
-                  e.preventDefault();
-                  return;
-                }
-                // Immediately update UI with optimistic state using flushSync
-                flushSync(() => {
-                  setOptimisticActiveIndex(index);
-                  setOptimisticDevPage(null); // Clear dev menu selection
-                });
-              }}
-              className={`
+            return (
+              <Link
+                key={item.href}
+                ref={(el) => {
+                  navRefs.current[index] = el;
+                }}
+                href={isDisabled ? '#' : item.href}
+                onClick={(e) => {
+                  if (isDisabled) {
+                    e.preventDefault();
+                    return;
+                  }
+                  // Immediately update UI with optimistic state using flushSync
+                  flushSync(() => {
+                    setOptimisticActiveIndex(index);
+                    setOptimisticDevPage(null); // Clear dev menu selection
+                  });
+                }}
+                className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                 ${isDisabled
-                  ? 'opacity-50 cursor-not-allowed'
-                  : active
-                    ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 dark:hover:from-purple-900/20 dark:hover:to-indigo-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
-                }
+                    ? 'opacity-50 cursor-not-allowed'
+                    : active
+                      ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 dark:hover:from-purple-900/20 dark:hover:to-indigo-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
+                  }
               `}
-              title={isDisabled ? 'Set up encryption key first' : item.description}
-            >
+                title={isDisabled ? 'Set up encryption key first' : item.description}
+              >
 
-              <span className={`
+                <span className={`
                 flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
                 ${active
-                  ? 'text-purple-600 dark:text-purple-400 scale-110'
-                  : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
-                }
+                    ? 'text-purple-600 dark:text-purple-400 scale-110'
+                    : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                  }
               `}>
-                {item.icon}
-              </span>
+                  {item.icon}
+                </span>
 
-              {/* Text content - always rendered but with opacity transition */}
-              <span className={`
+                {/* Text content - always rendered but with opacity transition */}
+                <span className={`
                 flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
-                  ? 'opacity-0 max-w-0 pointer-events-none'
-                  : 'opacity-100 max-w-[200px]'
-                }
+                    ? 'opacity-0 max-w-0 pointer-events-none'
+                    : 'opacity-100 max-w-[200px]'
+                  }
               `}>
-                {item.name}
-              </span>
+                  {item.name}
+                </span>
 
-              {/* Badge for expanded state */}
-              {item.badge && (
-                <span className={`
+                {/* Badge for expanded state */}
+                {item.badge && (
+                  <span className={`
                   ml-auto flex-shrink-0 w-5 h-5 flex items-center justify-center bg-gradient-to-br from-yellow-400 to-yellow-500 text-black text-xs font-bold rounded-full shadow-lg shadow-yellow-500/30 animate-pulse
                   transition-none
                   ${isCollapsed
-                    ? 'opacity-0 scale-0 max-w-0 pointer-events-none'
-                    : 'opacity-100 scale-100 max-w-[20px]'
-                  }
+                      ? 'opacity-0 scale-0 max-w-0 pointer-events-none'
+                      : 'opacity-100 scale-100 max-w-[20px]'
+                    }
                 `}>
-                  {item.badge}
-                </span>
-              )}
+                    {item.badge}
+                  </span>
+                )}
 
-              {/* Badge for collapsed state */}
-              {item.badge && (
-                <span className={`
+                {/* Badge for collapsed state */}
+                {item.badge && (
+                  <span className={`
                   absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full shadow-lg shadow-yellow-500/30 animate-pulse
                   transition-none
                   ${isCollapsed
-                    ? 'opacity-100 scale-100'
-                    : 'opacity-0 scale-0'
-                  }
+                      ? 'opacity-100 scale-100'
+                      : 'opacity-0 scale-0'
+                    }
                 `}></span>
-              )}
-            </Link>
-          );
-        })}
+                )}
+              </Link>
+            );
+          })}
 
-        {/* Developer Tools - Only in Development */}
-        {isFeatureEnabled(Feature.DEV_PANEL) && (
-          <>
-            <div className={`
+          {/* Developer Tools - Only in Development */}
+          {isFeatureEnabled(Feature.DEV_PANEL) && (
+            <>
+              <div className={`
               pt-6 pb-2 transition-none overflow-hidden
               ${isCollapsed ? 'opacity-0 max-h-0' : 'opacity-100 max-h-20'}
             `}>
-              <div className="px-4 text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider flex items-center gap-2">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
-                <span className="whitespace-nowrap">Developer</span>
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
+                <div className="px-4 text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider flex items-center gap-2">
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
+                  <span className="whitespace-nowrap">Developer</span>
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
+                </div>
               </div>
-            </div>
-            <Link
-              ref={(el) => { devNavRefs.current[0] = el; }}
-              href={!hasKey ? '#' : "/dashboard/dev"}
-              onClick={(e) => {
-                if (!hasKey) {
-                  e.preventDefault();
-                  return;
-                }
-                flushSync(() => {
-                  setOptimisticDevPage('/dashboard/dev');
-                  setOptimisticActiveIndex(-1); // Clear main menu selection
-                });
-              }}
-              className={`
+              <Link
+                ref={(el) => { devNavRefs.current[0] = el; }}
+                href={!hasKey ? '#' : "/dashboard/dev"}
+                onClick={(e) => {
+                  if (!hasKey) {
+                    e.preventDefault();
+                    return;
+                  }
+                  flushSync(() => {
+                    setOptimisticDevPage('/dashboard/dev');
+                    setOptimisticActiveIndex(-1); // Clear main menu selection
+                  });
+                }}
+                className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                 ${!hasKey
-                  ? 'opacity-50 cursor-not-allowed'
-                  : (optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
-                    ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
-                }
+                    ? 'opacity-50 cursor-not-allowed'
+                    : (optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
+                      ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
+                  }
               `}
-              title={!hasKey ? 'Set up encryption key first' : "Feature flag dashboard"}
-            >
-              <span className={`
+                title={!hasKey ? 'Set up encryption key first' : "Feature flag dashboard"}
+              >
+                <span className={`
                 flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
                 ${(optimisticDevPage ? optimisticDevPage === '/dashboard/dev' : pathname === '/dashboard/dev')
-                  ? 'text-purple-600 dark:text-purple-400 scale-110'
-                  : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
-                }
+                    ? 'text-purple-600 dark:text-purple-400 scale-110'
+                    : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                  }
               `}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
-              </span>
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </span>
 
-              {/* Text content with smooth transition */}
-              <span className={`
+                {/* Text content with smooth transition */}
+                <span className={`
                 flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
-                  ? 'opacity-0 max-w-0 pointer-events-none'
-                  : 'opacity-100 max-w-[200px]'
-                }
-              `}>
-                Feature Flags
-              </span>
-            </Link>
-            {isFeatureEnabled(Feature.COLOR_DEBUG) && (
-              <Link
-                ref={(el) => { devNavRefs.current[1] = el; }}
-                href={!hasKey ? '#' : "/dashboard/color-debug"}
-                onClick={(e) => {
-                  if (!hasKey) {
-                    e.preventDefault();
-                    return;
+                    ? 'opacity-0 max-w-0 pointer-events-none'
+                    : 'opacity-100 max-w-[200px]'
                   }
-                  flushSync(() => {
-                    setOptimisticDevPage('/dashboard/color-debug');
-                    setOptimisticActiveIndex(-1); // Clear main menu selection
-                  });
-                }}
-              className={`
+              `}>
+                  Feature Flags
+                </span>
+              </Link>
+              {isFeatureEnabled(Feature.COLOR_DEBUG) && (
+                <Link
+                  ref={(el) => { devNavRefs.current[1] = el; }}
+                  href={!hasKey ? '#' : "/dashboard/color-debug"}
+                  onClick={(e) => {
+                    if (!hasKey) {
+                      e.preventDefault();
+                      return;
+                    }
+                    flushSync(() => {
+                      setOptimisticDevPage('/dashboard/color-debug');
+                      setOptimisticActiveIndex(-1); // Clear main menu selection
+                    });
+                  }}
+                  className={`
                 group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                 ${!hasKey
-                  ? 'opacity-50 cursor-not-allowed'
-                  : (optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
-                    ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
-                }
+                      ? 'opacity-50 cursor-not-allowed'
+                      : (optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
+                        ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
+                        : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
+                    }
               `}
-              title={!hasKey ? 'Set up encryption key first' : "Debug color schemes"}
-            >
-              <span className={`
+                  title={!hasKey ? 'Set up encryption key first' : "Debug color schemes"}
+                >
+                  <span className={`
                 flex-shrink-0 transition-none
                 ${isCollapsed ? '' : 'mr-3.5'}
                 ${(optimisticDevPage ? optimisticDevPage === '/dashboard/color-debug' : pathname === '/dashboard/color-debug')
-                  ? 'text-purple-600 dark:text-purple-400 scale-110'
-                  : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
-                }
+                      ? 'text-purple-600 dark:text-purple-400 scale-110'
+                      : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                    }
               `}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                </svg>
-              </span>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                    </svg>
+                  </span>
 
-              {/* Text content with smooth transition */}
-              <span className={`
+                  {/* Text content with smooth transition */}
+                  <span className={`
                 flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                 ${isCollapsed
-                  ? 'opacity-0 max-w-0 pointer-events-none'
-                  : 'opacity-100 max-w-[200px]'
-                }
+                      ? 'opacity-0 max-w-0 pointer-events-none'
+                      : 'opacity-100 max-w-[200px]'
+                    }
               `}>
-                Color Debug
-                {totalColorIssues > 0 && (
-                  <span className="ml-1.5 text-orange-600 dark:text-orange-400 font-bold text-xs">
-                    ({totalColorIssues})
+                    Color Debug
+                    {totalColorIssues > 0 && (
+                      <span className="ml-1.5 text-orange-600 dark:text-orange-400 font-bold text-xs">
+                        ({totalColorIssues})
+                      </span>
+                    )}
                   </span>
-                )}
-              </span>
 
-              {/* Badge for collapsed state */}
-              {totalColorIssues > 0 && (
-                <span className={`
+                  {/* Badge for collapsed state */}
+                  {totalColorIssues > 0 && (
+                    <span className={`
                   absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-br from-orange-400 to-orange-500 rounded-full shadow-lg shadow-orange-500/30
                   transition-none
                   ${isCollapsed
-                    ? 'opacity-100 scale-100'
-                    : 'opacity-0 scale-0'
-                  }
+                        ? 'opacity-100 scale-100'
+                        : 'opacity-0 scale-0'
+                      }
                 `}></span>
+                  )}
+                </Link>
               )}
-            </Link>
-            )}
-            {isFeatureEnabled(Feature.AUTO_FILL) && (
-              <Link
-                ref={(el) => { devNavRefs.current[2] = el; }}
-                href={!hasKey ? '#' : "/dashboard/test-autofill"}
-                onClick={(e) => {
-                  if (!hasKey) {
-                    e.preventDefault();
-                    return;
-                  }
-                  flushSync(() => {
-                    setOptimisticDevPage('/dashboard/test-autofill');
-                    setOptimisticActiveIndex(-1); // Clear main menu selection
-                  });
-                }}
-                className={`
+              {isFeatureEnabled(Feature.AUTO_FILL) && (
+                <Link
+                  ref={(el) => { devNavRefs.current[2] = el; }}
+                  href={!hasKey ? '#' : "/dashboard/test-autofill"}
+                  onClick={(e) => {
+                    if (!hasKey) {
+                      e.preventDefault();
+                      return;
+                    }
+                    flushSync(() => {
+                      setOptimisticDevPage('/dashboard/test-autofill');
+                      setOptimisticActiveIndex(-1); // Clear main menu selection
+                    });
+                  }}
+                  className={`
                   group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                   ${!hasKey
-                    ? 'opacity-50 cursor-not-allowed'
-                    : (optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
-                      ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
-                  }
+                      ? 'opacity-50 cursor-not-allowed'
+                      : (optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
+                        ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
+                        : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
+                    }
                 `}
-                title={!hasKey ? 'Set up encryption key first' : "Test autofill functionality"}
-              >
-                <span className={`
+                  title={!hasKey ? 'Set up encryption key first' : "Test autofill functionality"}
+                >
+                  <span className={`
                   flex-shrink-0 transition-none
                   ${isCollapsed ? '' : 'mr-3.5'}
                   ${(optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
-                    ? 'text-purple-600 dark:text-purple-400 scale-110'
-                    : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
-                  }
+                      ? 'text-purple-600 dark:text-purple-400 scale-110'
+                      : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                    }
                 `}>
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </span>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </span>
 
-                {/* Text content with smooth transition */}
-                <span className={`
+                  {/* Text content with smooth transition */}
+                  <span className={`
                   flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                   ${isCollapsed
-                    ? 'opacity-0 max-w-0 pointer-events-none'
-                    : 'opacity-100 max-w-[200px]'
-                  }
+                      ? 'opacity-0 max-w-0 pointer-events-none'
+                      : 'opacity-100 max-w-[200px]'
+                    }
                 `}>
-                  Autofill Test
-                </span>
-              </Link>
-            )}
-            {isFeatureEnabled(Feature.UI_LIBRARY) && (
-              <Link
-                ref={(el) => { devNavRefs.current[3] = el; }}
-                href={!hasKey ? '#' : "/dashboard/ui-library"}
-                onClick={(e) => {
-                  if (!hasKey) {
-                    e.preventDefault();
-                    return;
-                  }
-                  flushSync(() => {
-                    setOptimisticDevPage('/dashboard/ui-library');
-                    setOptimisticActiveIndex(-1); // Clear main menu selection
-                  });
-                }}
-                className={`
+                    Autofill Test
+                  </span>
+                </Link>
+              )}
+              {isFeatureEnabled(Feature.UI_LIBRARY) && (
+                <Link
+                  ref={(el) => { devNavRefs.current[3] = el; }}
+                  href={!hasKey ? '#' : "/dashboard/ui-library"}
+                  onClick={(e) => {
+                    if (!hasKey) {
+                      e.preventDefault();
+                      return;
+                    }
+                    flushSync(() => {
+                      setOptimisticDevPage('/dashboard/ui-library');
+                      setOptimisticActiveIndex(-1); // Clear main menu selection
+                    });
+                  }}
+                  className={`
                   group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
                   ${!hasKey
-                    ? 'opacity-50 cursor-not-allowed'
-                    : (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
-                      ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
-                  }
+                      ? 'opacity-50 cursor-not-allowed'
+                      : (optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
+                        ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
+                        : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
+                    }
                 `}
-                title={!hasKey ? 'Set up encryption key first' : "UI Library"}
-              >
-                <span className={`
+                  title={!hasKey ? 'Set up encryption key first' : "UI Library"}
+                >
+                  <span className={`
                   flex-shrink-0 transition-none
                   ${isCollapsed ? '' : 'mr-3.5'}
                   ${(optimisticDevPage ? optimisticDevPage === '/dashboard/ui-library' : pathname === '/dashboard/ui-library')
-                    ? 'text-purple-600 dark:text-purple-400 scale-110'
-                    : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
-                  }
+                      ? 'text-purple-600 dark:text-purple-400 scale-110'
+                      : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                    }
                 `}>
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z" />
-                  </svg>
-                </span>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z" />
+                    </svg>
+                  </span>
 
-                {/* Text content with smooth transition */}
-                <span className={`
+                  {/* Text content with smooth transition */}
+                  <span className={`
                   flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
                   ${isCollapsed
-                    ? 'opacity-0 max-w-0 pointer-events-none'
-                    : 'opacity-100 max-w-[200px]'
-                  }
+                      ? 'opacity-0 max-w-0 pointer-events-none'
+                      : 'opacity-100 max-w-[200px]'
+                    }
                 `}>
-                  UI Library
-                </span>
-              </Link>
-            )}
-          </>
-        )}
+                    UI Library
+                  </span>
+                </Link>
+              )}
+            </>
+          )}
         </div>
       </nav>
 
