@@ -212,7 +212,7 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
       </div>
 
       {/* Navigation Items - Start from top */}
-      <nav className="flex-1 pt-6 px-4 overflow-y-hidden min-h-0">
+      <nav className="flex-1 pt-6 px-4 overflow-y-auto min-h-0">
         <div ref={navContainerRef} className="relative space-y-1.5">
           {/* Unified Animated Selection Indicator */}
           <div
