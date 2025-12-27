@@ -238,12 +238,6 @@ export default function ColorDebugPage() {
             {/* Quick Links */}
             <div className="flex gap-2 mt-4">
               <a
-                href="/dashboard/design-tokens-debug"
-                className="text-sm px-3 py-1.5 bg-purple-100 hover:bg-purple-200 dark:bg-purple-900/30 dark:hover:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-normal rounded-lg transition-colors"
-              >
-                Design Tokens Debug
-              </a>
-              <a
                 href="/dashboard/ui-library"
                 className="text-sm px-3 py-1.5 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-normal rounded-lg transition-colors"
               >
@@ -303,190 +297,188 @@ export default function ColorDebugPage() {
 
       {/* Template Sections */}
       {allValidations.map(({ template, validations }) => {
-          const isTemplateExpanded = expandedTemplates.has(template);
-          const templateFailedCount = validations.filter(v => !v.isValid).length;
+        const isTemplateExpanded = expandedTemplates.has(template);
+        const templateFailedCount = validations.filter(v => !v.isValid).length;
 
-          return (
-            <div
-              key={template}
-              className="relative mb-8 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-slate-200 dark:border-gray-700 overflow-hidden"
-            >
-              {/* Decorative corner accent */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-purple-500/10 to-pink-500/10 rounded-bl-full"></div>
+        return (
+          <div
+            key={template}
+            className="relative mb-8 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-slate-200 dark:border-gray-700 overflow-hidden"
+          >
+            {/* Decorative corner accent */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-purple-500/10 to-pink-500/10 rounded-bl-full"></div>
 
-              {/* Template Header */}
-              <div className="relative w-full px-6 py-5 flex items-center justify-between hover:bg-slate-50/50 dark:hover:bg-gray-700/30 transition-colors cursor-pointer">
-                <button
-                  onClick={() => toggleTemplate(template)}
-                  className="flex items-center gap-4 flex-1"
-                >
-                  <svg
-                    className={`w-6 h-6 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${
-                      isTemplateExpanded ? 'rotate-90' : ''
+            {/* Template Header */}
+            <div className="relative w-full px-6 py-5 flex items-center justify-between hover:bg-slate-50/50 dark:hover:bg-gray-700/30 transition-colors cursor-pointer">
+              <button
+                onClick={() => toggleTemplate(template)}
+                className="flex items-center gap-4 flex-1"
+              >
+                <svg
+                  className={`w-6 h-6 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${isTemplateExpanded ? 'rotate-90' : ''
                     }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                  <div className="text-left">
-                    <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 capitalize">
-                      {template} Template
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                      {validations.length} color scheme{validations.length !== 1 ? 's' : ''} •
-                      {' '}{templateFailedCount > 0 ? (
-                        <span className="font-bold text-yellow-600 dark:text-yellow-400">{templateFailedCount} with issues</span>
-                      ) : (
-                        <span className="font-bold text-green-600 dark:text-green-400">All passing</span>
-                      )}
-                    </p>
-                  </div>
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+                <div className="text-left">
+                  <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 capitalize">
+                    {template} Template
+                  </h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    {validations.length} color scheme{validations.length !== 1 ? 's' : ''} •
+                    {' '}{templateFailedCount > 0 ? (
+                      <span className="font-bold text-yellow-600 dark:text-yellow-400">{templateFailedCount} with issues</span>
+                    ) : (
+                      <span className="font-bold text-green-600 dark:text-green-400">All passing</span>
+                    )}
+                  </p>
+                </div>
+              </button>
+
+              <div className="flex items-center gap-3">
+                {/* Copy Template Debug Info Button */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCopyTemplate(template, validations);
+                  }}
+                  className="p-2.5 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
+                  title="Copy debug info for all schemes in this template"
+                >
+                  {copiedTemplate === template ? (
+                    <svg className="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                  )}
                 </button>
 
-                <div className="flex items-center gap-3">
-                  {/* Copy Template Debug Info Button */}
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleCopyTemplate(template, validations);
-                    }}
-                    className="p-2.5 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
-                    title="Copy debug info for all schemes in this template"
-                  >
-                    {copiedTemplate === template ? (
-                      <svg className="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    ) : (
-                      <svg className="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
-                    )}
-                  </button>
-
-                  {/* Template Status Badge */}
-                  {templateFailedCount === 0 ? (
-                    <span className="px-4 py-2 bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 text-green-800 dark:text-green-400 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md border border-green-200 dark:border-green-800">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      All Pass
-                    </span>
-                  ) : (
-                    <span className="px-4 py-2 bg-gradient-to-r from-yellow-100 to-amber-100 dark:from-yellow-900/30 dark:to-amber-900/30 text-yellow-800 dark:text-yellow-400 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md border border-yellow-200 dark:border-yellow-800">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                      </svg>
-                      {templateFailedCount} Issue{templateFailedCount !== 1 ? 's' : ''}
-                    </span>
-                  )}
-                </div>
+                {/* Template Status Badge */}
+                {templateFailedCount === 0 ? (
+                  <span className="px-4 py-2 bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 text-green-800 dark:text-green-400 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md border border-green-200 dark:border-green-800">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    All Pass
+                  </span>
+                ) : (
+                  <span className="px-4 py-2 bg-gradient-to-r from-yellow-100 to-amber-100 dark:from-yellow-900/30 dark:to-amber-900/30 text-yellow-800 dark:text-yellow-400 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md border border-yellow-200 dark:border-yellow-800">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    {templateFailedCount} Issue{templateFailedCount !== 1 ? 's' : ''}
+                  </span>
+                )}
               </div>
+            </div>
 
-              {/* Template Content (Collapsible) */}
-              {isTemplateExpanded && (
-                <div className="border-t-2 border-slate-200 dark:border-gray-700 bg-slate-50/50 dark:bg-gray-900/20">
-                  {validations.map((validation) => {
-                    const schemeKey = `${template}-${validation.schemeId}`;
-                    const isSchemeExpanded = expandedSchemes.has(schemeKey);
+            {/* Template Content (Collapsible) */}
+            {isTemplateExpanded && (
+              <div className="border-t-2 border-slate-200 dark:border-gray-700 bg-slate-50/50 dark:bg-gray-900/20">
+                {validations.map((validation) => {
+                  const schemeKey = `${template}-${validation.schemeId}`;
+                  const isSchemeExpanded = expandedSchemes.has(schemeKey);
 
-                    return (
-                      <div
-                        key={validation.schemeId}
-                        className="border-b border-slate-200 dark:border-gray-700 last:border-b-0"
-                      >
-                        {/* Scheme Header */}
-                        <div className="w-full px-6 py-4 flex items-center justify-between hover:bg-white/50 dark:hover:bg-gray-800/30 transition-colors cursor-pointer">
-                          <button
-                            onClick={() => toggleScheme(schemeKey)}
-                            className="flex items-center gap-3 flex-1"
-                          >
-                            <svg
-                              className={`w-5 h-5 text-slate-400 dark:text-slate-500 transition-transform duration-200 ${
-                                isSchemeExpanded ? 'rotate-90' : ''
+                  return (
+                    <div
+                      key={validation.schemeId}
+                      className="border-b border-slate-200 dark:border-gray-700 last:border-b-0"
+                    >
+                      {/* Scheme Header */}
+                      <div className="w-full px-6 py-4 flex items-center justify-between hover:bg-white/50 dark:hover:bg-gray-800/30 transition-colors cursor-pointer">
+                        <button
+                          onClick={() => toggleScheme(schemeKey)}
+                          className="flex items-center gap-3 flex-1"
+                        >
+                          <svg
+                            className={`w-5 h-5 text-slate-400 dark:text-slate-500 transition-transform duration-200 ${isSchemeExpanded ? 'rotate-90' : ''
                               }`}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                            </svg>
-                            <div className="text-left">
-                              <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
-                                {validation.schemeName}
-                              </h3>
-                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                ID: <code className="font-mono bg-slate-200 dark:bg-slate-700 px-2 py-1 rounded-lg font-bold">{validation.schemeId}</code>
-                              </p>
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                          <div className="text-left">
+                            <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
+                              {validation.schemeName}
+                            </h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                              ID: <code className="font-mono bg-slate-200 dark:bg-slate-700 px-2 py-1 rounded-lg font-bold">{validation.schemeId}</code>
+                            </p>
                           </div>
                         </button>
 
-                          <div className="flex items-center gap-2">
-                            {/* Copy Debug Info Button */}
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleCopyScheme(schemeKey, template, validation);
-                              }}
-                              className="p-2 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
-                              title="Copy debug info for this scheme"
-                            >
-                              {copiedScheme === schemeKey ? (
-                                <svg className="w-4 h-4 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                </svg>
-                              ) : (
-                                <svg className="w-4 h-4 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                </svg>
-                              )}
-                            </button>
-
-                            {/* Scheme Status Badge */}
-                            {validation.isValid ? (
-                              <span className="px-3 py-1.5 bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 text-green-800 dark:text-green-400 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm border border-green-200 dark:border-green-800">
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                </svg>
-                                Pass
-                              </span>
+                        <div className="flex items-center gap-2">
+                          {/* Copy Debug Info Button */}
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleCopyScheme(schemeKey, template, validation);
+                            }}
+                            className="p-2 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
+                            title="Copy debug info for this scheme"
+                          >
+                            {copiedScheme === schemeKey ? (
+                              <svg className="w-4 h-4 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
                             ) : (
-                              <span className="px-3 py-1.5 bg-gradient-to-r from-yellow-100 to-amber-100 dark:from-yellow-900/30 dark:to-amber-900/30 text-yellow-800 dark:text-yellow-400 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm border border-yellow-200 dark:border-yellow-800">
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-4 h-4 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                              </svg>
+                            )}
+                          </button>
+
+                          {/* Scheme Status Badge */}
+                          {validation.isValid ? (
+                            <span className="px-3 py-1.5 bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 text-green-800 dark:text-green-400 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm border border-green-200 dark:border-green-800">
+                              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
+                              Pass
+                            </span>
+                          ) : (
+                            <span className="px-3 py-1.5 bg-gradient-to-r from-yellow-100 to-amber-100 dark:from-yellow-900/30 dark:to-amber-900/30 text-yellow-800 dark:text-yellow-400 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm border border-yellow-200 dark:border-yellow-800">
+                              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                              </svg>
+                              {validation.warnings.length} Warning{validation.warnings.length !== 1 ? 's' : ''}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Scheme Content (Collapsible) */}
+                      {isSchemeExpanded && (
+                        <div className="px-6 pb-6 bg-white/50 dark:bg-gray-800/30">
+                          {/* Warnings */}
+                          {validation.warnings.length > 0 && (
+                            <div className="mb-5 bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-900/20 dark:to-amber-900/20 border-2 border-yellow-300 dark:border-yellow-700 rounded-xl p-5 backdrop-blur-sm shadow-lg">
+                              <div className="flex items-center mb-3">
+                                <svg className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                 </svg>
-                                {validation.warnings.length} Warning{validation.warnings.length !== 1 ? 's' : ''}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Scheme Content (Collapsible) */}
-                        {isSchemeExpanded && (
-                          <div className="px-6 pb-6 bg-white/50 dark:bg-gray-800/30">
-                            {/* Warnings */}
-                            {validation.warnings.length > 0 && (
-                              <div className="mb-5 bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-900/20 dark:to-amber-900/20 border-2 border-yellow-300 dark:border-yellow-700 rounded-xl p-5 backdrop-blur-sm shadow-lg">
-                                <div className="flex items-center mb-3">
-                                  <svg className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                  </svg>
-                                  <h4 className="text-sm font-bold text-yellow-900 dark:text-yellow-300">
-                                    Accessibility Warnings:
-                                  </h4>
-                                </div>
-                                <ul className="text-sm text-yellow-800 dark:text-yellow-400 space-y-2 ml-7">
-                                  {validation.warnings.map((warning, idx) => (
-                                    <li key={idx} className="flex items-start">
-                                      <span className="text-yellow-600 dark:text-yellow-400 mr-2">•</span>
-                                      <span>{warning}</span>
-                                    </li>
-                                  ))}
-                                </ul>
+                                <h4 className="text-sm font-bold text-yellow-900 dark:text-yellow-300">
+                                  Accessibility Warnings:
+                                </h4>
                               </div>
-                            )}
+                              <ul className="text-sm text-yellow-800 dark:text-yellow-400 space-y-2 ml-7">
+                                {validation.warnings.map((warning, idx) => (
+                                  <li key={idx} className="flex items-start">
+                                    <span className="text-yellow-600 dark:text-yellow-400 mr-2">•</span>
+                                    <span>{warning}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
 
                           {/* Contrast Checks */}
                           <div className="space-y-3">
@@ -497,13 +489,13 @@ export default function ColorDebugPage() {
                         </div>
                       )}
                     </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          );
-        })}
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -572,10 +564,9 @@ function Badge({ label, passed, tooltip }: { label: string; passed: boolean; too
     <span
       className={`
         px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 shadow-sm border-2 transition-all duration-200 hover:shadow-md
-        ${
-          passed
-            ? 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 dark:from-green-900/30 dark:to-emerald-900/30 dark:text-green-400 border-green-300 dark:border-green-700'
-            : 'bg-gradient-to-r from-red-100 to-rose-100 text-red-800 dark:from-red-900/30 dark:to-rose-900/30 dark:text-red-400 border-red-300 dark:border-red-700'
+        ${passed
+          ? 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 dark:from-green-900/30 dark:to-emerald-900/30 dark:text-green-400 border-green-300 dark:border-green-700'
+          : 'bg-gradient-to-r from-red-100 to-rose-100 text-red-800 dark:from-red-900/30 dark:to-rose-900/30 dark:text-red-400 border-red-300 dark:border-red-700'
         }
       `}
       title={tooltip}

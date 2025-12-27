@@ -502,12 +502,6 @@ export default function UIShowcasePage() {
             {/* Quick Links */}
             <div className="flex gap-2">
               <a
-                href="/dashboard/design-tokens-debug"
-                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
-              >
-                Debug Tokens
-              </a>
-              <a
                 href="/dashboard/color-debug"
                 className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
               >
