@@ -14,7 +14,6 @@ import {
   FAANGSWETemplate,
   LeadershipFocusedTemplate,
   SimpleATSTemplate,
-  MetricsTemplate,
   ImpactTemplate
 } from "@/components/templates/definitions";
 
@@ -30,7 +29,6 @@ const themes: ResumeTheme[] = [
   "faaangswe",
   "leadership",
   "simpleats",
-  "metrics",
   "impact"
 ];
 
@@ -46,7 +44,6 @@ const templateComponents: Partial<Record<ResumeTheme, React.ComponentType<{ cont
   faaangswe: FAANGSWETemplate,
   leadership: LeadershipFocusedTemplate,
   simpleats: SimpleATSTemplate,
-  metrics: MetricsTemplate,
   impact: ImpactTemplate,
 
 };
@@ -57,8 +54,8 @@ const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
-      <div className="w-full max-w-[90vw] sm:max-w-[400px] h-[464px] sm:h-[512px] overflow-hidden">
-        <div className="origin-top-left scale-[0.462] sm:scale-[0.513]">
+      <div className="w-full max-w-[360px] sm:max-w-[480px] h-[500px] sm:h-[620px] overflow-hidden">
+        <div className="origin-top-left scale-[0.462] sm:scale-[0.615]">
           <div className="w-[780px] max-w-none">
             {/* Each template renders at its natural width; we scale the whole canvas down */}
             {/* The inner container has a white background to avoid transparency artifacts */}
@@ -68,6 +65,7 @@ const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
           </div>
         </div>
       </div>
+
     </div>
   );
 });

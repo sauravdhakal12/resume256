@@ -8,7 +8,7 @@ export default function Home() {
     <div className="min-h-screen bg-white dark:bg-gray-950">
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
+      <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0 pb-20 sm:pb-0">
 
 
         {/* Open Source Corner Triangle */}
@@ -33,14 +33,14 @@ export default function Home() {
         </a>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-center">
 
             {/* Left Column - Text Content */}
             <div className="relative">
               <div className="space-y-6">
                 {/* Heading with Signature Animation */}
                 <h1 className="relative">
-                  <div className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none">
+                  <div className="text-6xl sm:text-7xl lg:text-8xl font-bold tracking-tight leading-none">
                     <span className="relative inline-block">
                       <span className="text-brand-primary">
                         Private
@@ -56,7 +56,7 @@ export default function Home() {
                 </p>
 
                 {/* Streamlined CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div className="hidden lg:flex flex-row gap-4">
                   <Button
                     variant="primary"
                     size="md"
@@ -86,10 +86,27 @@ export default function Home() {
             <div className="relative flex items-center justify-center lg:justify-end">
               {/* Refined glow effect - balanced */}
               <div className="relative w-full flex justify-center lg:justify-end">
-                <div className="relative p-4 bg-white rounded-xl border border-gray-200 shadow-xl">
+                <div className="relative bg-white shadow-xl">
                   <HeroTemplatesShowcase />
                 </div>
               </div>
+            </div>
+
+            {/* Mobile CTA Buttons - Below Preview */}
+            <div className="flex lg:hidden flex-col sm:flex-row gap-4 w-full justify-center mt-8 mb-4 sm:mb-12">
+              <Button
+                variant="primary"
+                size="md"
+                href="/handler/signin"
+                className="w-full sm:w-auto rounded-full !px-7 !py-3.5 !h-[52px] !min-h-[52px] !box-border !leading-none"
+                iconAfter={
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                }
+              >
+                Get Started
+              </Button>
             </div>
 
           </div>
