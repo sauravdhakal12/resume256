@@ -1,59 +1,11 @@
-import { StackServerApp } from "@stackframe/stack";
 import { NextRequest, NextResponse } from 'next/server';
-import { stackAuthConfig } from '@/lib/config/stack-auth';
 
-// Create a separate Stack instance for proxy to avoid circular dependencies
-const proxyStackApp = new StackServerApp(stackAuthConfig);
-
-
-export async function proxy(req: NextRequest) {
-  const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');
-  const isOnAPI = req.nextUrl.pathname.startsWith('/api');
-
-  // Define public routes that don't require authentication checks
-  const publicRoutes = [
-    '/r/', // Shared resume viewer (public access)
-    '/pdf-render/', // PDF rendering pages (used by Puppeteer)
-    '/api/pdf-render/', // PDF rendering API (used by Puppeteer client components)
-    '/api/public/', // Public resume viewing
-    '/api/alpha-access/', // Access request and verification
-    '/handler/', // Stack Auth handler
-  ];
-
-  const isPublicRoute = publicRoutes.some(route =>
-    req.nextUrl.pathname.startsWith(route)
-  );
-
-  // Skip authentication for public routes (no Stack Auth API call)
-  if (isPublicRoute) {
-    return NextResponse.next();
-  }
-
-  // Only call Stack Auth for routes that need authentication
-  const user = await proxyStackApp.getUser();
-  const isLoggedIn = !!user;
-
-  // Protect dashboard routes
-  if (isOnDashboard && !isLoggedIn) {
-    return NextResponse.redirect(new URL('/handler/signin', req.nextUrl));
-  }
-
-  // Protect private API routes
-  if (isOnAPI && !isLoggedIn) {
-    return new NextResponse(
-      JSON.stringify({ error: 'Unauthorized' }),
-      {
-        status: 401,
-        headers: { 'Content-Type': 'application/json' }
-      }
-    );
-  }
-
+/**
+ * Proxy
+ * 
+ * Authentication is handled by: getAuthenticatedUser() in each route handler
+ * 
+ */
+export async function proxy(_req: NextRequest) {
   return NextResponse.next();
 }
-
-export const config = {
-  // Now includes /api/* routes for protection
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
-};
-
