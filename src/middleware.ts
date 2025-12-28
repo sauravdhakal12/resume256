@@ -1,15 +1,10 @@
 import { StackServerApp } from "@stackframe/stack";
 import { NextRequest, NextResponse } from 'next/server';
+import { stackAuthConfig } from '@/lib/config/stack-auth';
 
 // Create a separate Stack instance for middleware to avoid circular dependencies
-const middlewareStackApp = new StackServerApp({
-  tokenStore: "nextjs-cookie",
-  urls: {
-    signIn: "/handler/signin",
-    afterSignIn: "/dashboard",
-    afterSignOut: "/",
-  },
-});
+const middlewareStackApp = new StackServerApp(stackAuthConfig);
+
 
 export async function middleware(req: NextRequest) {
   const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');
