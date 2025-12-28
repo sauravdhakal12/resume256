@@ -207,22 +207,22 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-800 text-gray-300 py-12">
+      <footer className="bg-surface dark:bg-gray-900 border-t border-border text-muted py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
-            <Link href="/" className="text-sm text-gray-400 hover:text-gray-200 transition-colors">
+            <Link href="/" className="text-sm text-muted hover:text-foreground transition-colors">
               Home
             </Link>
-            <span className="hidden sm:inline text-gray-600">•</span>
-            <Link href="/privacy" className="text-sm text-gray-400 hover:text-gray-200 transition-colors">
+            <span className="hidden sm:inline text-muted-light">•</span>
+            <Link href="/privacy" className="text-sm text-muted hover:text-foreground transition-colors">
               Privacy Policy
             </Link>
             <span className="hidden sm:inline text-gray-600">•</span>
-            <Link href="/terms" className="text-sm text-gray-400 hover:text-gray-200 transition-colors">
+            <Link href="/terms" className="text-sm text-muted hover:text-foreground transition-colors">
               Terms of Service
             </Link>
           </div>
-          <p className="text-center text-sm text-gray-400">
+          <p className="text-center text-sm text-muted">
             &copy; {new Date().getFullYear()} Resume256
           </p>
         </div>

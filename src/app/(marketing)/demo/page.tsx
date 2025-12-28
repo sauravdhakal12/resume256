@@ -204,7 +204,7 @@ function DemoPageContent() {
       title="Desktop Required"
       message="Resume256 demo is optimized for desktop viewing. Please access this page from a desktop or laptop computer to explore our resume templates."
     >
-      <div className="min-h-screen bg-gradient-to-br from-white via-brand-accent/5 to-brand-accent/5 dark:from-[#2d2d32] dark:via-[#2d2d32] dark:to-[#2d2d32]">
+      <div className="min-h-screen bg-gray-50 dark:bg-[#1a1c1e]">
         {/* Header */}
         <NavigationHeader
           title="Resume256 Demo"
@@ -272,7 +272,7 @@ function DemoPageContent() {
 export default function PublicDemoPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-br from-brand-accent-bg via-background to-brand-primary-bg flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Loading size="lg" color="text-muted" />
       </div>
     }>

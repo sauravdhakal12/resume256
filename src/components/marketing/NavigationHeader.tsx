@@ -17,13 +17,8 @@ export default function NavigationHeader({
   rightContent,
 }: NavigationHeaderProps) {
   return (
-    <div className="relative bg-gradient-to-r from-brand-primary via-brand-accent to-brand-accent-hover dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 px-6 py-6 border-b border-brand-accent-hover/50 dark:border-gray-700 shadow-xl overflow-hidden">
-      {/* Decorative background pattern */}
-      <div className="absolute inset-0 opacity-10 dark:opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }} />
-      </div>
+    <div className="relative bg-brand-primary dark:bg-gray-800 px-6 py-6 border-b border-brand-primary-hover dark:border-gray-700 shadow-sm overflow-hidden">
+
 
       <div className="max-w-7xl mx-auto relative">
         <div className="flex items-end justify-between">
