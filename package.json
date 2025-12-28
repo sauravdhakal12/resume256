@@ -18,7 +18,7 @@
     "@sparticuz/chromium": "^141.0.0",
     "@stackframe/stack": "^2.8.51",
     "@upstash/ratelimit": "^2.0.7",
-    "@upstash/redis": "^1.35.6",
+    "@upstash/redis": "^1.35.7",
     "@vercel/analytics": "^1.5.0",
     "@vercel/postgres": "^0.10.0",
     "lucide-react": "^0.554.0",
