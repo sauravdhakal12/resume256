@@ -9,6 +9,7 @@ export { default as CyberpunkTemplate } from './CyberpunkTemplate';
 export { default as ExecutiveTemplate } from './ExecutiveTemplate';
 export { default as FAANGSWETemplate } from './FAANGSWETemplate';
 export { default as HybridATSTemplate } from './HybridATSTemplate';
+export { default as ImpactTemplate } from './ImpactTemplate';
 export { default as LeadershipFocusedTemplate } from './LeadershipFocusedTemplate';
 export { default as MetricsTemplate } from './MetricsTemplate';
 export { default as MinimalTemplate } from './MinimalTemplate';
@@ -17,4 +18,3 @@ export { default as ProfessionalTemplate } from './ProfessionalTemplate';
 export { default as SidebarProTemplate } from './SidebarProTemplate';
 export { default as SimpleATSTemplate } from './SimpleATSTemplate';
 export { default as TechnicalTemplate } from './TechnicalTemplate';
-
