@@ -2,20 +2,20 @@
 
 import { useParams } from 'next/navigation';
 import { useState, useEffect, useMemo } from 'react';
-import ResumeEditor from '@/components/editor/ResumeEditor';
-import ColorSchemePicker from '@/components/theming/ColorSchemePicker';
-import TemplateSelector from '@/components/templates/components/TemplateSelector';
-import SectionNavigation from '@/components/editor/SectionNavigation';
+import ResumeEditor from '@/components/resume/editor/ResumeEditor';
+import ColorSchemePicker from '@/components/resume/editor/customization/ColorSchemePicker';
+import TemplateSelector from '@/components/resume/templates/components/TemplateSelector';
+import SectionNavigation from '@/components/resume/editor/SectionNavigation';
 import { ResumeContent, ResumeTheme, Experience, Education, Project } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/common/ToastContainer';
+import { useToast } from '@/components/ui/feedback/ToastContainer';
 import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
-import Loading from '@/components/common/Loading';
+import Loading from '@/components/ui/feedback/Loading';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATES_WITH_ANIMATION_SUPPORT } from '@/lib/template-metadata';
 import { v4 as uuidv4 } from 'uuid';

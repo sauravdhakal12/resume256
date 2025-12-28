@@ -1,7 +1,7 @@
 import { stackServerApp } from '@/stack';
 import { redirect } from 'next/navigation';
 import DashboardProviders from '@/components/providers/DashboardProviders';
-import DashboardLayoutContent from '@/components/dashboard/DashboardLayoutContent';
+import { DashboardLayoutContent } from '@/components/dashboard';
 
 export default async function DashboardLayout({
   children,

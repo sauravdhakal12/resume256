@@ -2,15 +2,15 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import ResumeWizard from '@/components/wizard/ResumeWizard';
+import ResumeWizard from '@/components/resume/wizard/ResumeWizard';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { demoResumeContent } from '@/lib/demo-personas';
 import { Feature, isFeatureEnabled, getFeatureStatusMessage } from '@/lib/config/features';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { Button } from '@/components/ui';
+import { Input } from '@/components/ui';
 import { AlertCircle } from 'lucide-react';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
-import { useToast } from '@/components/common/ToastContainer';
+import { useToast } from '@/components/ui/feedback/ToastContainer';
 
 export default function AutofillTestPage() {
   const router = useRouter();

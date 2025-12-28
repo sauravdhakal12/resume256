@@ -1,4 +1,5 @@
-export { default as HeroTemplatesShowcase } from './HeroTemplatesShowcase';
+// Hero section components
+export { default as HeroTemplatesShowcase } from './hero/HeroTemplatesShowcase';
 
-export { default as NavigationHeader } from './NavigationHeader';
-
+// Navigation components
+export { default as NavigationHeader } from './navigation/NavigationHeader';

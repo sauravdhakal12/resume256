@@ -1,9 +1,9 @@
 'use client';
 
 import { EncryptionProvider } from '@/lib/crypto/encryption-context';
-import { ToastProvider } from '@/components/common/ToastContainer';
+import { ToastProvider } from '@/components/ui/feedback/ToastContainer';
 import { DashboardStateProvider } from '@/lib/contexts/dashboard-state-context';
-import MobileNotSupported from '@/components/dashboard/MobileNotSupported';
+import { MobileNotSupported } from '@/components/dashboard';
 
 interface DashboardProvidersProps {
   children: React.ReactNode;

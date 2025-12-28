@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { ResumeListItem, ResumeTheme } from '@/lib/types';
-import { useToast } from '@/components/common/ToastContainer';
+import { useToast } from '@/components/ui/feedback/ToastContainer';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { getDemoContentForTemplate } from '@/lib/demo-personas';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';

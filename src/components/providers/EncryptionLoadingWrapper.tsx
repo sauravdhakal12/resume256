@@ -1,7 +1,7 @@
 'use client';
 
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import Loading from '@/components/common/Loading';
+import Loading from '@/components/ui/feedback/Loading';
 
 /**
  * Wrapper component that shows a loading state while encryption context is initializing.

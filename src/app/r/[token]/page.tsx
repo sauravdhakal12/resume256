@@ -9,8 +9,8 @@ import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { Suspense, useState, useEffect } from 'react';
 import React from 'react';
 import { getTemplateComponent } from '@/lib/template-registry';
-import { ResumeLoadingState } from '@/components/common/ResumeLoadingState';
-import DownloadButton from '@/components/common/DownloadButton';
+import { ResumeLoadingState } from '@/components/ui/feedback/ResumeLoadingState';
+import DownloadButton from '@/components/ui/forms/DownloadButton';
 
 export default function PublicResumePage() {
   const params = useParams();

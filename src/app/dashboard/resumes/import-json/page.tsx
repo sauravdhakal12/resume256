@@ -6,8 +6,8 @@ import Link from 'next/link';
 import { parseJsonFile } from '@/lib/json-export-import';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/common/ToastContainer';
-import EncryptionKeySetup from '@/components/security/EncryptionKeySetup';
+import { useToast } from '@/components/ui/feedback/ToastContainer';
+import EncryptionKeySetup from '@/components/resume/security/EncryptionKeySetup';
 
 export default function ImportJsonPage() {
   const router = useRouter();

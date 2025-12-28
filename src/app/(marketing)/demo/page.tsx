@@ -3,18 +3,18 @@
 import React, { useCallback, useState, useEffect, Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getRandomDemoContentForTemplate, getPersonaDisplayName, type DemoPersona } from '@/lib/demo-personas';
-import Loading from '@/components/common/Loading';
-import HorizontalColorSchemePicker from '@/components/theming/HorizontalColorSchemePicker';
-import HorizontalFontPicker from '@/components/theming/HorizontalFontPicker';
+import Loading from '@/components/ui/feedback/Loading';
+import HorizontalColorSchemePicker from '@/components/resume/editor/customization/HorizontalColorSchemePicker';
+import HorizontalFontPicker from '@/components/resume/editor/customization/HorizontalFontPicker';
 import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { ResumeTheme, ResumeContent } from '@/lib/types';
-import NavigationHeader from '@/components/marketing/NavigationHeader';
-import TemplatePreviewGrid from '@/components/templates/components/TemplatePreviewGrid';
-import TemplateInfoPanel from '@/components/templates/components/TemplateInfoPanel';
+import { NavigationHeader } from '@/components/marketing';
+import TemplatePreviewGrid from '@/components/resume/templates/components/TemplatePreviewGrid';
+import TemplateInfoPanel from '@/components/resume/templates/components/TemplateInfoPanel';
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
-import MobileNotSupported from '@/components/dashboard/MobileNotSupported';
+import { MobileNotSupported } from '@/components/dashboard';
 import { getFontById, type FontId, getAllFontClassNames } from '@/lib/fonts';
 
 function DemoFloatingControls({ selectedTheme, colorScheme, selectedFont, currentPersona }: { selectedTheme: ResumeTheme; colorScheme: string; selectedFont: string; currentPersona?: DemoPersona }) {

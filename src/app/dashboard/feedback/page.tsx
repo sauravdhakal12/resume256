@@ -5,10 +5,10 @@ import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui';
 import { TEMPLATE_METADATA } from '@/lib/template-metadata';
 import { ResumeTheme } from '@/lib/types';
-import TemplateSelector from '@/components/templates/components/TemplateSelector';
+import TemplateSelector from '@/components/resume/templates/components/TemplateSelector';
 import { getTemplateComponent } from '@/lib/template-registry';
 import { getDemoContentForTemplate } from '@/lib/demo-personas';
-import Loading from '@/components/common/Loading';
+import Loading from '@/components/ui/feedback/Loading';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 type Scope = 'template' | 'general';

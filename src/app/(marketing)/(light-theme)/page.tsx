@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui';
-import HeroTemplatesShowcase from '@/components/marketing/HeroTemplatesShowcase';
+import { HeroTemplatesShowcase } from '@/components/marketing';
 
 
 export default function Home() {

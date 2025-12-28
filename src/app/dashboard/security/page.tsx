@@ -1,7 +1,7 @@
 'use client';
 
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/common/ToastContainer';
+import { useToast } from '@/components/ui/feedback/ToastContainer';
 import { useSecurityActions } from '@/lib/hooks/dashboard/use-security-actions';
 import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
 

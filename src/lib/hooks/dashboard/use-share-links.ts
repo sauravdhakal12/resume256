@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ShareLink, Resume } from '@/lib/types';
-import { useToast } from '@/components/common/ToastContainer';
+import { useToast } from '@/components/ui/feedback/ToastContainer';
 import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';

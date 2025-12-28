@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
-import NavigationHeader from '@/components/marketing/NavigationHeader';
+import { NavigationHeader } from '@/components/marketing';
 import { Button } from '@/components/ui';
 
 export const metadata: Metadata = {
