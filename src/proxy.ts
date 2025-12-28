@@ -2,11 +2,11 @@ import { StackServerApp } from "@stackframe/stack";
 import { NextRequest, NextResponse } from 'next/server';
 import { stackAuthConfig } from '@/lib/config/stack-auth';
 
-// Create a separate Stack instance for middleware to avoid circular dependencies
-const middlewareStackApp = new StackServerApp(stackAuthConfig);
+// Create a separate Stack instance for proxy to avoid circular dependencies
+const proxyStackApp = new StackServerApp(stackAuthConfig);
 
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');
   const isOnAPI = req.nextUrl.pathname.startsWith('/api');
 
@@ -30,7 +30,7 @@ export async function middleware(req: NextRequest) {
   }
 
   // Only call Stack Auth for routes that need authentication
-  const user = await middlewareStackApp.getUser();
+  const user = await proxyStackApp.getUser();
   const isLoggedIn = !!user;
 
   // Protect dashboard routes
