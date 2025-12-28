@@ -1,24 +1,15 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui';
 import HeroTemplatesShowcase from '@/components/marketing/HeroTemplatesShowcase';
-import ScrambleText from '@/components/marketing/ScrambleText';
+
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 via-brand-primary/5 to-brand-accent/10 dark:from-gray-900 dark:via-brand-primary/5 dark:to-brand-accent/10">
+    <div className="min-h-screen bg-white dark:bg-gray-950">
 
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
-        {/* Elegant Decorative Background - Luxury with Depth */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Refined gradient orbs - subtle and sophisticated */}
-          <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-brand-primary/20 to-brand-accent-light/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-brand-accent/20 to-brand-primary-light/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-brand-primary/20 to-brand-accent-light/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
 
-          {/* Subtle grid pattern overlay */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#a855f708_1px,transparent_1px),linear-gradient(to_bottom,#a855f708_1px,transparent_1px)] bg-[size:32px_32px]"></div>
-        </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -30,15 +21,9 @@ export default function Home() {
                 <h1 className="relative">
                   <div className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none">
                     <span className="relative inline-block">
-                      <ScrambleText
-                        text="Private"
-                        className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-primary-hover to-brand-accent-hover"
-                        scrambleSpeed={30}
-                        encryptSpeed={100}
-                        decryptSpeed={200}
-                        encryptedPause={400}
-                      />
-                      <div className="absolute -inset-2 bg-gradient-to-r from-brand-primary-light/15 via-brand-primary-light/15 to-brand-accent-light/15 blur-xl"></div>
+                      <span className="text-brand-primary">
+                        Private
+                      </span>
                     </span>
                     <span className="text-gray-900 dark:text-white"> Resumes.</span>
                   </div>
@@ -46,7 +31,7 @@ export default function Home() {
 
                 {/* Elegant Subheading with Inline Link */}
                 <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl">
-                  Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-primary-hover to-brand-accent-hover font-bold hover:from-brand-primary-hover hover:via-brand-primary-hover hover:to-brand-accent-hover transition-all duration-300 cursor-pointer">Privately.</Link>
+                  Create professional resumes. <Link href="/how-it-works" className="text-brand-primary font-bold hover:text-brand-primary-hover transition-colors duration-300 cursor-pointer">Privately.</Link>
                 </p>
 
                 {/* Streamlined CTA Buttons */}
@@ -79,17 +64,9 @@ export default function Home() {
             {/* Right Column - Premium Template Showcase */}
             <div className="relative flex items-center justify-center lg:justify-end">
               {/* Refined glow effect - balanced */}
-              <div className="absolute -inset-8 bg-gradient-to-r from-brand-primary/12 via-brand-primary/12 to-brand-accent/10 rounded-3xl blur-3xl"></div>
-              <div className="absolute -inset-4 bg-gradient-to-br from-brand-primary-light/8 via-brand-primary-light/8 to-brand-accent-light/8 rounded-3xl blur-2xl"></div>
-
-              {/* Clean glass frame */}
               <div className="relative w-full flex justify-center lg:justify-end">
-                <div className="relative p-8 bg-white/95 backdrop-blur-sm rounded-2xl border border-gray-200/60 shadow-2xl shadow-gray-200/50">
+                <div className="relative p-4 bg-white rounded-xl border border-gray-200 shadow-xl">
                   <HeroTemplatesShowcase />
-
-                  {/* Refined corner accents - luxury style */}
-                  <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-brand-primary-light/60 rounded-tl-2xl"></div>
-                  <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-brand-accent-light/60 rounded-br-2xl"></div>
                 </div>
               </div>
             </div>

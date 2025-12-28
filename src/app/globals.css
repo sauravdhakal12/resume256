@@ -2,28 +2,31 @@
 
 @theme {
   /* COLORS */
-  --color-brand-primary: #3b82f6;
-  --color-brand-primary-hover: #2563eb;
-  --color-brand-primary-light: #60a5fa;
+  --color-brand-primary: #4a6fa5;
+  --color-brand-primary-hover: #3d5f8c;
+  --color-brand-primary-light: #8faed1;
 
-  --color-brand-secondary: #0ea5e9;
+  --color-brand-secondary: #5b7f9e;
 
-  --color-brand-accent: #a855f7;
-  --color-brand-accent-hover: #9333ea;
-  --color-brand-accent-light: #c084fc;
+  --color-brand-accent: #7a8fa3;
+  --color-brand-accent-hover: #667a8c;
+  --color-brand-accent-light: #b8c6d3;
 
-  --color-brand-tertiary: #14b8a6;
-  --color-brand-tertiary-hover: #0d9488;
+  --color-brand-tertiary: #4f9a8b;
+  --color-brand-tertiary-hover: #3f8073;
 
-  --color-brand-quaternary: #ec4899;
-  --color-brand-quaternary-hover: #db2777;
+  --color-brand-quaternary: #b06b6b;
+  --color-brand-quaternary-hover: #965858;
 
   /* Background variants */
-  --color-brand-primary-bg: #eff6ff;
-  --color-brand-secondary-bg: #f0f9ff;
-  --color-brand-accent-bg: #faf5ff;
-  --color-brand-tertiary-bg: #f0fdfa;
-  --color-brand-quaternary-bg: #fdf2f8;
+  --color-brand-primary-bg: #1a2230;
+  --color-brand-secondary-bg: #1c2633;
+  --color-brand-accent-bg: #1f2630;
+  --color-brand-tertiary-bg: #182928;
+  --color-brand-quaternary-bg: #2a1f22;
+
+
+
 
   --color-success: #10b981;
   --color-success-hover: #059669;
@@ -201,36 +204,7 @@ body {
   animation: slide-in 0.3s ease-out;
 }
 
-/* Blob animation for landing page */
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
 
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
-
-.animate-blob {
-  animation: blob 7s infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
 
 /* Fade in animation */
 @keyframes fade-in {

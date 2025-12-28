@@ -21,7 +21,7 @@ export default function DashboardLogo({
   // Randomize the shine delay per instance to avoid perfect sync in grids
   // Set on client only to avoid hydration mismatch
   const [shineDelay, setShineDelay] = useState<string>('0.15s');
-  
+
   useEffect(() => {
     setShineDelay(`${(Math.random() * 0.6 + 0.05).toFixed(2)}s`);
   }, []);
@@ -87,39 +87,39 @@ export default function DashboardLogo({
             <defs>
               {/* Drop shadow filter (expanded region to prevent clipping) */}
               <filter id="dropShadow" x="-30%" y="-30%" width="160%" height="200%" colorInterpolationFilters="sRGB">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/>
-                <feOffset dx="0" dy="2" result="offsetblur"/>
+                <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" />
+                <feOffset dx="0" dy="2" result="offsetblur" />
                 <feComponentTransfer>
-                  <feFuncA type="linear" slope="0.4"/>
+                  <feFuncA type="linear" slope="0.4" />
                 </feComponentTransfer>
                 <feMerge>
-                  <feMergeNode/>
-                  <feMergeNode in="SourceGraphic"/>
+                  <feMergeNode />
+                  <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
 
-	              {/* Shiny sweep gradient + mask for shield */}
-	              <linearGradient id="shieldShineGradient" x1="0" y1="0" x2="1" y2="0">
-	                <stop offset="0%" stopColor="#000" stopOpacity="0" />
-	                <stop offset="42%" stopColor="#e6ffd1" stopOpacity="0" />
-	                <stop offset="50%" stopColor="#fff4b3" stopOpacity="0.85" />
+              {/* Shiny sweep gradient + mask for shield */}
+              <linearGradient id="shieldShineGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#000" stopOpacity="0" />
+                <stop offset="42%" stopColor="#e6ffd1" stopOpacity="0" />
+                <stop offset="50%" stopColor="#fff4b3" stopOpacity="0.85" />
                 <stop offset="58%" stopColor="#d0e3ff" stopOpacity="0.30" />
 
-	                <stop offset="70%" stopColor="#000" stopOpacity="0" />
-	                <stop offset="100%" stopColor="#000" stopOpacity="0" />
-	              </linearGradient>
+                <stop offset="70%" stopColor="#000" stopOpacity="0" />
+                <stop offset="100%" stopColor="#000" stopOpacity="0" />
+              </linearGradient>
 
-	              <mask id="shieldMask">
-	                <rect x="-100" y="-100" width="300" height="300" fill="black" />
-	                <path d="M12 2L4 5v6c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3z" fill="white" />
-	              </mask>
+              <mask id="shieldMask">
+                <rect x="-100" y="-100" width="300" height="300" fill="black" />
+                <path d="M12 2L4 5v6c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3z" fill="white" />
+              </mask>
 
-	              {/* Pulsing gradient for animated glow - radiates across entire shield */}
-	              <radialGradient id="pulseGradient" cx="50%" cy="40%" r="60%">
-	                <stop offset="0%" stopColor="#e5e7eb" stopOpacity="0.7" />
-	                <stop offset="50%" stopColor="#d1d5db" stopOpacity="0.5" />
-	                <stop offset="100%" stopColor="#9ca3af" stopOpacity="0.1" />
-	              </radialGradient>
+              {/* Pulsing gradient for animated glow - radiates across entire shield */}
+              <radialGradient id="pulseGradient" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stopColor="#e5e7eb" stopOpacity="0.7" />
+                <stop offset="50%" stopColor="#d1d5db" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="#9ca3af" stopOpacity="0.1" />
+              </radialGradient>
 
             </defs>
 
@@ -145,23 +145,23 @@ export default function DashboardLogo({
 
             {/* Lock icon on top of glow */}
             <g transform="translate(12, 12) scale(0.74) translate(-8, -10.5)" filter="url(#dropShadow)">
-              <rect x="2" y="7" width="12" height="9" rx="1" fill="#3b82f6" />
-              <path d="M5 7V5c0-1.7 1.3-3 3-3s3 1.3 3 3v2" stroke="#3b82f6" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-              <circle cx="8" cy="11.5" r="1.2" fill="white"/>
+              <rect x="2" y="7" width="12" height="9" rx="1" fill="var(--color-brand-primary)" />
+              <path d="M5 7V5c0-1.7 1.3-3 3-3s3 1.3 3 3v2" stroke="var(--color-brand-primary)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+              <circle cx="8" cy="11.5" r="1.2" fill="white" />
             </g>
 
-	            {/* On-load shiny sweep clipped to the shield */}
-	            <g mask="url(#shieldMask)" className="pointer-events-none">
-	              <rect
-	                className="shield-shine"
-	                x="-28"
-	                y="-8"
-	                width="56"
-	                height="40"
-	                fill="url(#shieldShineGradient)"
-	              />
+            {/* On-load shiny sweep clipped to the shield */}
+            <g mask="url(#shieldMask)" className="pointer-events-none">
+              <rect
+                className="shield-shine"
+                x="-28"
+                y="-8"
+                width="56"
+                height="40"
+                fill="url(#shieldShineGradient)"
+              />
 
-	            </g>
+            </g>
             <path
               d="M12 2L4 5v6c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3z"
               fill="none"
