@@ -14,7 +14,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
   // Archived empty state - same premium design, different content
   if (variant === 'archived') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
         <div className="relative flex flex-col items-center space-y-6">
           {/* Premium archive icon */}
           <div className="relative">
@@ -41,7 +41,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
 
   // Default 'all' variant - premium design for when user has no resumes
   return (
-    <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+    <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
       <div className="relative flex flex-col items-center space-y-6">
         {/* Premium icon */}
         <div className="relative">

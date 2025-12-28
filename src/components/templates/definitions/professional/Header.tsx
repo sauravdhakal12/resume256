@@ -41,11 +41,11 @@ export default function Header({ contact, colors }: HeaderProps) {
             }}
           />
           <div className="flex-1">
-            <h1 className="text-[2.75rem] font-bold text-slate-900 mb-1 tracking-tight leading-tight">
+            <h1 className="text-[2.75rem] font-bold text-gray-900 mb-1 tracking-tight leading-tight">
               {contact.name}
             </h1>
             {contact.title && (
-              <p className="text-lg text-slate-600 mb-3 font-medium">{contact.title}</p>
+              <p className="text-lg text-gray-600 mb-3 font-medium">{contact.title}</p>
             )}
             <ContactLinks contact={contact} colors={colors} />
           </div>
@@ -67,7 +67,7 @@ function ContactLinks({ contact, colors }: ContactLinksProps) {
   const { enabled } = useAnimation();
   
   return (
-    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
+    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-600">
       {contact.email && (
         <AnimatedLink
           href={`mailto:${contact.email}`}

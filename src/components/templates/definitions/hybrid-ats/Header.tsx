@@ -13,9 +13,9 @@ export default function Header({ contact, colors }: HeaderProps) {
                 {contact.name}
             </h1>
             {contact.title && (
-                <p className="text-base text-slate-600 mb-2 font-medium">{contact.title}</p>
+                <p className="text-base text-gray-600 mb-2 font-medium">{contact.title}</p>
             )}
-            <div className="flex flex-wrap gap-2 text-sm text-slate-600">
+            <div className="flex flex-wrap gap-2 text-sm text-gray-600">
                 {contact.email && (
                     <a
                         href={`mailto:${contact.email}`}
@@ -27,11 +27,11 @@ export default function Header({ contact, colors }: HeaderProps) {
                         {contact.email}
                     </a>
                 )}
-                {contact.email && contact.phone && <span className="text-slate-400">•</span>}
+                {contact.email && contact.phone && <span className="text-gray-400">•</span>}
                 {contact.phone && <span>{contact.phone}</span>}
-                {contact.phone && contact.location && <span className="text-slate-400">•</span>}
+                {contact.phone && contact.location && <span className="text-gray-400">•</span>}
                 {contact.location && <span>{contact.location}</span>}
-                {contact.location && contact.linkedin && <span className="text-slate-400">•</span>}
+                {contact.location && contact.linkedin && <span className="text-gray-400">•</span>}
                 {contact.linkedin && (
                     <a
                         href={normalizeUrl(contact.linkedin)}
@@ -45,7 +45,7 @@ export default function Header({ contact, colors }: HeaderProps) {
                         {formatUrlForDisplay(contact.linkedin)}
                     </a>
                 )}
-                {contact.linkedin && contact.github && <span className="text-slate-400">•</span>}
+                {contact.linkedin && contact.github && <span className="text-gray-400">•</span>}
                 {contact.github && (
                     <a
                         href={normalizeUrl(contact.github)}

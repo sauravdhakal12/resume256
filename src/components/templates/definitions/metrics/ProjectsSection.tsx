@@ -20,7 +20,7 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                         <div className="flex justify-between items-baseline mb-1">
                             <h3 className="text-base font-bold" style={{ color: colors.primary }}>{project.name}</h3>
                             {(project.link || project.github) && (
-                                <div className="text-xs text-slate-600 flex gap-2">
+                                <div className="text-xs text-gray-600 flex gap-2">
                                     {project.link && (
                                         <a
                                             href={normalizeUrl(project.link)}
@@ -52,13 +52,13 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                         </div>
 
                         {project.description && (
-                            <p className="text-sm text-slate-700 mb-2">{highlightMetrics(project.description, colors)}</p>
+                            <p className="text-sm text-gray-700 mb-2">{highlightMetrics(project.description, colors)}</p>
                         )}
 
                         {project.highlights && project.highlights.length > 0 && (
                             <ul className="list-none space-y-1.5 ml-4">
                                 {project.highlights.map((highlight, idx) => (
-                                    <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                                    <li key={idx} className="text-sm text-gray-700 flex items-start leading-relaxed">
                                         <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
                                         <span className="flex-1">{highlightMetrics(highlight, colors)}</span>
                                     </li>

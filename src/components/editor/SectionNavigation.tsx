@@ -249,8 +249,8 @@ export default function SectionNavigation({
             transition-all duration-300 ease-in-out
             ${
               isActive || hasActiveChild
-                ? 'text-purple-700 dark:text-purple-300 scale-[1.02]'
-                : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 dark:hover:from-purple-900/20 dark:hover:to-indigo-900/20 hover:text-purple-700 dark:hover:text-purple-300 hover:scale-[1.01] hover:shadow-md'
+                ? 'text-brand-accent-hover dark:text-brand-accent-light scale-[1.02]'
+                : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-brand-accent/5 hover:to-brand-primary/5 dark:hover:from-brand-accent-hover/20 dark:hover:to-brand-primary-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light hover:scale-[1.01] hover:shadow-md'
             }
           `}
           title={isCollapsed ? section.label : undefined}
@@ -262,8 +262,8 @@ export default function SectionNavigation({
               ${isCollapsed ? '' : 'mr-3.5'}
               ${
                 isActive || hasActiveChild
-                  ? 'text-purple-600 dark:text-purple-400 scale-110'
-                  : 'text-gray-400 dark:text-gray-500 group-hover:text-purple-500 dark:group-hover:text-purple-400 group-hover:scale-105'
+                  ? 'text-brand-accent-hover dark:text-brand-accent-light scale-110'
+                  : 'text-gray-400 dark:text-gray-500 group-hover:text-brand-accent dark:group-hover:text-brand-accent-light group-hover:scale-105'
               }
             `}
           >
@@ -307,9 +307,9 @@ export default function SectionNavigation({
                 ml-auto flex-shrink-0 
                 min-w-[20px] h-5 px-1.5
                 flex items-center justify-center 
-                bg-gradient-to-br from-purple-500 to-indigo-500 
+                bg-gradient-to-br from-brand-accent to-brand-primary 
                 text-white text-xs font-bold rounded-full 
-                shadow-md shadow-purple-500/30
+                shadow-md shadow-brand-accent/30
                 transition-all duration-300
                 ${
                   isCollapsed
@@ -329,9 +329,9 @@ export default function SectionNavigation({
                 absolute -top-1 -right-1 
                 min-w-[18px] h-[18px] px-1
                 flex items-center justify-center
-                bg-gradient-to-br from-purple-500 to-indigo-500 
+                bg-gradient-to-br from-brand-accent to-brand-primary 
                 text-white text-[10px] font-bold rounded-full 
-                shadow-lg shadow-purple-500/30
+                shadow-lg shadow-brand-accent/30
                 transition-all duration-300
                 ${
                   isCollapsed
@@ -374,7 +374,7 @@ export default function SectionNavigation({
                 {onAddItem && (
                   <button
                     onClick={() => onAddItem(section.id as 'experience' | 'education' | 'projects')}
-                    className="flex items-center gap-2 w-full rounded-lg text-xs font-normal px-3 py-2 text-purple-600 dark:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 transition-all duration-200"
+                    className="flex items-center gap-2 w-full rounded-lg text-xs font-normal px-3 py-2 text-brand-accent-hover dark:text-brand-accent-light hover:bg-brand-accent/5 dark:hover:bg-brand-accent-hover/20 transition-all duration-200"
                     type="button"
                   >
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -396,8 +396,8 @@ export default function SectionNavigation({
     <aside
       className={`
         ${isCollapsed ? 'w-20' : 'w-64'}
-        bg-gradient-to-b from-white via-purple-50/30 to-white dark:from-gray-900 dark:via-purple-900/10 dark:to-gray-900
-        border-r border-purple-200/50 dark:border-purple-700/30
+        bg-gradient-to-b from-white via-brand-accent/5 to-white dark:from-gray-900 dark:via-brand-accent-hover/10 dark:to-gray-900
+        border-r border-brand-accent/20 dark:border-brand-accent-hover/30
         flex flex-col h-screen
         fixed left-0 top-0 z-40
         transition-[width] duration-300 ease-in-out
@@ -405,10 +405,10 @@ export default function SectionNavigation({
       `}
     >
       {/* Gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 opacity-60"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary opacity-60"></div>
 
       {/* Logo */}
-      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-purple-200/50 dark:border-purple-700/30">
+      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-brand-accent/20 dark:border-brand-accent-hover/30">
         <DashboardLogo size={isCollapsed ? "sm" : "md"} showText={!isCollapsed} />
       </div>
 
@@ -417,7 +417,7 @@ export default function SectionNavigation({
         <div ref={navContainerRef} className="relative space-y-1.5">
           {/* Animated Selection Indicator */}
           <div
-            className="absolute left-0 right-0 bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/40 dark:to-indigo-900/40 rounded-xl shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 pointer-events-none transition-all duration-500 ease-out"
+            className="absolute left-0 right-0 bg-gradient-to-r from-brand-accent/10 to-brand-primary/10 dark:from-brand-accent-hover/40 dark:to-brand-primary-hover/40 rounded-xl shadow-lg shadow-brand-accent/10 dark:shadow-brand-accent/5 pointer-events-none transition-all duration-500 ease-out"
             style={{
               transform: `translateY(${indicatorStyle.top}px)`,
               height: `${indicatorStyle.height}px`,
@@ -427,7 +427,7 @@ export default function SectionNavigation({
 
           {/* Active indicator - left border accent */}
           <div
-            className="absolute left-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 rounded-r-full shadow-lg shadow-purple-500/50 pointer-events-none transition-all duration-500 ease-out"
+            className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
             style={{
               top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
               height: '32px',
@@ -444,14 +444,14 @@ export default function SectionNavigation({
       </nav>
 
       {/* Toggle Button */}
-      <div className="flex-shrink-0 px-4 pb-4 pt-2 border-t border-purple-200/50 dark:border-purple-700/30">
+      <div className="flex-shrink-0 px-4 pb-4 pt-2 border-t border-brand-accent/20 dark:border-brand-accent-hover/30">
         <button
           onClick={onToggle}
           className={`
             w-full flex items-center 
             ${isCollapsed ? 'justify-center' : 'justify-between'} 
             px-3 py-2 rounded-lg 
-            hover:bg-purple-100/50 dark:hover:bg-purple-900/30 
+            hover:bg-brand-accent/10 dark:hover:bg-brand-accent-hover/30 
             text-gray-600 dark:text-gray-400 
             transition-all duration-300
           `}

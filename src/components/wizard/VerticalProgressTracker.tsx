@@ -57,8 +57,8 @@ function SortableNavItem({ item, isActive, onClick }: SortableNavItemProps) {
           transition-all duration-200
           ${
             isActive
-              ? 'bg-purple-100/70 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
-              : 'text-gray-600 dark:text-gray-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-300'
+              ? 'bg-brand-accent/10 dark:bg-brand-accent-hover/30 text-brand-accent-hover dark:text-brand-accent-light'
+              : 'text-gray-600 dark:text-gray-400 hover:bg-brand-accent/5 dark:hover:bg-brand-accent-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light'
           }
         `}
       >
@@ -194,20 +194,20 @@ export default function VerticalProgressTracker({
   }, [currentStepIndex]);
 
   return (
-    <div className="w-full h-full flex flex-col bg-gradient-to-b from-white via-purple-50/30 to-white dark:from-gray-900 dark:via-purple-900/10 dark:to-gray-900 border-r border-purple-200/50 dark:border-purple-700/30 relative">
+    <div className="w-full h-full flex flex-col bg-gradient-to-b from-white via-brand-accent/5 to-white dark:from-gray-900 dark:via-brand-accent-hover/10 dark:to-gray-900 border-r border-brand-accent/20 dark:border-brand-accent-hover/30 relative">
       {/* Gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 opacity-60"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary opacity-60"></div>
 
       {/* Logo */}
-      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-purple-200/50 dark:border-purple-700/30">
+      <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-brand-accent/20 dark:border-brand-accent-hover/30">
         <DashboardLogo size="md" showText={true} />
       </div>
 
       {/* Progress Header */}
-      <div className="px-4 py-3 border-b border-purple-200/50 dark:border-purple-700/30">
+      <div className="px-4 py-3 border-b border-brand-accent/20 dark:border-brand-accent-hover/30">
         <div className="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-500 ease-out"
+            className="h-full bg-gradient-to-r from-brand-accent to-brand-primary transition-all duration-500 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -219,7 +219,7 @@ export default function VerticalProgressTracker({
           {/* Animated Selection Indicator */}
           {indicatorReady && (
             <div
-              className="absolute left-0 right-0 bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/40 dark:to-indigo-900/40 rounded-xl shadow-lg shadow-purple-500/10 dark:shadow-purple-500/5 pointer-events-none transition-all duration-500 ease-out"
+              className="absolute left-0 right-0 bg-gradient-to-r from-brand-accent/10 to-brand-primary/10 dark:from-brand-accent-hover/40 dark:to-brand-primary-hover/40 rounded-xl shadow-lg shadow-brand-accent/10 dark:shadow-brand-accent/5 pointer-events-none transition-all duration-500 ease-out"
               style={{
                 transform: `translateY(${indicatorStyle.top}px)`,
                 height: `${indicatorStyle.height}px`,
@@ -231,7 +231,7 @@ export default function VerticalProgressTracker({
           {/* Active indicator - left border accent */}
           {indicatorReady && (
             <div
-              className="absolute left-0 w-1 bg-gradient-to-b from-purple-500 via-indigo-500 to-blue-500 rounded-r-full shadow-lg shadow-purple-500/50 pointer-events-none transition-all duration-500 ease-out"
+              className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
               style={{
                 top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
                 height: '32px',
@@ -278,7 +278,7 @@ export default function VerticalProgressTracker({
                     relative w-full flex items-center gap-3 p-3 rounded-xl text-left group transition-all duration-300
                     ${isCompleted
                       ? 'hover:bg-success/10 dark:hover:bg-success/20 hover:border-success/50 border-2 border-transparent cursor-pointer hover:scale-[1.02] hover:shadow-md'
-                      : 'border-2 border-transparent cursor-pointer hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:border-purple-200 dark:hover:border-purple-700/30 hover:scale-[1.02] hover:shadow-md'
+                      : 'border-2 border-transparent cursor-pointer hover:bg-brand-accent/5 dark:hover:bg-brand-accent-hover/20 hover:border-brand-accent/20 dark:hover:border-brand-accent-hover/30 hover:scale-[1.02] hover:shadow-md'
                     }
                   `}
                 >
@@ -287,10 +287,10 @@ export default function VerticalProgressTracker({
                     className={`
                       relative flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all duration-300
                       ${isCurrent || hasActiveChild
-                        ? 'border-purple-500 bg-purple-500 text-white shadow-md'
+                        ? 'border-brand-accent bg-brand-accent text-white shadow-md'
                         : isCompleted
                         ? 'border-success bg-success text-white group-hover:scale-110 group-hover:shadow-lg'
-                        : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 group-hover:border-purple-500 group-hover:text-purple-500 group-hover:scale-110'
+                        : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 group-hover:border-brand-accent group-hover:text-brand-accent group-hover:scale-110'
                       }
                     `}
                   >
@@ -307,10 +307,10 @@ export default function VerticalProgressTracker({
                   <div className="flex-1 min-w-0">
                     <div className={`text-sm font-bold transition-colors duration-300 ${
                       isCurrent || hasActiveChild
-                        ? 'text-purple-700 dark:text-purple-300'
+                        ? 'text-brand-accent-hover dark:text-brand-accent-light'
                         : isCompleted
                         ? 'text-gray-900 dark:text-gray-100 group-hover:text-success'
-                        : 'text-gray-500 dark:text-gray-400 group-hover:text-purple-700 dark:group-hover:text-purple-300'
+                        : 'text-gray-500 dark:text-gray-400 group-hover:text-brand-accent-hover dark:group-hover:text-brand-accent-light'
                     }`}>
                       {step.title}
                       {step.optional && (
@@ -369,7 +369,7 @@ export default function VerticalProgressTracker({
                     {onAddItem && hasItems && (
                       <button
                         onClick={() => onAddItem(step.id as 'experience' | 'education' | 'projects')}
-                        className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-normal text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 border border-dashed border-purple-300 dark:border-purple-700"
+                        className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-normal text-brand-accent-hover dark:text-brand-accent-light hover:bg-brand-accent/5 dark:hover:bg-brand-accent-hover/20 transition-all duration-200 border border-dashed border-brand-accent-light dark:border-brand-accent-hover"
                       >
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />

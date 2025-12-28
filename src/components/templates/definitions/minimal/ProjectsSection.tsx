@@ -15,16 +15,16 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
             <div className="space-y-6">
                 {projects.map((project) => (
                     <div key={project.id}>
-                        <h3 className="text-lg font-bold text-slate-900 mb-2">
+                        <h3 className="text-lg font-bold text-gray-900 mb-2">
                             {project.name}
                             {(project.link || project.github) && (
-                                <span className="text-sm font-normal text-slate-500 ml-3">
+                                <span className="text-sm font-normal text-gray-500 ml-3">
                                     {project.link && (
                                         <a
                                             href={normalizeUrl(project.link)}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="hover:text-slate-900 transition-colors"
+                                            className="hover:text-gray-900 transition-colors"
                                         >
                                             [View]
                                         </a>
@@ -34,7 +34,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                             href={normalizeUrl(project.github)}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="hover:text-slate-900 ml-2 transition-colors"
+                                            className="hover:text-gray-900 ml-2 transition-colors"
                                         >
                                             [Code]
                                         </a>
@@ -42,9 +42,9 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 </span>
                             )}
                         </h3>
-                        <p className="text-slate-700 text-sm mb-2 leading-relaxed">{project.description}</p>
+                        <p className="text-gray-700 text-sm mb-2 leading-relaxed">{project.description}</p>
                         {project.technologies && project.technologies.length > 0 && (
-                            <p className="text-slate-500 text-xs">
+                            <p className="text-gray-500 text-xs">
                                 {project.technologies.join(' • ')}
                             </p>
                         )}

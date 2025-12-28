@@ -21,7 +21,7 @@ export default function DashboardHeader({
 
       <div className="flex justify-between items-center gap-6 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl px-8 py-6 border border-white/20 dark:border-gray-700/50 shadow-xl">
         <div className="flex-1">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-foreground via-foreground/90 to-foreground bg-clip-text text-transparent tracking-tight">
+          <h2 className="text-3xl font-bold text-foreground tracking-tight">
             Your Resumes
           </h2>
         </div>

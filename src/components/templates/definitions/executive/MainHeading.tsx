@@ -16,7 +16,7 @@ export default function MainHeading({ title, colors, marginBottom = 'mb-5' }: Ma
 
     return (
         <h2
-            className={`text-xl font-bold text-slate-900 ${marginBottom} pb-2 border-b-[3px] ${animProps.className}`}
+            className={`text-xl font-bold text-gray-900 ${marginBottom} pb-2 border-b-[3px] ${animProps.className}`}
             style={{
                 borderColor: colors.borderColor,
                 ...animProps.style

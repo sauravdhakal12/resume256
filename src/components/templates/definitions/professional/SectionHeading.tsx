@@ -16,7 +16,7 @@ export default function SectionHeading({ title, colors }: SectionHeadingProps) {
   const barAnim = getAnimationProps('accent');
 
   return (
-    <h2 className="text-xl font-bold text-slate-900 mb-4 uppercase tracking-wider flex items-center">
+    <h2 className="text-xl font-bold text-gray-900 mb-4 uppercase tracking-wider flex items-center">
       <span 
         className={`inline-block w-1.5 h-5 mr-3 ${barAnim.className}`}
         style={{ 

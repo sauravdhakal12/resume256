@@ -20,9 +20,9 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                         <div className="flex justify-between items-start mb-2">
                             <div>
                                 <h3 className="text-base font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
-                                <p className="text-slate-800 font-bold">{renderTextWithLinks(exp.company, 'font-bold')}</p>
+                                <p className="text-gray-800 font-bold">{renderTextWithLinks(exp.company, 'font-bold')}</p>
                             </div>
-                            <div className="text-right text-sm text-slate-700 font-bold ml-4">
+                            <div className="text-right text-sm text-gray-700 font-bold ml-4">
                                 <p className="whitespace-nowrap">
                                     {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                                 </p>
@@ -30,7 +30,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         </div>
                         {exp.description && exp.description.length > 0 && (
-                            <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                            <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
                                 {exp.description.map((item, i) => (
                                     <li key={i} className="flex items-start leading-relaxed">
                                         <span className="mr-3 flex-shrink-0 font-bold leading-relaxed" style={{ color: colors.bulletColor }}>▪</span>
@@ -49,7 +49,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         )}
                         {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
-                            <div className="mt-3 text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+                            <div className="mt-3 text-xs text-gray-600 flex flex-wrap gap-x-3 gap-y-1">
                                 {exp.teamSize && (
                                     <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
                                 )}

@@ -10,7 +10,7 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
     if (!projects || projects.length === 0) return null;
 
     return (
-        <section className="bg-slate-900 border-l-4 p-7 mb-8"
+        <section className="bg-gray-900 border-l-4 p-7 mb-8"
             style={{
                 borderColor: colors.accent2,
                 boxShadow: `0 10px 15px ${colors.accent2}1A, 0 4px 6px ${colors.accent2}0D`,
@@ -25,7 +25,7 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
             </h2>
             <div className="space-y-6">
                 {projects.map((project) => (
-                    <div key={project.id} className="border-2 border-slate-800 bg-slate-950/50 p-5">
+                    <div key={project.id} className="border-2 border-gray-800 bg-gray-950/50 p-5">
                         <div className="flex justify-between items-start mb-3">
                             <h3 className="text-lg font-bold font-mono" style={{ color: colors.primaryLighter }}>&gt; {project.name}</h3>
                             <div className="flex gap-3 text-xs font-mono ml-4">
@@ -53,9 +53,9 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                                 )}
                             </div>
                         </div>
-                        <p className="text-slate-200 text-sm mb-4 leading-relaxed">{project.description}</p>
+                        <p className="text-gray-200 text-sm mb-4 leading-relaxed">{project.description}</p>
                         {project.highlights && project.highlights.length > 0 && (
-                            <ul className="space-y-2 text-sm text-slate-300 mb-4 leading-relaxed">
+                            <ul className="space-y-2 text-sm text-gray-300 mb-4 leading-relaxed">
                                 {project.highlights.map((highlight, idx) => (
                                     <li key={idx} className="flex items-start leading-relaxed">
                                         <span className="mr-3 flex-shrink-0 font-mono leading-relaxed" style={{ color: colors.accent2 }}>+</span>

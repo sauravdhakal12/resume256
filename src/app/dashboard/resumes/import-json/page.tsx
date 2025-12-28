@@ -137,7 +137,7 @@ export default function ImportJsonPage() {
         </p>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300">
+          <div className="mb-6 p-4 bg-danger/5 dark:bg-danger-hover/30 border border-danger/20 dark:border-danger-hover rounded-lg text-danger-hover dark:text-danger/30">
             {error}
           </div>
         )}

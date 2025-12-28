@@ -1,64 +1,117 @@
 @import "tailwindcss";
-@import "./design-tokens.css";
+
+@theme {
+  /* COLORS */
+  --color-brand-primary: #3b82f6;
+  --color-brand-primary-hover: #2563eb;
+  --color-brand-primary-light: #60a5fa;
+
+  --color-brand-secondary: #0ea5e9;
+
+  --color-brand-accent: #a855f7;
+  --color-brand-accent-hover: #9333ea;
+  --color-brand-accent-light: #c084fc;
+
+  --color-brand-tertiary: #14b8a6;
+  --color-brand-tertiary-hover: #0d9488;
+
+  --color-brand-quaternary: #ec4899;
+  --color-brand-quaternary-hover: #db2777;
+
+  /* Background variants */
+  --color-brand-primary-bg: #eff6ff;
+  --color-brand-secondary-bg: #f0f9ff;
+  --color-brand-accent-bg: #faf5ff;
+  --color-brand-tertiary-bg: #f0fdfa;
+  --color-brand-quaternary-bg: #fdf2f8;
+
+  --color-success: #10b981;
+  --color-success-hover: #059669;
+
+  --color-warning: #f59e0b;
+  --color-warning-hover: #d97706;
+
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+
+  --color-info: #06b6d4;
+
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --color-muted: #6b7280;
+  --color-muted-light: #9ca3af;
+  --color-muted-dark: #4b5563;
+
+  --color-border: #e5e7eb;
+  --color-border-hover: #d1d5db;
+
+  --color-surface: #ffffff;
+  --color-surface-hover: #f9fafb;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* GRADIENTS */
+  --gradient-primary: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-accent));
+  --gradient-primary-hover: linear-gradient(to right, var(--color-brand-primary-hover), var(--color-brand-accent-hover));
+  --gradient-secondary: linear-gradient(to right, var(--color-success), var(--color-brand-tertiary));
+  --gradient-secondary-hover: linear-gradient(to right, var(--color-success-hover), var(--color-brand-tertiary-hover));
+  --gradient-accent: linear-gradient(to right, var(--color-brand-accent), var(--color-brand-quaternary));
+  --gradient-accent-hover: linear-gradient(to right, var(--color-brand-accent-hover), var(--color-brand-quaternary-hover));
+
+  /* TYPOGRAPHY */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+  --text-5xl: 3.815rem;
+  --text-6xl: 4.768rem;
+  --text-7xl: 5.96rem;
+  --text-8xl: 7.451rem;
+
+  /* BORDER RADIUS */
+  --radius-none: 0;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 3rem;
+  --radius-full: 9999px;
+
+  /* ANIMATION */
+  --animate-blob: blob 7s infinite;
+  --animate-fade-in: fade-in 0.6s ease-out;
+  --animate-scale-in: scale-in 0.5s ease-out;
+  --animate-fadeIn: fadeIn 0.5s ease-in-out;
+  --animate-fadeInScale: fadeInScale 0.2s ease-out;
+}
 
 /* Resume animation system - modular CSS files */
 @import "../lib/animations/base.css";
 @import "../lib/animations/photo-border.css";
 
+/* 
+  Force 'dark' variant to respect system preference (media strategy) 
+  ignoring any 'dark' class potentially injected by libraries (StackTheme).
+*/
+@variant dark (@media (prefers-color-scheme: dark));
+
 :root {
   --background: var(--color-background);
   --foreground: var(--color-foreground);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: ui-monospace, 'SF Mono', monospace;
-
-  /* Brand Colors - Define for Tailwind v4 */
-  --color-brand-primary: #3b82f6;
-  --color-brand-secondary: #0ea5e9;
-  --color-brand-accent: #a855f7;
-  --color-brand-tertiary: #14b8a6;
-
-  /* Semantic Colors - Define for Tailwind v4 */
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  --color-info: #06b6d4;
-
-  /* Background Images (Gradients) - Define for Tailwind v4 */
-  --background-image-gradient-primary: var(--gradient-primary);
-  --background-image-gradient-primary-hover: var(--gradient-primary-hover);
-  --background-image-gradient-secondary: var(--gradient-secondary);
-  --background-image-gradient-secondary-hover: var(--gradient-secondary-hover);
-  --background-image-gradient-accent: var(--gradient-accent);
-  --background-image-gradient-accent-hover: var(--gradient-accent-hover);
-  --background-image-gradient-hero: var(--gradient-hero);
-  --background-image-gradient-glow: var(--gradient-glow);
-  --background-image-gradient-overlay: var(--gradient-overlay);
-  --background-image-gradient-shimmer: var(--gradient-shimmer);
-
-  /* Spacing tokens for Tailwind v4 */
-  --spacing-0: var(--space-0);
-  --spacing-1: var(--space-1);
-  --spacing-2: var(--space-2);
-  --spacing-3: var(--space-3);
-  --spacing-4: var(--space-4);
-  --spacing-5: var(--space-5);
-  --spacing-6: var(--space-6);
-  --spacing-7: var(--space-7);
-  --spacing-8: var(--space-8);
-  --spacing-10: var(--space-10);
-  --spacing-12: var(--space-12);
-  --spacing-16: var(--space-16);
-  --spacing-20: var(--space-20);
-  --spacing-24: var(--space-24);
-  --spacing-section: var(--space-section);
-  --spacing-component: var(--space-component);
-  --spacing-element: var(--space-element);
-  --spacing-inline: var(--space-inline);
 }
 
 body {
@@ -69,27 +122,15 @@ body {
 
 /* Dark mode support for form inputs */
 @media (prefers-color-scheme: dark) {
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  input[type="url"],
-  input[type="checkbox"],
-  textarea,
-  select {
-    background-color: #374151;
-    border-color: #4b5563;
-    color: #f3f4f6;
-  }
+  :root {
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
 
-  input::placeholder,
-  textarea::placeholder {
-    color: #9ca3af;
-  }
-
-  input:disabled,
-  textarea:disabled {
-    background-color: #1f2937;
-    color: #6b7280;
+    --color-muted: #9ca3af;
+    --color-border: #374151;
+    --color-border-hover: #4b5563;
+    --color-surface: #1f2937;
+    --color-surface-hover: #374151;
   }
 }
 
@@ -116,12 +157,18 @@ body {
   }
 
   /* Prevent page breaks inside elements */
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     page-break-after: avoid;
     break-after: avoid;
   }
 
-  ul, ol {
+  ul,
+  ol {
     page-break-inside: avoid;
     break-inside: avoid;
   }
@@ -143,6 +190,7 @@ body {
     transform: translateX(100%);
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
@@ -158,12 +206,15 @@ body {
   0% {
     transform: translate(0px, 0px) scale(1);
   }
+
   33% {
     transform: translate(30px, -50px) scale(1.1);
   }
+
   66% {
     transform: translate(-20px, 20px) scale(0.9);
   }
+
   100% {
     transform: translate(0px, 0px) scale(1);
   }
@@ -181,16 +232,13 @@ body {
   animation-delay: 4s;
 }
 
-.animation-delay-6000 {
-  animation-delay: 6s;
-}
-
 /* Fade in animation */
 @keyframes fade-in {
   from {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -201,73 +249,13 @@ body {
   animation: fade-in 0.6s ease-out;
 }
 
-/* Pulse animation for stats */
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-/* Float animation */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-/* Gradient shift animation */
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
-}
-
-/* Slide up animation */
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-up {
-  animation: slide-up 0.6s ease-out;
-}
-
 /* Scale in animation */
 @keyframes scale-in {
   from {
     opacity: 0;
     transform: scale(0.9);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -278,27 +266,12 @@ body {
   animation: scale-in 0.5s ease-out;
 }
 
-/* Shimmer effect */
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer 2s infinite;
-  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
-  background-size: 1000px 100%;
-}
-
 /* Fade in animation for hero template showcase */
 @keyframes fadeIn {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -314,6 +287,7 @@ body {
     opacity: 0;
     transform: scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -322,46 +296,6 @@ body {
 
 .animate-fadeInScale {
   animation: fadeInScale 0.2s ease-out;
-}
-
-/* Glow pulse animation for encryption effect */
-@keyframes glow-pulse {
-  0%, 100% {
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-.animate-glow-pulse {
-  animation: glow-pulse 1.5s ease-in-out infinite;
-}
-
-/* Subtle pulse animation for floating buttons */
-@keyframes pulse-subtle {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.3);
-  }
-  50% {
-    opacity: 0.95;
-    box-shadow: 0 15px 35px -5px rgba(139, 92, 246, 0.5);
-  }
-}
-
-.animate-pulse-subtle {
-  animation: pulse-subtle 2.5s ease-in-out infinite;
-}
-
-/* Hide scrollbar utility */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
 }
 
 /* Hide scrollbar on public resume pages */
@@ -380,20 +314,20 @@ html.hide-scrollbar body::-webkit-scrollbar {
 
 /* Themed scrollbar styles */
 :root {
-  /* Light mode scrollbar colors (aligned with Tailwind blue palette) */
+  /* Light mode scrollbar colors - using brand primary variants */
   --scrollbar-track: transparent;
-  --scrollbar-thumb: #93C5FD; /* blue-300 */
-  --scrollbar-thumb-hover: #60A5FA; /* blue-400 */
-  --scrollbar-thumb-active: #3B82F6; /* blue-500 */
+  --scrollbar-thumb: var(--color-brand-primary-light);
+  --scrollbar-thumb-hover: var(--color-brand-primary);
+  --scrollbar-thumb-active: var(--color-brand-primary-hover);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Dark mode scrollbar colors */
+    /* Dark mode scrollbar colors - using brand primary variants */
     --scrollbar-track: transparent;
-    --scrollbar-thumb: #2563EB; /* blue-600 */
-    --scrollbar-thumb-hover: #3B82F6; /* blue-500 */
-    --scrollbar-thumb-active: #60A5FA; /* blue-400 */
+    --scrollbar-thumb: var(--color-brand-primary-hover);
+    --scrollbar-thumb-hover: var(--color-brand-primary);
+    --scrollbar-thumb-active: var(--color-brand-primary-light);
   }
 }
 
@@ -416,7 +350,8 @@ html.hide-scrollbar body::-webkit-scrollbar {
 ::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb);
   border-radius: 9999px;
-  border: 2px solid transparent; /* creates padding */
+  border: 2px solid transparent;
+  /* creates padding */
   background-clip: content-box;
 }
 
@@ -430,19 +365,13 @@ html.hide-scrollbar body::-webkit-scrollbar {
 
 /* Accessibility: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+
   .animate-blob,
   .animate-pulse,
-  .animate-pulse-glow,
-  .animate-pulse-subtle,
-  .animate-gradient,
   .animate-fade-in,
-  .animate-float,
-  .animate-slide-up,
   .animate-scale-in,
-  .animate-shimmer,
   .animate-fadeIn,
-  .animate-fadeInScale,
-  .animate-glow-pulse {
+  .animate-fadeInScale {
     animation: none;
   }
 
@@ -450,33 +379,5 @@ html.hide-scrollbar body::-webkit-scrollbar {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* Custom scrollbar for sidebar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 3px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
-
-@media (prefers-color-scheme: dark) {
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #4b5563;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #6b7280;
   }
 }

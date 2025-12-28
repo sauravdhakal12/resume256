@@ -11,7 +11,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
     if (!experience || experience.length === 0) return null;
 
     return (
-        <section className="bg-slate-900 border-l-4 p-7 mb-8"
+        <section className="bg-gray-900 border-l-4 p-7 mb-8"
             style={{
                 borderColor: colors.accent1,
                 boxShadow: `0 10px 15px ${colors.accent1}1A, 0 4px 6px ${colors.accent1}0D`,
@@ -32,7 +32,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                                 <h3 className="text-lg font-bold leading-tight font-mono" style={{ color: colors.primaryLighter }}>&gt; {exp.position}</h3>
                                 <p className="font-bold mt-1 font-mono" style={{ color: colors.accent2Dark }}>[{renderTextWithLinks(exp.company, 'font-bold font-mono')}]</p>
                             </div>
-                            <div className="text-right text-sm text-slate-400 font-mono ml-4">
+                            <div className="text-right text-sm text-gray-400 font-mono ml-4">
                                 <p className="whitespace-nowrap">
                                     {exp.startDate} → {exp.current ? 'ACTIVE' : exp.endDate}
                                 </p>
@@ -40,7 +40,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         </div>
                         {exp.description && exp.description.length > 0 && (
-                            <ul className="space-y-2 text-sm text-slate-200 mb-3 leading-relaxed">
+                            <ul className="space-y-2 text-sm text-gray-200 mb-3 leading-relaxed">
                                 {exp.description.map((item, i) => (
                                     <li key={i} className="flex items-start leading-relaxed">
                                         <span className="mr-3 flex-shrink-0 font-mono leading-relaxed" style={{ color: colors.primary }}>&gt;&gt;</span>
@@ -64,7 +64,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         )}
                         {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
-                            <div className="mt-3 text-xs font-mono flex flex-wrap gap-x-3 gap-y-1 text-slate-400">
+                            <div className="mt-3 text-xs font-mono flex flex-wrap gap-x-3 gap-y-1 text-gray-400">
                                 {exp.teamSize && (
                                     <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
                                 )}

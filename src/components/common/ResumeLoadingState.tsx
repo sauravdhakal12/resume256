@@ -53,9 +53,9 @@ export function ResumeLoadingState({ stage, message }: ResumeLoadingStateProps) 
       <div className="text-center max-w-md px-4">
         {/* Animated spinner */}
         <div className="relative inline-block mb-6">
-          <div className="w-16 h-16 border-4 border-gray-200 dark:border-gray-700 border-t-blue-600 dark:border-t-blue-500 rounded-full animate-spin"></div>
+          <div className="w-16 h-16 border-4 border-gray-200 dark:border-gray-700 border-t-brand-primary-hover dark:border-t-brand-primary rounded-full animate-spin"></div>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-xs font-bold text-blue-600 dark:text-blue-500">
+            <div className="text-xs font-bold text-brand-primary-hover dark:text-brand-primary">
               {stageInfo.progress}%
             </div>
           </div>
@@ -74,7 +74,7 @@ export function ResumeLoadingState({ stage, message }: ResumeLoadingStateProps) 
         {/* Progress bar */}
         <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
           <div
-            className="bg-blue-600 dark:bg-blue-500 h-full transition-all duration-500 ease-out"
+            className="bg-brand-primary-hover dark:bg-brand-primary h-full transition-all duration-500 ease-out"
             style={{ width: `${stageInfo.progress}%` }}
           />
         </div>

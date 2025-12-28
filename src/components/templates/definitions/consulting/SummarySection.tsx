@@ -11,7 +11,7 @@ export default function SummarySection({ summary, colors }: SummarySectionProps)
             <h2 className="text-base font-bold mb-3 uppercase tracking-wider" style={{ color: colors.primary }}>
                 Professional Summary
             </h2>
-            <p className="text-slate-800 leading-relaxed">{summary}</p>
+            <p className="text-gray-800 leading-relaxed">{summary}</p>
         </section>
     );
 }

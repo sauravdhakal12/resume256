@@ -40,8 +40,8 @@ function ProjectItem({ project, colors, index = 0 }: ProjectItemProps) {
 
     return (
         <div className={animProps.className} style={animProps.style}>
-            <h3 className="text-lg font-bold text-slate-900 leading-tight">{project.name}</h3>
-            <p className="text-slate-700 text-sm mb-3 mt-1 leading-relaxed">{project.description}</p>
+            <h3 className="text-lg font-bold text-gray-900 leading-tight">{project.name}</h3>
+            <p className="text-gray-700 text-sm mb-3 mt-1 leading-relaxed">{project.description}</p>
             <ProjectHighlights highlights={project.highlights} colors={colors} />
             <ProjectTechnologies technologies={project.technologies} />
             <ProjectLinks link={project.link} github={project.github} colors={colors} />
@@ -58,7 +58,7 @@ function ProjectHighlights({ highlights, colors }: ProjectHighlightsProps) {
     if (!highlights || highlights.length === 0) return null;
 
     return (
-        <ul className="space-y-2 text-sm text-slate-700 mb-3 leading-relaxed">
+        <ul className="space-y-2 text-sm text-gray-700 mb-3 leading-relaxed">
             {highlights.map((highlight, idx) => (
                 <li key={idx} className="flex items-start leading-relaxed">
                     <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.primaryDark }}>▸</span>
@@ -79,7 +79,7 @@ function ProjectTechnologies({ technologies }: ProjectTechnologiesProps) {
     return (
         <div className="mb-3 flex flex-wrap gap-2">
             {technologies.map((tech, idx) => (
-                <span key={idx} className="bg-slate-100 text-slate-800 px-3 py-1 rounded-md text-xs font-bold border border-slate-200">
+                <span key={idx} className="bg-gray-100 text-gray-800 px-3 py-1 rounded-md text-xs font-bold border border-gray-200">
                     {tech}
                 </span>
             ))}

@@ -17,7 +17,7 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                 {projects.map((project) => (
                     <div key={project.id}>
                         <div className="flex justify-between items-start mb-2">
-                            <h3 className="text-base font-bold text-slate-900" style={{ fontFamily: 'serif' }}>{project.name}</h3>
+                            <h3 className="text-base font-bold text-gray-900" style={{ fontFamily: 'serif' }}>{project.name}</h3>
                             <div className="flex gap-3 text-xs ml-4" style={{ fontFamily: 'serif' }}>
                                 {project.link && (
                                     <a
@@ -47,19 +47,19 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                                 )}
                             </div>
                         </div>
-                        <p className="text-slate-700 text-sm mb-2 leading-relaxed text-justify" style={{ fontFamily: 'serif' }}>{project.description}</p>
+                        <p className="text-gray-700 text-sm mb-2 leading-relaxed text-justify" style={{ fontFamily: 'serif' }}>{project.description}</p>
                         {project.highlights && project.highlights.length > 0 && (
-                            <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed ml-6" style={{ fontFamily: 'serif' }}>
+                            <ul className="space-y-1.5 text-sm text-gray-700 leading-relaxed ml-6" style={{ fontFamily: 'serif' }}>
                                 {project.highlights.map((highlight, idx) => (
                                     <li key={idx} className="flex items-start">
-                                        <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                                        <span className="mr-2 flex-shrink-0 leading-relaxed text-gray-500">•</span>
                                         <span className="flex-1">{highlight}</span>
                                     </li>
                                 ))}
                             </ul>
                         )}
                         {project.technologies && project.technologies.length > 0 && (
-                            <p className="text-xs text-slate-600 mt-2 italic" style={{ fontFamily: 'serif' }}>
+                            <p className="text-xs text-gray-600 mt-2 italic" style={{ fontFamily: 'serif' }}>
                                 <span className="font-bold">Methods & Tools:</span> {project.technologies.join(', ')}
                             </p>
                         )}

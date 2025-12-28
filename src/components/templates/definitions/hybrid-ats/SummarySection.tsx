@@ -11,7 +11,7 @@ export default function SummarySection({ summary, colors }: SummarySectionProps)
     return (
         <section className="mb-6">
             <SectionHeading title="Professional Summary" colors={colors} />
-            <p className="text-sm text-slate-700 leading-relaxed pl-3">
+            <p className="text-sm text-gray-700 leading-relaxed pl-3">
                 {summary}
             </p>
         </section>

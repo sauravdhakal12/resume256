@@ -29,10 +29,10 @@ export default function Header({ contact, colors }: HeaderProps) {
                         {contact.name}
                     </h1>
                     {contact.title && (
-                        <p className="text-lg text-slate-600 mb-3 font-medium" style={{ fontFamily: 'serif' }}>{contact.title}</p>
+                        <p className="text-lg text-gray-600 mb-3 font-medium" style={{ fontFamily: 'serif' }}>{contact.title}</p>
                     )}
 
-                    <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
+                    <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-700">
                         {contact.email && (
                             <a
                                 href={`mailto:${contact.email}`}

@@ -30,7 +30,7 @@ export default function TechnicalTemplate({ content, colorScheme }: TemplateProp
   const colors = getColorScheme('technical', colorScheme);
 
   return (
-    <div className="max-w-4xl mx-auto bg-slate-950 text-slate-100 p-10 shadow-2xl font-mono" id="resume-content">
+    <div className="max-w-4xl mx-auto bg-gray-950 text-gray-100 p-10 shadow-2xl font-mono" id="resume-content">
 
       <Header contact={content.contact} colors={colors} />
 

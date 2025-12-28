@@ -21,26 +21,26 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
             <div className="space-y-3" style={{ fontFamily: 'serif' }}>
                 {skills.technical && skills.technical.length > 0 && (
                     <div>
-                        <span className="font-bold text-slate-900 text-sm">Technical Expertise: </span>
-                        <span className="text-slate-700 text-sm">{skills.technical.join(', ')}</span>
+                        <span className="font-bold text-gray-900 text-sm">Technical Expertise: </span>
+                        <span className="text-gray-700 text-sm">{skills.technical.join(', ')}</span>
                     </div>
                 )}
                 {skills.languages && skills.languages.length > 0 && (
                     <div>
-                        <span className="font-bold text-slate-900 text-sm">Programming Languages: </span>
-                        <span className="text-slate-700 text-sm">{skills.languages.join(', ')}</span>
+                        <span className="font-bold text-gray-900 text-sm">Programming Languages: </span>
+                        <span className="text-gray-700 text-sm">{skills.languages.join(', ')}</span>
                     </div>
                 )}
                 {skills.frameworks && skills.frameworks.length > 0 && (
                     <div>
-                        <span className="font-bold text-slate-900 text-sm">Frameworks & Libraries: </span>
-                        <span className="text-slate-700 text-sm">{skills.frameworks.join(', ')}</span>
+                        <span className="font-bold text-gray-900 text-sm">Frameworks & Libraries: </span>
+                        <span className="text-gray-700 text-sm">{skills.frameworks.join(', ')}</span>
                     </div>
                 )}
                 {skills.tools && skills.tools.length > 0 && (
                     <div>
-                        <span className="font-bold text-slate-900 text-sm">Tools & Platforms: </span>
-                        <span className="text-slate-700 text-sm">{skills.tools.join(', ')}</span>
+                        <span className="font-bold text-gray-900 text-sm">Tools & Platforms: </span>
+                        <span className="text-gray-700 text-sm">{skills.tools.join(', ')}</span>
                     </div>
                 )}
             </div>

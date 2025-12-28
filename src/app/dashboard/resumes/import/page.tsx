@@ -95,7 +95,7 @@ export default function ImportResumePage() {
         </p>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300">
+          <div className="mb-6 p-4 bg-danger/5 dark:bg-danger-hover/30 border border-danger/20 dark:border-danger-hover rounded-lg text-danger-hover dark:text-danger/30">
             {error}
           </div>
         )}
@@ -103,7 +103,7 @@ export default function ImportResumePage() {
         <div
           className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
             dragActive
-              ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+              ? 'border-brand-primary bg-brand-primary/5 dark:bg-brand-primary-hover/20'
               : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'
           }`}
           onDragEnter={handleDrag}
@@ -135,7 +135,7 @@ export default function ImportResumePage() {
               </p>
               <button
                 onClick={() => setFile(null)}
-                className="mt-2 text-sm text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300"
+                className="mt-2 text-sm text-danger-hover dark:text-danger hover:text-danger-hover dark:hover:text-danger/30"
               >
                 Remove file
               </button>
@@ -160,7 +160,7 @@ export default function ImportResumePage() {
           />
           <label
             htmlFor="file-upload"
-            className="inline-block px-6 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 cursor-pointer transition-colors"
+            className="inline-block px-6 py-2 bg-brand-primary-hover dark:bg-brand-primary-hover text-white rounded-lg hover:bg-brand-primary-hover dark:hover:bg-brand-primary-hover cursor-pointer transition-colors"
           >
             Select PDF File
           </label>
@@ -170,7 +170,7 @@ export default function ImportResumePage() {
           <button
             onClick={handleImport}
             disabled={!file || loading}
-            className="flex-1 bg-green-600 dark:bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-700 dark:hover:bg-green-600 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors font-normal"
+            className="flex-1 bg-success-hover dark:bg-success-hover text-white px-6 py-3 rounded-lg hover:bg-success-hover dark:hover:bg-success-hover disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors font-normal"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -205,9 +205,9 @@ export default function ImportResumePage() {
           </Link>
         </div>
 
-        <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-lg">
-          <h3 className="font-normal text-blue-900 dark:text-blue-300 mb-2">💡 Tips for best results:</h3>
-          <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
+        <div className="mt-8 p-4 bg-brand-primary/5 dark:bg-brand-primary-hover/30 border border-brand-primary/20 dark:border-brand-primary-hover rounded-lg">
+          <h3 className="font-normal text-brand-primary-hover dark:text-brand-primary/30 mb-2">💡 Tips for best results:</h3>
+          <ul className="text-sm text-brand-primary-hover dark:text-brand-primary/30 space-y-1">
             <li>• Use a well-formatted PDF with clear section headers</li>
             <li>• Ensure text is selectable (not scanned images)</li>
             <li>• Include standard sections: Experience, Education, Skills, etc.</li>

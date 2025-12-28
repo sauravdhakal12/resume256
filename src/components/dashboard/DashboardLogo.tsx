@@ -58,7 +58,7 @@ export default function DashboardLogo({
         {/* Animated glow effect */}
         <div className={`
           absolute inset-0 ${config.container} rounded-2xl
-          bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600
+          bg-gradient-to-br from-brand-primary via-brand-primary to-brand-accent-hover
           opacity-0 group-hover:opacity-70 blur-xl
           transition-all duration-500 ease-out
         `} />
@@ -66,14 +66,14 @@ export default function DashboardLogo({
         {/* Main icon container */}
         <div className={`
           relative ${config.container}
-          bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700
-          dark:from-blue-500 dark:via-indigo-500 dark:to-purple-600
+          bg-gradient-to-br from-brand-primary-hover via-brand-primary-hover to-brand-accent-hover
+          dark:from-brand-primary dark:via-brand-primary dark:to-brand-accent-hover
           rounded-2xl
           flex items-center justify-center
-          shadow-xl shadow-blue-500/30 dark:shadow-blue-500/20
+          shadow-xl shadow-brand-primary/30 dark:shadow-brand-primary/20
           transition-all duration-500 ease-out
           group-hover:scale-105
-          group-hover:shadow-2xl group-hover:shadow-blue-500/50
+          group-hover:shadow-2xl group-hover:shadow-brand-primary/50
           border border-white/20 dark:border-white/10
           drop-shadow-lg
         `}>
@@ -185,12 +185,12 @@ export default function DashboardLogo({
       {showText && (
         <h1 className={`
           ${config.text} font-bold leading-none whitespace-nowrap
-          bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
-          dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400
+          bg-gradient-to-r from-brand-primary-hover via-brand-primary-hover to-brand-accent-hover
+          dark:from-brand-primary-light dark:via-brand-primary-light dark:to-brand-accent-light
           bg-clip-text text-transparent
           transition-all duration-300
-          group-hover:from-blue-500 group-hover:via-indigo-500 group-hover:to-purple-500
-          dark:group-hover:from-blue-300 dark:group-hover:via-indigo-300 dark:group-hover:to-purple-300
+          group-hover:from-brand-primary group-hover:via-brand-primary group-hover:to-brand-accent
+          dark:group-hover:from-brand-primary/30 dark:group-hover:via-brand-primary-light dark:group-hover:to-brand-accent-light
         `}>
           Resume<span className="font-bold">256</span>
         </h1>

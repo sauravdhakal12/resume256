@@ -40,8 +40,8 @@ function SkillCategory({ label, skills }: SkillCategoryProps) {
 
     return (
         <div>
-            <h3 className="font-bold text-slate-800 mb-2 text-sm">{label}</h3>
-            <p className="text-sm text-slate-700">{skills.join(', ')}</p>
+            <h3 className="font-bold text-gray-800 mb-2 text-sm">{label}</h3>
+            <p className="text-sm text-gray-700">{skills.join(', ')}</p>
         </div>
     );
 }

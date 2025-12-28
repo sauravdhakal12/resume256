@@ -158,11 +158,11 @@ export default function SkillsStep({
         </div>
 
         {/* Skills Counter */}
-        <div className="flex items-center justify-center gap-2 p-4 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
-          <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+        <div className="flex items-center justify-center gap-2 p-4 bg-gradient-to-r from-success/5 to-brand-tertiary/5 dark:from-success-hover/20 dark:to-brand-tertiary-hover/20 rounded-xl border border-success/20 dark:border-success-hover">
+          <span className="text-2xl font-bold text-success-hover dark:text-success">
             {totalSkills}
           </span>
-          <span className="text-sm text-emerald-700 dark:text-emerald-300">
+          <span className="text-sm text-success-hover dark:text-success/30">
             skills added {hasMinimumSkills ? '✓' : '(minimum 3)'}
           </span>
         </div>
@@ -175,9 +175,9 @@ export default function SkillsStep({
             skills={content.skills.technical || []}
             onAdd={(skill) => addSkill('technical', skill)}
             onRemove={(index) => removeSkill('technical', index)}
-            colorClass="bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border-blue-300 dark:border-blue-700"
+            colorClass="bg-brand-primary/10 dark:bg-brand-primary-hover/50 text-brand-primary-hover dark:text-brand-primary/20 border-brand-primary/30 dark:border-brand-primary-hover"
             icon={
-              <svg className="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-brand-primary-hover dark:text-brand-primary-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             }
@@ -189,9 +189,9 @@ export default function SkillsStep({
             skills={content.skills.languages || []}
             onAdd={(skill) => addSkill('languages', skill)}
             onRemove={(index) => removeSkill('languages', index)}
-            colorClass="bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 border-green-300 dark:border-green-700"
+            colorClass="bg-success/10 dark:bg-success-hover/50 text-success-hover dark:text-success/20 border-success/30 dark:border-success-hover"
             icon={
-              <svg className="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-success-hover dark:text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
             }
@@ -203,9 +203,9 @@ export default function SkillsStep({
             skills={content.skills.frameworks || []}
             onAdd={(skill) => addSkill('frameworks', skill)}
             onRemove={(index) => removeSkill('frameworks', index)}
-            colorClass="bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 border-purple-300 dark:border-purple-700"
+            colorClass="bg-brand-accent/10 dark:bg-brand-accent-hover/50 text-brand-accent-hover dark:text-brand-accent/20 border-brand-accent-light dark:border-brand-accent-hover"
             icon={
-              <svg className="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-brand-accent-hover dark:text-brand-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             }
@@ -217,9 +217,9 @@ export default function SkillsStep({
             skills={content.skills.tools || []}
             onAdd={(skill) => addSkill('tools', skill)}
             onRemove={(index) => removeSkill('tools', index)}
-            colorClass="bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200 border-orange-300 dark:border-orange-700"
+            colorClass="bg-warning/10 dark:bg-warning-hover/50 text-warning-hover dark:text-warning/20 border-warning/30 dark:border-warning-hover"
             icon={
-              <svg className="w-5 h-5 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-warning-hover dark:text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>

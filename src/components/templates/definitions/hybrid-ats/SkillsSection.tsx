@@ -22,25 +22,25 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
                 {skills.technical && skills.technical.length > 0 && (
                     <div className="text-sm">
                         <span className="font-bold" style={{ color: colors.primary }}>Languages: </span>
-                        <span className="text-slate-700">{skills.technical.join(', ')}</span>
+                        <span className="text-gray-700">{skills.technical.join(', ')}</span>
                     </div>
                 )}
                 {skills.frameworks && skills.frameworks.length > 0 && (
                     <div className="text-sm">
                         <span className="font-bold" style={{ color: colors.primary }}>Frameworks: </span>
-                        <span className="text-slate-700">{skills.frameworks.join(', ')}</span>
+                        <span className="text-gray-700">{skills.frameworks.join(', ')}</span>
                     </div>
                 )}
                 {skills.tools && skills.tools.length > 0 && (
                     <div className="text-sm">
                         <span className="font-bold" style={{ color: colors.primary }}>Tools: </span>
-                        <span className="text-slate-700">{skills.tools.join(', ')}</span>
+                        <span className="text-gray-700">{skills.tools.join(', ')}</span>
                     </div>
                 )}
                 {skills.other && skills.other.length > 0 && (
                     <div className="text-sm">
                         <span className="font-bold" style={{ color: colors.primary }}>Other: </span>
-                        <span className="text-slate-700">{skills.other.join(', ')}</span>
+                        <span className="text-gray-700">{skills.other.join(', ')}</span>
                     </div>
                 )}
             </div>

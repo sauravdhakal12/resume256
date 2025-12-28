@@ -13,9 +13,9 @@ export default function Header({ contact, colors }: HeaderProps) {
                 {contact.name}
             </h1>
             {contact.title && (
-                <p className="text-base text-slate-600 mb-2 font-medium">{contact.title}</p>
+                <p className="text-base text-gray-600 mb-2 font-medium">{contact.title}</p>
             )}
-            <div className="flex flex-wrap gap-2 text-sm text-slate-600">
+            <div className="flex flex-wrap gap-2 text-sm text-gray-600">
                 {contact.email && (
                     <a
                         href={`mailto:${contact.email}`}

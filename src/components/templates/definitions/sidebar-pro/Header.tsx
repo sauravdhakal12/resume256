@@ -53,18 +53,18 @@ function ContactLinks({ contact }: ContactLinksProps) {
     return (
         <div className="flex flex-wrap gap-3 text-sm font-normal">
             {contact.email && (
-                <a href={`mailto:${contact.email}`} className="hover:text-slate-300">
+                <a href={`mailto:${contact.email}`} className="hover:text-gray-300">
                     {contact.email}
                 </a>
             )}
             {contact.phone && <span>{contact.phone}</span>}
             {contact.linkedin && (
-                <a href={normalizeUrl(contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
+                <a href={normalizeUrl(contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-gray-300">
                     {formatUrlForDisplay(contact.linkedin)}
                 </a>
             )}
             {contact.github && (
-                <a href={normalizeUrl(contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300">
+                <a href={normalizeUrl(contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-gray-300">
                     {formatUrlForDisplay(contact.github)}
                 </a>
             )}

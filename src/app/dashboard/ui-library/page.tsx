@@ -289,9 +289,14 @@ export default function UIShowcasePage() {
                       <p className="text-xs text-muted">#a855f7</p>
                     </div>
                     <div>
-                      <div className="h-20 rounded-lg bg-[#14b8a6] mb-2"></div>
+                      <div className="h-20 rounded-lg bg-brand-tertiary mb-2"></div>
                       <p className="font-mono text-sm">--color-brand-tertiary</p>
                       <p className="text-xs text-muted">#14b8a6</p>
+                    </div>
+                    <div>
+                      <div className="h-20 rounded-lg bg-brand-quaternary mb-2"></div>
+                      <p className="font-mono text-sm">--color-brand-quaternary</p>
+                      <p className="text-xs text-muted">#ec4899</p>
                     </div>
                   </div>
                 </div>
@@ -332,17 +337,17 @@ export default function UIShowcasePage() {
                   <h3 className="text-lg font-bold mb-4 text-gray-700 dark:text-gray-300">Gradients</h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <div className="h-20 rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 mb-2"></div>
+                      <div className="h-20 rounded-lg bg-gradient-primary mb-2"></div>
                       <p className="font-mono text-sm">--gradient-primary</p>
-                      <p className="text-xs text-muted">blue → sky</p>
+                      <p className="text-xs text-muted">blue → purple</p>
                     </div>
                     <div>
-                      <div className="h-20 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 mb-2"></div>
+                      <div className="h-20 rounded-lg bg-gradient-secondary mb-2"></div>
                       <p className="font-mono text-sm">--gradient-secondary</p>
                       <p className="text-xs text-muted">emerald → teal</p>
                     </div>
                     <div>
-                      <div className="h-20 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 mb-2"></div>
+                      <div className="h-20 rounded-lg bg-gradient-accent mb-2"></div>
                       <p className="font-mono text-sm">--gradient-accent</p>
                       <p className="text-xs text-muted">purple → pink</p>
                     </div>
@@ -437,7 +442,7 @@ export default function UIShowcasePage() {
                 ].map((space) => (
                   <div key={space.name} className="flex items-center gap-4">
                     <span className="font-mono text-sm w-32">{space.name}</span>
-                    <div className={`${space.class} h-8 bg-gradient-to-r from-blue-500 to-sky-500 rounded`}></div>
+                    <div className={`${space.class} h-8 bg-gradient-to-r from-brand-primary to-brand-secondary rounded`}></div>
                     <span className="text-sm text-muted">{space.value}</span>
                   </div>
                 ))}
@@ -483,18 +488,18 @@ export default function UIShowcasePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/30 to-sky-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-white via-brand-primary/5 to-brand-secondary/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-12">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
               <h1 className="text-5xl font-bold mb-4 tracking-tight">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-accent to-brand-quaternary">
                   UI Library
                 </span>
               </h1>
-              <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl">
+              <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
                 Resume256 UI components and design tokens. A comprehensive showcase of our design system primitives and components.
               </p>
             </div>
@@ -503,7 +508,7 @@ export default function UIShowcasePage() {
             <div className="flex gap-2">
               <a
                 href="/dashboard/color-debug"
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+                className="px-4 py-2 bg-brand-primary-hover hover:bg-brand-primary-hover text-white text-sm font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
               >
                 Color Debug
               </a>

@@ -483,7 +483,7 @@ export default function ResumeWizard({
           <div className="w-1/2 h-full border-l border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 overflow-hidden">
             <div className="h-full flex flex-col">
               {/* Preview Header */}
-              <div className="flex-shrink-0 px-6 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 border-b border-purple-700">
+              <div className="flex-shrink-0 px-6 py-4 bg-gradient-to-r from-brand-accent-hover to-brand-primary-hover border-b border-brand-accent-hover">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/20">
@@ -496,7 +496,7 @@ export default function ResumeWizard({
                       <h3 className="text-sm font-bold text-white">
                         Live Preview
                       </h3>
-                      <p className="text-xs text-purple-100 mt-0.5">
+                      <p className="text-xs text-brand-accent/10 mt-0.5">
                         Updates in real-time as you fill in the form
                       </p>
                     </div>

@@ -204,7 +204,7 @@ function DemoPageContent() {
       title="Desktop Required"
       message="Resume256 demo is optimized for desktop viewing. Please access this page from a desktop or laptop computer to explore our resume templates."
     >
-      <div className="min-h-screen bg-gradient-to-br from-white via-purple-50/30 to-purple-50/40 dark:from-[#2d2d32] dark:via-[#2d2d32] dark:to-[#2d2d32]">
+      <div className="min-h-screen bg-gradient-to-br from-white via-brand-accent/5 to-brand-accent/5 dark:from-[#2d2d32] dark:via-[#2d2d32] dark:to-[#2d2d32]">
         {/* Header */}
         <NavigationHeader
           title="Resume256 Demo"

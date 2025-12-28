@@ -21,16 +21,16 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                         <div className="flex justify-between items-baseline mb-1">
                             <div>
                                 <h3 className="text-base font-bold" style={{ color: colors.primary }}>{exp.position}</h3>
-                                <div className="text-sm text-slate-700 font-normal">{renderTextWithLinks(exp.company, 'font-normal')} • {exp.location}</div>
+                                <div className="text-sm text-gray-700 font-normal">{renderTextWithLinks(exp.company, 'font-normal')} • {exp.location}</div>
                             </div>
-                            <div className="text-sm text-slate-600 font-bold">
+                            <div className="text-sm text-gray-600 font-bold">
                                 {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                             </div>
                         </div>
 
                         <ul className="list-none space-y-2 mt-3 ml-4">
                             {exp.description.map((item, idx) => (
-                                <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                                <li key={idx} className="text-sm text-gray-700 flex items-start leading-relaxed">
                                     <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
                                     <span className="flex-1">{highlightMetrics(item, colors)}</span>
                                 </li>
@@ -55,7 +55,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         )}
                         {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
-                            <div className="mt-3 text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+                            <div className="mt-3 text-xs text-gray-600 flex flex-wrap gap-x-3 gap-y-1">
                                 {exp.teamSize && (
                                     <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
                                 )}

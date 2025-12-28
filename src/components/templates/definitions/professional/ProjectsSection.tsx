@@ -58,8 +58,8 @@ interface ProjectItemProps {
 
 function ProjectItem({ project, colors }: ProjectItemProps) {
   return (
-    <div className="relative pl-4 border-l-2 border-slate-200">
-      <h3 className="text-lg font-bold text-slate-900 leading-tight">
+    <div className="relative pl-4 border-l-2 border-gray-200">
+      <h3 className="text-lg font-bold text-gray-900 leading-tight">
         {project.name}
         {project.link && (
           <ProjectLink 
@@ -76,9 +76,9 @@ function ProjectItem({ project, colors }: ProjectItemProps) {
           />
         )}
       </h3>
-      <p className="text-slate-700 leading-relaxed mt-2">{project.description}</p>
+      <p className="text-gray-700 leading-relaxed mt-2">{project.description}</p>
       {project.technologies && project.technologies.length > 0 && (
-        <p className="text-sm text-slate-600 mt-2">
+        <p className="text-sm text-gray-600 mt-2">
           <span className="font-bold">Technologies:</span> {project.technologies.join(' • ')}
         </p>
       )}

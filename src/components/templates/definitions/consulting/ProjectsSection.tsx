@@ -47,9 +47,9 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                                 )}
                             </div>
                         </div>
-                        <p className="text-slate-700 text-sm mb-3 leading-relaxed font-normal">{project.description}</p>
+                        <p className="text-gray-700 text-sm mb-3 leading-relaxed font-normal">{project.description}</p>
                         {project.highlights && project.highlights.length > 0 && (
-                            <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                            <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
                                 {project.highlights.map((highlight, idx) => (
                                     <li key={idx} className="flex items-start leading-relaxed">
                                         <span className="mr-3 flex-shrink-0 font-bold leading-relaxed" style={{ color: colors.bulletColor }}>▪</span>
@@ -61,7 +61,7 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                         {project.technologies && project.technologies.length > 0 && (
                             <div className="flex flex-wrap gap-2 mt-3">
                                 {project.technologies.map((tech, idx) => (
-                                    <span key={idx} className="bg-white text-slate-700 px-2 py-1 text-xs font-bold border" style={{ borderColor: colors.badgeBorder }}>
+                                    <span key={idx} className="bg-white text-gray-700 px-2 py-1 text-xs font-bold border" style={{ borderColor: colors.badgeBorder }}>
                                         {tech}
                                     </span>
                                 ))}

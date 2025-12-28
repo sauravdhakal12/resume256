@@ -8,7 +8,7 @@ interface HeaderProps {
 
 export default function Header({ contact, colors }: HeaderProps) {
     return (
-        <header className="bg-slate-900 border-2 rounded-xl p-7 mb-8"
+        <header className="bg-gray-900 border-2 rounded-xl p-7 mb-8"
             style={{
                 borderColor: colors.headerGradientStart || colors.primary,
                 boxShadow: '0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)',
@@ -17,14 +17,14 @@ export default function Header({ contact, colors }: HeaderProps) {
                 backgroundClip: 'padding-box'
             }}>
             <div className="flex items-center gap-2.5 mb-5">
-                <div className="w-3.5 h-3.5 rounded-full bg-red-500"></div>
-                <div className="w-3.5 h-3.5 rounded-full bg-yellow-500"></div>
+                <div className="w-3.5 h-3.5 rounded-full bg-danger"></div>
+                <div className="w-3.5 h-3.5 rounded-full bg-warning"></div>
                 <div className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: colors.headerGradientStart || colors.primary }}></div>
-                <span className="ml-2 text-xs text-slate-500 font-bold">~/resume.sh</span>
+                <span className="ml-2 text-xs text-gray-500 font-bold">~/resume.sh</span>
             </div>
             <div className="space-y-3">
                 <div className="font-bold" style={{ color: colors.primaryLight }}>
-                    <span className="text-slate-500">$</span> whoami
+                    <span className="text-gray-500">$</span> whoami
                 </div>
                 <h1 className="text-[2rem] font-bold text-white ml-4 tracking-tight">{contact.name}</h1>
                 {contact.title && (
@@ -32,7 +32,7 @@ export default function Header({ contact, colors }: HeaderProps) {
                         <span className="font-bold" style={{ color: colors.primaryLight }}>title:</span> {contact.title}
                     </div>
                 )}
-                <div className="text-sm text-slate-300 ml-4 space-y-2 leading-relaxed">
+                <div className="text-sm text-gray-300 ml-4 space-y-2 leading-relaxed">
                     {contact.email && (
                         <div>
                             <span className="font-bold" style={{ color: colors.primaryLight }}>email:</span>{' '}

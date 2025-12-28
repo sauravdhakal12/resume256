@@ -165,7 +165,7 @@ export default function NewResumePage() {
   };
 
   return (
-    <div className="h-screen flex bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
+    <div className="h-screen flex bg-gradient-to-br from-gray-50 via-brand-primary/5 to-brand-accent/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col ml-64">
         {/* Premium Header */}
@@ -194,7 +194,7 @@ export default function NewResumePage() {
                 required
                 fullWidth
                 icon={
-                  <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 text-brand-accent dark:text-brand-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 }
@@ -227,9 +227,9 @@ export default function NewResumePage() {
 
       {/* Premium Import Notice */}
       {showImportNotice && (
-        <div className="mx-4 md:mx-6 mt-8 p-5 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 dark:from-emerald-900/30 dark:via-green-900/30 dark:to-teal-900/30 border-2 border-emerald-200 dark:border-emerald-800 rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
+        <div className="mx-4 md:mx-6 mt-8 p-5 bg-gradient-to-br from-success/5 via-success/5 to-brand-tertiary/5 dark:from-success-hover/30 dark:via-success-hover/30 dark:to-brand-tertiary-hover/30 border-2 border-success/20 dark:border-success-hover rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
           <div className="flex items-start gap-4">
-            <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg">
+            <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-success to-brand-tertiary-hover flex items-center justify-center shadow-lg">
               <svg
                 className="w-6 h-6 text-white"
                 fill="currentColor"
@@ -243,14 +243,14 @@ export default function NewResumePage() {
               </svg>
             </div>
             <div className="flex-1">
-              <h3 className="font-bold text-emerald-900 dark:text-emerald-300 text-lg">Resume imported successfully!</h3>
-              <p className="text-sm text-emerald-700 dark:text-emerald-400 mt-1 font-normal">
+              <h3 className="font-bold text-success-hover dark:text-success/30 text-lg">Resume imported successfully!</h3>
+              <p className="text-sm text-success-hover dark:text-success mt-1 font-normal">
                 Review the imported data below and make any necessary edits before saving.
               </p>
             </div>
             <button
               onClick={() => setShowImportNotice(false)}
-              className="shrink-0 w-8 h-8 rounded-full hover:bg-emerald-200 dark:hover:bg-emerald-800 text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-all duration-200 flex items-center justify-center font-bold"
+              className="shrink-0 w-8 h-8 rounded-full hover:bg-success/20 dark:hover:bg-success-hover text-success-hover dark:text-success hover:text-success-hover dark:hover:text-success/30 transition-all duration-200 flex items-center justify-center font-bold"
             >
               ✕
             </button>

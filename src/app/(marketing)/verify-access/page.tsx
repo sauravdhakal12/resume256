@@ -94,13 +94,13 @@ function VerifyAccessContent() {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50/50 to-purple-100/50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 via-brand-primary/5 to-brand-accent/10">
       {/* Elegant Decorative Background - matching landing page */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Refined gradient orbs - subtle and sophisticated */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-purple-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-200/25 to-indigo-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-indigo-200/20 to-purple-300/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-brand-primary/20 to-brand-accent-light/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-brand-accent/20 to-brand-primary-light/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-brand-primary/20 to-brand-accent-light/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
 
         {/* Subtle grid pattern overlay */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#a855f708_1px,transparent_1px),linear-gradient(to_bottom,#a855f708_1px,transparent_1px)] bg-[size:32px_32px]"></div>
@@ -110,48 +110,48 @@ function VerifyAccessContent() {
         {/* Card with glow effect - matching landing page */}
         <div className="relative">
           {/* Refined glow effect */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/12 via-indigo-500/12 to-purple-500/10 rounded-3xl blur-2xl"></div>
+          <div className="absolute -inset-4 bg-gradient-to-r from-brand-primary/12 via-brand-primary/12 to-brand-accent/10 rounded-3xl blur-2xl"></div>
 
-          <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl shadow-slate-200/50 p-8 sm:p-12 border border-slate-200/60">
+          <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl shadow-gray-200/50 p-8 sm:p-12 border border-gray-200/60">
           {state === 'verifying' && (
             <div className="text-center py-8">
-              <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">Verifying...</h2>
-              <p className="text-slate-600">Please wait while we verify your email address.</p>
+              <div className="w-16 h-16 border-4 border-brand-primary-hover border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Verifying...</h2>
+              <p className="text-gray-600">Please wait while we verify your email address.</p>
             </div>
           )}
 
           {state === 'success' && (
             <div className="text-center py-8">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-success-hover" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">
                 {userName ? `Welcome, ${userName}!` : 'Email Verified!'}
               </h2>
-              <p className="text-slate-600 mb-8">{message}</p>
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
-                <h3 className="font-bold text-slate-900 mb-2">What happens next?</h3>
-                <ul className="text-left text-slate-600 space-y-2">
+              <p className="text-gray-600 mb-8">{message}</p>
+              <div className="bg-brand-primary/5 border border-brand-primary/20 rounded-lg p-6 mb-8">
+                <h3 className="font-bold text-gray-900 mb-2">What happens next?</h3>
+                <ul className="text-left text-gray-600 space-y-2">
                   <li className="flex items-start">
-                    <span className="text-blue-600 mr-2">1.</span>
+                    <span className="text-brand-primary-hover mr-2">1.</span>
                     <span>We&apos;ll review your request</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-blue-600 mr-2">2.</span>
+                    <span className="text-brand-primary-hover mr-2">2.</span>
                     <span>You&apos;ll receive an approval email with sign-in instructions</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-blue-600 mr-2">3.</span>
+                    <span className="text-brand-primary-hover mr-2">3.</span>
                     <span>Set your password and start creating encrypted resumes!</span>
                   </li>
                 </ul>
               </div>
               <Link
                 href="/"
-                className="inline-block px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
+                className="inline-block px-6 py-3 bg-brand-primary-hover text-white font-bold rounded-lg hover:bg-brand-primary-hover transition-colors"
               >
                 Back to Home
               </Link>
@@ -160,16 +160,16 @@ function VerifyAccessContent() {
 
           {state === 'already-verified' && (
             <div className="text-center py-8">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-brand-primary-hover" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">Already Verified</h2>
-              <p className="text-slate-600 mb-8">{message}</p>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Already Verified</h2>
+              <p className="text-gray-600 mb-8">{message}</p>
               <Link
                 href="/"
-                className="inline-block px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
+                className="inline-block px-6 py-3 bg-brand-primary-hover text-white font-bold rounded-lg hover:bg-brand-primary-hover transition-colors"
               >
                 Back to Home
               </Link>
@@ -178,23 +178,23 @@ function VerifyAccessContent() {
 
           {state === 'error' && (
             <div className="text-center py-8">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-danger/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-danger-hover" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">Verification Failed</h2>
-              <p className="text-slate-600 mb-8">{message}</p>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Verification Failed</h2>
+              <p className="text-gray-600 mb-8">{message}</p>
               <div className="space-x-4">
                 <Link
                   href="/request-access"
-                  className="inline-block px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
+                  className="inline-block px-6 py-3 bg-brand-primary-hover text-white font-bold rounded-lg hover:bg-brand-primary-hover transition-colors"
                 >
                   Request Access Again
                 </Link>
                 <Link
                   href="/"
-                  className="inline-block px-6 py-3 bg-slate-200 text-slate-700 font-bold rounded-lg hover:bg-slate-300 transition-colors"
+                  className="inline-block px-6 py-3 bg-gray-200 text-gray-700 font-bold rounded-lg hover:bg-gray-300 transition-colors"
                 >
                   Back to Home
                 </Link>
@@ -203,8 +203,8 @@ function VerifyAccessContent() {
           )}
 
             {/* Refined corner accents - luxury style */}
-            <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-blue-400/60 rounded-tl-2xl"></div>
-            <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-sky-400/60 rounded-br-2xl"></div>
+            <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-brand-primary-light/60 rounded-tl-2xl"></div>
+            <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-brand-secondary/60 rounded-br-2xl"></div>
           </div>
         </div>
       </div>
@@ -215,8 +215,8 @@ function VerifyAccessContent() {
 export default function VerifyAccessPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-100/50 flex items-center justify-center">
-        <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-gradient-to-br from-gray-100 via-gray-100 to-brand-primary/10 flex items-center justify-center">
+        <div className="w-16 h-16 border-4 border-brand-primary-hover border-t-transparent rounded-full animate-spin"></div>
       </div>
     }>
       <VerifyAccessContent />

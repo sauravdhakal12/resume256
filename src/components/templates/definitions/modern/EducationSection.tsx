@@ -17,7 +17,7 @@ export default function EducationSection({ education, colors }: EducationSection
                 WebkitPrintColorAdjust: 'exact',
                 backgroundClip: 'padding-box'
             }}>
-            <h2 className="text-2xl font-bold text-slate-800 mb-5">
+            <h2 className="text-2xl font-bold text-gray-800 mb-5">
                 Education
             </h2>
             <div className="space-y-5">
@@ -25,13 +25,13 @@ export default function EducationSection({ education, colors }: EducationSection
                     <div key={edu.id} className="border-l-[3px] pl-5" style={{ borderColor: colors.primaryLighter }}>
                         <div className="flex justify-between items-start">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 leading-tight">
+                                <h3 className="text-lg font-bold text-gray-900 leading-tight">
                                     {edu.degree}
                                     {edu.field && ` in ${edu.field}`}
                                 </h3>
                                 <p className="font-bold mt-1" style={{ color: colors.primaryDark }}>{edu.institution}</p>
                             </div>
-                            <div className="text-right text-sm text-slate-600 ml-4">
+                            <div className="text-right text-sm text-gray-600 ml-4">
                                 <p className="font-normal whitespace-nowrap">{edu.startDate} - {edu.endDate}</p>
                                 {edu.location && <p className="mt-0.5">{edu.location}</p>}
                             </div>

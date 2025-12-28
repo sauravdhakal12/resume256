@@ -242,7 +242,7 @@ export default function EditResumePage() {
   }
 
   return (
-    <div className="h-screen flex bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
+    <div className="h-screen flex bg-gradient-to-br from-gray-50 via-brand-primary/5 to-brand-accent/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
       {/* Section Navigation Sidebar */}
       <SectionNavigation
         isCollapsed={sidebarCollapsed}
@@ -359,18 +359,18 @@ export default function EditResumePage() {
                   onClick={() => setAnimationEnabled(!animationEnabled)}
                   aria-pressed={animationEnabled}
                   className={`group relative flex items-center gap-2 px-4 py-2.5 backdrop-blur-sm border rounded-2xl transition-all duration-300 hover:shadow-xl hover:scale-105 ${animationEnabled
-                    ? 'bg-gradient-to-r from-emerald-50/80 to-teal-50/80 dark:from-emerald-900/30 dark:to-teal-900/30 border-emerald-200/60 dark:border-emerald-700/60'
+                    ? 'bg-gradient-to-r from-success/5 to-brand-tertiary/5 dark:from-success-hover/30 dark:to-brand-tertiary-hover/30 border-success/20 dark:border-success-hover/60'
                     : 'bg-white/60 dark:bg-gray-800/60 border-gray-200/60 dark:border-gray-700/60'
                     }`}
                   title={animationEnabled ? 'Animations: On' : 'Animations: Off'}
                 >
-                  <svg className={`w-4 h-4 ${animationEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-500 dark:text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className={`w-4 h-4 ${animationEnabled ? 'text-success-hover dark:text-success' : 'text-gray-500 dark:text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
-                  <span className={`text-sm font-bold ${animationEnabled ? 'text-emerald-800 dark:text-emerald-200' : 'text-gray-700 dark:text-gray-200'}`}>
+                  <span className={`text-sm font-bold ${animationEnabled ? 'text-success-hover dark:text-success/20' : 'text-gray-700 dark:text-gray-200'}`}>
                     Anim
                   </span>
-                  <span className={`text-xs font-normal ${animationEnabled ? 'text-emerald-700/70 dark:text-emerald-300/70' : 'text-gray-500 dark:text-gray-400'}`}>
+                  <span className={`text-xs font-normal ${animationEnabled ? 'text-success-hover/70 dark:text-success/30' : 'text-gray-500 dark:text-gray-400'}`}>
                     {animationEnabled ? 'On' : 'Off'}
                   </span>
                 </button>

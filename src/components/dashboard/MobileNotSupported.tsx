@@ -50,9 +50,9 @@ export default function MobileNotSupported({
   // Show mobile blocking screen
   if (isMobile) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/50 to-purple-50/30 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-brand-primary/5 to-brand-accent/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-6">
         <div className="max-w-md w-full">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-purple-200/50 dark:border-purple-700/30 p-8 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-brand-accent/20 dark:border-brand-accent-hover/30 p-8 text-center">
             {/* Logo */}
             <div className="flex justify-center mb-8">
               <DashboardLogo size="lg" showText={false} />
@@ -67,8 +67,8 @@ export default function MobileNotSupported({
             </p>
 
             {/* Info */}
-            <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4 border border-purple-200/50 dark:border-purple-700/30">
-              <p className="text-sm text-purple-900 dark:text-purple-200">
+            <div className="bg-brand-accent/5 dark:bg-brand-accent-hover/20 rounded-lg p-4 border border-brand-accent/20 dark:border-brand-accent-hover/30">
+              <p className="text-sm text-brand-accent-hover dark:text-brand-accent/20">
                 <strong>Minimum screen width:</strong> 1024px
               </p>
             </div>

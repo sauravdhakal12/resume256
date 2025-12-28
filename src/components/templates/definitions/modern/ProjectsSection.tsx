@@ -18,24 +18,24 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                 WebkitPrintColorAdjust: 'exact',
                 backgroundClip: 'padding-box'
             }}>
-            <h2 className="text-2xl font-bold text-slate-800 mb-5">
+            <h2 className="text-2xl font-bold text-gray-800 mb-5">
                 Featured Projects
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {projects.map((project) => (
                     <div
                         key={project.id}
-                        className="border-2 rounded-xl p-5 transition-colors bg-gradient-to-br from-white to-slate-50"
+                        className="border-2 rounded-xl p-5 transition-colors bg-gradient-to-br from-white to-gray-50"
                         style={{
                             borderColor: '#e2e8f0',
                         }}
                         onMouseEnter={(e) => e.currentTarget.style.borderColor = colors.primaryLighter}
                         onMouseLeave={(e) => e.currentTarget.style.borderColor = '#e2e8f0'}
                     >
-                        <h3 className="text-lg font-bold text-slate-900 mb-2 leading-tight">
+                        <h3 className="text-lg font-bold text-gray-900 mb-2 leading-tight">
                             {project.name}
                         </h3>
-                        <p className="text-slate-700 text-sm mb-3 leading-relaxed">{project.description}</p>
+                        <p className="text-gray-700 text-sm mb-3 leading-relaxed">{project.description}</p>
                         {project.technologies && project.technologies.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mb-3">
                                 {project.technologies.map((tech, idx) => (

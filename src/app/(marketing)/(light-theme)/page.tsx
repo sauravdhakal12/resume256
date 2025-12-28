@@ -5,16 +5,16 @@ import ScrambleText from '@/components/marketing/ScrambleText';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50/50 to-purple-100/50 dark:from-slate-50 dark:via-blue-50 dark:to-purple-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 via-brand-primary/5 to-brand-accent/10 dark:from-gray-900 dark:via-brand-primary/5 dark:to-brand-accent/10">
 
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-start sm:items-center justify-center pt-20 sm:pt-0">
         {/* Elegant Decorative Background - Luxury with Depth */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Refined gradient orbs - subtle and sophisticated */}
-          <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-purple-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-200/25 to-indigo-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-indigo-200/20 to-purple-300/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+          <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-brand-primary/20 to-brand-accent-light/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-brand-accent/20 to-brand-primary-light/20 rounded-full mix-blend-multiply filter blur-3xl opacity-35 animate-blob animation-delay-2000"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-brand-primary/20 to-brand-accent-light/15 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
 
           {/* Subtle grid pattern overlay */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#a855f708_1px,transparent_1px),linear-gradient(to_bottom,#a855f708_1px,transparent_1px)] bg-[size:32px_32px]"></div>
@@ -32,21 +32,21 @@ export default function Home() {
                     <span className="relative inline-block">
                       <ScrambleText
                         text="Private"
-                        className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600"
+                        className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-primary-hover to-brand-accent-hover"
                         scrambleSpeed={30}
                         encryptSpeed={100}
                         decryptSpeed={200}
                         encryptedPause={400}
                       />
-                      <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/15 via-indigo-400/15 to-purple-400/15 blur-xl"></div>
+                      <div className="absolute -inset-2 bg-gradient-to-r from-brand-primary-light/15 via-brand-primary-light/15 to-brand-accent-light/15 blur-xl"></div>
                     </span>
-                    <span className="text-slate-900"> Resumes.</span>
+                    <span className="text-gray-900 dark:text-white"> Resumes.</span>
                   </div>
                 </h1>
 
                 {/* Elegant Subheading with Inline Link */}
-                <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">
-                  Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 font-bold hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 transition-all duration-300 cursor-pointer">Privately.</Link>
+                <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl">
+                  Create professional resumes. <Link href="/how-it-works" className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-primary-hover to-brand-accent-hover font-bold hover:from-brand-primary-hover hover:via-brand-primary-hover hover:to-brand-accent-hover transition-all duration-300 cursor-pointer">Privately.</Link>
                 </p>
 
                 {/* Streamlined CTA Buttons */}
@@ -68,7 +68,7 @@ export default function Home() {
                     variant="outline"
                     size="md"
                     href="/demo"
-                    className="hidden sm:inline-flex w-full sm:w-auto rounded-full !px-7 !py-3.5 !h-[52px] !min-h-[52px] !box-border !leading-none !bg-white !border-0 !text-slate-900 !ring-2 !ring-gray-200 hover:!ring-purple-400"
+                    className="hidden sm:inline-flex w-full sm:w-auto rounded-full !px-7 !py-3.5 !h-[52px] !min-h-[52px] !box-border !leading-none !bg-white !border-0 !text-gray-900 !ring-2 !ring-gray-200 hover:!ring-brand-accent-light"
                   >
                     View Demo
                   </Button>
@@ -79,17 +79,17 @@ export default function Home() {
             {/* Right Column - Premium Template Showcase */}
             <div className="relative flex items-center justify-center lg:justify-end">
               {/* Refined glow effect - balanced */}
-              <div className="absolute -inset-8 bg-gradient-to-r from-blue-500/12 via-indigo-500/12 to-purple-500/10 rounded-3xl blur-3xl"></div>
-              <div className="absolute -inset-4 bg-gradient-to-br from-blue-400/8 via-indigo-400/8 to-purple-400/8 rounded-3xl blur-2xl"></div>
+              <div className="absolute -inset-8 bg-gradient-to-r from-brand-primary/12 via-brand-primary/12 to-brand-accent/10 rounded-3xl blur-3xl"></div>
+              <div className="absolute -inset-4 bg-gradient-to-br from-brand-primary-light/8 via-brand-primary-light/8 to-brand-accent-light/8 rounded-3xl blur-2xl"></div>
 
               {/* Clean glass frame */}
               <div className="relative w-full flex justify-center lg:justify-end">
-                <div className="relative p-8 bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200/60 shadow-2xl shadow-slate-200/50">
+                <div className="relative p-8 bg-white/95 backdrop-blur-sm rounded-2xl border border-gray-200/60 shadow-2xl shadow-gray-200/50">
                   <HeroTemplatesShowcase />
 
                   {/* Refined corner accents - luxury style */}
-                  <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-blue-400/60 rounded-tl-2xl"></div>
-                  <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-purple-400/60 rounded-br-2xl"></div>
+                  <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-brand-primary-light/60 rounded-tl-2xl"></div>
+                  <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-brand-accent-light/60 rounded-br-2xl"></div>
                 </div>
               </div>
             </div>
@@ -99,18 +99,18 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-800 text-slate-300 py-12">
+      <footer className="bg-gray-800 text-gray-300 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-center">
             <div>
-              <h3 className="text-slate-100 font-bold mb-4">Resume256</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <h3 className="text-gray-100 font-bold mb-4">Resume256</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
                 Encrypted resume management with AES-256-GCM protection. You own your data and encryption keys. Create, customize, and share your resume with complete control.
               </p>
             </div>
             <div>
-              <h3 className="text-slate-100 font-bold mb-4">Features</h3>
-              <ul className="space-y-2 text-sm text-slate-400">
+              <h3 className="text-gray-100 font-bold mb-4">Features</h3>
+              <ul className="space-y-2 text-sm text-gray-400">
                 <li>End-to-End Encryption</li>
                 <li>Multiple Resume Versions</li>
                 <li>Professional Themes</li>
@@ -119,10 +119,10 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="text-slate-100 font-bold mb-4">Security</h3>
-              <ul className="space-y-2 text-sm text-slate-400">
+              <h3 className="text-gray-100 font-bold mb-4">Security</h3>
+              <ul className="space-y-2 text-sm text-gray-400">
                 <li>
-                  <Link href="/how-it-works" className="hover:text-slate-200 transition-colors underline">
+                  <Link href="/how-it-works" className="hover:text-gray-200 transition-colors underline">
                     How It Works
                   </Link>
                 </li>
@@ -132,13 +132,13 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          <div className="border-t border-slate-700 pt-8">
+          <div className="border-t border-gray-700 pt-8">
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
-              <Link href="/privacy" className="text-sm text-slate-400 hover:text-slate-200 transition-colors">
+              <Link href="/privacy" className="text-sm text-gray-400 hover:text-gray-200 transition-colors">
                 Privacy Policy
               </Link>
-              <span className="hidden sm:inline text-slate-600">•</span>
-              <Link href="/terms" className="text-sm text-slate-400 hover:text-slate-200 transition-colors">
+              <span className="hidden sm:inline text-gray-600">•</span>
+              <Link href="/terms" className="text-sm text-gray-400 hover:text-gray-200 transition-colors">
                 Terms of Service
               </Link>
             </div>
@@ -147,7 +147,7 @@ export default function Home() {
                 href="https://github.com/resume256"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-slate-100 transition-colors"
+                className="text-gray-400 hover:text-gray-100 transition-colors"
                 aria-label="Visit us on GitHub"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -158,7 +158,7 @@ export default function Home() {
                 href="https://linkedin.com/company/resume256"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-slate-100 transition-colors"
+                className="text-gray-400 hover:text-gray-100 transition-colors"
                 aria-label="Follow us on LinkedIn"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -167,7 +167,7 @@ export default function Home() {
               </a>
               <a
                 href="mailto:resume256@protonmail.com"
-                className="text-slate-400 hover:text-slate-100 transition-colors"
+                className="text-gray-400 hover:text-gray-100 transition-colors"
                 aria-label="Email us"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -176,7 +176,7 @@ export default function Home() {
                 </svg>
               </a>
             </div>
-            <p className="text-center text-sm text-slate-400">
+            <p className="text-center text-sm text-gray-400">
               &copy; {new Date().getFullYear()} Resume256
             </p>
           </div>

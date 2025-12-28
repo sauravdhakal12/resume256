@@ -59,17 +59,17 @@ interface ExperienceItemProps {
 
 function ExperienceItem({ experience: exp, colors }: ExperienceItemProps) {
   return (
-    <div className="relative pl-4 border-l-2 border-slate-200">
+    <div className="relative pl-4 border-l-2 border-gray-200">
       <div className="flex justify-between items-start mb-2">
         <div>
-          <h3 className="text-lg font-bold text-slate-900 leading-tight">
+          <h3 className="text-lg font-bold text-gray-900 leading-tight">
             {exp.position}
           </h3>
           <p className="font-bold mt-1" style={{ color: colors.accentText }}>
             {renderTextWithLinks(exp.company, 'font-bold')}
           </p>
         </div>
-        <div className="text-right text-sm text-slate-600 ml-4">
+        <div className="text-right text-sm text-gray-600 ml-4">
           <p className="font-normal whitespace-nowrap">
             {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
           </p>
@@ -93,7 +93,7 @@ function ExperienceDescription({ description, colors }: ExperienceDescriptionPro
   if (!description || description.length === 0) return null;
 
   return (
-    <ul className="space-y-1.5 text-slate-700 leading-relaxed mt-3">
+    <ul className="space-y-1.5 text-gray-700 leading-relaxed mt-3">
       {description.map((item, idx) => (
         item && (
           <li key={idx} className="flex items-start leading-relaxed">
@@ -119,7 +119,7 @@ function ExperienceTechnologies({ technologies }: ExperienceTechnologiesProps) {
   if (!technologies || technologies.length === 0) return null;
 
   return (
-    <p className="text-sm text-slate-600 mt-3">
+    <p className="text-sm text-gray-600 mt-3">
       <span className="font-bold">Technologies:</span> {technologies.join(' • ')}
     </p>
   );
@@ -135,7 +135,7 @@ function ExperienceMetadata({ experience: exp, colors }: ExperienceMetadataProps
   if (!hasMetadata) return null;
 
   return (
-    <div className="mt-2 text-sm text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+    <div className="mt-2 text-sm text-gray-600 flex flex-wrap gap-x-3 gap-y-1">
       {exp.teamSize && (
         <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
       )}

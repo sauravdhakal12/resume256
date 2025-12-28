@@ -33,7 +33,7 @@ export default async function AccountStatusPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-brand-primary-bg to-brand-accent-bg dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-brand-primary-bg to-brand-accent-bg dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
         {/* Pending Deletion Status */}
         {accountStatus === 'pending_deletion' && (
@@ -84,10 +84,10 @@ export default async function AccountStatusPage() {
                     />
                   </svg>
                   <div className="flex-1">
-                    <p className="font-bold text-yellow-900 dark:text-yellow-200 mb-2">
+                    <p className="font-bold text-warning-hover dark:text-warning/20 mb-2">
                       What happens next:
                     </p>
-                    <ul className="space-y-2 text-sm text-yellow-800 dark:text-yellow-300">
+                    <ul className="space-y-2 text-sm text-warning-hover dark:text-warning/30">
                       <li>• All your resume data has been deleted</li>
                       <li>• Your encryption keys have been removed</li>
                       <li>
@@ -211,14 +211,14 @@ export default async function AccountStatusPage() {
                     />
                   </svg>
                   <div className="flex-1">
-                    <p className="font-bold text-blue-900 dark:text-blue-200 mb-2">
+                    <p className="font-bold text-brand-primary-hover dark:text-brand-primary/20 mb-2">
                       Need help?
                     </p>
-                    <p className="text-sm text-blue-800 dark:text-blue-300">
+                    <p className="text-sm text-brand-primary-hover dark:text-brand-primary/30">
                       If you believe this is a mistake, please contact our support team at{' '}
                       <a
                         href={`mailto:${supportEmail}`}
-                        className="font-bold underline hover:text-blue-600 dark:hover:text-blue-400"
+                        className="font-bold underline hover:text-brand-primary-hover dark:hover:text-brand-primary-light"
                       >
                         {supportEmail}
                       </a>

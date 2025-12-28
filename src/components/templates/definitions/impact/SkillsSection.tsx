@@ -14,7 +14,16 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
     const hasSkills = Object.values(skills).some(arr => arr && arr.length > 0);
     if (!hasSkills) return null;
 
-    const SkillCategory = ({ title, items, index }: { title: string, items?: string[], index: number }) => {
+
+    interface SkillCategoryProps {
+        title: string;
+        items?: string[];
+        index: number;
+        colors: any;
+        getAnimationProps: any;
+    }
+
+    const SkillCategory = ({ title, items, index, colors, getAnimationProps }: SkillCategoryProps) => {
         const categoryAnimProps = getAnimationProps('item', { index });
 
         if (!items || items.length === 0) return null;
@@ -46,10 +55,10 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
             <SectionHeading title="Skills" colors={colors} className="mb-6" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-                <SkillCategory title="Technical" items={skills.technical} index={0} />
-                <SkillCategory title="Languages" items={skills.languages} index={1} />
-                <SkillCategory title="Frameworks" items={skills.frameworks} index={2} />
-                <SkillCategory title="Tools" items={skills.tools} index={3} />
+                <SkillCategory title="Technical" items={skills.technical} index={0} colors={colors} getAnimationProps={getAnimationProps} />
+                <SkillCategory title="Languages" items={skills.languages} index={1} colors={colors} getAnimationProps={getAnimationProps} />
+                <SkillCategory title="Frameworks" items={skills.frameworks} index={2} colors={colors} getAnimationProps={getAnimationProps} />
+                <SkillCategory title="Tools" items={skills.tools} index={3} colors={colors} getAnimationProps={getAnimationProps} />
             </div>
         </section>
     );

@@ -40,7 +40,7 @@ export default function ColorSchemePicker({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="group relative flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-purple-50/80 to-indigo-50/80 dark:from-purple-900/30 dark:to-indigo-900/30 backdrop-blur-sm border border-purple-200/60 dark:border-purple-700/60 rounded-2xl hover:border-purple-400 dark:hover:border-purple-500 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10 hover:scale-105"
+        className="group relative flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-accent/5 to-brand-primary/5 dark:from-brand-accent-hover/30 dark:to-brand-primary-hover/30 backdrop-blur-sm border border-brand-accent/20 dark:border-brand-accent-hover/60 rounded-2xl hover:border-brand-accent-light dark:hover:border-brand-accent transition-all duration-300 hover:shadow-xl hover:shadow-brand-accent/10 hover:scale-105"
       >
         {/* Color preview circle */}
         {selectedSchemeData && (
@@ -51,7 +51,7 @@ export default function ColorSchemePicker({
             }}
           />
         )}
-        <svg className="w-4 h-4 text-purple-500 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 text-brand-accent group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
@@ -68,11 +68,11 @@ export default function ColorSchemePicker({
           {/* Modal Content */}
           <div className="relative w-full max-w-2xl bg-white dark:bg-gray-800 rounded-3xl overflow-hidden animate-scale-in shadow-[0_0_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_0_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-black/5 dark:ring-white/10">
             {/* Header */}
-            <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 px-8 py-6">
+            <div className="bg-gradient-to-r from-brand-accent-hover via-brand-primary-hover to-brand-primary-hover px-8 py-6">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-2xl font-bold text-white mb-1">Choose Color Scheme</h2>
-                  <p className="text-purple-100 text-sm">Select a color palette for your resume</p>
+                  <p className="text-brand-accent/10 text-sm">Select a color palette for your resume</p>
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
@@ -99,8 +99,8 @@ export default function ColorSchemePicker({
                       className={`
                         group relative p-4 rounded-2xl transition-all duration-300 hover:scale-105
                         ${isSelected
-                          ? 'ring-4 ring-purple-500 dark:ring-purple-400 scale-105 shadow-2xl bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20'
-                          : 'ring-2 ring-gray-200 dark:ring-gray-700 hover:ring-purple-300 dark:hover:ring-purple-600 hover:shadow-xl bg-white dark:bg-gray-900'
+                          ? 'ring-4 ring-brand-accent dark:ring-brand-accent-light scale-105 shadow-2xl bg-gradient-to-br from-brand-accent/5 to-brand-primary/5 dark:from-brand-accent-hover/20 dark:to-brand-primary-hover/20'
+                          : 'ring-2 ring-gray-200 dark:ring-gray-700 hover:ring-brand-accent-light dark:hover:ring-brand-accent-hover hover:shadow-xl bg-white dark:bg-gray-900'
                         }
                       `}
                     >
@@ -124,7 +124,7 @@ export default function ColorSchemePicker({
                         {/* Checkmark for selected */}
                         {isSelected && (
                           <div className="absolute top-2 right-2 w-6 h-6 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg">
-                            <svg className="w-4 h-4 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <svg className="w-4 h-4 text-brand-accent-hover" fill="currentColor" viewBox="0 0 20 20">
                               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                             </svg>
                           </div>
@@ -133,7 +133,7 @@ export default function ColorSchemePicker({
 
                       {/* Scheme info */}
                       <div className="text-left">
-                        <h3 className={`font-bold text-sm mb-1 ${isSelected ? 'text-purple-700 dark:text-purple-300' : 'text-gray-900 dark:text-gray-100'}`}>
+                        <h3 className={`font-bold text-sm mb-1 ${isSelected ? 'text-brand-accent-hover dark:text-brand-accent-light' : 'text-gray-900 dark:text-gray-100'}`}>
                           {scheme.name}
                         </h3>
                         <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">

@@ -11,9 +11,9 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
     if (!experience || experience.length === 0) return null;
 
     return (
-        <section className="bg-slate-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent3 }}>
+        <section className="bg-gray-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent3 }}>
             <div className="mb-5 font-bold" style={{ color: colors.accent3Dark || colors.accent3 }}>
-                <span className="text-slate-500">$</span> git log --experience
+                <span className="text-gray-500">$</span> git log --experience
             </div>
             <div className="ml-4 space-y-7">
                 {experience.map((exp) => (
@@ -24,13 +24,13 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                         <div className="mb-3">
                             <h3 className="text-lg font-bold text-white leading-tight">{exp.position}</h3>
                             <p className="font-bold mt-1" style={{ color: colors.accent3Dark || colors.accent3 }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
-                            <div className="text-xs text-slate-400 mt-1.5 font-normal">
+                            <div className="text-xs text-gray-400 mt-1.5 font-normal">
                                 {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                                 {exp.location && ` • ${exp.location}`}
                             </div>
                         </div>
                         {exp.description && exp.description.length > 0 && (
-                            <ul className="space-y-2 text-sm text-slate-200 mb-3 leading-relaxed">
+                            <ul className="space-y-2 text-sm text-gray-200 mb-3 leading-relaxed">
                                 {exp.description.map((item, i) => (
                                     <li key={i} className="flex items-start leading-relaxed">
                                         <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.primaryLight }}>+</span>

@@ -9,14 +9,14 @@ export default function EducationSection({ education, colors }: EducationSection
     if (!education || education.length === 0) return null;
 
     return (
-        <section className="bg-slate-900 border-2 rounded-xl p-7 shadow-lg" style={{ borderColor: colors.borderColor }}>
+        <section className="bg-gray-900 border-2 rounded-xl p-7 shadow-lg" style={{ borderColor: colors.borderColor }}>
             <div className="mb-5 font-bold" style={{ color: colors.accentText }}>
-                <span className="text-slate-500">$</span> cat education.json
+                <span className="text-gray-500">$</span> cat education.json
             </div>
             <div className="ml-4 space-y-5">
                 {education.map((edu, idx) => (
                     <div key={edu.id} className="text-sm leading-relaxed">
-                        <div className="text-slate-500 font-bold">{'{'}</div>
+                        <div className="text-gray-500 font-bold">{'{'}</div>
                         <div className="ml-4">
                             <div>
                                 <span className="font-bold" style={{ color: colors.accent1 }}>{"\"degree\""}</span>: <span style={{ color: colors.primaryLight }}>{"\""}{edu.degree}{edu.field && ` in ${edu.field}`}{"\""}</span>,
@@ -54,7 +54,7 @@ export default function EducationSection({ education, colors }: EducationSection
                                 </div>
                             )}
                         </div>
-                        <div className="text-slate-500 font-bold">{'}'}{idx < education.length - 1 && ','}</div>
+                        <div className="text-gray-500 font-bold">{'}'}{idx < education.length - 1 && ','}</div>
                     </div>
                 ))}
             </div>

@@ -40,8 +40,8 @@ function SkillCategory({ label, skills }: SkillCategoryProps) {
 
     return (
         <div className="text-sm">
-            <div className="font-bold text-slate-700 mb-1">{label}</div>
-            <div className="text-slate-600 text-xs leading-relaxed">
+            <div className="font-bold text-gray-700 mb-1">{label}</div>
+            <div className="text-gray-600 text-xs leading-relaxed">
                 {skills.join(' • ')}
             </div>
         </div>

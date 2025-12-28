@@ -43,8 +43,8 @@ export default function SortableNavItem({
         ${isDragging ? 'opacity-50 z-50' : ''}
         ${
           isActive
-            ? 'bg-purple-100/70 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
-            : 'text-gray-600 dark:text-gray-400 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-300'
+            ? 'bg-brand-accent/10 dark:bg-brand-accent-hover/30 text-brand-accent-hover dark:text-brand-accent-light'
+            : 'text-gray-600 dark:text-gray-400 hover:bg-brand-accent/5 dark:hover:bg-brand-accent-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light'
         }
       `}
       title={label}
@@ -53,7 +53,7 @@ export default function SortableNavItem({
     >
       {/* Drag Handle - Always visible */}
       <div
-        className="text-gray-400 hover:text-purple-500 dark:hover:text-purple-400 transition-colors flex-shrink-0 pl-1"
+        className="text-gray-400 hover:text-brand-accent dark:hover:text-brand-accent-light transition-colors flex-shrink-0 pl-1"
         aria-label="Drag to reorder"
       >
         <GripVertical className="w-3 h-3" />

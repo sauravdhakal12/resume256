@@ -45,14 +45,14 @@ function ExperienceItem({ experience: exp, colors, index = 0 }: ExperienceItemPr
             style={animProps.style}
         >
             <div className="mb-3">
-                <h3 className="text-lg font-bold text-slate-900 leading-tight">{exp.position}</h3>
+                <h3 className="text-lg font-bold text-gray-900 leading-tight">{exp.position}</h3>
                 <div className="flex justify-between items-baseline mt-1">
                     <p className="font-bold" style={{ color: colors.accentText }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
-                    <p className="text-sm text-slate-600 font-bold whitespace-nowrap ml-4">
+                    <p className="text-sm text-gray-600 font-bold whitespace-nowrap ml-4">
                         {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                     </p>
                 </div>
-                {exp.location && <p className="text-sm text-slate-600 mt-0.5">{exp.location}</p>}
+                {exp.location && <p className="text-sm text-gray-600 mt-0.5">{exp.location}</p>}
             </div>
             <ExperienceDescription description={exp.description} colors={colors} />
             <ExperienceTechnologies technologies={exp.technologies} colors={colors} />
@@ -70,7 +70,7 @@ function ExperienceDescription({ description, colors }: ExperienceDescriptionPro
     if (!description || description.length === 0) return null;
 
     return (
-        <ul className="space-y-2 text-slate-700 leading-relaxed">
+        <ul className="space-y-2 text-gray-700 leading-relaxed">
             {description.map((item, i) => (
                 <li key={i} className="flex items-start leading-relaxed">
                     <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.primaryDark }}>▸</span>
@@ -121,7 +121,7 @@ function ExperienceMetadata({ experience: exp, colors }: ExperienceMetadataProps
     if (!hasMetadata) return null;
 
     return (
-        <div className="mt-3 text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+        <div className="mt-3 text-xs text-gray-600 flex flex-wrap gap-x-3 gap-y-1">
             {exp.teamSize && (
                 <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
             )}
@@ -130,7 +130,7 @@ function ExperienceMetadata({ experience: exp, colors }: ExperienceMetadataProps
             )}
             {exp.companyUrl && (
                 <span style={{ color: colors.primary }}>
-                    <span className="font-bold text-slate-600">Contract:</span>{' '}
+                    <span className="font-bold text-gray-600">Contract:</span>{' '}
                     <AnimatedLink
                         href={normalizeUrl(exp.companyUrl)}
                         external
@@ -144,7 +144,7 @@ function ExperienceMetadata({ experience: exp, colors }: ExperienceMetadataProps
             )}
             {exp.projectUrl && (
                 <span style={{ color: colors.primary }}>
-                    <span className="font-bold text-slate-600">Project:</span>{' '}
+                    <span className="font-bold text-gray-600">Project:</span>{' '}
                     <AnimatedLink
                         href={normalizeUrl(exp.projectUrl)}
                         external

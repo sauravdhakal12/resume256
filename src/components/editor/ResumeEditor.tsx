@@ -104,10 +104,10 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass, s
       />
       {showHelp && (
         <p className="mt-2 text-xs text-muted flex items-center gap-2">
-          <svg className="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          Press <kbd className="px-2 py-1 text-xs font-bold bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-700 rounded-lg shadow-sm">Enter</kbd> to add, or use commas/semicolons
+          Press <kbd className="px-2 py-1 text-xs font-bold bg-brand-accent/10 dark:bg-brand-accent-hover/50 text-brand-accent-hover dark:text-brand-accent-light border border-brand-accent-light dark:border-brand-accent-hover rounded-lg shadow-sm">Enter</kbd> to add, or use commas/semicolons
         </p>
       )}
     </div>
@@ -578,7 +578,7 @@ export default function ResumeEditor({
             skills={content.skills.technical || []}
             onAdd={(skill) => addSkill('technical', skill)}
             onRemove={(index) => removeSkill('technical', index)}
-            colorClass="bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border-blue-300 dark:border-blue-700"
+            colorClass="bg-brand-primary/10 dark:bg-brand-primary-hover/50 text-brand-primary-hover dark:text-brand-primary/20 border-brand-primary/30 dark:border-brand-primary-hover"
             showHelp={true}
           />
           <SkillInput
@@ -587,7 +587,7 @@ export default function ResumeEditor({
             skills={content.skills.languages || []}
             onAdd={(skill) => addSkill('languages', skill)}
             onRemove={(index) => removeSkill('languages', index)}
-            colorClass="bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 border-green-300 dark:border-green-700"
+            colorClass="bg-success/10 dark:bg-success-hover/50 text-success-hover dark:text-success/20 border-success/30 dark:border-success-hover"
           />
           <SkillInput
             label="Frameworks & Libraries"
@@ -595,7 +595,7 @@ export default function ResumeEditor({
             skills={content.skills.frameworks || []}
             onAdd={(skill) => addSkill('frameworks', skill)}
             onRemove={(index) => removeSkill('frameworks', index)}
-            colorClass="bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 border-purple-300 dark:border-purple-700"
+            colorClass="bg-brand-accent/10 dark:bg-brand-accent-hover/50 text-brand-accent-hover dark:text-brand-accent/20 border-brand-accent-light dark:border-brand-accent-hover"
           />
           <SkillInput
             label="Tools & Technologies"
@@ -603,7 +603,7 @@ export default function ResumeEditor({
             skills={content.skills.tools || []}
             onAdd={(skill) => addSkill('tools', skill)}
             onRemove={(index) => removeSkill('tools', index)}
-            colorClass="bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200 border-orange-300 dark:border-orange-700"
+            colorClass="bg-warning/10 dark:bg-warning-hover/50 text-warning-hover dark:text-warning/20 border-warning/30 dark:border-warning-hover"
           />
         </div>
       </section>
@@ -622,7 +622,7 @@ export default function ResumeEditor({
           <button
             type="button"
             onClick={addExperience}
-            className="group relative w-10 h-10 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
+            className="group relative w-10 h-10 bg-gradient-to-r from-success-hover to-brand-tertiary-hover hover:from-success-hover hover:to-brand-tertiary-hover text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
             aria-label="Add Experience"
             title="Add Experience"
           >
@@ -696,7 +696,7 @@ export default function ResumeEditor({
                   type="checkbox"
                   checked={exp.current}
                   onChange={(e) => updateExperience(index, 'current', e.target.checked)}
-                  className="w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 transition-all duration-200"
+                  className="w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-gray-600 text-brand-accent-hover focus:ring-2 focus:ring-brand-accent transition-all duration-200"
                 />
                 <span className="text-sm font-bold text-foreground">Current Position</span>
               </label>
@@ -715,7 +715,7 @@ export default function ResumeEditor({
                 skills={exp.technologies || []}
                 onAdd={(tech) => addExperienceTechnology(index, tech)}
                 onRemove={(techIndex) => removeExperienceTechnology(index, techIndex)}
-                colorClass="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-700"
+                colorClass="bg-info/10 dark:bg-info/50 text-info dark:text-info/20 border-info/30 dark:border-info"
               />
             </div>
             <div className="mb-4 p-4 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50/50 dark:bg-gray-700/20">
@@ -760,7 +760,7 @@ export default function ResumeEditor({
             <button
               type="button"
               onClick={() => removeExperience(index)}
-              className="group inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-danger-hover hover:text-danger-hover dark:text-danger dark:hover:text-danger/30 transition-colors duration-200"
             >
               <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -787,7 +787,7 @@ export default function ResumeEditor({
           <button
             type="button"
             onClick={addEducation}
-            className="group relative w-10 h-10 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
+            className="group relative w-10 h-10 bg-gradient-to-r from-success-hover to-brand-tertiary-hover hover:from-success-hover hover:to-brand-tertiary-hover text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
             aria-label="Add Education"
             title="Add Education"
           >
@@ -880,7 +880,7 @@ export default function ResumeEditor({
             <button
               type="button"
               onClick={() => removeEducation(index)}
-              className="group inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-danger-hover hover:text-danger-hover dark:text-danger dark:hover:text-danger/30 transition-colors duration-200"
             >
               <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -905,7 +905,7 @@ export default function ResumeEditor({
           <button
             type="button"
             onClick={addProject}
-            className="group relative w-10 h-10 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
+            className="group relative w-10 h-10 bg-gradient-to-r from-success-hover to-brand-tertiary-hover hover:from-success-hover hover:to-brand-tertiary-hover text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
             aria-label="Add Project"
             title="Add Project"
           >
@@ -944,7 +944,7 @@ export default function ResumeEditor({
                   skills={project.technologies || []}
                   onAdd={(tech) => addProjectTechnology(index, tech)}
                   onRemove={(techIndex) => removeProjectTechnology(index, techIndex)}
-                  colorClass="bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-700"
+                  colorClass="bg-info/10 dark:bg-info/50 text-info dark:text-info/20 border-info/30 dark:border-info"
                 />
               </div>
               <div>
@@ -974,7 +974,7 @@ export default function ResumeEditor({
             <button
               type="button"
               onClick={() => removeProject(index)}
-              className="group inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors duration-200"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-danger-hover hover:text-danger-hover dark:text-danger dark:hover:text-danger/30 transition-colors duration-200"
             >
               <svg className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -997,7 +997,7 @@ export default function ResumeEditor({
           </button>
           <button
             type="submit"
-            className="px-6 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-md hover:bg-blue-700 dark:hover:bg-blue-600"
+            className="px-6 py-2 bg-brand-primary-hover dark:bg-brand-primary-hover text-white rounded-md hover:bg-brand-primary-hover dark:hover:bg-brand-primary-hover"
           >
             Save Resume
           </button>

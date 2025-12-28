@@ -56,16 +56,16 @@ interface EducationItemProps {
 
 function EducationItem({ education: edu }: EducationItemProps) {
   return (
-    <div className="relative pl-4 border-l-2 border-slate-200">
+    <div className="relative pl-4 border-l-2 border-gray-200">
       <div className="flex justify-between items-start">
         <div>
-          <h3 className="text-lg font-bold text-slate-900 leading-tight">
+          <h3 className="text-lg font-bold text-gray-900 leading-tight">
             {edu.degree}
             {edu.field && ` in ${edu.field}`}
           </h3>
-          <p className="text-slate-700 font-normal mt-1">{edu.institution}</p>
+          <p className="text-gray-700 font-normal mt-1">{edu.institution}</p>
         </div>
-        <div className="text-right text-sm text-slate-600 ml-4">
+        <div className="text-right text-sm text-gray-600 ml-4">
           <p className="font-normal whitespace-nowrap">
             {edu.startDate} - {edu.endDate}
           </p>
@@ -73,7 +73,7 @@ function EducationItem({ education: edu }: EducationItemProps) {
         </div>
       </div>
       {edu.gpa && (
-        <p className="text-sm text-slate-600 mt-2 font-normal">GPA: {edu.gpa}</p>
+        <p className="text-sm text-gray-600 mt-2 font-normal">GPA: {edu.gpa}</p>
       )}
     </div>
   );

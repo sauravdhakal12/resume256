@@ -10,7 +10,7 @@ export default function SummarySection({ summary }: SummarySectionProps) {
     return (
         <section>
             <SectionHeading title="Professional Summary" />
-            <p className="text-slate-700 leading-relaxed">{summary}</p>
+            <p className="text-gray-700 leading-relaxed">{summary}</p>
         </section>
     );
 }

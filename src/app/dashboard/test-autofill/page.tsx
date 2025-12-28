@@ -70,8 +70,8 @@ export default function AutofillTestPage() {
   if (!isFeatureEnabled(Feature.AUTO_FILL)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
-          <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
+        <div className="bg-warning/5 dark:bg-warning-hover/20 border border-warning/20 dark:border-warning-hover rounded-lg p-8 max-w-md text-center">
+          <AlertCircle className="w-16 h-16 text-warning-hover dark:text-warning mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
             Autofill Test Unavailable
           </h2>
@@ -139,7 +139,7 @@ export default function AutofillTestPage() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-purple-50/30 to-pink-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-brand-accent/5 to-brand-quaternary/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
       {/* Header */}
       <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 py-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20">
         <div className="flex items-center justify-between gap-4">
@@ -152,7 +152,7 @@ export default function AutofillTestPage() {
                 onChange={(e) => setTitle(e.target.value)}
                 fullWidth
                 icon={
-                  <svg className="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                   </svg>
                 }
@@ -234,16 +234,16 @@ export default function AutofillTestPage() {
 
       {/* Status Banner */}
       {isAutofilled && (
-        <div className="mx-4 md:mx-6 mt-8 p-5 bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50 dark:from-purple-900/30 dark:via-pink-900/30 dark:to-indigo-900/30 border-2 border-purple-200 dark:border-purple-800 rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
+        <div className="mx-4 md:mx-6 mt-8 p-5 bg-gradient-to-br from-brand-accent/5 via-brand-quaternary/5 to-brand-primary/5 dark:from-brand-accent-hover/30 dark:via-brand-quaternary-hover/30 dark:to-brand-primary-hover/30 border-2 border-brand-accent/20 dark:border-brand-accent-hover rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
           <div className="flex items-start gap-4">
-            <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-lg">
+            <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-brand-accent to-brand-quaternary-hover flex items-center justify-center shadow-lg">
               <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
             </div>
             <div className="flex-1">
-              <h3 className="font-bold text-purple-900 dark:text-purple-300 text-lg">Demo data loaded!</h3>
-              <p className="text-sm text-purple-700 dark:text-purple-400 mt-1 font-normal">
+              <h3 className="font-bold text-brand-accent-hover dark:text-brand-accent-light text-lg">Demo data loaded!</h3>
+              <p className="text-sm text-brand-accent-hover dark:text-brand-accent-light mt-1 font-normal">
                 Form populated with sample resume content. Edit any field to test functionality.
               </p>
             </div>

@@ -28,40 +28,40 @@ export default function TipPanel({ stepId, isOpen: controlledIsOpen, setIsOpen: 
     switch (type) {
       case 'info':
         return {
-          bg: 'bg-blue-50 dark:bg-blue-950/30',
-          border: 'border-blue-200 dark:border-blue-800',
-          text: 'text-blue-900 dark:text-blue-100',
-          icon: 'bg-blue-200 dark:bg-blue-900',
-          title: 'text-blue-900 dark:text-blue-100',
-          accent: 'text-blue-600 dark:text-blue-400',
+          bg: 'bg-brand-primary/5 dark:bg-brand-primary-hover/30',
+          border: 'border-brand-primary/20 dark:border-brand-primary-hover',
+          text: 'text-brand-primary-hover dark:text-brand-primary/10',
+          icon: 'bg-brand-primary/20 dark:bg-brand-primary-hover',
+          title: 'text-brand-primary-hover dark:text-brand-primary/10',
+          accent: 'text-brand-primary-hover dark:text-brand-primary-light',
         };
       case 'warning':
         return {
-          bg: 'bg-amber-50 dark:bg-amber-950/30',
-          border: 'border-amber-200 dark:border-amber-800',
-          text: 'text-amber-900 dark:text-amber-100',
-          icon: 'bg-amber-200 dark:bg-amber-900',
-          title: 'text-amber-900 dark:text-amber-100',
-          accent: 'text-amber-600 dark:text-amber-400',
+          bg: 'bg-warning/5 dark:bg-warning-hover/30',
+          border: 'border-warning/20 dark:border-warning-hover',
+          text: 'text-warning-hover dark:text-warning/10',
+          icon: 'bg-warning/20 dark:bg-warning-hover',
+          title: 'text-warning-hover dark:text-warning/10',
+          accent: 'text-warning-hover dark:text-warning',
         };
       case 'success':
         return {
-          bg: 'bg-emerald-50 dark:bg-emerald-950/30',
-          border: 'border-emerald-200 dark:border-emerald-800',
-          text: 'text-emerald-900 dark:text-emerald-100',
-          icon: 'bg-emerald-200 dark:bg-emerald-900',
-          title: 'text-emerald-900 dark:text-emerald-100',
-          accent: 'text-emerald-600 dark:text-emerald-400',
+          bg: 'bg-success/5 dark:bg-success-hover/30',
+          border: 'border-success/20 dark:border-success-hover',
+          text: 'text-success-hover dark:text-success/10',
+          icon: 'bg-success/20 dark:bg-success-hover',
+          title: 'text-success-hover dark:text-success/10',
+          accent: 'text-success-hover dark:text-success',
         };
       case 'tip':
       default:
         return {
-          bg: 'bg-purple-50 dark:bg-purple-950/30',
-          border: 'border-purple-200 dark:border-purple-800',
-          text: 'text-purple-900 dark:text-purple-100',
-          icon: 'bg-purple-200 dark:bg-purple-900',
-          title: 'text-purple-900 dark:text-purple-100',
-          accent: 'text-purple-600 dark:text-purple-400',
+          bg: 'bg-brand-accent/5 dark:bg-brand-accent-hover/30',
+          border: 'border-brand-accent/20 dark:border-brand-accent-hover',
+          text: 'text-brand-accent-hover dark:text-brand-accent/10',
+          icon: 'bg-brand-accent/20 dark:bg-brand-accent-hover',
+          title: 'text-brand-accent-hover dark:text-brand-accent/10',
+          accent: 'text-brand-accent-hover dark:text-brand-accent-light',
         };
     }
   };
@@ -119,9 +119,9 @@ export default function TipPanel({ stepId, isOpen: controlledIsOpen, setIsOpen: 
         `}
       >
         {/* Panel Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200/50 dark:border-gray-800/50 bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-gray-800/50 dark:to-gray-800/30">
+        <div className="flex items-center justify-between p-6 border-b border-gray-200/50 dark:border-gray-800/50 bg-gradient-to-r from-brand-accent/5 to-brand-primary/5 dark:from-gray-800/50 dark:to-gray-800/30">
           <div>
-            <h2 className="text-xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">Best Practices</h2>
+            <h2 className="text-xl font-bold bg-gradient-to-r from-brand-accent-hover to-brand-primary-hover bg-clip-text text-transparent">Best Practices</h2>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{tips.length} helpful guidelines</p>
           </div>
           <button
@@ -181,7 +181,7 @@ export default function TipPanel({ stepId, isOpen: controlledIsOpen, setIsOpen: 
         <div className="p-6 border-t border-gray-200/50 dark:border-gray-800/50 bg-gradient-to-r from-gray-50 to-gray-50/50 dark:from-gray-800/30 dark:to-gray-800/10">
           <button
             onClick={() => setIsOpen(false)}
-            className="w-full px-4 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg text-sm font-bold hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 group"
+            className="w-full px-4 py-3 bg-gradient-to-r from-brand-accent-hover to-brand-primary-hover text-white rounded-lg text-sm font-bold hover:shadow-xl hover:shadow-brand-accent/30 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 group"
           >
             <span>Got it!</span>
             <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -19,13 +19,13 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
                 WebkitPrintColorAdjust: 'exact',
                 backgroundClip: 'padding-box'
             }}>
-            <h2 className="text-2xl font-bold text-slate-800 mb-5">
+            <h2 className="text-2xl font-bold text-gray-800 mb-5">
                 Skills &amp; Expertise
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {skills.technical && skills.technical.length > 0 && (
                     <div>
-                        <h3 className="font-bold text-slate-800 mb-3 text-sm uppercase tracking-wide">Technical Skills</h3>
+                        <h3 className="font-bold text-gray-800 mb-3 text-sm uppercase tracking-wide">Technical Skills</h3>
                         <div className="flex flex-wrap gap-2">
                             {skills.technical.map((skill, idx) => (
                                 <span
@@ -45,7 +45,7 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
                 )}
                 {skills.languages && skills.languages.length > 0 && (
                     <div>
-                        <h3 className="font-bold text-slate-800 mb-3 text-sm uppercase tracking-wide">Languages</h3>
+                        <h3 className="font-bold text-gray-800 mb-3 text-sm uppercase tracking-wide">Languages</h3>
                         <div className="flex flex-wrap gap-2">
                             {skills.languages.map((skill, idx) => (
                                 <span
@@ -65,7 +65,7 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
                 )}
                 {skills.frameworks && skills.frameworks.length > 0 && (
                     <div>
-                        <h3 className="font-bold text-slate-800 mb-3 text-sm uppercase tracking-wide">Frameworks</h3>
+                        <h3 className="font-bold text-gray-800 mb-3 text-sm uppercase tracking-wide">Frameworks</h3>
                         <div className="flex flex-wrap gap-2">
                             {skills.frameworks.map((skill, idx) => (
                                 <span
@@ -85,7 +85,7 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
                 )}
                 {skills.tools && skills.tools.length > 0 && (
                     <div>
-                        <h3 className="font-bold text-slate-800 mb-3 text-sm uppercase tracking-wide">Tools</h3>
+                        <h3 className="font-bold text-gray-800 mb-3 text-sm uppercase tracking-wide">Tools</h3>
                         <div className="flex flex-wrap gap-2">
                             {skills.tools.map((skill, idx) => (
                                 <span

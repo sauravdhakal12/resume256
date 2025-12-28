@@ -128,27 +128,27 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
           w-full border-2 rounded-xl px-4 py-2.5
           bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm
           text-gray-900 dark:text-gray-100
-          focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent
+          focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent
           transition-all duration-300 font-normal
           flex items-center justify-between gap-2
           ${disabled
             ? 'opacity-50 cursor-not-allowed border-gray-200 dark:border-gray-600'
-            : 'hover:border-purple-300 dark:hover:border-purple-500 cursor-pointer border-gray-200 dark:border-gray-600'
+            : 'hover:border-brand-accent-light dark:hover:border-brand-accent cursor-pointer border-gray-200 dark:border-gray-600'
           }
           ${!value ? 'text-gray-400 dark:text-gray-500' : ''}
         `}
       >
         <span className="truncate">{displayValue}</span>
-        <svg className="w-5 h-5 text-purple-500 dark:text-purple-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-5 h-5 text-brand-accent dark:text-brand-accent-light flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
       </button>
 
       {/* Calendar Popup */}
       {isOpen && (
-        <div className="absolute z-50 mt-2 w-80 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border-2 border-purple-200 dark:border-purple-700 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="absolute z-50 mt-2 w-80 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border-2 border-brand-accent/20 dark:border-brand-accent-hover overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
           {/* Header with Year Navigation */}
-          <div className="bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-700 dark:to-indigo-700 p-4">
+          <div className="bg-gradient-to-r from-brand-accent-hover to-brand-primary-hover dark:from-brand-accent-hover dark:to-brand-primary-hover p-4">
             <div className="flex items-center justify-between">
               <button
                 type="button"
@@ -213,10 +213,10 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
                     relative px-3 py-3 rounded-xl font-bold text-sm
                     transition-all duration-200
                     ${isSelected
-                      ? 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-lg scale-105'
+                      ? 'bg-gradient-to-br from-brand-accent-hover to-brand-primary-hover text-white shadow-lg scale-105'
                       : isCurrent
-                      ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-2 border-purple-300 dark:border-purple-600'
-                      : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gradient-to-br hover:from-purple-100 hover:to-indigo-100 dark:hover:from-purple-900/50 dark:hover:to-indigo-900/50 hover:scale-105'
+                      ? 'bg-brand-accent/10 dark:bg-brand-accent-hover/30 text-brand-accent-hover dark:text-brand-accent-light border-2 border-brand-accent-light dark:border-brand-accent-hover'
+                      : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gradient-to-br hover:from-brand-accent/10 hover:to-brand-primary/10 dark:hover:from-brand-accent-hover/50 dark:hover:to-brand-primary-hover/50 hover:scale-105'
                     }
                     ${isDisabled ? 'opacity-40 cursor-not-allowed' : ''}
                   `}
@@ -238,7 +238,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
                 const now = new Date();
                 handleMonthSelect(now.getMonth());
               }}
-              className="w-full px-4 py-2 text-sm font-bold text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition-all duration-200"
+              className="w-full px-4 py-2 text-sm font-bold text-brand-accent-hover dark:text-brand-accent-light hover:bg-brand-accent/10 dark:hover:bg-brand-accent-hover/30 rounded-lg transition-all duration-200"
             >
               This Month
             </button>

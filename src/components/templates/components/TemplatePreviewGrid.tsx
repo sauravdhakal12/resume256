@@ -121,7 +121,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
               className={`text-[9px] px-1.5 py-0.5 rounded ${
                 isSelected
                   ? 'bg-gray-300 dark:bg-gray-600 text-gray-800 dark:text-white'
-                  : 'bg-purple-50 dark:bg-gray-700 text-purple-700 dark:text-gray-300'
+                  : 'bg-brand-accent/5 dark:bg-gray-700 text-brand-accent-hover dark:text-gray-300'
               }`}
             >
               {industry}
@@ -132,7 +132,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
               className={`text-[9px] px-1.5 py-0.5 rounded ${
                 isSelected
                   ? 'bg-gray-300 dark:bg-gray-600 text-gray-800 dark:text-white'
-                  : 'bg-purple-50 dark:bg-gray-700 text-purple-700 dark:text-gray-300'
+                  : 'bg-brand-accent/5 dark:bg-gray-700 text-brand-accent-hover dark:text-gray-300'
               }`}
             >
               +{industries.length - 2}

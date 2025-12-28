@@ -253,7 +253,7 @@ export default function EncryptionKeySetup({
 
   if (mode === 'choice') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
           <div className="relative flex flex-col items-center space-y-6">
             {/* Premium icon */}
             <div className="relative">
@@ -286,9 +286,9 @@ export default function EncryptionKeySetup({
               </div>
 
               {hasExistingResumes && (
-                <div className="p-4 bg-blue-50/50 dark:bg-blue-900/10 border border-blue-200/50 dark:border-blue-800/30 rounded-lg">
+                <div className="p-4 bg-brand-primary/5 dark:bg-brand-primary-hover/10 border border-brand-primary/20 dark:border-brand-primary-hover/30 rounded-lg">
                   <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-brand-primary-hover dark:text-brand-primary-light flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <div className="text-left">
@@ -376,7 +376,7 @@ export default function EncryptionKeySetup({
 
   if (mode === 'generate') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
         <div className="relative flex flex-col items-center space-y-6">
           {/* Premium icon */}
           <div className="relative">
@@ -507,7 +507,7 @@ export default function EncryptionKeySetup({
 
   if (mode === 'import') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
         <div className="relative flex flex-col items-center space-y-6">
           {/* Premium icon */}
           <div className="relative">

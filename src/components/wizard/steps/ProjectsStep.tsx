@@ -47,13 +47,13 @@ function TechnologyInput({ skills, onAdd, onRemove }: TechnologyInputProps) {
           {skills.map((tech, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-sm font-normal bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border border-cyan-300 dark:border-cyan-700"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-sm font-normal bg-info/10 dark:bg-info/50 text-info dark:text-info/20 border border-info/30 dark:border-info"
             >
               <span>{tech}</span>
               <button
                 type="button"
                 onClick={() => onRemove(idx)}
-                className="hover:bg-cyan-200 dark:hover:bg-cyan-800 rounded-full p-0.5"
+                className="hover:bg-info/20 dark:hover:bg-info rounded-full p-0.5"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
@@ -163,7 +163,7 @@ export default function ProjectsStep({
             {onAddItem && (
               <button
                 onClick={() => onAddItem('projects')}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 text-white font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-accent-hover hover:bg-brand-accent-hover dark:bg-brand-accent dark:hover:bg-brand-accent-hover text-white font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -182,7 +182,7 @@ export default function ProjectsStep({
                   <button
                     type="button"
                     onClick={() => removeProject(effectiveIndex)}
-                    className="text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 flex items-center gap-2 transition-colors"
+                    className="text-sm font-bold text-danger-hover hover:text-danger-hover dark:text-danger dark:hover:text-danger/30 flex items-center gap-2 transition-colors"
                     title="Remove this project"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

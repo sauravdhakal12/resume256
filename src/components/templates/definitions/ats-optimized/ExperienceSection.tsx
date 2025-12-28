@@ -27,7 +27,7 @@ export default function ExperienceSection({ experience }: ExperienceSectionProps
                         <ul className="ml-5 space-y-1">
                             {exp.description.map((item, idx) => (
                                 <li key={idx} className="text-sm text-black leading-relaxed flex items-start">
-                                    <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                                    <span className="mr-2 flex-shrink-0 leading-relaxed text-gray-500">•</span>
                                     <span className="flex-1">{renderTextWithLinks(item)}</span>
                                 </li>
                             ))}

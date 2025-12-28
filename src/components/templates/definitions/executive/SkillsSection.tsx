@@ -62,7 +62,7 @@ function SkillCategory({ label, skills, colors }: SkillCategoryProps) {
                     return (
                         <div
                             key={idx}
-                            className={`text-slate-200 leading-relaxed flex items-start ${animProps.className}`}
+                            className={`text-gray-200 leading-relaxed flex items-start ${animProps.className}`}
                             style={animProps.style}
                         >
                             <span className="mr-2 leading-relaxed" style={{ color: colors.bulletColor }}>▸</span>

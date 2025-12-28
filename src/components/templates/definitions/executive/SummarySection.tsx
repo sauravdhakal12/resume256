@@ -20,7 +20,7 @@ export default function SummarySection({ summary, colors }: SummarySectionProps)
         <section className="mb-9">
             <MainHeading title="Professional Summary" colors={colors} marginBottom="mb-4" />
             <p
-                className={`text-slate-700 leading-relaxed text-[15px] ${animProps.className}`}
+                className={`text-gray-700 leading-relaxed text-[15px] ${animProps.className}`}
                 style={animProps.style}
             >
                 {summary}

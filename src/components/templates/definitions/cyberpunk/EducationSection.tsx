@@ -9,7 +9,7 @@ export default function EducationSection({ education, colors }: EducationSection
     if (!education || education.length === 0) return null;
 
     return (
-        <section className="bg-slate-900 border-l-4 p-7"
+        <section className="bg-gray-900 border-l-4 p-7"
             style={{
                 borderColor: colors.accent1,
                 boxShadow: `0 10px 15px ${colors.accent1}1A, 0 4px 6px ${colors.accent1}0D`,
@@ -29,13 +29,13 @@ export default function EducationSection({ education, colors }: EducationSection
                             &gt; {edu.degree}{edu.field && ` in ${edu.field}`}
                         </h3>
                         <p className="font-bold mt-1 font-mono text-sm" style={{ color: colors.accent2Dark }}>[{edu.institution}]</p>
-                        <div className="text-sm text-slate-400 mt-1 font-mono">
+                        <div className="text-sm text-gray-400 mt-1 font-mono">
                             {edu.startDate} → {edu.endDate}
                             {edu.location && ` | ${edu.location}`}
                         </div>
                         {edu.gpa && <p className="text-sm mt-1 font-mono" style={{ color: colors.primaryLight }}>GPA: {edu.gpa}</p>}
                         {edu.achievements && edu.achievements.length > 0 && (
-                            <ul className="mt-3 space-y-1 text-sm text-slate-300 leading-relaxed">
+                            <ul className="mt-3 space-y-1 text-sm text-gray-300 leading-relaxed">
                                 {edu.achievements.map((achievement, idx) => (
                                     <li key={idx} className="flex items-start leading-relaxed">
                                         <span className="mr-2 font-mono leading-relaxed" style={{ color: colors.primary }}>+</span>

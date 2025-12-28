@@ -30,7 +30,7 @@ export default function CyberpunkTemplate({ content, colorScheme }: TemplateProp
   const colors = getColorScheme('cyberpunk', colorScheme);
 
   return (
-    <div className="max-w-4xl mx-auto bg-slate-950 text-cyan-100 p-10 shadow-2xl border-2" id="resume-content"
+    <div className="max-w-4xl mx-auto bg-gray-950 text-info/10 p-10 shadow-2xl border-2" id="resume-content"
       style={{
         isolation: 'isolate',
         borderColor: `${colors.primary}4D` // 30% opacity

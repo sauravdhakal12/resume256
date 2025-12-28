@@ -20,21 +20,21 @@ export default function EducationSection({ education, colors }: EducationSection
                         <div className="flex justify-between items-baseline">
                             <div>
                                 <span className="font-bold" style={{ color: colors.primary }}>{edu.degree} in {edu.field}</span>
-                                <span className="text-sm text-slate-700 ml-2">• {edu.institution}</span>
+                                <span className="text-sm text-gray-700 ml-2">• {edu.institution}</span>
                             </div>
-                            <div className="text-sm text-slate-600 font-bold">
+                            <div className="text-sm text-gray-600 font-bold">
                                 {edu.startDate} – {edu.endDate || 'Present'}
                             </div>
                         </div>
                         {edu.gpa && (
-                            <div className="text-sm text-slate-700 mt-1">
+                            <div className="text-sm text-gray-700 mt-1">
                                 GPA: <span className="font-bold" style={{ color: colors.primary }}>{edu.gpa}</span>
                             </div>
                         )}
                         {edu.achievements && edu.achievements.length > 0 && (
                             <ul className="list-none mt-2 space-y-1 ml-4">
                                 {edu.achievements.map((achievement, idx) => (
-                                    <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                                    <li key={idx} className="text-sm text-gray-700 flex items-start leading-relaxed">
                                         <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>•</span>
                                         <span className="flex-1">{highlightMetrics(achievement, colors)}</span>
                                     </li>

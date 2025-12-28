@@ -84,9 +84,9 @@ export default function DevDashboardPage() {
   const getStateIcon = (_enabled: boolean, state: FeatureState) => {
     // Show icon based on the actual state, not current environment availability
     if (state === FeatureState.PROD) {
-      return <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />;
+      return <CheckCircle className="w-5 h-5 text-success-hover dark:text-success" />;
     } else {
-      return <AlertCircle className="w-5 h-5 text-orange-600 dark:text-orange-400" />;
+      return <AlertCircle className="w-5 h-5 text-warning-hover dark:text-warning" />;
     }
   };
 
@@ -94,8 +94,8 @@ export default function DevDashboardPage() {
   if (!isFeatureEnabled(Feature.DEV_PANEL)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-8 max-w-md text-center">
-          <AlertCircle className="w-16 h-16 text-yellow-600 dark:text-yellow-500 mx-auto mb-4" />
+        <div className="bg-warning/5 dark:bg-warning-hover/20 border border-warning/20 dark:border-warning-hover rounded-lg p-8 max-w-md text-center">
+          <AlertCircle className="w-16 h-16 text-warning-hover dark:text-warning mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
             Developer Panel Unavailable
           </h2>
@@ -120,8 +120,8 @@ export default function DevDashboardPage() {
 
   // Show error banner if there was an error loading
   const ErrorBanner = error ? (
-    <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6">
-      <div className="flex items-center gap-2 text-yellow-800 dark:text-yellow-200">
+    <div className="bg-warning/5 dark:bg-warning-hover/20 border border-warning/20 dark:border-warning-hover rounded-lg p-4 mb-6">
+      <div className="flex items-center gap-2 text-warning-hover dark:text-warning/20">
         <AlertCircle className="w-5 h-5" />
         <p className="text-sm">
           <strong>Warning:</strong> {error}. Dependency checks may be inaccurate.
@@ -199,16 +199,16 @@ export default function DevDashboardPage() {
                     </h3>
                     <p className="text-xs mt-0.5">
                       {feature.state === FeatureState.PROD ? (
-                        <span className="text-green-600 dark:text-green-400 font-normal">Production</span>
+                        <span className="text-success-hover dark:text-success font-normal">Production</span>
                       ) : (
-                        <span className="text-orange-600 dark:text-orange-400 font-normal">Dev Only</span>
+                        <span className="text-warning-hover dark:text-warning font-normal">Dev Only</span>
                       )}
                     </p>
                   </div>
                   <span className={`px-3 py-1 rounded text-xs font-normal ${
                     feature.healthy
-                      ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
-                      : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
+                      ? 'bg-success/5 dark:bg-success-hover/20 text-success-hover dark:text-success'
+                      : 'bg-danger/5 dark:bg-danger-hover/20 text-danger-hover dark:text-danger'
                   }`}>
                     {feature.healthy ? '✓ Healthy' : '✗ Unhealthy'}
                   </span>
@@ -223,11 +223,11 @@ export default function DevDashboardPage() {
                         </p>
                         <div className="flex items-center gap-2">
                           {feature.state === FeatureState.PROD ? (
-                            <span className="text-green-600 dark:text-green-400 font-normal">
+                            <span className="text-success-hover dark:text-success font-normal">
                               ✓ Production
                             </span>
                           ) : (
-                            <span className="text-orange-600 dark:text-orange-400 font-normal">
+                            <span className="text-warning-hover dark:text-warning font-normal">
                               ✗ Dev Only
                             </span>
                           )}
@@ -258,12 +258,12 @@ export default function DevDashboardPage() {
                                 {dep.name}
                               </code>
                               {dep.satisfied ? (
-                                <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 font-normal">
+                                <span className="flex items-center gap-1 text-xs text-success-hover dark:text-success font-normal">
                                   <CheckCircle className="w-3 h-3" />
                                   Present
                                 </span>
                               ) : (
-                                <span className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400 font-normal">
+                                <span className="flex items-center gap-1 text-xs text-danger-hover dark:text-danger font-normal">
                                   <XCircle className="w-3 h-3" />
                                   Missing
                                 </span>

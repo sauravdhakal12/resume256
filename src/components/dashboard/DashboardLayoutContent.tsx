@@ -30,7 +30,7 @@ export default function DashboardLayoutContent({
     pathname?.includes('/resumes/new');
 
   return (
-    <div className="relative h-screen bg-gradient-to-br from-slate-50 via-blue-50/50 to-purple-50/30 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900 flex overflow-hidden">
+    <div className="relative h-screen bg-gradient-to-br from-gray-50 via-brand-primary/5 to-brand-accent/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex overflow-hidden">
       {/* Sidebar - Hidden on full-screen pages */}
       {!isFullScreenPage && (
         <DashboardSidebar user={user} hasKey={hasKey} />

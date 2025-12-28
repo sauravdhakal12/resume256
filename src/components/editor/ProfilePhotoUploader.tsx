@@ -117,7 +117,7 @@ export default function ProfilePhotoUploader({
   // Check browser support
   if (!isImageProcessingSupported()) {
     return (
-      <div className="text-sm text-muted p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+      <div className="text-sm text-muted p-4 bg-warning/5 dark:bg-warning-hover/20 rounded-lg border border-warning/20 dark:border-warning-hover">
         <p>Profile photo upload is not supported in this browser.</p>
       </div>
     );
@@ -193,7 +193,7 @@ export default function ProfilePhotoUploader({
                   handleRemovePhoto();
                 }}
                 disabled={disabled || isProcessing}
-                className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
+                className="text-danger-hover hover:text-danger-hover hover:bg-danger/5 dark:hover:bg-danger-hover/20"
               >
                 Remove
               </Button>
@@ -240,7 +240,7 @@ export default function ProfilePhotoUploader({
 
       {/* Error Message */}
       {error && (
-        <div className="flex items-start gap-2 p-3 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+        <div className="flex items-start gap-2 p-3 text-sm text-danger-hover dark:text-danger bg-danger/5 dark:bg-danger-hover/20 rounded-lg border border-danger/20 dark:border-danger-hover">
           <svg
             className="w-5 h-5 flex-shrink-0 mt-0.5"
             fill="none"
@@ -261,7 +261,7 @@ export default function ProfilePhotoUploader({
       {/* Privacy Notice */}
       <p className="text-xs text-muted flex items-start gap-2">
         <svg
-          className="w-4 h-4 flex-shrink-0 mt-0.5 text-blue-500"
+          className="w-4 h-4 flex-shrink-0 mt-0.5 text-brand-primary"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"

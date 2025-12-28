@@ -26,7 +26,7 @@ export default function ProjectsSection({ projects, colors }: ProjectsSectionPro
                 {projects.map((project) => (
                     <div
                         key={project.id}
-                        className="bg-white p-4 rounded-xl border border-neutral-300"
+                        className="bg-white p-4 rounded-xl border border-gray-300"
                         style={{ boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)', filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.12))', isolation: 'isolate' }}
                     >
                         <h3 className="text-lg font-bold text-gray-900 mb-2">{project.name}</h3>

@@ -19,7 +19,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                 WebkitPrintColorAdjust: 'exact',
                 backgroundClip: 'padding-box'
             }}>
-            <h2 className="text-2xl font-bold text-slate-800 mb-5">
+            <h2 className="text-2xl font-bold text-gray-800 mb-5">
                 Professional Experience
             </h2>
             <div className="space-y-6">
@@ -27,10 +27,10 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                     <div key={exp.id} className="border-l-[3px] pl-5 pb-6 last:pb-0" style={{ borderColor: colors.primaryLighter }}>
                         <div className="flex justify-between items-start mb-3">
                             <div>
-                                <h3 className="text-xl font-bold text-slate-900 leading-tight">{exp.position}</h3>
+                                <h3 className="text-xl font-bold text-gray-900 leading-tight">{exp.position}</h3>
                                 <p className="text-lg font-bold mt-1" style={{ color: colors.primaryDark }}>{renderTextWithLinks(exp.company, 'font-bold')}</p>
                             </div>
-                            <div className="text-right text-sm text-slate-600 ml-4">
+                            <div className="text-right text-sm text-gray-600 ml-4">
                                 <p className="font-bold whitespace-nowrap">
                                     {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                                 </p>
@@ -38,7 +38,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         </div>
                         {exp.description && exp.description.length > 0 && (
-                            <ul className="space-y-2 text-slate-700 leading-relaxed mb-3">
+                            <ul className="space-y-2 text-gray-700 leading-relaxed mb-3">
                                 {exp.description.map((item, idx) => (
                                     item && (
                                         <li key={idx} className="flex items-start leading-relaxed">
@@ -54,7 +54,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                                 {exp.technologies.map((tech, idx) => (
                                     <span
                                         key={idx}
-                                        className="bg-slate-100 text-slate-700 px-3 py-1 rounded-md text-xs font-normal border border-slate-200"
+                                        className="bg-gray-100 text-gray-700 px-3 py-1 rounded-md text-xs font-normal border border-gray-200"
                                     >
                                         {tech}
                                     </span>
@@ -62,7 +62,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         )}
                         {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
-                            <div className="mt-3 text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+                            <div className="mt-3 text-xs text-gray-600 flex flex-wrap gap-x-3 gap-y-1">
                                 {exp.teamSize && (
                                     <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
                                 )}

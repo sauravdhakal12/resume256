@@ -89,7 +89,7 @@ export function Button({
   const variantStyles = {
     primary: disabled || loading
       ? 'bg-gradient-primary text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
+      : 'bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
 
     secondary: disabled || loading
       ? 'bg-gradient-secondary text-white opacity-60 cursor-not-allowed'

@@ -24,7 +24,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                             <ul className="ml-5 mt-1 space-y-1">
                                 {project.highlights.map((highlight, idx) => (
                                     <li key={idx} className="text-sm text-black flex items-start leading-relaxed">
-                                        <span className="mr-2 flex-shrink-0 leading-relaxed text-slate-500">•</span>
+                                        <span className="mr-2 flex-shrink-0 leading-relaxed text-gray-500">•</span>
                                         <span className="flex-1">{highlight}</span>
                                     </li>
                                 ))}

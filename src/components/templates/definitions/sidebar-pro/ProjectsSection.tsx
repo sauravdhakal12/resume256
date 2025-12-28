@@ -39,12 +39,12 @@ function ProjectItem({ project, colors }: ProjectItemProps) {
     return (
         <div>
             <div className="flex justify-between items-start mb-1">
-                <h3 className="font-bold text-slate-900">{project.name}</h3>
+                <h3 className="font-bold text-gray-900">{project.name}</h3>
                 {(project.link || project.github) && (
                     <ProjectLinks link={project.link} github={project.github} colors={colors} />
                 )}
             </div>
-            <p className="text-sm text-slate-700 mb-2">{project.description}</p>
+            <p className="text-sm text-gray-700 mb-2">{project.description}</p>
             <ProjectHighlights highlights={project.highlights} colors={colors} />
             <ProjectTechnologies technologies={project.technologies} />
         </div>
@@ -99,7 +99,7 @@ function ProjectHighlights({ highlights, colors }: ProjectHighlightsProps) {
     return (
         <ul className="list-none space-y-1">
             {highlights.map((highlight, idx) => (
-                <li key={idx} className="text-sm text-slate-700 flex items-start leading-relaxed">
+                <li key={idx} className="text-sm text-gray-700 flex items-start leading-relaxed">
                     <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.bulletColor }}>▸</span>
                     <span className="flex-1">{highlight}</span>
                 </li>
@@ -116,7 +116,7 @@ function ProjectTechnologies({ technologies }: ProjectTechnologiesProps) {
     if (!technologies || technologies.length === 0) return null;
 
     return (
-        <div className="mt-2 text-xs text-slate-500">
+        <div className="mt-2 text-xs text-gray-500">
             <span className="font-bold">Tech:</span> {technologies.join(', ')}
         </div>
     );

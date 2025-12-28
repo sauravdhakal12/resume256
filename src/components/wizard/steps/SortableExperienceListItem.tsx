@@ -51,14 +51,14 @@ export default function SortableExperienceListItem({
         group relative flex items-center gap-2 p-3 rounded-lg border-2 transition-all duration-200 w-full text-left
         ${isDragging ? 'opacity-50 z-50' : ''}
         ${isSelected
-          ? 'bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 border-orange-300 dark:border-orange-600 shadow-md'
-          : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-orange-200 dark:hover:border-orange-700'
+          ? 'bg-gradient-to-r from-warning/5 to-danger/5 dark:from-warning-hover/20 dark:to-danger-hover/20 border-warning/30 dark:border-warning-hover shadow-md'
+          : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-warning/20 dark:hover:border-warning-hover'
         }
       `}
     >
       {/* Drag Handle */}
       <div
-        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors flex-shrink-0"
+        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-warning dark:hover:text-warning transition-colors flex-shrink-0"
         {...attributes}
         {...listeners}
         aria-label="Drag to reorder"
@@ -70,7 +70,7 @@ export default function SortableExperienceListItem({
       <div className={`
         flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold
         ${isSelected
-          ? 'bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-md'
+          ? 'bg-gradient-to-br from-warning to-danger-hover text-white shadow-md'
           : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
         }
       `}>
@@ -99,7 +99,7 @@ export default function SortableExperienceListItem({
             e.stopPropagation();
             if (canMoveUp) onMoveUp?.();
           }}
-          className={`p-1 rounded hover:bg-orange-100 dark:hover:bg-orange-900/30 text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 transition-colors ${
+          className={`p-1 rounded hover:bg-warning/10 dark:hover:bg-warning-hover/30 text-gray-500 hover:text-warning-hover dark:hover:text-warning transition-colors ${
             !canMoveUp ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
           }`}
           aria-label="Move up"
@@ -112,7 +112,7 @@ export default function SortableExperienceListItem({
             e.stopPropagation();
             if (canMoveDown) onMoveDown?.();
           }}
-          className={`p-1 rounded hover:bg-orange-100 dark:hover:bg-orange-900/30 text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 transition-colors ${
+          className={`p-1 rounded hover:bg-warning/10 dark:hover:bg-warning-hover/30 text-gray-500 hover:text-warning-hover dark:hover:text-warning transition-colors ${
             !canMoveDown ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
           }`}
           aria-label="Move down"

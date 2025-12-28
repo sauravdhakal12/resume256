@@ -99,11 +99,11 @@ export default function BulletPointEditor({
           {bullets.map((bullet, index) => (
             <div
               key={index}
-              className="group relative flex items-start gap-3 p-3 bg-gradient-to-r from-gray-50 to-white dark:from-gray-700/50 dark:to-gray-800/50 rounded-xl border-2 border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-200 hover:shadow-md"
+              className="group relative flex items-start gap-3 p-3 bg-gradient-to-r from-gray-50 to-white dark:from-gray-700/50 dark:to-gray-800/50 rounded-xl border-2 border-gray-200 dark:border-gray-600 hover:border-brand-accent-light dark:hover:border-brand-accent-hover transition-all duration-200 hover:shadow-md"
             >
               {/* Bullet Point Icon */}
               <div className="flex-shrink-0 mt-1">
-                <div className="w-2 h-2 rounded-full bg-purple-500 dark:bg-purple-400"></div>
+                <div className="w-2 h-2 rounded-full bg-brand-accent dark:bg-brand-accent-light"></div>
               </div>
 
               {/* Content */}
@@ -115,13 +115,13 @@ export default function BulletPointEditor({
                     onChange={(e) => setEditingText(e.target.value)}
                     onKeyDown={handleEditKeyDown}
                     rows={2}
-                    className="w-full border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 font-normal resize-vertical text-sm border-purple-300 dark:border-purple-600 focus:ring-purple-500"
+                    className="w-full border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 font-normal resize-vertical text-sm border-brand-accent-light dark:border-brand-accent-hover focus:ring-brand-accent"
                   />
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={saveEdit}
-                      className="px-3 py-1 text-xs font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200"
+                      className="px-3 py-1 text-xs font-bold bg-success-hover hover:bg-success-hover text-white rounded-lg transition-colors duration-200"
                     >
                       Save
                     </button>
@@ -149,7 +149,7 @@ export default function BulletPointEditor({
                     <button
                       type="button"
                       onClick={() => startEditing(index)}
-                      className="p-1.5 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors duration-200 text-blue-600 dark:text-blue-400"
+                      className="p-1.5 hover:bg-brand-primary/10 dark:hover:bg-brand-primary-hover/50 rounded-lg transition-colors duration-200 text-brand-primary-hover dark:text-brand-primary-light"
                       title="Edit"
                       aria-label="Edit bullet point"
                     >
@@ -163,7 +163,7 @@ export default function BulletPointEditor({
                       type="button"
                       onClick={() => handleMoveBullet(index, 'up')}
                       disabled={index === 0}
-                      className="p-1.5 hover:bg-purple-100 dark:hover:bg-purple-900/50 rounded-lg transition-colors duration-200 text-purple-600 dark:text-purple-400 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                      className="p-1.5 hover:bg-brand-accent/10 dark:hover:bg-brand-accent-hover/50 rounded-lg transition-colors duration-200 text-brand-accent-hover dark:text-brand-accent-light disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                       title="Move up"
                       aria-label="Move bullet point up"
                     >
@@ -177,7 +177,7 @@ export default function BulletPointEditor({
                       type="button"
                       onClick={() => handleMoveBullet(index, 'down')}
                       disabled={index === bullets.length - 1}
-                      className="p-1.5 hover:bg-purple-100 dark:hover:bg-purple-900/50 rounded-lg transition-colors duration-200 text-purple-600 dark:text-purple-400 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                      className="p-1.5 hover:bg-brand-accent/10 dark:hover:bg-brand-accent-hover/50 rounded-lg transition-colors duration-200 text-brand-accent-hover dark:text-brand-accent-light disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                       title="Move down"
                       aria-label="Move bullet point down"
                     >
@@ -190,7 +190,7 @@ export default function BulletPointEditor({
                     <button
                       type="button"
                       onClick={() => handleRemoveBullet(index)}
-                      className="p-1.5 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-lg transition-colors duration-200 text-red-600 dark:text-red-400"
+                      className="p-1.5 hover:bg-danger/10 dark:hover:bg-danger-hover/50 rounded-lg transition-colors duration-200 text-danger-hover dark:text-danger"
                       title="Delete"
                       aria-label="Delete bullet point"
                     >

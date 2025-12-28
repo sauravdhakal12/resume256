@@ -66,7 +66,7 @@ export default function ExperienceSection({ experience, colors }: ExperienceSect
                             </div>
                         )}
                         {(exp.teamSize || exp.companyUrl || exp.appSize || exp.projectUrl) && (
-                            <div className="mt-3 text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+                            <div className="mt-3 text-xs text-gray-600 flex flex-wrap gap-x-3 gap-y-1">
                                 {exp.teamSize && (
                                     <span><span className="font-bold">Team:</span> {exp.teamSize}</span>
                                 )}

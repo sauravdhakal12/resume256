@@ -10,10 +10,10 @@ interface HeaderProps {
  */
 export default function Header({ contact }: HeaderProps) {
     return (
-        <header className="mb-8 pb-6 border-b-2 border-slate-300">
-            <h1 className="text-4xl font-bold text-slate-900 mb-1 tracking-tight">{contact.name}</h1>
+        <header className="mb-8 pb-6 border-b-2 border-gray-300">
+            <h1 className="text-4xl font-bold text-gray-900 mb-1 tracking-tight">{contact.name}</h1>
             {contact.title && (
-                <p className="text-lg text-slate-600 mb-2 font-medium">{contact.title}</p>
+                <p className="text-lg text-gray-600 mb-2 font-medium">{contact.title}</p>
             )}
             <ContactLinks contact={contact} />
         </header>
@@ -26,9 +26,9 @@ interface ContactLinksProps {
 
 function ContactLinks({ contact }: ContactLinksProps) {
     return (
-        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-600">
             {contact.email && (
-                <a href={`mailto:${contact.email}`} className="hover:text-slate-900">
+                <a href={`mailto:${contact.email}`} className="hover:text-gray-900">
                     {contact.email}
                 </a>
             )}
@@ -39,7 +39,7 @@ function ContactLinks({ contact }: ContactLinksProps) {
                     href={normalizeUrl(contact.linkedin)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-slate-900"
+                    className="hover:text-gray-900"
                 >
                     {formatUrlForDisplay(contact.linkedin)}
                 </a>
@@ -49,7 +49,7 @@ function ContactLinks({ contact }: ContactLinksProps) {
                     href={normalizeUrl(contact.github)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-slate-900"
+                    className="hover:text-gray-900"
                 >
                     {formatUrlForDisplay(contact.github)}
                 </a>
@@ -59,7 +59,7 @@ function ContactLinks({ contact }: ContactLinksProps) {
                     href={normalizeUrl(contact.website)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-slate-900"
+                    className="hover:text-gray-900"
                 >
                     {formatUrlForDisplay(contact.website)}
                 </a>

@@ -51,14 +51,14 @@ export default function SortableEducationListItem({
         group relative flex items-center gap-2 p-3 rounded-lg border-2 transition-all duration-200 w-full text-left
         ${isDragging ? 'opacity-50 z-50' : ''}
         ${isSelected
-          ? 'bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border-indigo-300 dark:border-indigo-600 shadow-md'
-          : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-indigo-200 dark:hover:border-indigo-700'
+          ? 'bg-gradient-to-r from-brand-primary/5 to-brand-accent/5 dark:from-brand-primary-hover/20 dark:to-brand-accent-hover/20 border-brand-primary-light dark:border-brand-primary-hover shadow-md'
+          : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-brand-primary/20 dark:hover:border-brand-primary-hover'
         }
       `}
     >
       {/* Drag Handle */}
       <div
-        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors flex-shrink-0"
+        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-brand-primary dark:hover:text-brand-primary-light transition-colors flex-shrink-0"
         {...attributes}
         {...listeners}
         aria-label="Drag to reorder"
@@ -70,7 +70,7 @@ export default function SortableEducationListItem({
       <div className={`
         flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold
         ${isSelected
-          ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-md'
+          ? 'bg-gradient-to-br from-brand-primary to-brand-accent-hover text-white shadow-md'
           : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
         }
       `}>
@@ -100,7 +100,7 @@ export default function SortableEducationListItem({
             e.stopPropagation();
             if (canMoveUp) onMoveUp?.();
           }}
-          className={`p-1 rounded hover:bg-indigo-100 dark:hover:bg-indigo-900/30 text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors ${
+          className={`p-1 rounded hover:bg-brand-primary/10 dark:hover:bg-brand-primary-hover/30 text-gray-500 hover:text-brand-primary-hover dark:hover:text-brand-primary-light transition-colors ${
             !canMoveUp ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
           }`}
           aria-label="Move up"
@@ -113,7 +113,7 @@ export default function SortableEducationListItem({
             e.stopPropagation();
             if (canMoveDown) onMoveDown?.();
           }}
-          className={`p-1 rounded hover:bg-indigo-100 dark:hover:bg-indigo-900/30 text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors ${
+          className={`p-1 rounded hover:bg-brand-primary/10 dark:hover:bg-brand-primary-hover/30 text-gray-500 hover:text-brand-primary-hover dark:hover:text-brand-primary-light transition-colors ${
             !canMoveDown ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
           }`}
           aria-label="Move down"

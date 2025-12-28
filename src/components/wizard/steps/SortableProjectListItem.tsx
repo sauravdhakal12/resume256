@@ -51,14 +51,14 @@ export default function SortableProjectListItem({
         group relative flex items-center gap-2 p-3 rounded-lg border-2 transition-all duration-200 w-full text-left
         ${isDragging ? 'opacity-50 z-50' : ''}
         ${isSelected
-          ? 'bg-gradient-to-r from-pink-50 to-rose-50 dark:from-pink-900/20 dark:to-rose-900/20 border-pink-300 dark:border-pink-600 shadow-md'
-          : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-pink-200 dark:hover:border-pink-700'
+          ? 'bg-gradient-to-r from-brand-quaternary/5 to-danger/5 dark:from-brand-quaternary-hover/20 dark:to-danger-hover/20 border-brand-quaternary/30 dark:border-brand-quaternary-hover shadow-md'
+          : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-brand-quaternary/20 dark:hover:border-brand-quaternary-hover'
         }
       `}
     >
       {/* Drag Handle */}
       <div
-        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-pink-500 dark:hover:text-pink-400 transition-colors flex-shrink-0"
+        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-brand-quaternary dark:hover:text-brand-quaternary transition-colors flex-shrink-0"
         {...attributes}
         {...listeners}
         aria-label="Drag to reorder"
@@ -70,7 +70,7 @@ export default function SortableProjectListItem({
       <div className={`
         flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold
         ${isSelected
-          ? 'bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-md'
+          ? 'bg-gradient-to-br from-brand-quaternary to-danger-hover text-white shadow-md'
           : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
         }
       `}>
@@ -100,7 +100,7 @@ export default function SortableProjectListItem({
             e.stopPropagation();
             if (canMoveUp) onMoveUp?.();
           }}
-          className={`p-1 rounded hover:bg-pink-100 dark:hover:bg-pink-900/30 text-gray-500 hover:text-pink-600 dark:hover:text-pink-400 transition-colors ${
+          className={`p-1 rounded hover:bg-brand-quaternary/10 dark:hover:bg-brand-quaternary-hover/30 text-gray-500 hover:text-brand-quaternary-hover dark:hover:text-brand-quaternary transition-colors ${
             !canMoveUp ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
           }`}
           aria-label="Move up"
@@ -113,7 +113,7 @@ export default function SortableProjectListItem({
             e.stopPropagation();
             if (canMoveDown) onMoveDown?.();
           }}
-          className={`p-1 rounded hover:bg-pink-100 dark:hover:bg-pink-900/30 text-gray-500 hover:text-pink-600 dark:hover:text-pink-400 transition-colors ${
+          className={`p-1 rounded hover:bg-brand-quaternary/10 dark:hover:bg-brand-quaternary-hover/30 text-gray-500 hover:text-brand-quaternary-hover dark:hover:text-brand-quaternary transition-colors ${
             !canMoveDown ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
           }`}
           aria-label="Move down"

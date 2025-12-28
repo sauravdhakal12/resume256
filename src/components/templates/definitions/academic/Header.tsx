@@ -9,14 +9,14 @@ interface HeaderProps {
 export default function Header({ contact, colors }: HeaderProps) {
     return (
         <header className="text-center pb-6 mb-8 border-b-2" style={{ borderColor: colors.borderColor }}>
-            <h1 className="text-[2.5rem] font-bold text-slate-900 mb-1 tracking-tight leading-tight" style={{ fontFamily: 'serif' }}>
+            <h1 className="text-[2.5rem] font-bold text-gray-900 mb-1 tracking-tight leading-tight" style={{ fontFamily: 'serif' }}>
                 {contact.name}
             </h1>
             {contact.title && (
-                <p className="text-lg text-slate-600 mb-2 font-medium" style={{ fontFamily: 'serif' }}>{contact.title}</p>
+                <p className="text-lg text-gray-600 mb-2 font-medium" style={{ fontFamily: 'serif' }}>{contact.title}</p>
             )}
 
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-slate-700" style={{ fontFamily: 'serif' }}>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-gray-700" style={{ fontFamily: 'serif' }}>
                 {contact.email && (
                     <a
                         href={`mailto:${contact.email}`}

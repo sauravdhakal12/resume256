@@ -34,7 +34,7 @@ export default function HorizontalFontPicker({
             {/* Header with scroll buttons */}
             <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
                     </svg>
                     <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
@@ -47,7 +47,7 @@ export default function HorizontalFontPicker({
                     <button
                         type="button"
                         onClick={() => scroll('left')}
-                        className="p-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200"
+                        className="p-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-brand-primary-light dark:hover:border-brand-primary-hover hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200"
                         aria-label="Scroll left"
                     >
                         <svg className="w-4 h-4 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -57,7 +57,7 @@ export default function HorizontalFontPicker({
                     <button
                         type="button"
                         onClick={() => scroll('right')}
-                        className="p-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200"
+                        className="p-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-brand-primary-light dark:hover:border-brand-primary-hover hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200"
                         aria-label="Scroll right"
                     >
                         <svg className="w-4 h-4 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -84,15 +84,15 @@ export default function HorizontalFontPicker({
                                 className={`
                   group relative flex-shrink-0 w-40 p-3 rounded-xl transition-all duration-200 text-left border-2
                   ${isSelected
-                                        ? 'bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/30 dark:to-blue-900/30 border-indigo-500 dark:border-indigo-400 shadow-lg'
-                                        : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 hover:shadow-md'
+                                        ? 'bg-gradient-to-br from-brand-primary/5 to-brand-primary/5 dark:from-brand-primary-hover/30 dark:to-brand-primary-hover/30 border-brand-primary dark:border-brand-primary-light shadow-lg'
+                                        : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-700 hover:border-brand-primary-light dark:hover:border-brand-primary-hover hover:shadow-md'
                                     }
                 `}
                             >
                                 {/* Font name in its own typeface */}
                                 <div
                                     className={`text-sm font-semibold mb-1 transition-colors truncate ${isSelected
-                                        ? 'text-indigo-700 dark:text-indigo-300'
+                                        ? 'text-brand-primary-hover dark:text-brand-primary-light'
                                         : 'text-gray-900 dark:text-gray-100'
                                         } ${font.className}`}
                                     style={{ fontFamily: `var(${font.variable})` }}
@@ -102,7 +102,7 @@ export default function HorizontalFontPicker({
 
                                 {/* Category badge */}
                                 <div className={`text-[10px] uppercase font-medium tracking-wider ${isSelected
-                                    ? 'text-indigo-600 dark:text-indigo-400'
+                                    ? 'text-brand-primary-hover dark:text-brand-primary-light'
                                     : 'text-gray-500 dark:text-gray-400'
                                     }`}>
                                     {font.category}
@@ -110,7 +110,7 @@ export default function HorizontalFontPicker({
 
                                 {/* Selection indicator */}
                                 {isSelected && (
-                                    <div className="absolute top-2 right-2 w-4 h-4 bg-indigo-600 dark:bg-indigo-500 rounded-full flex items-center justify-center">
+                                    <div className="absolute top-2 right-2 w-4 h-4 bg-brand-primary-hover dark:bg-brand-primary rounded-full flex items-center justify-center">
                                         <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                                         </svg>

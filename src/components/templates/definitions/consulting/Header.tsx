@@ -19,7 +19,7 @@ export default function Header({ contact, colors }: HeaderProps) {
                         {contact.name}
                     </h1>
                     {contact.title && (
-                        <p className="text-lg text-slate-600 mb-2 font-medium">{contact.title}</p>
+                        <p className="text-lg text-gray-600 mb-2 font-medium">{contact.title}</p>
                     )}
                 </div>
                 {/* Profile Photo */}
@@ -34,7 +34,7 @@ export default function Header({ contact, colors }: HeaderProps) {
                 />
             </div>
 
-            <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700 border-t-2 pt-3" style={{ borderColor: colors.primary }}>
+            <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-700 border-t-2 pt-3" style={{ borderColor: colors.primary }}>
                 {contact.email && (
                     <a
                         href={`mailto:${contact.email}`}

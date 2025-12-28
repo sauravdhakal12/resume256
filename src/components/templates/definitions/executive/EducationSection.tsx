@@ -39,16 +39,16 @@ function EducationItem({ education: edu, colors, index = 0 }: EducationItemProps
 
     return (
         <div className={animProps.className} style={animProps.style}>
-            <h3 className="text-lg font-bold text-slate-900 leading-tight">
+            <h3 className="text-lg font-bold text-gray-900 leading-tight">
                 {edu.degree}
                 {edu.field && ` in ${edu.field}`}
             </h3>
             <div className="flex justify-between items-baseline mt-1">
                 <p className="font-bold" style={{ color: colors.accentText }}>{edu.institution}</p>
-                <p className="text-sm text-slate-600 font-bold whitespace-nowrap ml-4">{edu.startDate} - {edu.endDate}</p>
+                <p className="text-sm text-gray-600 font-bold whitespace-nowrap ml-4">{edu.startDate} - {edu.endDate}</p>
             </div>
-            {edu.location && <p className="text-sm text-slate-600 mt-0.5">{edu.location}</p>}
-            {edu.gpa && <p className="text-sm text-slate-700 mt-2 font-normal">GPA: {edu.gpa}</p>}
+            {edu.location && <p className="text-sm text-gray-600 mt-0.5">{edu.location}</p>}
+            {edu.gpa && <p className="text-sm text-gray-700 mt-2 font-normal">GPA: {edu.gpa}</p>}
             <EducationAchievements achievements={edu.achievements} colors={colors} />
         </div>
     );
@@ -63,7 +63,7 @@ function EducationAchievements({ achievements, colors }: EducationAchievementsPr
     if (!achievements || achievements.length === 0) return null;
 
     return (
-        <ul className="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed">
+        <ul className="mt-3 space-y-2 text-sm text-gray-700 leading-relaxed">
             {achievements.map((achievement, idx) => (
                 <li key={idx} className="flex items-start leading-relaxed">
                     <span className="mr-2 flex-shrink-0 leading-relaxed" style={{ color: colors.primaryDark }}>▸</span>

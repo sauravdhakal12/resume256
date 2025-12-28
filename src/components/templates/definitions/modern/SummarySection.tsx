@@ -15,10 +15,10 @@ export default function SummarySection({ summary, colors }: SummarySectionProps)
                 WebkitPrintColorAdjust: 'exact',
                 backgroundClip: 'padding-box'
             }}>
-            <h2 className="text-2xl font-bold text-slate-800 mb-4">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">
                 Professional Summary
             </h2>
-            <p className="text-slate-700 leading-relaxed text-[15px]">{summary}</p>
+            <p className="text-gray-700 leading-relaxed text-[15px]">{summary}</p>
         </section>
     );
 }

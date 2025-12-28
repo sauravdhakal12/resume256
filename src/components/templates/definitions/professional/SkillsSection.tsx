@@ -51,8 +51,8 @@ function SkillCategory({ label, skills }: SkillCategoryProps) {
 
   return (
     <div className="flex">
-      <span className="font-bold text-slate-800 min-w-[110px]">{label}:</span>
-      <span className="text-slate-700 leading-relaxed">{skills.join(' • ')}</span>
+      <span className="font-bold text-gray-800 min-w-[110px]">{label}:</span>
+      <span className="text-gray-700 leading-relaxed">{skills.join(' • ')}</span>
     </div>
   );
 }

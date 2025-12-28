@@ -100,7 +100,7 @@ export default function VideoModal({ videoUrl, isOpen, onClose }: VideoModalProp
                                         href={videoUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-600 hover:underline"
+                                        className="text-brand-primary-hover hover:underline"
                                     >
                                         Open in new tab
                                     </a>

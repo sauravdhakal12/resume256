@@ -7,18 +7,18 @@ interface HeaderProps {
 
 export default function Header({ contact }: HeaderProps) {
     return (
-        <header className="border-b-[3px] border-slate-900 pb-4 mb-5">
+        <header className="border-b-[3px] border-gray-900 pb-4 mb-5">
             <div className="flex justify-between items-start">
                 <div>
-                    <h1 className="text-[2rem] font-bold text-slate-900 tracking-tight leading-tight">{contact.name}</h1>
+                    <h1 className="text-[2rem] font-bold text-gray-900 tracking-tight leading-tight">{contact.name}</h1>
                     {contact.title && (
-                        <p className="text-sm text-slate-600 mt-1 font-medium">{contact.title}</p>
+                        <p className="text-sm text-gray-600 mt-1 font-medium">{contact.title}</p>
                     )}
                 </div>
-                <div className="text-right text-xs text-slate-600 space-y-1 leading-relaxed">
+                <div className="text-right text-xs text-gray-600 space-y-1 leading-relaxed">
                     {contact.email && (
                         <div>
-                            <a href={`mailto:${contact.email}`} className="hover:text-slate-900 transition-colors font-normal">
+                            <a href={`mailto:${contact.email}`} className="hover:text-gray-900 transition-colors font-normal">
                                 {contact.email}
                             </a>
                         </div>
@@ -27,17 +27,17 @@ export default function Header({ contact }: HeaderProps) {
                     {contact.location && <div className="font-normal">{contact.location}</div>}
                     <div className="flex gap-2.5 justify-end mt-1.5">
                         {contact.linkedin && (
-                            <a href={normalizeUrl(contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-bold">
+                            <a href={normalizeUrl(contact.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 transition-colors font-bold">
                                 {formatUrlForDisplay(contact.linkedin)}
                             </a>
                         )}
                         {contact.github && (
-                            <a href={normalizeUrl(contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-bold">
+                            <a href={normalizeUrl(contact.github)} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 transition-colors font-bold">
                                 {formatUrlForDisplay(contact.github)}
                             </a>
                         )}
                         {contact.website && (
-                            <a href={normalizeUrl(contact.website)} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors font-bold">
+                            <a href={normalizeUrl(contact.website)} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 transition-colors font-bold">
                                 {formatUrlForDisplay(contact.website)}
                             </a>
                         )}

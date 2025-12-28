@@ -11,9 +11,9 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
     if (!hasSkills) return null;
 
     return (
-        <section className="bg-slate-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent2 }}>
+        <section className="bg-gray-900 border-2 rounded-xl p-7 mb-8 shadow-lg" style={{ borderColor: colors.accent2 }}>
             <div className="mb-5 font-bold" style={{ color: colors.accent2Dark || colors.accent2 }}>
-                <span className="text-slate-500">$</span> ls -la ./skills/
+                <span className="text-gray-500">$</span> ls -la ./skills/
             </div>
             <div className="ml-4 space-y-4 text-sm">
                 {skills.technical && skills.technical.length > 0 && (

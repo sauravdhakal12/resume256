@@ -22,7 +22,7 @@ export default function SummarySection({ summary, colors }: SummarySectionProps)
       style={sectionAnim.style}
     >
       <SectionHeading title="Professional Summary" colors={colors} />
-      <p className="text-slate-700 leading-relaxed text-[15px]">{summary}</p>
+      <p className="text-gray-700 leading-relaxed text-[15px]">{summary}</p>
     </section>
   );
 }

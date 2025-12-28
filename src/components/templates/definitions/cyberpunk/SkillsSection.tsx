@@ -11,7 +11,7 @@ export default function SkillsSection({ skills, colors }: SkillsSectionProps) {
     if (!hasSkills) return null;
 
     return (
-        <section className="bg-slate-900 border-l-4 p-7 mb-8"
+        <section className="bg-gray-900 border-l-4 p-7 mb-8"
             style={{
                 borderColor: colors.accent2,
                 boxShadow: `0 10px 15px ${colors.accent2}1A, 0 4px 6px ${colors.accent2}0D`,

@@ -32,15 +32,15 @@ function EducationItem({ education: edu }: EducationItemProps) {
         <div>
             <div className="flex justify-between items-start">
                 <div>
-                    <h3 className="font-bold text-slate-900">{edu.degree}</h3>
-                    <p className="text-slate-700">{edu.institution}</p>
+                    <h3 className="font-bold text-gray-900">{edu.degree}</h3>
+                    <p className="text-gray-700">{edu.institution}</p>
                 </div>
-                <div className="text-right text-sm text-slate-600">
+                <div className="text-right text-sm text-gray-600">
                     {edu.startDate} {edu.endDate ? `- ${edu.endDate}` : ''}
                 </div>
             </div>
-            {edu.field && <p className="text-sm text-slate-600">{edu.field}</p>}
-            {edu.gpa && <p className="text-sm text-slate-600">GPA: {edu.gpa}</p>}
+            {edu.field && <p className="text-sm text-gray-600">{edu.field}</p>}
+            {edu.gpa && <p className="text-sm text-gray-600">GPA: {edu.gpa}</p>}
         </div>
     );
 }

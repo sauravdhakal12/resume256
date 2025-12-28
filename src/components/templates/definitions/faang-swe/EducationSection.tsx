@@ -15,14 +15,14 @@ export default function EducationSection({ education }: EducationSectionProps) {
                 {education.map((edu) => (
                     <div key={edu.id}>
                         <div className="flex justify-between items-baseline">
-                            <h3 className="font-bold text-slate-900">{edu.degree}</h3>
-                            <span className="text-sm text-slate-600">
+                            <h3 className="font-bold text-gray-900">{edu.degree}</h3>
+                            <span className="text-sm text-gray-600">
                                 {edu.startDate} {edu.endDate ? `- ${edu.endDate}` : ''}
                             </span>
                         </div>
-                        <p className="text-slate-700">{edu.institution}</p>
-                        {edu.field && <p className="text-sm text-slate-600">{edu.field}</p>}
-                        {edu.gpa && <p className="text-sm text-slate-600">GPA: {edu.gpa}</p>}
+                        <p className="text-gray-700">{edu.institution}</p>
+                        {edu.field && <p className="text-sm text-gray-600">{edu.field}</p>}
+                        {edu.gpa && <p className="text-sm text-gray-600">GPA: {edu.gpa}</p>}
                     </div>
                 ))}
             </div>
