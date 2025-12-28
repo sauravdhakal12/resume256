@@ -291,10 +291,7 @@ export function getFontById(id: FontId): FontConfig {
     return fontRegistry[id];
 }
 
-// Helper to get fonts by category
-export function getFontsByCategory(category: FontCategory): FontConfig[] {
-    return getAllFonts().filter(font => font.category === category);
-}
+
 
 // Helper to get all font class names (for applying to root)
 export function getAllFontClassNames(): string {

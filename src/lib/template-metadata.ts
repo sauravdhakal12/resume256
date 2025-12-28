@@ -236,45 +236,7 @@ export function getTemplatePhotoConfig(theme: ResumeTheme): PhotoConfig | undefi
   return metadata?.supportsProfilePhoto ? metadata.photoConfig : undefined;
 }
 
-/**
- * Get all templates that support profile photos
- */
-export function getTemplatesWithPhotoSupport(): TemplateMetadata[] {
-  return TEMPLATE_METADATA.filter(t => t.supportsProfilePhoto);
-}
 
-/**
- * Get all unique industries across all templates
- */
-export function getAllIndustries(): string[] {
-  const industries = new Set<string>();
-  TEMPLATE_METADATA.forEach(template => {
-    template.industries.forEach(industry => industries.add(industry));
-  });
-  return Array.from(industries).sort();
-}
-
-/**
- * Filter templates by industry
- */
-export function filterTemplatesByIndustry(industry: string): TemplateMetadata[] {
-  return TEMPLATE_METADATA.filter(template =>
-    template.industries.some(i => i.toLowerCase().includes(industry.toLowerCase()))
-  );
-}
-
-/**
- * Get templates sorted by relevance for an industry
- */
-export function getTemplatesForIndustry(industry: string): TemplateMetadata[] {
-  const filtered = filterTemplatesByIndustry(industry);
-  // Sort by number of matching industries (more specific matches first)
-  return filtered.sort((a, b) => {
-    const aMatches = a.industries.filter(i => i.toLowerCase().includes(industry.toLowerCase())).length;
-    const bMatches = b.industries.filter(i => i.toLowerCase().includes(industry.toLowerCase())).length;
-    return bMatches - aMatches;
-  });
-}
 
 /**
  * Templates that support animations

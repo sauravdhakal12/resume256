@@ -33,20 +33,7 @@ export function getVideoPlatform(url: string): VideoPlatform {
     return 'unknown';
 }
 
-/**
- * Validates if a URL is a supported video URL
- */
-export function isValidVideoUrl(url: string): boolean {
-    if (!url) return false;
 
-    try {
-        const urlObj = new URL(url);
-        const platform = getVideoPlatform(url);
-        return platform !== 'unknown';
-    } catch {
-        return false;
-    }
-}
 
 /**
  * Converts various video URLs to embeddable format
@@ -110,26 +97,4 @@ export function getVideoEmbedUrl(url: string): string | null {
     }
 }
 
-/**
- * Formats a video URL for display (removes protocol and www)
- */
-export function formatVideoUrlForDisplay(url: string): string {
-    if (!url) return '';
 
-    try {
-        const urlObj = new URL(url);
-        let displayUrl = urlObj.hostname + urlObj.pathname;
-
-        // Remove www.
-        displayUrl = displayUrl.replace(/^www\./, '');
-
-        // Truncate if too long
-        if (displayUrl.length > 40) {
-            displayUrl = displayUrl.slice(0, 37) + '...';
-        }
-
-        return displayUrl;
-    } catch {
-        return url;
-    }
-}
