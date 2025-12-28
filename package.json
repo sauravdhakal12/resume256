@@ -21,7 +21,7 @@
     "@upstash/redis": "^1.35.7",
     "@vercel/analytics": "^1.5.0",
     "@vercel/postgres": "^0.10.0",
-    "lucide-react": "^0.554.0",
+    "lucide-react": "^0.556.0",
     "nanoid": "^5.1.6",
     "next": "^16.1.1",
     "pdf2json": "^4.0.0",
