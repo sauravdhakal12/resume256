@@ -2,22 +2,22 @@
 
 import { useParams } from 'next/navigation';
 import { useState, useEffect, useMemo } from 'react';
-import ResumeEditor from '@/components/resume/editor/ResumeEditor';
-import ColorSchemePicker from '@/components/resume/editor/customization/ColorSchemePicker';
-import TemplateSelector from '@/components/resume/templates/components/TemplateSelector';
-import SectionNavigation from '@/components/resume/editor/SectionNavigation';
+import ResumeEditor from '@/features/resume/components/editor/ResumeEditor';
+import ColorSchemePicker from '@/features/resume/components/customization/ColorSchemePicker';
+import TemplateSelector from '@/features/resume/components/templates/components/TemplateSelector';
+import SectionNavigation from '@/features/resume/components/editor/navigation/SectionNavigation';
 import { ResumeContent, ResumeTheme, Experience, Education, Project } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/ui/feedback/ToastContainer';
-import { useResumeEditor } from '@/lib/hooks/dashboard/use-resume-editor';
+import { useToast } from '@/components/ui/notifications/ToastContainer';
+import { useResumeEditor } from '@/features/dashboard/hooks/use-resume-editor';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { useDirtyTracking } from '@/lib/hooks/common/use-dirty-tracking';
-import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
+import { useDashboardState } from '@/features/dashboard/context/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
-import Loading from '@/components/ui/feedback/Loading';
-import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
-import { TEMPLATES_WITH_ANIMATION_SUPPORT } from '@/lib/template-metadata';
+import Loading from '@/components/ui/loaders/Loading';
+import { TEMPLATE_COLOR_CONFIGS } from '@/features/resume/schemes/resume-colors';
+import { TEMPLATES_WITH_ANIMATION_SUPPORT } from '@/features/resume/utils/template-metadata';
 import { v4 as uuidv4 } from 'uuid';
 
 export default function EditResumePage() {

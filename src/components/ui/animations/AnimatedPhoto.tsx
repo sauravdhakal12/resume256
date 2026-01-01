@@ -1,8 +1,8 @@
 'use client';
 
-import ProfilePhotoDisplay from '@/components/resume/templates/ProfilePhotoDisplay';
+import ProfilePhotoDisplay from '@/features/resume/components/templates/ProfilePhotoDisplay';
 import { ProfilePhoto } from '@/lib/types';
-import { PhotoConfig } from '@/lib/template-metadata';
+import { PhotoConfig } from '@/features/resume/utils/template-metadata';
 
 interface AnimatedPhotoProps {
   photo?: ProfilePhoto;

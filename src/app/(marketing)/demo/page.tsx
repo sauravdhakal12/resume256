@@ -2,19 +2,19 @@
 
 import React, { useCallback, useState, useEffect, Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { getRandomDemoContentForTemplate, getPersonaDisplayName, type DemoPersona } from '@/lib/demo-personas';
-import Loading from '@/components/ui/feedback/Loading';
-import HorizontalColorSchemePicker from '@/components/resume/editor/customization/HorizontalColorSchemePicker';
-import HorizontalFontPicker from '@/components/resume/editor/customization/HorizontalFontPicker';
-import { TEMPLATE_COLOR_CONFIGS } from '@/lib/resume-colors';
-import { TEMPLATE_METADATA } from '@/lib/template-metadata';
-import { getTemplateComponent } from '@/lib/template-registry';
+import { getRandomDemoContentForTemplate, getPersonaDisplayName, type DemoPersona } from '@/features/resume/data/demo-personas';
+import Loading from '@/components/ui/loaders/Loading';
+import HorizontalColorSchemePicker from '@/features/resume/components/customization/HorizontalColorSchemePicker';
+import HorizontalFontPicker from '@/features/resume/components/customization/HorizontalFontPicker';
+import { TEMPLATE_COLOR_CONFIGS } from '@/features/resume/schemes/resume-colors';
+import { TEMPLATE_METADATA } from '@/features/resume/utils/template-metadata';
+import { getTemplateComponent } from '@/features/resume/utils/template-registry';
 import { ResumeTheme, ResumeContent } from '@/lib/types';
-import { NavigationHeader } from '@/components/marketing';
-import TemplatePreviewGrid from '@/components/resume/templates/components/TemplatePreviewGrid';
-import TemplateInfoPanel from '@/components/resume/templates/components/TemplateInfoPanel';
+import { NavigationHeader } from '@/features/marketing/components';
+import TemplatePreviewGrid from '@/features/resume/components/templates/components/TemplatePreviewGrid';
+import TemplateInfoPanel from '@/features/resume/components/templates/components/TemplateInfoPanel';
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
-import { MobileNotSupported } from '@/components/dashboard';
+import { MobileNotSupported } from '@/features/dashboard/components';
 import { getFontById, type FontId, getAllFontClassNames } from '@/lib/fonts';
 
 function DemoFloatingControls({ selectedTheme, colorScheme, selectedFont, currentPersona }: { selectedTheme: ResumeTheme; colorScheme: string; selectedFont: string; currentPersona?: DemoPersona }) {

@@ -4,7 +4,7 @@ import { ResumeDatabase } from '@/lib/db/client';
 import {
   MAX_ENCRYPTED_TITLE_SIZE,
   MAX_ENCRYPTED_CONTENT_SIZE,
-} from '@/lib/validation/constants';
+} from '@/features/resume/validation/constants';
 import { resumeRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 
 // POST /api/resumes/[id]/toggle-shareable - Toggle shareable flag and re-encrypt (with owner verification)

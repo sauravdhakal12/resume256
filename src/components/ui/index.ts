@@ -23,15 +23,19 @@ export { Tabs } from './primitives/Tabs';
 export type { TabsProps, TabItem } from './primitives/Tabs';
 export type { Size, ButtonVariant, BadgeVariant, BadgeStyle, CardVariant, CardPadding, GridColumns } from './primitives/types';
 
-// Feedback
-export { default as Toast } from './feedback/Toast';
-export { ToastProvider, useToast } from './feedback/ToastContainer';
-export { default as Loading } from './feedback/Loading';
-export { ResumeLoadingState } from './feedback/ResumeLoadingState';
+// Loaders
+export { default as Loading } from './loaders/Loading';
+export { ResumeLoadingState } from './loaders/ResumeLoadingState';
+
+// Notifications
+export { default as Toast } from './notifications/Toast';
+export { ToastProvider, useToast } from './notifications/ToastContainer';
 
 // Forms
 export { default as DatePicker } from './forms/DatePicker';
-export { default as DownloadButton } from './forms/DownloadButton';
+
+// Primitives - Action Buttons
+export { default as DownloadButton } from './primitives/DownloadButton';
 
 // Overlays
 export { default as VideoModal } from './overlays/VideoModal';

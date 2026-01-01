@@ -3,12 +3,12 @@
 import React, { useState, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui';
-import { TEMPLATE_METADATA } from '@/lib/template-metadata';
+import { TEMPLATE_METADATA } from '@/features/resume/utils/template-metadata';
 import { ResumeTheme } from '@/lib/types';
-import TemplateSelector from '@/components/resume/templates/components/TemplateSelector';
-import { getTemplateComponent } from '@/lib/template-registry';
-import { getDemoContentForTemplate } from '@/lib/demo-personas';
-import Loading from '@/components/ui/feedback/Loading';
+import TemplateSelector from '@/features/resume/components/templates/components/TemplateSelector';
+import { getTemplateComponent } from '@/features/resume/utils/template-registry';
+import { getDemoContentForTemplate } from '@/features/resume/data/demo-personas';
+import Loading from '@/components/ui/loaders/Loading';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 type Scope = 'template' | 'general';

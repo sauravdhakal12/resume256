@@ -8,9 +8,9 @@ import { useResumeViewer } from '@/lib/hooks/resume-viewer/use-resume-viewer';
 import { usePdfDownload } from '@/lib/hooks/common/use-pdf-download';
 import { Suspense, useState, useEffect } from 'react';
 import React from 'react';
-import { getTemplateComponent } from '@/lib/template-registry';
-import { ResumeLoadingState } from '@/components/ui/feedback/ResumeLoadingState';
-import DownloadButton from '@/components/ui/forms/DownloadButton';
+import { getTemplateComponent } from '@/features/resume/utils/template-registry';
+import { ResumeLoadingState } from '@/components/ui/loaders/ResumeLoadingState';
+import DownloadButton from '@/components/ui/primitives/DownloadButton';
 
 export default function PublicResumePage() {
   const params = useParams();

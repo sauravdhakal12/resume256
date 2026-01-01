@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { parseJsonFile } from '@/lib/json-export-import';
+import { parseJsonFile } from '@/features/resume/utils/json-export-import';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/ui/feedback/ToastContainer';
-import EncryptionKeySetup from '@/components/resume/security/EncryptionKeySetup';
+import { useToast } from '@/components/ui/notifications/ToastContainer';
+import EncryptionKeySetup from '@/features/resume/components/security/EncryptionKeySetup';
 
 export default function ImportJsonPage() {
   const router = useRouter();

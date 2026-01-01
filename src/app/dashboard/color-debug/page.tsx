@@ -2,9 +2,9 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { validateAllColorSchemes, type ContrastCheck } from '@/lib/resume-colors';
+import { validateAllColorSchemes, type ContrastCheck } from '@/features/resume/schemes/resume-colors';
 import { copyToClipboard } from '@/lib/utils/clipboard';
-import { ALL_TEMPLATES } from '@/lib/template-registry';
+import { ALL_TEMPLATES } from '@/features/resume/utils/template-registry';
 import { Feature, isFeatureEnabled, getFeatureStatusMessage } from '@/lib/config/features';
 import { AlertCircle } from 'lucide-react';
 

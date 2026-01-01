@@ -2,25 +2,25 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
-import ProfessionalTemplate from '@/components/resume/templates/definitions/ProfessionalTemplate';
-import ModernTemplate from '@/components/resume/templates/definitions/ModernTemplate';
-import MinimalTemplate from '@/components/resume/templates/definitions/MinimalTemplate';
-import CreativeTemplate from '@/components/resume/templates/definitions/CreativeTemplate';
-import ExecutiveTemplate from '@/components/resume/templates/definitions/ExecutiveTemplate';
-import TechnicalTemplate from '@/components/resume/templates/definitions/TechnicalTemplate';
-import CompactTemplate from '@/components/resume/templates/definitions/CompactTemplate';
-import CyberpunkTemplate from '@/components/resume/templates/definitions/CyberpunkTemplate';
-import CorporateTemplate from '@/components/resume/templates/definitions/CorporateTemplate';
-import ConsultingTemplate from '@/components/resume/templates/definitions/ConsultingTemplate';
-import AcademicTemplate from '@/components/resume/templates/definitions/AcademicTemplate';
-import ClassicATSTemplate from '@/components/resume/templates/definitions/ClassicATSTemplate';
-import SidebarProTemplate from '@/components/resume/templates/definitions/SidebarProTemplate';
-import LeadershipFocusedTemplate from '@/components/resume/templates/definitions/LeadershipFocusedTemplate';
-import FAANGSWETemplate from '@/components/resume/templates/definitions/FAANGSWETemplate';
-import ATSOptimizedTemplate from '@/components/resume/templates/definitions/ATSOptimizedTemplate';
-import HybridATSTemplate from '@/components/resume/templates/definitions/HybridATSTemplate';
-import MetricsTemplate from '@/components/resume/templates/definitions/MetricsTemplate';
-import SimpleATSTemplate from '@/components/resume/templates/definitions/SimpleATSTemplate';
+import ProfessionalTemplate from '@/features/resume/components/templates/definitions/ProfessionalTemplate';
+import ModernTemplate from '@/features/resume/components/templates/definitions/ModernTemplate';
+import MinimalTemplate from '@/features/resume/components/templates/definitions/MinimalTemplate';
+import CreativeTemplate from '@/features/resume/components/templates/definitions/CreativeTemplate';
+import ExecutiveTemplate from '@/features/resume/components/templates/definitions/ExecutiveTemplate';
+import TechnicalTemplate from '@/features/resume/components/templates/definitions/TechnicalTemplate';
+import CompactTemplate from '@/features/resume/components/templates/definitions/CompactTemplate';
+import CyberpunkTemplate from '@/features/resume/components/templates/definitions/CyberpunkTemplate';
+import CorporateTemplate from '@/features/resume/components/templates/definitions/CorporateTemplate';
+import ConsultingTemplate from '@/features/resume/components/templates/definitions/ConsultingTemplate';
+import AcademicTemplate from '@/features/resume/components/templates/definitions/AcademicTemplate';
+import ClassicATSTemplate from '@/features/resume/components/templates/definitions/ClassicATSTemplate';
+import SidebarProTemplate from '@/features/resume/components/templates/definitions/SidebarProTemplate';
+import LeadershipFocusedTemplate from '@/features/resume/components/templates/definitions/LeadershipFocusedTemplate';
+import FAANGSWETemplate from '@/features/resume/components/templates/definitions/FAANGSWETemplate';
+import ATSOptimizedTemplate from '@/features/resume/components/templates/definitions/ATSOptimizedTemplate';
+import HybridATSTemplate from '@/features/resume/components/templates/definitions/HybridATSTemplate';
+import MetricsTemplate from '@/features/resume/components/templates/definitions/MetricsTemplate';
+import SimpleATSTemplate from '@/features/resume/components/templates/definitions/SimpleATSTemplate';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 
 interface ResumeData {

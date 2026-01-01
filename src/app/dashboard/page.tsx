@@ -4,17 +4,17 @@ import React, { useEffect, useMemo, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import ShareLinksModal from '@/components/resume/sharing/ShareLinksModal';
-import EncryptionKeySetup from '@/components/resume/security/EncryptionKeySetup';
-import { DashboardHeader } from '@/components/dashboard';
-import { DashboardTabs } from '@/components/dashboard';
-import { ResumeCard } from '@/components/dashboard';
-import { EmptyResumeState } from '@/components/dashboard';
-import Loading from '@/components/ui/feedback/Loading';
-import { useDashboardActions } from '@/lib/hooks/dashboard/use-dashboard-actions';
-import { useShareLinks } from '@/lib/hooks/dashboard/use-share-links';
-import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
-import { createResume256Json, downloadJson } from '@/lib/json-export-import';
+import ShareLinksModal from '@/features/resume/components/sharing/ShareLinksModal';
+import EncryptionKeySetup from '@/features/resume/components/security/EncryptionKeySetup';
+import { DashboardHeader } from '@/features/dashboard/components';
+import { DashboardTabs } from '@/features/dashboard/components';
+import { ResumeCard } from '@/features/dashboard/components';
+import { EmptyResumeState } from '@/features/dashboard/components';
+import Loading from '@/components/ui/loaders/Loading';
+import { useDashboardActions } from '@/features/dashboard/hooks/use-dashboard-actions';
+import { useShareLinks } from '@/features/dashboard/hooks/use-share-links';
+import { useDashboardState } from '@/features/dashboard/context/dashboard-state-context';
+import { createResume256Json, downloadJson } from '@/features/resume/utils/json-export-import';
 import { ResumeContent } from '@/lib/types';
 
 export default function AdminDashboard() {

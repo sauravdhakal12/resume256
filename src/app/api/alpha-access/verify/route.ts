@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@vercel/postgres';
 import { Resend } from 'resend';
-import AlphaAccessNotificationEmail from '@/components/email/AlphaAccessNotificationEmail';
+import { AlphaAccessNotificationEmail } from '@/features/alpha-access';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 

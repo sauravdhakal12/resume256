@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@vercel/postgres';
 import crypto from 'crypto';
 import { Resend } from 'resend';
-import AlphaAccessVerificationEmail from '@/components/email/AlphaAccessVerificationEmail';
+import { AlphaAccessVerificationEmail } from '@/features/alpha-access';
 import { Feature, isFeatureEnabled, checkFeatureAccess } from '@/lib/config/features';
 import { accessRequestRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 

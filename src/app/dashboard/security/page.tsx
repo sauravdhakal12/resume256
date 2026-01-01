@@ -1,9 +1,9 @@
 'use client';
 
 import { useEncryption } from '@/lib/crypto/encryption-context';
-import { useToast } from '@/components/ui/feedback/ToastContainer';
-import { useSecurityActions } from '@/lib/hooks/dashboard/use-security-actions';
-import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
+import { useToast } from '@/components/ui/notifications/ToastContainer';
+import { useSecurityActions } from '@/features/dashboard/hooks/use-security-actions';
+import { useDashboardState } from '@/features/dashboard/context/dashboard-state-context';
 
 export default function SecuritySettingsPage() {
   const { encryptionKey, refreshKeyStatus, userPassword, userId } = useEncryption();

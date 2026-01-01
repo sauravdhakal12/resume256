@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { StackHandler } from "@stackframe/stack";
 import { stackServerApp } from "@/stack";
-import Loading from "@/components/ui/feedback/Loading";
+import Loading from "@/components/ui/loaders/Loading";
 import { Feature, isFeatureEnabled } from "@/lib/config/features";
 
 interface HandlerProps {

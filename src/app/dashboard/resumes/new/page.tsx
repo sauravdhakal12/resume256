@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import ResumeWizard from '@/components/resume/wizard/ResumeWizard';
+import ResumeWizard from '@/features/resume/components/wizard/ResumeWizard';
 import { ResumeContent, ResumeTheme } from '@/lib/types';
 import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
-import { useToast } from '@/components/ui/feedback/ToastContainer';
-import { useDashboardState } from '@/lib/contexts/dashboard-state-context';
+import { useToast } from '@/components/ui/notifications/ToastContainer';
+import { useDashboardState } from '@/features/dashboard/context/dashboard-state-context';
 import { Button, Input } from '@/components/ui';
 
 export default function NewResumePage() {

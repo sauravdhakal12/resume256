@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import FeedbackNotificationEmail from '@/components/email/FeedbackNotificationEmail';
+import { FeedbackNotificationEmail } from '@/features/feedback';
 import { stackServerApp } from '@/stack';
 import { feedbackRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 

@@ -5,7 +5,7 @@ import { UpdateResumeRequest } from '@/lib/types';
 import {
   MAX_ENCRYPTED_TITLE_SIZE,
   MAX_ENCRYPTED_CONTENT_SIZE,
-} from '@/lib/validation/constants';
+} from '@/features/resume/validation/constants';
 import { resumeRateLimit, getClientIdentifier, formatRateLimitError } from '@/lib/rate-limit';
 
 // GET /api/resumes/[id] - Get a specific resume (with owner verification)
