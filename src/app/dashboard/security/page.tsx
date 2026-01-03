@@ -119,9 +119,7 @@ export default function SecuritySettingsPage() {
       <div className="relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-danger/20 dark:border-danger-hover p-8 overflow-hidden">
         {/* Decorative corner accent */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-danger/10 to-brand-quaternary/10 rounded-bl-full"></div>
-
         <h2 className="relative text-2xl font-bold text-danger-hover dark:text-danger mb-4">Danger Zone</h2>
-
 
 
         {/* Delete Encryption Key Section */}
@@ -330,4 +328,3 @@ export default function SecuritySettingsPage() {
     </div>
   );
 }
-

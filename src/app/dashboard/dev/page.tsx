@@ -46,15 +46,15 @@ export default function DevDashboardPage() {
   const loadFeatureStatus = async () => {
     setIsLoading(true);
     setError(null);
-    
+
     try {
       // Fetch feature health from server-side API
       const response = await fetch('/api/features/health');
-      
+
       if (!response.ok) {
         throw new Error(`Failed to fetch feature health: ${response.statusText}`);
       }
-      
+
       const data = await response.json();
       setFeatures(data.features);
     } catch (err) {
@@ -71,7 +71,7 @@ export default function DevDashboardPage() {
   const detectEnvironment = () => {
     const isLocal = isLocalEnvironment();
     const isProd = isProductionEnvironment();
-    
+
     if (isProd) {
       setEnvironment('Production');
     } else if (isLocal) {
@@ -205,11 +205,10 @@ export default function DevDashboardPage() {
                       )}
                     </p>
                   </div>
-                  <span className={`px-3 py-1 rounded text-xs font-normal ${
-                    feature.healthy
+                  <span className={`px-3 py-1 rounded text-xs font-normal ${feature.healthy
                       ? 'bg-success/5 dark:bg-success-hover/20 text-success-hover dark:text-success'
                       : 'bg-danger/5 dark:bg-danger-hover/20 text-danger-hover dark:text-danger'
-                  }`}>
+                    }`}>
                     {feature.healthy ? '✓ Healthy' : '✗ Unhealthy'}
                   </span>
                 </button>
@@ -283,5 +282,3 @@ export default function DevDashboardPage() {
     </div>
   );
 }
-
-

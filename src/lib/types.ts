@@ -124,25 +124,7 @@ export interface UpdateResumeRequest {
   animationEnabled?: boolean;
 }
 
-export interface ResumeListItem {
-  id: string;
-  owner_id: string; // Unique identifier of the resume owner (GitHub user ID or UUID for email auth)
-  title: string; // Base64 encrypted ciphertext
-  title_iv: string; // IV for encrypted title
-  content: string; // Base64 encrypted ciphertext
-  content_iv: string; // IV for encrypted content
-  created_at: Date;
-  updated_at: Date;
-  is_archived: boolean;
-  is_public: boolean;
-  private_token: string;
-  parent_resume_id: string | null;
-  theme: ResumeTheme;
-  color_scheme: string | null; // Color scheme ID for templates that support customization
-  animation_enabled: boolean; // Whether animations are enabled for this resume preview
-  is_shareable: boolean; // Whether resume uses per-resume encryption key
-  view_count: number; // Number of times the resume has been viewed
-}
+export type ResumeListItem = Resume;
 
 // Share link types
 export interface ShareLink {
@@ -162,4 +144,3 @@ export interface ThemeConfig {
   primaryColor: string;
   fontFamily: string;
 }
-

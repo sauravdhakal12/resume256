@@ -12,8 +12,6 @@ function VerifyAccessContent() {
   const [message, setMessage] = useState('');
   const [userName, setUserName] = useState('');
 
-
-
   useEffect(() => {
     const token = searchParams.get('token');
 
@@ -50,13 +48,8 @@ function VerifyAccessContent() {
 
   return (
     <div className="min-h-screen bg-background">
-
-
       <div className="relative max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        {/* Card with glow effect - matching landing page */}
         <div className="relative">
-
-
           <div className="relative bg-surface rounded-xl shadow-xl p-8 sm:p-12 border border-border">
             {state === 'verifying' && (
               <div className="text-center py-8">
@@ -146,8 +139,6 @@ function VerifyAccessContent() {
                 </div>
               </div>
             )}
-
-
           </div>
         </div>
       </div>

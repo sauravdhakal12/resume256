@@ -30,7 +30,7 @@ export default function UnauthorizedPage() {
           Your GitHub account is not authorized to access this admin panel.
           This resume management system is restricted to specific users only.
         </p>
-        
+
         <div className="space-y-3">
           <Button
             variant="primary"
@@ -50,7 +50,7 @@ export default function UnauthorizedPage() {
             Try Different Account
           </Button>
         </div>
-        
+
         <p className="mt-6 text-sm text-muted">
           If you believe this is an error, please contact the system administrator.
         </p>
@@ -58,4 +58,3 @@ export default function UnauthorizedPage() {
     </div>
   );
 }
-

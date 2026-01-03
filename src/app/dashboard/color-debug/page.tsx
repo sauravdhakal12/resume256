@@ -48,7 +48,7 @@ export default function ColorDebugPage() {
     );
   }
 
-  // Generate AI-friendly debug text for all templates
+  // Generate friendly debug text for all templates
   const generateDebugText = () => {
     let debugText = `# Color Contrast Report - All Templates\n\n`;
 
@@ -575,4 +575,3 @@ function Badge({ label, passed, tooltip }: { label: string; passed: boolean; too
     </span>
   );
 }
-

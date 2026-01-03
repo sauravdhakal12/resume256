@@ -388,14 +388,6 @@ export function withFeatureFlag(
 // ============================================================================
 
 /**
- * React hook-friendly feature check (for use in client components)
- * Note: Must be used in client components with 'use client' directive
- */
-export function useFeature(feature: Feature): boolean {
-  return isFeatureEnabled(feature);
-}
-
-/**
  * Get user-friendly feature status message
  */
 export function getFeatureStatusMessage(feature: Feature): string {

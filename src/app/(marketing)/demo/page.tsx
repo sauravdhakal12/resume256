@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState, useEffect, Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { getRandomDemoContentForTemplate, getPersonaDisplayName, type DemoPersona } from '@/features/resume/data/demo-personas';
+import { getRandomDemoContentForTemplate, type DemoPersona } from '@/features/resume/data/demo-personas';
 import Loading from '@/components/ui/loaders/Loading';
 import HorizontalColorSchemePicker from '@/features/resume/components/customization/HorizontalColorSchemePicker';
 import HorizontalFontPicker from '@/features/resume/components/customization/HorizontalFontPicker';
@@ -12,7 +12,6 @@ import { getTemplateComponent } from '@/features/resume/utils/template-registry'
 import { ResumeTheme, ResumeContent } from '@/lib/types';
 import { NavigationHeader } from '@/features/marketing/components';
 import TemplatePreviewGrid from '@/features/resume/components/templates/components/TemplatePreviewGrid';
-import TemplateInfoPanel from '@/features/resume/components/templates/components/TemplateInfoPanel';
 import { Feature, isFeatureEnabled } from '@/lib/config/features';
 import { MobileNotSupported } from '@/features/dashboard/components';
 import { getFontById, type FontId, getAllFontClassNames } from '@/lib/fonts';

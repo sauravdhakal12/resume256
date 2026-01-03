@@ -249,4 +249,3 @@ export default async function AccountStatusPage() {
     </div>
   );
 }
-
