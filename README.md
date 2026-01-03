@@ -1,5 +1,10 @@
 # Resume256
 
+<p align="center">
+  <img width="1024" alt="Resume256 preview" src="https://github.com/user-attachments/assets/0286842b-f25f-4723-aff2-30cce31ecc48" />
+</p>
+
+
 Resume256 is a fully functional resume builder and sharing system designed with privacy as a primary constraint.
 
 Resume content is encrypted in the browser before it is stored. The server persists encrypted data and metadata, but does not require routine access to plaintext resume content.
