@@ -12,8 +12,8 @@ import {
 import {
   storeMasterKeySecurely,
   storeResumeKeySecurely,
-  deriveUserPassword,
-} from '@/lib/crypto/secure-key-storage';
+} from '@/lib/crypto/key-storage';
+import { deriveDeviceWrappingSecret } from '@/lib/crypto/key-derivation';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import { Textarea, Button } from '@/components/ui';
 
@@ -125,7 +125,7 @@ export default function EncryptionKeySetup({
       const key = await generateEncryptionKey();
 
       // Derive password from user ID + device UUID
-      const password = await deriveUserPassword(userId);
+      const password = deriveDeviceWrappingSecret(userId);
 
       // Store key securely (encrypted with password)
       await storeMasterKeySecurely(key, password, userId);
@@ -174,7 +174,7 @@ export default function EncryptionKeySetup({
     setError('');
     try {
       // Derive password from user ID + device UUID
-      const password = await deriveUserPassword(userId);
+      const password = deriveDeviceWrappingSecret(userId);
 
       // Try to parse as JSON (new format with per-resume keys)
       try {

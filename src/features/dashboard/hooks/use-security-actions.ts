@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { exportAllKeys, deleteAllKeysSecurely } from '@/lib/crypto/secure-key-storage';
+import { exportAllKeys, deleteAllKeysSecurely } from '@/lib/crypto/key-storage';
 import { copyToClipboard } from '@/lib/utils/clipboard';
 import { ResumeListItem } from '@/lib/types';
 
@@ -174,7 +174,7 @@ export function useSecurityActions({
       }
 
       // Delete all per-resume encryption keys from browser storage
-      const { getAllResumeKeyIds, deleteResumeKeySecurely } = await import('@/lib/crypto/secure-key-storage');
+      const { getAllResumeKeyIds, deleteResumeKeySecurely } = await import('@/lib/crypto/key-storage');
       const resumeKeyIds = await getAllResumeKeyIds(userId);
 
       for (const resumeId of resumeKeyIds) {

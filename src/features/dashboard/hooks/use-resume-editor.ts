@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { Resume, ResumeContent, ResumeTheme, ResumeListItem } from '@/lib/types';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
-import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
+import { getResumeKeySecurely } from '@/lib/crypto/key-storage';
 import { getColorScheme } from '@/features/resume/schemes/resume-colors';
 
 type ResumeWithContent = Omit<Resume, "content"> & { content: string | ResumeContent };

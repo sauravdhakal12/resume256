@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { parseJsonFile } from '@/features/resume/utils/json-export-import';
-import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
+import { useEncryptedResumes } from '@/features/resume/hooks/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useToast } from '@/components/ui/notifications/ToastContainer';
 import EncryptionKeySetup from '@/features/resume/components/security/EncryptionKeySetup';
@@ -15,7 +15,7 @@ export default function ImportJsonPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [dragActive, setDragActive] = useState(false);
-  
+
   const { createEncryptedResume, hasKey } = useEncryptedResumes();
   const { userPassword, refreshKeyStatus } = useEncryption();
   const { showToast } = useToast();
@@ -117,7 +117,7 @@ export default function ImportJsonPage() {
             Before importing, you need to set up your encryption key to securely store your resume data.
           </p>
         </div>
-        <EncryptionKeySetup 
+        <EncryptionKeySetup
           onComplete={refreshKeyStatus}
           hasExistingResumes={false}
         />
@@ -132,7 +132,7 @@ export default function ImportJsonPage() {
           Import Resume from JSON
         </h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
-          Upload a Resume256 JSON file to import your resume data. This file should have been exported 
+          Upload a Resume256 JSON file to import your resume data. This file should have been exported
           from Resume256 using the JSON export feature.
         </p>
 
@@ -144,11 +144,10 @@ export default function ImportJsonPage() {
 
         {/* Drag and Drop Area */}
         <div
-          className={`relative border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
-            dragActive
+          className={`relative border-2 border-dashed rounded-lg p-12 text-center transition-colors ${dragActive
               ? 'border-brand-accent bg-brand-accent-bg/30 dark:bg-brand-accent-bg-dark/30'
               : 'border-gray-300 dark:border-gray-600 hover:border-brand-accent dark:hover:border-brand-accent'
-          }`}
+            }`}
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
           onDragOver={handleDrag}
@@ -203,7 +202,7 @@ export default function ImportJsonPage() {
             <div className="text-sm text-gray-700 dark:text-gray-300">
               <p className="font-medium mb-1">Resume256 JSON Format</p>
               <p className="text-gray-600 dark:text-gray-400">
-                This feature only supports JSON files exported from Resume256. 
+                This feature only supports JSON files exported from Resume256.
                 The import will preserve your resume content, theme, and color scheme.
               </p>
             </div>

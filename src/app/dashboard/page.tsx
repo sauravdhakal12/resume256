@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
+import { useEncryptedResumes } from '@/features/resume/hooks/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import ShareLinksModal from '@/features/resume/components/sharing/ShareLinksModal';
 import EncryptionKeySetup from '@/features/resume/components/security/EncryptionKeySetup';

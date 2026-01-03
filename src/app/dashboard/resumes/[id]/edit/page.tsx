@@ -7,7 +7,7 @@ import ColorSchemePicker from '@/features/resume/components/customization/ColorS
 import TemplateSelector from '@/features/resume/components/templates/components/TemplateSelector';
 import SectionNavigation from '@/features/resume/components/editor/navigation/SectionNavigation';
 import { ResumeContent, ResumeTheme, Experience, Education, Project } from '@/lib/types';
-import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
+import { useEncryptedResumes } from '@/features/resume/hooks/use-encrypted-resumes';
 import { useEncryption } from '@/lib/crypto/encryption-context';
 import { useToast } from '@/components/ui/notifications/ToastContainer';
 import { useResumeEditor } from '@/features/dashboard/hooks/use-resume-editor';

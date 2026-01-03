@@ -4,10 +4,10 @@ import { createContext, useContext, useState, useEffect, useCallback, ReactNode 
 import {
   hasMasterKeySecurely,
   getMasterKeySecurely,
-  deriveUserPassword
-} from './secure-key-storage';
-import { prewarmWorker } from './pbkdf2-worker-manager';
-import { prewarmDecryptionWorker } from './decryption-worker-manager';
+} from './key-storage';
+import { deriveDeviceWrappingSecret } from './key-derivation';
+import { prewarmWorker } from './workers/pbkdf2-manager';
+import { prewarmDecryptionWorker } from './workers/decryption-manager';
 
 interface EncryptionContextType {
   encryptionKey: CryptoKey | null;
@@ -49,7 +49,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
 
       if (keyExists) {
         // Derive password from user ID + device UUID
-        const password = await deriveUserPassword(userId);
+        const password = deriveDeviceWrappingSecret(userId);
         setUserPassword(password);
 
         // Try to retrieve and unwrap the key
@@ -70,8 +70,10 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
         setUserPassword(null);
         setHasKey(false);
       }
-    } catch {
-
+    } catch (error) {
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Failed to refresh encryption key status:', error);
+      }
       setHasKey(false);
       setEncryptionKey(null);
       setUserPassword(null);

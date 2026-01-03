@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { ShareLink, Resume } from '@/lib/types';
 import { useToast } from '@/components/ui/notifications/ToastContainer';
-import { getResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
+import { getResumeKeySecurely } from '@/lib/crypto/key-storage';
 import { exportKeyToBase64 } from '@/lib/crypto/encryption';
-import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
+import { useEncryptedResumes } from '@/features/resume/hooks/use-encrypted-resumes';
 import { handleRateLimitError } from '@/lib/utils/rate-limit-error';
 
 interface UseShareLinksProps {
@@ -24,7 +24,7 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
   const [shareLinks, setShareLinks] = useState<Record<string, ShareLink[]>>({});
   const [loadingShareLinks, setLoadingShareLinks] = useState<Record<string, boolean>>({});
   const [updatingResumeId, setUpdatingResumeId] = useState<string | null>(null);
-  
+
   const { showToast } = useToast();
   const { toggleShareable } = useEncryptedResumes();
 
@@ -253,7 +253,7 @@ export function useShareLinks({ userPassword, userId, resumes, setResumes }: Use
     shareLinks,
     loadingShareLinks,
     updatingShareResumeId: updatingResumeId,
-    
+
     // Actions
     fetchShareLinks,
     createShareLink,

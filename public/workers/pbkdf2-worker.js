@@ -4,7 +4,7 @@
  * Only handles the KEK derivation - the actual wrap/unwrap happens on main thread
  */
 
-const PBKDF2_ITERATIONS = 50000;
+const PBKDF2_ITERATIONS = 310000;
 const PBKDF2_HASH = 'SHA-256';
 const KEY_LENGTH = 256;
 

@@ -3,10 +3,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { ResumeListItem, ResumeTheme } from '@/lib/types';
 import { useToast } from '@/components/ui/notifications/ToastContainer';
-import { useEncryptedResumes } from '@/lib/crypto/use-encrypted-resumes';
+import { useEncryptedResumes } from '@/features/resume/hooks/use-encrypted-resumes';
 import { getDemoContentForTemplate } from '@/features/resume/data/demo-personas';
 import { TEMPLATE_METADATA } from '@/features/resume/utils/template-metadata';
-import { getResumeKeySecurely, deleteResumeKeySecurely } from '@/lib/crypto/secure-key-storage';
+import { getResumeKeySecurely, deleteResumeKeySecurely } from '@/lib/crypto/key-storage';
 import { exportKeyToBase64, decryptResumeTitle } from '@/lib/crypto/encryption';
 import { handleRateLimitError } from '@/lib/utils/rate-limit-error';
 
@@ -60,7 +60,7 @@ export function useDashboardActions({
       // Pick a random theme from template metadata
       const randomTemplate = TEMPLATE_METADATA[Math.floor(Math.random() * TEMPLATE_METADATA.length)];
       const title = `Demo Resume - ${randomTemplate.label}`;
-      
+
       // Get the appropriate demo persona content for the selected template
       // (each template has a best-fit persona mapped in TEMPLATE_PERSONA_MAP)
       const demoContent = getDemoContentForTemplate(randomTemplate.value);
@@ -132,7 +132,7 @@ export function useDashboardActions({
         );
 
         // Add the new resume to the list with decrypted title
-        setResumes(prevResumes => [{...newResume, title: decryptedTitle}, ...prevResumes]);
+        setResumes(prevResumes => [{ ...newResume, title: decryptedTitle }, ...prevResumes]);
       } else {
         const rateLimitError = await handleRateLimitError(response);
         if (rateLimitError) {
@@ -305,7 +305,7 @@ export function useDashboardActions({
     updatingResumeId,
     confirmDeleteId,
     isAdding,
-    
+
     // Actions
     handleAddDemoResumes,
     duplicateResume,
