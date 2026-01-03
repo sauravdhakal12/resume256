@@ -7,7 +7,7 @@
 
 Resume256 is a fully functional resume builder and sharing system designed with privacy as a primary constraint.
 
-Resume content is encrypted in the browser before it is stored. The server persists encrypted data and metadata, but does not require routine access to plaintext resume content.
+Resume content is encrypted in the browser before it is stored. The server persists encrypted data and metadata, but does not require routine access to raw resume content.
 
 The project is designed to be self-hosted, auditable, and adaptable, without relying on opaque third-party resume platforms.
 
@@ -15,13 +15,13 @@ The project is designed to be self-hosted, auditable, and adaptable, without rel
 
 ## Motivation: Privacy by Design
 
-Resumes routinely contain sensitive personal and career-related information. In many online resume builders, this data is uploaded and stored in plaintext, placing long-term trust in a service operator and its infrastructure.
+Resumes routinely contain sensitive personal and career-related information. In many online resume builders, this data is uploaded and stored in raw form, placing long-term trust in a service operator and its infrastructure.
 
 Resume256 exists to make a different default viable:
 
 - Resume content is encrypted client-side before storage
 - The backend stores ciphertext rather than readable resume data
-- Sharing and PDF export are implemented without turning the server into a permanent plaintext processor
+- Sharing and PDF export are implemented without turning the server into a permanent raw data processor
 
 Privacy is treated as a system-level design constraint, not as an optional feature.
 
