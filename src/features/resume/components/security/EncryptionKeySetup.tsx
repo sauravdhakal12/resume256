@@ -253,105 +253,105 @@ export default function EncryptionKeySetup({
 
   if (mode === 'choice') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
-          <div className="relative flex flex-col items-center space-y-6">
-            {/* Premium icon */}
-            <div className="relative">
-              <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
-                <svg
-                  className="w-14 h-14 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  />
-                </svg>
-              </div>
+      <div className="relative text-center py-24 bg-white dark:bg-gray-800 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+        <div className="relative flex flex-col items-center space-y-6">
+          {/* Security icon */}
+          <div className="relative">
+            <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
+              <svg
+                className="w-14 h-14 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div className="space-y-4 max-w-md">
+            <div className="space-y-3">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                Secure Your Resumes
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
+                Your resume data will be encrypted in your browser before being sent to the server.<br />
+                You need an encryption key to access your data.
+              </p>
             </div>
 
-            <div className="space-y-4 max-w-md">
-              <div className="space-y-3">
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
-                  Secure Your Resumes
-                </h2>
-                <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
-                  Your resume data will be encrypted in your browser before being sent to the server.<br />
-                  You need an encryption key to access your data.
-                </p>
-              </div>
-
-              {hasExistingResumes && (
-                <div className="p-4 bg-brand-primary/5 dark:bg-brand-primary-hover/10 border border-brand-primary/20 dark:border-brand-primary-hover/30 rounded-lg">
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-brand-primary-hover dark:text-brand-primary-light flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <div className="text-left">
-                      <p className="text-sm font-bold text-foreground mb-1">
-                        You have existing resumes
-                      </p>
-                      <p className="text-sm text-muted">
-                        Import your existing key to access your resumes.
-                      </p>
-                    </div>
+            {hasExistingResumes && (
+              <div className="p-4 bg-brand-primary/5 dark:bg-brand-primary-hover/10 border border-brand-primary/20 dark:border-brand-primary-hover/30 rounded-lg">
+                <div className="flex items-start gap-2">
+                  <svg className="w-5 h-5 text-brand-primary-hover dark:text-brand-primary-light flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <div className="text-left">
+                    <p className="text-sm font-bold text-foreground mb-1">
+                      You have existing resumes
+                    </p>
+                    <p className="text-sm text-muted">
+                      Import your existing key to access your resumes.
+                    </p>
                   </div>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
+          </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 px-4 mt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 px-4 mt-2">
+            <Button
+              onClick={() => setMode('import')}
+              variant="primary"
+              size="lg"
+              icon={
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                </svg>
+              }
+            >
+              Import Existing Key
+            </Button>
+
+            {!hasExistingResumes && (
               <Button
-                onClick={() => setMode('import')}
-                variant="primary"
+                onClick={handleGenerateKey}
+                variant="outline"
                 size="lg"
+                loading={loading}
                 icon={
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                   </svg>
                 }
               >
-                Import Existing Key
+                Generate New Key
               </Button>
+            )}
 
-              {!hasExistingResumes && (
-                <Button
-                  onClick={handleGenerateKey}
-                  variant="outline"
-                  size="lg"
-                  loading={loading}
-                  icon={
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                    </svg>
-                  }
-                >
-                  Generate New Key
-                </Button>
-              )}
-
-              {hasExistingResumes && (
-                <div className="max-w-md w-full mt-4">
-                  <div className="p-3 bg-gray-50/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/30 rounded-lg">
-                    <p className="text-xs text-muted mb-3 text-center">
-                      Need to start fresh? Generating a new key will make existing resumes inaccessible.
-                    </p>
-                    <Button
-                      onClick={handleGenerateKey}
-                      variant="ghost"
-                      size="md"
-                      fullWidth
-                      loading={loading}
-                    >
-                      Generate New Key
-                    </Button>
-                  </div>
+            {hasExistingResumes && (
+              <div className="max-w-md w-full mt-4">
+                <div className="p-3 bg-gray-50/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/30 rounded-lg">
+                  <p className="text-xs text-muted mb-3 text-center">
+                    Need to start fresh? Generating a new key will make existing resumes inaccessible.
+                  </p>
+                  <Button
+                    onClick={handleGenerateKey}
+                    variant="ghost"
+                    size="md"
+                    fullWidth
+                    loading={loading}
+                  >
+                    Generate New Key
+                  </Button>
                 </div>
-              )}
+              </div>
+            )}
 
             {onCancel && (
               <Button
@@ -369,16 +369,16 @@ export default function EncryptionKeySetup({
               </div>
             )}
           </div>
-          </div>
         </div>
+      </div>
     );
   }
 
   if (mode === 'generate') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+      <div className="relative text-center py-24 bg-white dark:bg-gray-800 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
         <div className="relative flex flex-col items-center space-y-6">
-          {/* Premium icon */}
+          {/* Security icon */}
           <div className="relative">
             <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
               <svg
@@ -398,7 +398,7 @@ export default function EncryptionKeySetup({
           </div>
 
           <div className="space-y-3 max-w-2xl px-4">
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
               Save Your Encryption Key
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
@@ -507,9 +507,9 @@ export default function EncryptionKeySetup({
 
   if (mode === 'import') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+      <div className="relative text-center py-24 bg-white dark:bg-gray-800 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
         <div className="relative flex flex-col items-center space-y-6">
-          {/* Premium icon */}
+          {/* Security icon */}
           <div className="relative">
             <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
               <svg
@@ -529,7 +529,7 @@ export default function EncryptionKeySetup({
           </div>
 
           <div className="space-y-3 max-w-2xl px-4">
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
               Import Encryption Key
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">

@@ -5,17 +5,17 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
    * Input label
    */
   label?: string;
-  
+
   /**
    * Helper text below input
    */
   helperText?: string;
-  
+
   /**
    * Error message (shows error state)
    */
   error?: string;
-  
+
   /**
    * Size variant
    * - sm: Small (py-2)
@@ -23,17 +23,17 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
    * - lg: Large (py-3)
    */
   size?: 'sm' | 'md' | 'lg';
-  
+
   /**
    * Full width input
    */
   fullWidth?: boolean;
-  
+
   /**
    * Icon to display before input
    */
   icon?: React.ReactNode;
-  
+
   /**
    * Icon to display after input
    */
@@ -79,7 +79,7 @@ export function Input({
   const inputId = id || generatedId;
 
   // Base styles
-  const baseStyles = 'border-2 rounded-xl bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-normal';
+  const baseStyles = 'border-2 rounded-xl bg-white/50 dark:bg-gray-700/50  text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-[colors,border-color,box-shadow] duration-normal font-normal';
 
   // Size styles
   const sizeStyles = {
@@ -92,17 +92,17 @@ export function Input({
   const stateStyles = error
     ? 'border-danger focus:ring-danger'
     : 'border-border focus:ring-brand-accent';
-  
+
   // Width styles
   const widthStyles = fullWidth ? 'w-full' : '';
-  
+
   // Icon padding adjustments
   const iconPaddingStyles = icon ? 'pl-10' : '';
   const iconAfterPaddingStyles = iconAfter ? 'pr-10' : '';
-  
+
   // Combine input styles
   const inputClassName = `${baseStyles} ${sizeStyles[size]} ${stateStyles} ${widthStyles} ${iconPaddingStyles} ${iconAfterPaddingStyles} ${className}`.trim();
-  
+
   return (
     <div className={fullWidth ? 'w-full' : ''}>
       {/* Label */}
@@ -114,7 +114,7 @@ export function Input({
           {label}
         </label>
       )}
-      
+
       {/* Input wrapper for icons */}
       <div className="relative">
         {/* Icon before */}
@@ -123,14 +123,14 @@ export function Input({
             {icon}
           </div>
         )}
-        
+
         {/* Input */}
         <input
           id={inputId}
           className={inputClassName}
           {...props}
         />
-        
+
         {/* Icon after */}
         {iconAfter && (
           <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none">
@@ -138,7 +138,7 @@ export function Input({
           </div>
         )}
       </div>
-      
+
       {/* Helper text or error */}
       {(helperText || error) && (
         <p className={`mt-2 text-sm ${error ? 'text-danger' : 'text-muted'}`}>
@@ -154,17 +154,17 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
    * Textarea label
    */
   label?: string;
-  
+
   /**
    * Helper text below textarea
    */
   helperText?: string;
-  
+
   /**
    * Error message (shows error state)
    */
   error?: string;
-  
+
   /**
    * Full width textarea
    */
@@ -199,19 +199,19 @@ export function Textarea({
   const textareaId = id || generatedId;
 
   // Base styles
-  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-normal resize-vertical';
+  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50  text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:border-transparent transition-[colors,border-color,box-shadow] duration-normal font-normal resize-vertical';
 
   // State styles
   const stateStyles = error
     ? 'border-danger focus:ring-danger'
     : 'border-border focus:ring-brand-accent';
-  
+
   // Width styles
   const widthStyles = fullWidth ? 'w-full' : '';
-  
+
   // Combine styles
   const textareaClassName = `${baseStyles} ${stateStyles} ${widthStyles} ${className}`.trim();
-  
+
   return (
     <div className={fullWidth ? 'w-full' : ''}>
       {/* Label */}
@@ -223,14 +223,14 @@ export function Textarea({
           {label}
         </label>
       )}
-      
+
       {/* Textarea */}
       <textarea
         id={textareaId}
         className={textareaClassName}
         {...props}
       />
-      
+
       {/* Helper text or error */}
       {(helperText || error) && (
         <p className={`mt-2 text-sm ${error ? 'text-danger' : 'text-muted'}`}>
@@ -246,22 +246,22 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
    * Select label
    */
   label?: string;
-  
+
   /**
    * Helper text below select
    */
   helperText?: string;
-  
+
   /**
    * Error message (shows error state)
    */
   error?: string;
-  
+
   /**
    * Full width select
    */
   fullWidth?: boolean;
-  
+
   /**
    * Options for the select
    */
@@ -300,19 +300,19 @@ export function Select({
   const selectId = id || generatedId;
 
   // Base styles
-  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-normal font-normal appearance-none cursor-pointer';
+  const baseStyles = 'border-2 rounded-xl px-4 py-2.5 bg-white/50 dark:bg-gray-700/50  text-foreground focus:outline-none focus:ring-2 focus:border-transparent transition-[colors,border-color,box-shadow] duration-normal font-normal appearance-none cursor-pointer';
 
   // State styles
   const stateStyles = error
     ? 'border-danger focus:ring-danger'
     : 'border-border focus:ring-brand-accent';
-  
+
   // Width styles
   const widthStyles = fullWidth ? 'w-full' : '';
-  
+
   // Combine styles
   const selectClassName = `${baseStyles} ${stateStyles} ${widthStyles} ${className}`.trim();
-  
+
   return (
     <div className={fullWidth ? 'w-full' : ''}>
       {/* Label */}
@@ -324,7 +324,7 @@ export function Select({
           {label}
         </label>
       )}
-      
+
       {/* Select wrapper for custom arrow */}
       <div className="relative">
         <select
@@ -334,13 +334,13 @@ export function Select({
         >
           {options
             ? options.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))
             : children}
         </select>
-        
+
         {/* Custom dropdown arrow */}
         <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -348,7 +348,7 @@ export function Select({
           </svg>
         </div>
       </div>
-      
+
       {/* Helper text or error */}
       {(helperText || error) && (
         <p className={`mt-2 text-sm ${error ? 'text-danger' : 'text-muted'}`}>

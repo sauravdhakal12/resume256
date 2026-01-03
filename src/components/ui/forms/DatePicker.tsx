@@ -22,7 +22,7 @@ const MONTH_NAMES = [
 ];
 
 /**
- * Premium calendar-style date picker component for month/year selection
+ * Calendar-style date picker component for month/year selection
  * Features a beautiful popup calendar with luxury styling
  */
 export default function DatePicker({ value, onChange, placeholder = 'Select Date', disabled = false, minDate, maxDate }: DatePickerProps) {
@@ -215,8 +215,8 @@ export default function DatePicker({ value, onChange, placeholder = 'Select Date
                     ${isSelected
                       ? 'bg-gradient-to-br from-brand-accent-hover to-brand-primary-hover text-white shadow-lg scale-105'
                       : isCurrent
-                      ? 'bg-brand-accent/10 dark:bg-brand-accent-hover/30 text-brand-accent-hover dark:text-brand-accent-light border-2 border-brand-accent-light dark:border-brand-accent-hover'
-                      : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gradient-to-br hover:from-brand-accent/10 hover:to-brand-primary/10 dark:hover:from-brand-accent-hover/50 dark:hover:to-brand-primary-hover/50 hover:scale-105'
+                        ? 'bg-brand-accent/10 dark:bg-brand-accent-hover/30 text-brand-accent-hover dark:text-brand-accent-light border-2 border-brand-accent-light dark:border-brand-accent-hover'
+                        : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gradient-to-br hover:from-brand-accent/10 hover:to-brand-primary/10 dark:hover:from-brand-accent-hover/50 dark:hover:to-brand-primary-hover/50 hover:scale-105'
                     }
                     ${isDisabled ? 'opacity-40 cursor-not-allowed' : ''}
                   `}

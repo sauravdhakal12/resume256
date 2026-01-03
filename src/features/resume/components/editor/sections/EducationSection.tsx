@@ -19,7 +19,7 @@ export default function EducationSection({
     onUpdateAchievements,
 }: EducationSectionProps) {
     return (
-        <section id="education" className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300 scroll-mt-6">
+        <section id="education" className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300 scroll-mt-6">
             <div className="flex justify-between items-center mb-5">
                 <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-primary flex items-center justify-center shadow-md">
@@ -34,12 +34,11 @@ export default function EducationSection({
                 <button
                     type="button"
                     onClick={onAdd}
-                    className="group relative w-10 h-10 bg-gradient-to-r from-success-hover to-brand-tertiary-hover hover:from-success-hover hover:to-brand-tertiary-hover text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center overflow-hidden hover:scale-110"
+                    className="group relative w-10 h-10 bg-gradient-to-r from-success-hover to-brand-tertiary-hover hover:from-success-hover hover:to-brand-tertiary-hover text-white rounded-xl transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center hover:scale-110"
                     aria-label="Add Education"
                     title="Add Education"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                    <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
                     </svg>
                 </button>

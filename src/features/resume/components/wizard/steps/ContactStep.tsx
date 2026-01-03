@@ -66,7 +66,7 @@ export default function ContactStep({
         </div>
 
         {/* Form */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50">
           <div className="space-y-5">
             {/* Profile Photo Uploader - only shown for supported templates */}
             {showProfilePhotoUploader && (

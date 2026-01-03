@@ -221,7 +221,7 @@ export default function ColorDebugPage() {
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
             <h1 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight tracking-tight">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-accent to-brand-quaternary">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover to-brand-accent">
                 Color Contrast
               </span>
               <span className="text-gray-800 dark:text-gray-100"> Debug</span>

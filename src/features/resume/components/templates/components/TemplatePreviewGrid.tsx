@@ -26,7 +26,7 @@ interface TemplatePreviewThumbnailProps {
 const TemplatePreviewThumbnail = React.memo(({ theme, label, description, industries, isSelected, onClick, personaContent }: TemplatePreviewThumbnailProps) => {
   const [isVisible, setIsVisible] = React.useState(false);
   const thumbnailRef = React.useRef<HTMLButtonElement>(null);
-  
+
   // Use provided persona content or fall back to fixed content
   const content = personaContent || getDemoContentForTemplate(theme);
 
@@ -54,11 +54,10 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
     <button
       ref={thumbnailRef}
       onClick={onClick}
-      className={`group relative flex flex-col rounded-lg overflow-hidden transition-all duration-200 w-full text-left ${
-        isSelected
+      className={`group relative flex flex-col rounded-lg overflow-hidden transition-all duration-200 w-full text-left ${isSelected
           ? 'ring-3 ring-gray-400 dark:ring-gray-600 shadow-xl'
           : 'ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-gray-300 dark:hover:ring-gray-500 hover:shadow-lg'
-      }`}
+        }`}
     >
       {/* Template Preview - A4 aspect ratio but shorter */}
       <div className="relative bg-white overflow-hidden" style={{ width: '100%', paddingBottom: '100%' }}>
@@ -79,7 +78,7 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
                   transformOrigin: 'top center'
                 }}
               >
-                {React.createElement(getTemplateComponent(theme), { 
+                {React.createElement(getTemplateComponent(theme), {
                   content,
                   animationEnabled: false  // Disable for grid thumbnails
                 })}
@@ -92,25 +91,21 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
           )}
         </div>
         {/* Gradient overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/5 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/5 pointer-events-none" />
         {/* Hover/Selected overlay */}
-        <div className={`absolute inset-0 bg-gray-900/5 dark:bg-gray-700/20 transition-opacity duration-200 ${
-          isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-        }`} />
+        <div className={`absolute inset-0 bg-gray-900/5 dark:bg-gray-700/20 transition-opacity duration-200 ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+          }`} />
       </div>
 
       {/* Template Info */}
-      <div className={`px-2.5 py-1.5 text-left transition-all duration-200 ${
-        isSelected
+      <div className={`px-2.5 py-1.5 text-left transition-all duration-200 ${isSelected
           ? 'bg-gray-100 dark:bg-gradient-to-r dark:from-gray-700 dark:to-gray-800'
           : 'bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700'
-      }`}>
-        <div className={`font-bold text-xs mb-0 truncate ${
-          isSelected ? 'text-gray-900 dark:text-white' : 'text-gray-900 dark:text-gray-100'
-        }`}>{label}</div>
-        <div className={`text-[10px] line-clamp-1 ${
-          isSelected ? 'text-gray-600 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'
         }`}>
+        <div className={`font-bold text-xs mb-0 truncate ${isSelected ? 'text-gray-900 dark:text-white' : 'text-gray-900 dark:text-gray-100'
+          }`}>{label}</div>
+        <div className={`text-[10px] line-clamp-1 ${isSelected ? 'text-gray-600 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'
+          }`}>
           {description}
         </div>
         {/* Industry Tags */}
@@ -118,22 +113,20 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
           {industries.slice(0, 2).map((industry, idx) => (
             <span
               key={idx}
-              className={`text-[9px] px-1.5 py-0.5 rounded ${
-                isSelected
+              className={`text-[9px] px-1.5 py-0.5 rounded ${isSelected
                   ? 'bg-gray-300 dark:bg-gray-600 text-gray-800 dark:text-white'
                   : 'bg-brand-accent/5 dark:bg-gray-700 text-brand-accent-hover dark:text-gray-300'
-              }`}
+                }`}
             >
               {industry}
             </span>
           ))}
           {industries.length > 2 && (
             <span
-              className={`text-[9px] px-1.5 py-0.5 rounded ${
-                isSelected
+              className={`text-[9px] px-1.5 py-0.5 rounded ${isSelected
                   ? 'bg-gray-300 dark:bg-gray-600 text-gray-800 dark:text-white'
                   : 'bg-brand-accent/5 dark:bg-gray-700 text-brand-accent-hover dark:text-gray-300'
-              }`}
+                }`}
             >
               +{industries.length - 2}
             </span>
@@ -154,8 +147,8 @@ const TemplatePreviewThumbnail = React.memo(({ theme, label, description, indust
 }, (prevProps, nextProps) => {
   // Only re-render if these specific props change
   return prevProps.theme === nextProps.theme &&
-         prevProps.isSelected === nextProps.isSelected &&
-         prevProps.personaContent === nextProps.personaContent;
+    prevProps.isSelected === nextProps.isSelected &&
+    prevProps.personaContent === nextProps.personaContent;
 });
 
 TemplatePreviewThumbnail.displayName = 'TemplatePreviewThumbnail';

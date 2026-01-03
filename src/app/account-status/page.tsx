@@ -33,7 +33,7 @@ export default async function AccountStatusPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-brand-primary-bg to-brand-accent-bg dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background dark:bg-gray-900 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
         {/* Pending Deletion Status */}
         {accountStatus === 'pending_deletion' && (

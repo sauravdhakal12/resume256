@@ -52,7 +52,7 @@ export default function SummaryStep({
         </div>
 
         {/* Form */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50">
           <div className="space-y-4">
             <Textarea
               placeholder="Example: Experienced software engineer with 5+ years building scalable web applications. Specialized in React, Node.js, and cloud architecture. Passionate about clean code and mentoring junior developers."

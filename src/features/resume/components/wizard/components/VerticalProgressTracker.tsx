@@ -55,10 +55,9 @@ function SortableNavItem({ item, isActive, onClick }: SortableNavItemProps) {
         className={`
           w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-normal
           transition-all duration-200
-          ${
-            isActive
-              ? 'bg-brand-accent/10 dark:bg-brand-accent-hover/30 text-brand-accent-hover dark:text-brand-accent-light'
-              : 'text-gray-600 dark:text-gray-400 hover:bg-brand-accent/5 dark:hover:bg-brand-accent-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light'
+          ${isActive
+            ? 'bg-brand-accent/10 dark:bg-brand-accent-hover/30 text-brand-accent-hover dark:text-brand-accent-light'
+            : 'text-gray-600 dark:text-gray-400 hover:bg-brand-accent/5 dark:hover:bg-brand-accent-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light'
           }
         `}
       >
@@ -134,8 +133,8 @@ export default function VerticalProgressTracker({
     const items = sectionType === 'experience'
       ? content.experience
       : sectionType === 'education'
-      ? content.education
-      : content.projects;
+        ? content.education
+        : content.projects;
 
     const oldIndex = items.findIndex(item => item.id === active.id);
     const newIndex = items.findIndex(item => item.id === over.id);
@@ -194,9 +193,9 @@ export default function VerticalProgressTracker({
   }, [currentStepIndex]);
 
   return (
-    <div className="w-full h-full flex flex-col bg-gradient-to-b from-white via-brand-accent/5 to-white dark:from-gray-900 dark:via-brand-accent-hover/10 dark:to-gray-900 border-r border-brand-accent/20 dark:border-brand-accent-hover/30 relative">
+    <div className="w-full h-full flex flex-col bg-gradient-to-b from-white to-white dark:from-gray-900 dark:to-gray-900 border-r border-brand-accent/20 dark:border-brand-accent-hover/30 relative">
       {/* Gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary opacity-60"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent to-brand-primary opacity-60"></div>
 
       {/* Logo */}
       <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-brand-accent/20 dark:border-brand-accent-hover/30">
@@ -231,7 +230,7 @@ export default function VerticalProgressTracker({
           {/* Active indicator - left border accent */}
           {indicatorReady && (
             <div
-              className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
+              className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
               style={{
                 top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
                 height: '32px',
@@ -253,11 +252,10 @@ export default function VerticalProgressTracker({
                 {index < steps.length - 1 && (
                   <div className="absolute left-4 top-10 w-0.5 h-[calc(100%-2.5rem)]">
                     <div
-                      className={`h-full transition-all duration-500 ${
-                        isCompleted
+                      className={`h-full transition-all duration-500 ${isCompleted
                           ? 'bg-success'
                           : 'bg-gray-300 dark:bg-gray-600'
-                      }`}
+                        }`}
                     />
                   </div>
                 )}
@@ -289,8 +287,8 @@ export default function VerticalProgressTracker({
                       ${isCurrent || hasActiveChild
                         ? 'border-brand-accent bg-brand-accent text-white shadow-md'
                         : isCompleted
-                        ? 'border-success bg-success text-white group-hover:scale-110 group-hover:shadow-lg'
-                        : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 group-hover:border-brand-accent group-hover:text-brand-accent group-hover:scale-110'
+                          ? 'border-success bg-success text-white group-hover:scale-110 group-hover:shadow-lg'
+                          : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 group-hover:border-brand-accent group-hover:text-brand-accent group-hover:scale-110'
                       }
                     `}
                   >
@@ -305,13 +303,12 @@ export default function VerticalProgressTracker({
 
                   {/* Step Info */}
                   <div className="flex-1 min-w-0">
-                    <div className={`text-sm font-bold transition-colors duration-300 ${
-                      isCurrent || hasActiveChild
+                    <div className={`text-sm font-bold transition-colors duration-300 ${isCurrent || hasActiveChild
                         ? 'text-brand-accent-hover dark:text-brand-accent-light'
                         : isCompleted
-                        ? 'text-gray-900 dark:text-gray-100 group-hover:text-success'
-                        : 'text-gray-500 dark:text-gray-400 group-hover:text-brand-accent-hover dark:group-hover:text-brand-accent-light'
-                    }`}>
+                          ? 'text-gray-900 dark:text-gray-100 group-hover:text-success'
+                          : 'text-gray-500 dark:text-gray-400 group-hover:text-brand-accent-hover dark:group-hover:text-brand-accent-light'
+                      }`}>
                       {step.title}
                       {step.optional && (
                         <span className="ml-1.5 text-xs font-normal text-gray-400 dark:text-gray-500">
@@ -324,9 +321,8 @@ export default function VerticalProgressTracker({
                   {/* Expand/Collapse Icon for sections with items */}
                   {hasItems && (
                     <svg
-                      className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${
-                        isExpanded ? 'rotate-90' : ''
-                      }`}
+                      className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''
+                        }`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"

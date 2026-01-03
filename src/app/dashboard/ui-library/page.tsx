@@ -488,14 +488,14 @@ export default function UIShowcasePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-brand-primary/5 to-brand-secondary/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-12">
+    <div className="min-h-screen bg-white dark:bg-gray-900 py-12">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
               <h1 className="text-5xl font-bold mb-4 tracking-tight">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-accent to-brand-quaternary">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover to-brand-accent">
                   UI Library
                 </span>
               </h1>

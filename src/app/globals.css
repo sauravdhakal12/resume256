@@ -100,6 +100,10 @@
   --animate-scale-in: scale-in 0.5s ease-out;
   --animate-fadeIn: fadeIn 0.5s ease-in-out;
   --animate-fadeInScale: fadeInScale 0.2s ease-out;
+
+  /* SHADOWS */
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-modal-glow: 0 0 60px -15px rgba(0, 0, 0, 0.3);
 }
 
 /* Resume animation system - modular CSS files */
@@ -134,6 +138,8 @@ body {
     --color-border-hover: #4b5563;
     --color-surface: #1f2937;
     --color-surface-hover: #374151;
+
+    --color-danger-light: #f87171;
   }
 }
 

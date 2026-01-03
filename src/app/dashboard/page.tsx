@@ -111,7 +111,7 @@ export default function AdminDashboard() {
         resume.theme,
         resume.color_scheme
       );
-      
+
       // Create filename from title (sanitized)
       const filename = resume.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
       downloadJson(jsonData, `resume256_${filename}`);
@@ -159,8 +159,8 @@ export default function AdminDashboard() {
   // This ensures we always have fresh data when returning to the dashboard
   useEffect(() => {
     const isNavigatingToDashboard = prevPathnameRef.current !== null &&
-                                     prevPathnameRef.current !== pathname &&
-                                     pathname === '/dashboard';
+      prevPathnameRef.current !== pathname &&
+      pathname === '/dashboard';
 
     // Fetch if:
     // 1. We have a key AND
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
         />
       )}
 
-      {/* Premium Resume Grid */}
+      {/* Resume Grid */}
       {displayedResumes.length === 0 && hasKey ? (
         <EmptyResumeState variant={activeTab} />
       ) : displayedResumes.length > 0 ? (

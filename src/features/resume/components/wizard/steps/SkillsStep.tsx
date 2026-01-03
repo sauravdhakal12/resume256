@@ -47,7 +47,7 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass, i
           {label}
         </label>
       </div>
-      
+
       {skills.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {skills.map((skill, idx) => (
@@ -70,7 +70,7 @@ function SkillInput({ label, placeholder, skills, onAdd, onRemove, colorClass, i
           ))}
         </div>
       )}
-      
+
       <Input
         type="text"
         placeholder={placeholder}
@@ -120,7 +120,7 @@ export default function SkillsStep({
     });
   };
 
-  const totalSkills = 
+  const totalSkills =
     (content.skills.technical?.length || 0) +
     (content.skills.languages?.length || 0) +
     (content.skills.frameworks?.length || 0) +
@@ -157,18 +157,10 @@ export default function SkillsStep({
           </div>
         </div>
 
-        {/* Skills Counter */}
-        <div className="flex items-center justify-center gap-2 p-4 bg-gradient-to-r from-success/5 to-brand-tertiary/5 dark:from-success-hover/20 dark:to-brand-tertiary-hover/20 rounded-xl border border-success/20 dark:border-success-hover">
-          <span className="text-2xl font-bold text-success-hover dark:text-success">
-            {totalSkills}
-          </span>
-          <span className="text-sm text-success-hover dark:text-success/30">
-            skills added {hasMinimumSkills ? '✓' : '(minimum 3)'}
-          </span>
-        </div>
+
 
         {/* Form */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 space-y-6">
+        <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 space-y-6">
           <SkillInput
             label="Technical Skills"
             placeholder="e.g., System Design, Cloud Architecture"

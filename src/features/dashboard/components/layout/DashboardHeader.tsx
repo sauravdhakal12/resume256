@@ -7,7 +7,7 @@ interface DashboardHeaderProps {
 }
 
 /**
- * Premium dashboard header with elegant actions
+ * Dashboard header with elegant actions
  */
 export default function DashboardHeader({
   hasKey,
@@ -17,7 +17,7 @@ export default function DashboardHeader({
   return (
     <div className="relative">
       {/* Decorative gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-primary/5 via-brand-accent/5 to-brand-secondary/5 rounded-3xl blur-3xl -z-10 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-brand-primary/5 rounded-3xl blur-3xl -z-10 pointer-events-none"></div>
 
       <div className="flex justify-between items-center gap-6 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl px-8 py-6 border border-white/20 dark:border-gray-700/50 shadow-xl">
         <div className="flex-1">
@@ -26,7 +26,7 @@ export default function DashboardHeader({
           </h2>
         </div>
 
-        {/* Premium Action Buttons */}
+        {/* Action Buttons */}
         <div className="flex gap-3">
           <Button
             variant="primary"

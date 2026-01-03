@@ -199,12 +199,12 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
   return (
     <aside className={`
       ${isCollapsed ? 'w-20' : 'w-64'}
-      bg-gradient-to-b from-white via-brand-accent/5 to-white dark:from-gray-900 dark:via-brand-accent-hover/10 dark:to-gray-900
+      bg-gradient-to-b from-white to-white dark:from-gray-900 dark:to-gray-900
       border-r border-brand-accent/20 dark:border-brand-accent-hover/30 flex flex-col h-screen relative overflow-hidden
       transition-none
     `}>
       {/* Subtle gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary opacity-60 transition-none"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent to-brand-primary opacity-60 transition-none"></div>
 
       {/* Logo */}
       <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-brand-accent/20 dark:border-brand-accent-hover/30">
@@ -226,7 +226,7 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
 
           {/* Active indicator - left border accent */}
           <div
-            className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
+            className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
             style={{
               top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
               height: '32px',

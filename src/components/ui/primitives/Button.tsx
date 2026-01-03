@@ -83,25 +83,25 @@ export function Button({
   ...props
 }: ButtonProps) {
   // Base styles - always applied
-  const baseStyles = 'inline-flex items-center justify-center font-bold rounded-xl transition-all duration-normal ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2';
+  const baseStyles = 'inline-flex items-center justify-center font-bold rounded-xl transition-[colors,transform,shadow] duration-normal ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2';
 
   // Variant styles
   const variantStyles = {
     primary: disabled || loading
       ? 'bg-gradient-primary text-white opacity-60 cursor-not-allowed'
-      : 'bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
+      : 'bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg hover:shadow-xl focus:ring-brand-primary',
 
     secondary: disabled || loading
       ? 'bg-gradient-secondary text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-secondary hover:bg-gradient-secondary-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-success',
+      : 'bg-gradient-secondary hover:bg-gradient-secondary-hover text-white shadow-lg hover:shadow-xl focus:ring-success',
 
     accent: disabled || loading
       ? 'bg-gradient-accent text-white opacity-60 cursor-not-allowed'
-      : 'bg-gradient-accent hover:bg-gradient-accent-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-accent',
+      : 'bg-gradient-accent hover:bg-gradient-accent-hover text-white shadow-lg hover:shadow-xl focus:ring-brand-accent',
 
     outline: disabled || loading
       ? 'bg-transparent border-2 border-border text-foreground opacity-60 cursor-not-allowed'
-      : 'bg-transparent hover:bg-surface border-2 border-border hover:border-brand-primary-light text-foreground shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-brand-primary',
+      : 'bg-transparent hover:bg-surface border-2 border-border hover:border-brand-primary-light text-foreground shadow-lg hover:shadow-xl focus:ring-brand-primary',
 
     ghost: disabled || loading
       ? 'bg-transparent text-muted cursor-not-allowed'
@@ -109,11 +109,11 @@ export function Button({
 
     danger: disabled || loading
       ? 'bg-danger text-white opacity-60 cursor-not-allowed'
-      : 'bg-danger hover:bg-danger-hover text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-danger',
+      : 'bg-danger hover:bg-danger-hover text-white shadow-lg hover:shadow-xl focus:ring-danger',
 
     neutral: disabled || loading
       ? 'bg-muted text-white opacity-60 cursor-not-allowed'
-      : 'bg-muted hover:bg-muted-light text-white shadow-lg hover:shadow-xl hover:scale-[1.02] focus:ring-muted',
+      : 'bg-muted hover:bg-muted-light text-white shadow-lg hover:shadow-xl focus:ring-muted',
   };
 
   // Size styles - meets 48pt minimum touch target (WCAG 2.1 Level AAA)

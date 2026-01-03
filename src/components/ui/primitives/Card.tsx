@@ -19,22 +19,22 @@ export interface CardProps {
    * - lg: Large padding
    */
   padding?: CardPadding;
-  
+
   /**
    * Enable hover effect
    */
   hoverable?: boolean;
-  
+
   /**
    * Make card clickable
    */
   onClick?: () => void;
-  
+
   /**
    * Additional CSS classes
    */
   className?: string;
-  
+
   children: React.ReactNode;
 }
 
@@ -65,8 +65,8 @@ export function Card({
   children,
 }: CardProps) {
   // Base styles
-  const baseStyles = 'rounded-xl transition-all duration-normal';
-  
+  const baseStyles = 'rounded-xl transition-[colors,shadow] duration-normal';
+
   // Variant styles
   const variantStyles = {
     default: 'bg-surface border border-border shadow-lg',
@@ -74,7 +74,7 @@ export function Card({
     elevated: 'bg-surface border border-border shadow-xl',
     outline: 'bg-transparent border-2 border-border',
   };
-  
+
   // Padding styles (using design tokens)
   const paddingStyles = {
     none: '',
@@ -87,15 +87,15 @@ export function Card({
   const hoverStyles = hoverable
     ? 'hover:shadow-2xl hover:scale-105 hover:-translate-y-1'
     : '';
-  
+
   // Clickable styles
   const clickableStyles = onClick
     ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2'
     : '';
-  
+
   // Combine all styles
   const combinedClassName = `${baseStyles} ${variantStyles[variant]} ${paddingStyles[padding]} ${hoverStyles} ${clickableStyles} ${className}`.trim();
-  
+
   // Use button for clickable cards for accessibility
   if (onClick) {
     return (
@@ -108,7 +108,7 @@ export function Card({
       </button>
     );
   }
-  
+
   return (
     <div className={combinedClassName}>
       {children}

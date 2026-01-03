@@ -29,22 +29,22 @@ export interface BadgeProps {
    * - soft: Light background with colored text
    */
   style?: BadgeStyle;
-  
+
   /**
    * Icon to display before children
    */
   icon?: React.ReactNode;
-  
+
   /**
    * Make badge removable (shows X button)
    */
   onRemove?: () => void;
-  
+
   /**
    * Additional CSS classes
    */
   className?: string;
-  
+
   children: React.ReactNode;
 }
 
@@ -73,7 +73,7 @@ export function Badge({
   children,
 }: BadgeProps) {
   // Base styles
-  const baseStyles = 'inline-flex items-center font-bold rounded-md transition-all duration-fast whitespace-nowrap';
+  const baseStyles = 'inline-flex items-center font-bold rounded-md transition-colors duration-fast whitespace-nowrap';
 
   // Size styles (using design tokens where possible)
   const sizeStyles = {
@@ -81,7 +81,7 @@ export function Badge({
     md: 'text-sm px-3 py-1 gap-1.5',
     lg: 'text-base px-4 py-2 gap-2',
   };
-  
+
   // Variant styles by style type
   const variantStylesMap = {
     solid: {
@@ -112,20 +112,20 @@ export function Badge({
       neutral: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300',
     },
   };
-  
+
   const variantStyles = variantStylesMap[style][variant];
-  
+
   // Combine all styles
   const combinedClassName = `${baseStyles} ${sizeStyles[size]} ${variantStyles} ${className}`.trim();
-  
+
   return (
     <span className={combinedClassName}>
       {/* Icon */}
       {icon && <span className="flex-shrink-0">{icon}</span>}
-      
+
       {/* Badge text */}
       <span>{children}</span>
-      
+
       {/* Remove button */}
       {onRemove && (
         <button
@@ -207,14 +207,14 @@ export function StatusBadge({
     info: 'bg-info',
     neutral: 'bg-gray-500',
   };
-  
+
   // Dot sizes
   const dotSizes = {
     sm: 'w-1.5 h-1.5',
     md: 'w-2 h-2',
     lg: 'w-2.5 h-2.5',
   };
-  
+
   return (
     <Badge variant={variant} size={size} style="soft" className={className}>
       <span className={`${dotSizes[size]} ${dotColors[variant]} rounded-full animate-pulse`} />
@@ -246,7 +246,7 @@ export function CountBadge({
   className?: string;
 }) {
   const displayCount = max && count > max ? `${max}+` : count.toString();
-  
+
   return (
     <Badge
       variant={variant}

@@ -12,7 +12,7 @@ interface ColorSchemePickerProps {
 }
 
 /**
- * Premium color scheme picker with modal
+ * Color scheme picker with modal
  */
 export default function ColorSchemePicker({
   templateTheme,
@@ -36,7 +36,7 @@ export default function ColorSchemePicker({
 
   return (
     <>
-      {/* Premium Trigger Button */}
+      {/* Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
@@ -45,18 +45,18 @@ export default function ColorSchemePicker({
         {/* Color preview circle */}
         {selectedSchemeData && (
           <div
-            className="w-6 h-6 rounded-lg shadow-md transition-transform duration-300 group-hover:rotate-12"
+            className="w-6 h-6 rounded-lg shadow-md"
             style={{
               background: `linear-gradient(135deg, ${selectedSchemeData.primary} 0%, ${selectedSchemeData.primaryLight} 100%)`
             }}
           />
         )}
-        <svg className="w-4 h-4 text-brand-accent group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
 
-      {/* Premium Modal - Rendered via Portal */}
+      {/* Modal - Rendered via Portal */}
       {isOpen && typeof window !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
           {/* Backdrop */}
@@ -66,9 +66,9 @@ export default function ColorSchemePicker({
           />
 
           {/* Modal Content */}
-          <div className="relative w-full max-w-2xl bg-white dark:bg-gray-800 rounded-3xl overflow-hidden animate-scale-in shadow-[0_0_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_0_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-black/5 dark:ring-white/10">
+          <div className="relative w-full max-w-2xl bg-white dark:bg-gray-800 rounded-3xl overflow-hidden animate-scale-in shadow-xl ring-1 ring-black/5 dark:ring-white/10">
             {/* Header */}
-            <div className="bg-gradient-to-r from-brand-accent-hover via-brand-primary-hover to-brand-primary-hover px-8 py-6">
+            <div className="bg-gradient-to-r from-brand-accent-hover to-brand-primary-hover px-8 py-6">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-2xl font-bold text-white mb-1">Choose Color Scheme</h2>
@@ -76,7 +76,7 @@ export default function ColorSchemePicker({
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-200 flex items-center justify-center hover:rotate-90"
+                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors duration-200 flex items-center justify-center"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -107,7 +107,7 @@ export default function ColorSchemePicker({
                       {/* Color preview */}
                       <div className="relative mb-3">
                         <div
-                          className="w-full h-20 rounded-xl shadow-lg transition-transform duration-300 group-hover:rotate-3"
+                          className="w-full h-20 rounded-xl shadow-lg"
                           style={{
                             background: `linear-gradient(135deg, ${scheme.primary} 0%, ${scheme.primaryLight} 50%, ${scheme.primaryLighter} 100%)`
                           }}

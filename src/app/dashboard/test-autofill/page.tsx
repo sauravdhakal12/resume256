@@ -139,7 +139,7 @@ export default function AutofillTestPage() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-brand-accent/5 to-brand-quaternary/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
+    <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 -my-10">
       {/* Header */}
       <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-4 md:px-6 py-5 sticky top-0 z-10 shadow-xl shadow-gray-200/20">
         <div className="flex items-center justify-between gap-4">
@@ -160,7 +160,7 @@ export default function AutofillTestPage() {
               />
             </div>
           </div>
-          
+
           <div className="flex items-center gap-3">
             {/* Autofill Button */}
             {!isAutofilled && (
@@ -177,7 +177,7 @@ export default function AutofillTestPage() {
                 Autofill Demo Data
               </Button>
             )}
-            
+
             {isAutofilled && (
               <Button
                 variant="outline"
@@ -192,7 +192,7 @@ export default function AutofillTestPage() {
                 Clear
               </Button>
             )}
-            
+
             {/* Preview Button */}
             <Button
               variant="outline"
@@ -209,7 +209,7 @@ export default function AutofillTestPage() {
             >
               Preview
             </Button>
-            
+
             {/* Create Button */}
             <Button
               variant="secondary"
@@ -234,7 +234,7 @@ export default function AutofillTestPage() {
 
       {/* Status Banner */}
       {isAutofilled && (
-        <div className="mx-4 md:mx-6 mt-8 p-5 bg-gradient-to-br from-brand-accent/5 via-brand-quaternary/5 to-brand-primary/5 dark:from-brand-accent-hover/30 dark:via-brand-quaternary-hover/30 dark:to-brand-primary-hover/30 border-2 border-brand-accent/20 dark:border-brand-accent-hover rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
+        <div className="mx-4 md:mx-6 mt-8 p-5 bg-brand-accent/10 dark:bg-brand-accent-hover/20 border-2 border-brand-accent/20 dark:border-brand-accent-hover rounded-2xl shadow-lg backdrop-blur-sm animate-slide-in">
           <div className="flex items-start gap-4">
             <div className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-brand-accent to-brand-quaternary-hover flex items-center justify-center shadow-lg">
               <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">

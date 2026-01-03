@@ -29,7 +29,7 @@ export default function MobileNotSupported({
 
   useEffect(() => {
     setIsClient(true);
-    
+
     // Check if device is mobile based on screen width
     // Using 1024px (lg breakpoint) as the cutoff
     const checkMobile = () => {
@@ -50,7 +50,7 @@ export default function MobileNotSupported({
   // Show mobile blocking screen
   if (isMobile) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-brand-primary/5 to-brand-accent/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-6">
         <div className="max-w-md w-full">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-brand-accent/20 dark:border-brand-accent-hover/30 p-8 text-center">
             {/* Logo */}

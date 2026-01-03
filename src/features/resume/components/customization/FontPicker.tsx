@@ -10,7 +10,7 @@ interface FontPickerProps {
 }
 
 /**
- * Premium font picker with modal - matches ColorSchemePicker design
+ * Font picker with modal - matches ColorSchemePicker design
  */
 export default function FontPicker({
     selectedFont,
@@ -41,11 +41,11 @@ export default function FontPicker({
 
     return (
         <>
-            {/* Premium Trigger Button */}
+            {/* Trigger Button */}
             <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className="group relative flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-primary/5 to-brand-primary/5 dark:from-brand-primary-hover/30 dark:to-brand-primary-hover/30 backdrop-blur-sm border border-brand-primary/20 dark:border-brand-primary-hover/60 rounded-2xl hover:border-brand-primary-light dark:hover:border-brand-primary transition-all duration-300 hover:shadow-xl hover:shadow-brand-primary/10 hover:scale-105"
+                className="group relative flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-primary/5 to-brand-primary/5 dark:from-brand-primary-hover/30 dark:to-brand-primary-hover/30 backdrop-blur-sm border border-brand-primary/20 dark:border-brand-primary-hover/60 rounded-2xl hover:border-brand-primary-light dark:hover:border-brand-primary transition-all duration-200 hover:shadow-lg"
             >
                 {/* Font preview with sample text */}
                 <div className="flex items-center gap-2">
@@ -56,12 +56,12 @@ export default function FontPicker({
                         {selectedFontData.name}
                     </span>
                 </div>
-                <svg className="w-4 h-4 text-brand-primary group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
 
-            {/* Premium Modal - Rendered via Portal */}
+            {/* Modal - Rendered via Portal */}
             {isOpen && typeof window !== 'undefined' && createPortal(
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
                     {/* Backdrop */}
@@ -71,9 +71,9 @@ export default function FontPicker({
                     />
 
                     {/* Modal Content */}
-                    <div className="relative w-full max-w-3xl bg-white dark:bg-gray-800 rounded-3xl overflow-hidden animate-scale-in shadow-[0_0_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_0_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-black/5 dark:ring-white/10">
+                    <div className="relative w-full max-w-3xl bg-white dark:bg-gray-800 rounded-3xl overflow-hidden animate-scale-in shadow-xl ring-1 ring-black/5 dark:ring-white/10">
                         {/* Header */}
-                        <div className="bg-gradient-to-r from-brand-primary-hover via-brand-primary-hover to-info px-8 py-6">
+                        <div className="bg-gradient-to-r from-brand-primary-hover to-info px-8 py-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <h2 className="text-2xl font-bold text-white mb-1">Choose Font Style</h2>
@@ -81,7 +81,7 @@ export default function FontPicker({
                                 </div>
                                 <button
                                     onClick={() => setIsOpen(false)}
-                                    className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-200 flex items-center justify-center hover:rotate-90"
+                                    className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors duration-200 flex items-center justify-center"
                                 >
                                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -110,7 +110,7 @@ export default function FontPicker({
                                                     type="button"
                                                     onClick={() => handleSelectFont(font.id as FontId)}
                                                     className={`
-                            group relative p-5 rounded-2xl transition-all duration-300 hover:scale-105 text-left
+                            group relative p-5 rounded-2xl transition-all duration-200 text-left
                             ${isSelected
                                                             ? 'ring-4 ring-brand-primary dark:ring-brand-primary-light scale-105 shadow-2xl bg-gradient-to-br from-brand-primary/5 to-brand-primary/5 dark:from-brand-primary-hover/20 dark:to-brand-primary-hover/20'
                                                             : 'ring-2 ring-gray-200 dark:ring-gray-700 hover:ring-brand-primary-light dark:hover:ring-brand-primary-hover hover:shadow-xl bg-white dark:bg-gray-900'
@@ -122,8 +122,8 @@ export default function FontPicker({
                                                         {/* Font name in its own typeface */}
                                                         <div
                                                             className={`text-xl font-semibold mb-2 transition-colors ${isSelected
-                                                                    ? 'text-brand-primary-hover dark:text-brand-primary-light'
-                                                                    : 'text-gray-900 dark:text-gray-100'
+                                                                ? 'text-brand-primary-hover dark:text-brand-primary-light'
+                                                                : 'text-gray-900 dark:text-gray-100'
                                                                 } ${font.className}`}
                                                             style={{ fontFamily: `var(${font.variable})` }}
                                                         >
@@ -133,8 +133,8 @@ export default function FontPicker({
                                                         {/* Sample text preview */}
                                                         <div
                                                             className={`text-sm transition-colors ${isSelected
-                                                                    ? 'text-brand-primary-hover dark:text-brand-primary-light'
-                                                                    : 'text-gray-600 dark:text-gray-400'
+                                                                ? 'text-brand-primary-hover dark:text-brand-primary-light'
+                                                                : 'text-gray-600 dark:text-gray-400'
                                                                 } ${font.className}`}
                                                             style={{ fontFamily: `var(${font.variable})` }}
                                                         >

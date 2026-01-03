@@ -187,10 +187,10 @@ export default function SectionNavigation({
 
   const sectionIds = sections.map(s => s.id);
   // Add all nested item IDs for scroll-spy
-  const allItemIds = sections.flatMap(s => 
+  const allItemIds = sections.flatMap(s =>
     s.items && s.items.length > 0 ? s.items.map(item => item.id) : []
   );
-  
+
   const { activeSection, scrollToSection } = useScrollSpy({
     sectionIds: [...sectionIds, ...allItemIds],
     smoothScroll: false, // Disabled for now
@@ -247,10 +247,9 @@ export default function SectionNavigation({
             ${isCollapsed ? 'justify-center px-2' : 'px-4'} 
             py-3 rounded-xl text-sm font-normal 
             transition-all duration-300 ease-in-out
-            ${
-              isActive || hasActiveChild
-                ? 'text-brand-accent-hover dark:text-brand-accent-light scale-[1.02]'
-                : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-brand-accent/5 hover:to-brand-primary/5 dark:hover:from-brand-accent-hover/20 dark:hover:to-brand-primary-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light hover:scale-[1.01] hover:shadow-md'
+            ${isActive || hasActiveChild
+              ? 'text-brand-accent-hover dark:text-brand-accent-light scale-[1.02]'
+              : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-brand-accent/5 hover:to-brand-primary/5 dark:hover:from-brand-accent-hover/20 dark:hover:to-brand-primary-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light hover:scale-[1.01] hover:shadow-md'
             }
           `}
           title={isCollapsed ? section.label : undefined}
@@ -260,10 +259,9 @@ export default function SectionNavigation({
             className={`
               flex-shrink-0 transition-all duration-300
               ${isCollapsed ? '' : 'mr-3.5'}
-              ${
-                isActive || hasActiveChild
-                  ? 'text-brand-accent-hover dark:text-brand-accent-light scale-110'
-                  : 'text-gray-400 dark:text-gray-500 group-hover:text-brand-accent dark:group-hover:text-brand-accent-light group-hover:scale-105'
+              ${isActive || hasActiveChild
+                ? 'text-brand-accent-hover dark:text-brand-accent-light scale-110'
+                : 'text-gray-400 dark:text-gray-500 group-hover:text-brand-accent dark:group-hover:text-brand-accent-light group-hover:scale-105'
               }
             `}
           >
@@ -275,10 +273,9 @@ export default function SectionNavigation({
             className={`
               flex-1 text-left font-normal whitespace-nowrap overflow-hidden 
               transition-all duration-300
-              ${
-                isCollapsed
-                  ? 'opacity-0 max-w-0 pointer-events-none'
-                  : 'opacity-100 max-w-[200px] delay-150'
+              ${isCollapsed
+                ? 'opacity-0 max-w-0 pointer-events-none'
+                : 'opacity-100 max-w-[200px] delay-150'
               }
             `}
           >
@@ -311,10 +308,9 @@ export default function SectionNavigation({
                 text-white text-xs font-bold rounded-full 
                 shadow-md shadow-brand-accent/30
                 transition-all duration-300
-                ${
-                  isCollapsed
-                    ? 'opacity-0 scale-0 max-w-0 pointer-events-none'
-                    : 'opacity-100 scale-100 max-w-[40px] delay-150'
+                ${isCollapsed
+                  ? 'opacity-0 scale-0 max-w-0 pointer-events-none'
+                  : 'opacity-100 scale-100 max-w-[40px] delay-150'
                 }
               `}
             >
@@ -333,10 +329,9 @@ export default function SectionNavigation({
                 text-white text-[10px] font-bold rounded-full 
                 shadow-lg shadow-brand-accent/30
                 transition-all duration-300
-                ${
-                  isCollapsed
-                    ? 'opacity-100 scale-100 delay-150'
-                    : 'opacity-0 scale-0'
+                ${isCollapsed
+                  ? 'opacity-100 scale-100 delay-150'
+                  : 'opacity-0 scale-0'
                 }
               `}
             >
@@ -396,7 +391,7 @@ export default function SectionNavigation({
     <aside
       className={`
         ${isCollapsed ? 'w-20' : 'w-64'}
-        bg-gradient-to-b from-white via-brand-accent/5 to-white dark:from-gray-900 dark:via-brand-accent-hover/10 dark:to-gray-900
+        bg-gradient-to-b from-white to-white dark:from-gray-900 dark:to-gray-900
         border-r border-brand-accent/20 dark:border-brand-accent-hover/30
         flex flex-col h-screen
         fixed left-0 top-0 z-40
@@ -405,7 +400,7 @@ export default function SectionNavigation({
       `}
     >
       {/* Gradient accent on left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary opacity-60"></div>
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent to-brand-primary opacity-60"></div>
 
       {/* Logo */}
       <div className="flex-shrink-0 flex justify-center items-center px-4 py-4 border-b border-brand-accent/20 dark:border-brand-accent-hover/30">
@@ -427,7 +422,7 @@ export default function SectionNavigation({
 
           {/* Active indicator - left border accent */}
           <div
-            className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent via-brand-primary to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
+            className="absolute left-0 w-1 bg-gradient-to-b from-brand-accent to-brand-primary rounded-r-full shadow-lg shadow-brand-accent/50 pointer-events-none transition-all duration-500 ease-out"
             style={{
               top: `${indicatorStyle.top + indicatorStyle.height / 2 - 16}px`,
               height: '32px',

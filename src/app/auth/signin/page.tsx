@@ -4,7 +4,7 @@ import { Button } from '@/components/ui';
 export default function SignInPage() {
   // Redirect to Stack Auth sign-in page
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-primary-bg via-brand-accent-bg to-brand-secondary-bg">
+    <div className="min-h-screen flex items-center justify-center bg-brand-primary-bg">
       <div className="max-w-md w-full space-y-8 p-8 bg-surface rounded-2xl shadow-2xl border border-border">
         <div>
           <Link href="/" className="flex justify-center mb-6">

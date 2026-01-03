@@ -114,7 +114,7 @@ export default function StepWrapper({
         <div
           className={`
             absolute bottom-0 left-0 right-0 h-24 pointer-events-none
-            bg-gradient-to-t from-white/95 via-white/60 to-transparent
+            bg-gradient-to-t from-white/95 to-transparent
             dark:from-gray-800/95 dark:via-gray-800/60 dark:to-transparent
             transition-opacity duration-300
             ${showBottomShadow ? 'opacity-100' : 'opacity-0'}

@@ -82,7 +82,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column - Premium Template Showcase */}
+            {/* Right Column - Template Showcase */}
             <div className="relative flex items-center justify-center lg:justify-end">
               {/* Refined glow effect - balanced */}
               <div className="relative w-full flex justify-center lg:justify-end">

@@ -102,14 +102,8 @@ export function useSecurityActions({
       setExportedKey(JSON.stringify(exportData, null, 2));
       setShowKey(true);
 
-      const keyCount = Object.keys(exportData).length;
-      const resumeKeyCount = keyCount - 1; // Subtract master key
-      showToast(
-        `Exported ${keyCount} key${keyCount !== 1 ? 's' : ''} (1 master + ${resumeKeyCount} resume key${
-          resumeKeyCount !== 1 ? 's' : ''
-        })`,
-        'success'
-      );
+
+
     } catch (error) {
       // SECURITY: Log only non-sensitive metadata, not full error object
       console.error('Failed to export keys', {

@@ -242,7 +242,7 @@ export default function EditResumePage() {
   }
 
   return (
-    <div className="h-screen flex bg-gradient-to-br from-gray-50 via-brand-primary/5 to-brand-accent/5 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
+    <div className="h-screen flex bg-gray-50 dark:bg-gray-900">
       {/* Section Navigation Sidebar */}
       <SectionNavigation
         isCollapsed={sidebarCollapsed}
@@ -258,7 +258,7 @@ export default function EditResumePage() {
           }`}
       >
 
-        {/* Premium Header */}
+        {/* Header */}
         <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-2xl rounded-b-[2rem] px-6 py-5 sticky top-0 z-50 shadow-xl shadow-gray-200/20 dark:shadow-gray-900/40">
           {/* Floating Action Buttons */}
           <div className="absolute top-full mt-6 right-6 flex flex-col gap-3">
@@ -324,7 +324,7 @@ export default function EditResumePage() {
                 </svg>
               </button>
 
-              {/* Premium Title Input */}
+              {/* Title Input */}
               <div className="relative flex-1 max-w-xl">
                 <Input
                   type="text"
@@ -337,7 +337,7 @@ export default function EditResumePage() {
                 />
               </div>
 
-              {/* Premium Template Selector - Desktop */}
+              {/* Template Selector - Desktop */}
               <div className="hidden lg:flex items-center gap-3">
                 <TemplateSelector
                   selectedTheme={theme}
@@ -367,16 +367,16 @@ export default function EditResumePage() {
                   <svg className={`w-4 h-4 ${animationEnabled ? 'text-success-hover dark:text-success' : 'text-gray-500 dark:text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
-                  <span className={`text-sm font-bold ${animationEnabled ? 'text-success-hover dark:text-success/20' : 'text-gray-700 dark:text-gray-200'}`}>
+                  <span className={`text-sm font-bold ${animationEnabled ? 'text-success-hover dark:text-success' : 'text-gray-700 dark:text-gray-200'}`}>
                     Anim
                   </span>
-                  <span className={`text-xs font-normal ${animationEnabled ? 'text-success-hover/70 dark:text-success/30' : 'text-gray-500 dark:text-gray-400'}`}>
+                  <span className={`text-xs font-normal ${animationEnabled ? 'text-success-hover dark:text-success' : 'text-gray-500 dark:text-gray-400'}`}>
                     {animationEnabled ? 'On' : 'Off'}
                   </span>
                 </button>
               )}
 
-              {/* Premium Save Button */}
+              {/* Save Button */}
               <Button
                 variant="primary"
                 size="sm"

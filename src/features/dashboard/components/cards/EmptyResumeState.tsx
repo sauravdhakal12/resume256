@@ -5,20 +5,20 @@ interface EmptyResumeStateProps {
 }
 
 /**
- * Premium empty state with elegant design
+ * Empty state with elegant design
  * Shows different content based on variant:
  * - 'all': No resumes at all (default)
  * - 'archived': No archived resumes
  */
 export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStateProps) {
-  // Archived empty state - same premium design, different content
+  // Archived empty state - same design, different content
   if (variant === 'archived') {
     return (
-      <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+      <div className="relative text-center py-24 bg-gradient-to-br from-white to-brand-accent/10 dark:from-gray-800 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
         <div className="relative flex flex-col items-center space-y-6">
-          {/* Premium archive icon */}
+          {/* Archive icon */}
           <div className="relative">
-            <div className="relative w-28 h-28 bg-gradient-to-br from-gray-500 via-gray-600 to-gray-700 rounded-3xl flex items-center justify-center shadow-2xl transform hover:scale-110 transition-transform duration-500 hover:rotate-6">
+            <div className="relative w-28 h-28 bg-gradient-to-br from-gray-500 to-gray-700 rounded-3xl flex items-center justify-center shadow-2xl">
               <svg className="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
               </svg>
@@ -26,7 +26,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
           </div>
 
           <div className="space-y-3 max-w-md">
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
               No Archived Resumes
             </h3>
             <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">
@@ -39,11 +39,11 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
     );
   }
 
-  // Default 'all' variant - premium design for when user has no resumes
+  // Default 'all' variant - design for when user has no resumes
   return (
-    <div className="relative text-center py-24 bg-gradient-to-br from-white via-brand-primary/5 to-brand-accent/5 dark:from-gray-800 dark:via-gray-800/50 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
+    <div className="relative text-center py-24 bg-gradient-to-br from-white to-brand-accent/10 dark:from-gray-800 dark:to-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200/60 dark:border-gray-600/60 shadow-2xl overflow-hidden">
       <div className="relative flex flex-col items-center space-y-6">
-        {/* Premium icon */}
+        {/* Status icon */}
         <div className="relative">
           <div className="relative w-28 h-28 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl flex items-center justify-center shadow-2xl">
             <svg className="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -53,7 +53,7 @@ export default function EmptyResumeState({ variant = 'all' }: EmptyResumeStatePr
         </div>
 
         <div className="space-y-3 max-w-md">
-          <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
             Your Canvas Awaits
           </h3>
           <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">

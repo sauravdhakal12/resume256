@@ -23,7 +23,7 @@ export default function DownloadButton({
     <button
       onClick={onClick}
       disabled={disabled || downloading}
-      className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+      className="group relative bg-brand-primary hover:bg-brand-primary-hover text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-[colors,shadow] duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
       aria-label={ariaLabel}
     >
       {downloading ? (

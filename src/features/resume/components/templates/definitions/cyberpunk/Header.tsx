@@ -12,7 +12,7 @@ export default function Header({ contact, colors }: HeaderProps) {
     const photoConfig = getTemplatePhotoConfig('cyberpunk');
 
     return (
-        <header className="relative bg-gradient-to-r from-gray-900 via-brand-accent-hover/50 to-gray-900 border-2 p-8 mb-8 overflow-hidden"
+        <header className="relative bg-gradient-to-r from-gray-900 to-gray-900 border-2 p-8 mb-8 overflow-hidden"
             style={{ borderColor: colors.primary }}>
             {/* Glitch effect background lines */}
             <div className="absolute inset-0 opacity-10">

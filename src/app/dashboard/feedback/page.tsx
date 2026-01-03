@@ -130,7 +130,7 @@ export default function FeedbackPage() {
       {/* Header */}
       <div className="mb-10">
         <h1 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight tracking-tight">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-secondary to-brand-tertiary">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover to-brand-tertiary">
             Send
           </span>
           <span className="text-gray-800 dark:text-gray-100"> Feedback</span>
@@ -179,8 +179,8 @@ export default function FeedbackPage() {
                   type="button"
                   onClick={() => setScope('general')}
                   className={`p-4 rounded-lg border-2 transition-all ${scope === 'general'
-                      ? 'border-brand-primary bg-brand-primary/5 dark:bg-brand-primary-hover/20'
-                      : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                    ? 'border-brand-primary bg-brand-primary/5 dark:bg-brand-primary-hover/20'
+                    : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
                     }`}
                 >
                   <div className="flex items-center gap-3">
@@ -201,8 +201,8 @@ export default function FeedbackPage() {
                   type="button"
                   onClick={() => setScope('template')}
                   className={`p-4 rounded-lg border-2 transition-all ${scope === 'template'
-                      ? 'border-brand-primary bg-brand-primary/5 dark:bg-brand-primary-hover/20'
-                      : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                    ? 'border-brand-primary bg-brand-primary/5 dark:bg-brand-primary-hover/20'
+                    : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
                     }`}
                 >
                   <div className="flex items-center gap-3">
@@ -346,9 +346,9 @@ export default function FeedbackPage() {
           />
 
           {/* Modal Content */}
-          <div className="relative w-full max-w-7xl max-h-[90vh] bg-white dark:bg-gray-800 rounded-3xl overflow-hidden animate-scale-in my-auto shadow-[0_0_60px_-15px_rgba(0,0,0,0.3),0_20px_50px_-20px_rgba(0,0,0,0.4),0_0_0_1px_rgba(0,0,0,0.05)] dark:shadow-[0_0_60px_-15px_rgba(0,0,0,0.8),0_20px_50px_-20px_rgba(0,0,0,0.9),0_0_100px_20px_rgba(139,92,246,0.15)] ring-1 ring-black/5 dark:ring-white/10">
+          <div className="relative w-full max-w-7xl max-h-[90vh] bg-white dark:bg-gray-800 rounded-3xl overflow-hidden animate-scale-in my-auto shadow-xl ring-1 ring-black/5 dark:ring-white/10">
             {/* Header */}
-            <div className="sticky top-0 z-10 bg-gradient-to-r from-brand-accent-hover via-brand-primary-hover to-brand-primary-hover px-8 py-6 border-b border-brand-accent/20">
+            <div className="sticky top-0 z-10 bg-gradient-to-r from-brand-accent-hover to-brand-primary-hover px-8 py-6 border-b border-brand-accent/20">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="text-3xl font-bold text-white mb-1 tracking-tight">Choose Your Template</h2>
@@ -397,8 +397,8 @@ export default function FeedbackPage() {
                         key={template.value}
                         onClick={() => handleSelectTemplate(template.value)}
                         className={`group relative text-left rounded-2xl border-2 transition-all duration-300 hover:scale-[1.02] overflow-hidden ${isSelected
-                            ? 'bg-gradient-to-br from-brand-accent/5 to-brand-primary/5 dark:from-brand-accent-hover/30 dark:to-brand-primary-hover/30 border-brand-accent shadow-xl ring-4 ring-brand-accent/20'
-                            : 'bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:border-brand-accent-light dark:hover:border-brand-accent hover:shadow-lg'
+                          ? 'bg-gradient-to-br from-brand-accent/5 to-brand-primary/5 dark:from-brand-accent-hover/30 dark:to-brand-primary-hover/30 border-brand-accent shadow-xl ring-4 ring-brand-accent/20'
+                          : 'bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:border-brand-accent-light dark:hover:border-brand-accent hover:shadow-lg'
                           }`}
                       >
                         {/* Selected Badge */}
@@ -434,7 +434,7 @@ export default function FeedbackPage() {
                               </div>
                             </Suspense>
                           </div>
-                          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10 pointer-events-none" />
+                          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/10 pointer-events-none" />
                           <div className={`absolute inset-0 bg-brand-accent-hover/5 transition-opacity duration-200 ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                             }`} />
                         </div>
@@ -443,8 +443,8 @@ export default function FeedbackPage() {
                         <div className="p-5">
                           <div className="flex items-start gap-3 mb-3">
                             <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${isSelected
-                                ? 'bg-gradient-to-br from-brand-accent-hover to-brand-primary-hover text-white shadow-lg'
-                                : 'bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-600 dark:to-gray-700 text-gray-600 dark:text-gray-300 group-hover:from-brand-accent/10 group-hover:to-brand-primary/10 dark:group-hover:from-brand-accent-hover/50 dark:group-hover:to-brand-primary-hover/50'
+                              ? 'bg-gradient-to-br from-brand-accent-hover to-brand-primary-hover text-white shadow-lg'
+                              : 'bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-600 dark:to-gray-700 text-gray-600 dark:text-gray-300 group-hover:from-brand-accent/10 group-hover:to-brand-primary/10 dark:group-hover:from-brand-accent-hover/50 dark:group-hover:to-brand-primary-hover/50'
                               }`}>
                               {getTemplateIcon(template)}
                             </div>
@@ -467,8 +467,8 @@ export default function FeedbackPage() {
                               <span
                                 key={idx}
                                 className={`text-xs px-2 py-0.5 rounded-lg font-normal ${isSelected
-                                    ? 'bg-brand-accent/20 dark:bg-brand-accent-hover text-brand-accent-hover dark:text-brand-accent/20'
-                                    : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'
+                                  ? 'bg-brand-accent/20 dark:bg-brand-accent-hover text-brand-accent-hover dark:text-brand-accent/20'
+                                  : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'
                                   }`}
                               >
                                 {industry}
@@ -476,8 +476,8 @@ export default function FeedbackPage() {
                             ))}
                             {template.industries.length > 2 && (
                               <span className={`text-xs px-2 py-0.5 rounded-lg font-normal ${isSelected
-                                  ? 'bg-brand-accent/20 dark:bg-brand-accent-hover text-brand-accent-hover dark:text-brand-accent/20'
-                                  : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'
+                                ? 'bg-brand-accent/20 dark:bg-brand-accent-hover text-brand-accent-hover dark:text-brand-accent/20'
+                                : 'bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-300'
                                 }`}>
                                 +{template.industries.length - 2}
                               </span>
@@ -490,8 +490,8 @@ export default function FeedbackPage() {
                               <span
                                 key={idx}
                                 className={`text-xs px-1.5 py-0.5 rounded ${isSelected
-                                    ? 'bg-brand-primary/10 dark:bg-brand-primary-hover/50 text-brand-primary-hover dark:text-brand-primary-light'
-                                    : 'bg-brand-primary/5 dark:bg-brand-primary-hover/30 text-brand-primary-hover dark:text-brand-primary-light'
+                                  ? 'bg-brand-primary/10 dark:bg-brand-primary-hover/50 text-brand-primary-hover dark:text-brand-primary-light'
+                                  : 'bg-brand-primary/5 dark:bg-brand-primary-hover/30 text-brand-primary-hover dark:text-brand-primary-light'
                                   }`}
                               >
                                 {char}
@@ -512,33 +512,6 @@ export default function FeedbackPage() {
         </div>,
         document.body
       )}
-
-      <style jsx>{`
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-        @keyframes scale-in {
-          from {
-            opacity: 0;
-            transform: scale(0.95);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-        .animate-fade-in {
-          animation: fade-in 0.2s ease-out;
-        }
-        .animate-scale-in {
-          animation: scale-in 0.3s ease-out;
-        }
-      `}</style>
     </div>
   );
 }

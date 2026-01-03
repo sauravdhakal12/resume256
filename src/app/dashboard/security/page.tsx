@@ -48,10 +48,10 @@ export default function SecuritySettingsPage() {
 
   return (
     <div className="space-y-8">
-      {/* Premium heading with gradient */}
+      {/* Heading with gradient */}
       <div className="mb-10">
         <h1 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight tracking-tight">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover via-brand-secondary to-brand-tertiary">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary-hover to-brand-tertiary">
             Security
           </span>
           <span className="text-gray-800 dark:text-gray-100"> Settings</span>
@@ -85,31 +85,7 @@ export default function SecuritySettingsPage() {
           </button>
         ) : (
           <div>
-            <div className="bg-gradient-to-r from-warning/5 to-warning/5 dark:from-warning-hover/20 dark:to-warning-hover/20 border-2 border-warning/30 dark:border-warning-hover rounded-xl p-5 mb-6 backdrop-blur-sm shadow-lg">
-              <div className="flex">
-                <svg
-                  className="w-6 h-6 text-warning-hover dark:text-warning mr-3 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                  />
-                </svg>
-                <div>
-                  <p className="text-base font-bold text-warning-hover dark:text-warning/20">
-                    Keep this key secure!
-                  </p>
-                  <p className="text-sm text-warning-hover dark:text-warning/30 mt-1">
-                    Anyone with this key can decrypt your resume data.
-                  </p>
-                </div>
-              </div>
-            </div>
+
 
             <div className="relative">
               <textarea
@@ -168,11 +144,11 @@ export default function SecuritySettingsPage() {
             </button>
           ) : (
             <div className="space-y-5">
-              <div className="bg-gradient-to-r from-danger/5 to-brand-quaternary/5 dark:from-danger-hover/20 dark:to-brand-quaternary-hover/20 border-2 border-danger/30 dark:border-danger-hover rounded-xl p-5 backdrop-blur-sm shadow-lg">
-                <p className="text-base font-bold text-danger-hover dark:text-danger/20 mb-2">
+              <div className="bg-gradient-to-r from-danger/10 to-brand-quaternary/10 dark:from-danger-hover/20 dark:to-brand-quaternary-hover/20 border-2 border-danger/30 dark:border-danger-hover rounded-xl p-5 backdrop-blur-sm shadow-lg">
+                <p className="text-base font-bold text-danger-hover dark:text-danger-light mb-2">
                   ⚠️ Warning: This will permanently delete your encryption key!
                 </p>
-                <p className="text-sm text-danger-hover dark:text-danger/30">
+                <p className="text-sm text-danger-hover dark:text-danger-light">
                   You will lose access to all encrypted resume data. Make sure you have
                   exported your key before proceeding.
                 </p>
@@ -232,11 +208,11 @@ export default function SecuritySettingsPage() {
             </button>
           ) : (
             <div className="space-y-5">
-              <div className="bg-gradient-to-r from-danger/5 to-brand-quaternary/5 dark:from-danger-hover/20 dark:to-brand-quaternary-hover/20 border-2 border-danger/30 dark:border-danger-hover rounded-xl p-5 backdrop-blur-sm shadow-lg">
-                <p className="text-base font-bold text-danger-hover dark:text-danger/20 mb-2">
+              <div className="bg-gradient-to-r from-danger/10 to-brand-quaternary/10 dark:from-danger-hover/20 dark:to-brand-quaternary-hover/20 border-2 border-danger/30 dark:border-danger-hover rounded-xl p-5 backdrop-blur-sm shadow-lg">
+                <p className="text-base font-bold text-danger-hover dark:text-danger-light mb-2">
                   ⚠️ Warning: This will permanently delete all your resumes!
                 </p>
-                <p className="text-sm text-danger-hover dark:text-danger/30">
+                <p className="text-sm text-danger-hover dark:text-danger-light">
                   All your resumes and their share links will be permanently deleted. This action cannot be undone.
                 </p>
               </div>
@@ -303,11 +279,11 @@ export default function SecuritySettingsPage() {
             </button>
           ) : (
             <div className="space-y-5">
-              <div className="bg-gradient-to-r from-danger/5 to-brand-quaternary/5 dark:from-danger-hover/20 dark:to-brand-quaternary-hover/20 border-2 border-danger/30 dark:border-danger-hover rounded-xl p-5 backdrop-blur-sm shadow-lg">
-                <p className="text-base font-bold text-danger-hover dark:text-danger/20 mb-2">
+              <div className="bg-gradient-to-r from-danger/10 to-brand-quaternary/10 dark:from-danger-hover/20 dark:to-brand-quaternary-hover/20 border-2 border-danger/30 dark:border-danger-hover rounded-xl p-5 backdrop-blur-sm shadow-lg">
+                <p className="text-base font-bold text-danger-hover dark:text-danger-light mb-2">
                   ⚠️ Warning: This will permanently delete your account and all data!
                 </p>
-                <p className="text-sm text-danger-hover dark:text-danger/30">
+                <p className="text-sm text-danger-hover dark:text-danger-light">
                   This action is irreversible. All your resumes, share links, and encryption keys will be permanently deleted.
                 </p>
               </div>
