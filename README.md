@@ -1,5 +1,10 @@
 # Resume256
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16.1+-black?logo=next.js)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19.2+-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Security: AES-256-GCM](https://img.shields.io/badge/Security-AES--256--GCM-4F46E5)](https://github.com/hdcodedev/resume256#privacy--security)
+
 <p align="center">
   <img width="1024" alt="Resume256 preview" src="https://github.com/user-attachments/assets/0286842b-f25f-4723-aff2-30cce31ecc48" />
 </p>
