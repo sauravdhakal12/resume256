@@ -1,7 +1,6 @@
 import { ResumeContent, ResumeTheme, ProfilePhoto } from '@/lib/types';
 import { Input } from '@/components/ui';
 import ProfilePhotoUploader from '../form-controls/ProfilePhotoUploader';
-import { Feature, isFeatureEnabled } from '@/lib/config/features';
 import { templateSupportsProfilePhoto } from '@/features/resume/utils/template-metadata';
 
 interface ContactSectionProps {
@@ -12,8 +11,7 @@ interface ContactSectionProps {
 }
 
 export default function ContactSection({ contact, theme, onUpdate, onPhotoChange }: ContactSectionProps) {
-    const showProfilePhotoUploader = isFeatureEnabled(Feature.PROFILE_PHOTO) &&
-        templateSupportsProfilePhoto(theme);
+    const showProfilePhotoUploader = templateSupportsProfilePhoto(theme);
 
     return (
         <section id="contact" className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border-2 border-gray-200/50 dark:border-gray-700/50 hover:shadow-xl transition-shadow duration-300 scroll-mt-6">
