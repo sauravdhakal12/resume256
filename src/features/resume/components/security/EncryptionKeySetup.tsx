@@ -140,7 +140,7 @@ export default function EncryptionKeySetup({
       setMode('generate');
     } catch {
       setError('Failed to generate encryption key. Please try again.');
-      // SECURITY: Don't log error - could contain sensitive key material
+
     } finally {
       setLoading(false);
     }
@@ -237,7 +237,7 @@ export default function EncryptionKeySetup({
       }
     } catch {
       setError('Failed to import encryption key. Please check the key and try again.');
-      // SECURITY: Don't log error - could contain sensitive key material
+
     } finally {
       setLoading(false);
     }

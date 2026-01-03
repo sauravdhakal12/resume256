@@ -52,7 +52,7 @@ export async function PATCH(
 
     return NextResponse.json(updatedLink);
   } catch (error: unknown) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error updating share link', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -119,7 +119,7 @@ export async function DELETE(
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error deleting share link', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),

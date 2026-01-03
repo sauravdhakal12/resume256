@@ -51,7 +51,7 @@ export async function GET(
     }
     return NextResponse.json(resume);
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error fetching resume', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -101,7 +101,7 @@ export async function PATCH(
     const body: UpdateResumeRequest = await request.json();
     const ownerId = user.id;
 
-    // SECURITY: Validate encrypted data sizes to prevent DoS and storage exhaustion
+
     if (body.encryptedTitle) {
       const titleSize = body.encryptedTitle.ciphertext?.length || 0;
       if (titleSize > MAX_ENCRYPTED_TITLE_SIZE) {
@@ -145,7 +145,7 @@ export async function PATCH(
 
     return NextResponse.json(resume);
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error updating resume', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -201,7 +201,7 @@ export async function DELETE(
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error deleting resume', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -212,4 +212,3 @@ export async function DELETE(
     );
   }
 }
-

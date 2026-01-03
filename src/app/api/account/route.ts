@@ -66,7 +66,7 @@ export async function DELETE() {
       gracePeriodDays: 30
     });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error processing account deletion', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),

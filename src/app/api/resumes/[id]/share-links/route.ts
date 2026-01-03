@@ -49,7 +49,7 @@ export async function GET(
 
     return NextResponse.json(shareLinks);
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error fetching share links', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -116,7 +116,7 @@ export async function POST(
 
     return NextResponse.json(shareLink);
   } catch (error: unknown) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error creating share link', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -136,4 +136,3 @@ export async function POST(
     );
   }
 }
-

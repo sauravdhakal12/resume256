@@ -105,7 +105,7 @@ export function useSecurityActions({
 
 
     } catch (error) {
-      // SECURITY: Log only non-sensitive metadata, not full error object
+
       console.error('Failed to export keys', {
         errorType: error instanceof Error ? error.constructor.name : 'Unknown',
         timestamp: new Date().toISOString(),
@@ -142,7 +142,7 @@ export function useSecurityActions({
       showToast('All encryption keys deleted successfully', 'success');
       router.push('/dashboard');
     } catch (error) {
-      // SECURITY: Log only non-sensitive metadata, not full error object
+
       console.error('Failed to delete keys', {
         errorType: error instanceof Error ? error.constructor.name : 'Unknown',
         timestamp: new Date().toISOString(),
@@ -207,7 +207,7 @@ export function useSecurityActions({
       // Redirect to dashboard
       router.push('/dashboard');
     } catch (error) {
-      // SECURITY: Log only non-sensitive metadata, not full error object
+
       console.error('Failed to delete resumes', {
         errorType: error instanceof Error ? error.constructor.name : 'Unknown',
         timestamp: new Date().toISOString(),
@@ -248,7 +248,7 @@ export function useSecurityActions({
       // Redirect to sign out page
       window.location.href = '/handler/signout';
     } catch (error) {
-      // SECURITY: Log only non-sensitive metadata, not full error object
+
       console.error('Failed to delete account', {
         errorType: error instanceof Error ? error.constructor.name : 'Unknown',
         timestamp: new Date().toISOString(),

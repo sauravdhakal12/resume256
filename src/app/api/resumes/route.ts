@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
     const resumes = await ResumeDatabase.getAllResumes(ownerId, includeArchived);
     return NextResponse.json(resumes);
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error fetching resumes', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
     const body: CreateResumeRequest = await request.json();
     const ownerId = user.id;
 
-    // SECURITY: Validate encrypted data sizes to prevent DoS and storage exhaustion
+
     const titleSize = body.encryptedTitle.ciphertext?.length || 0;
     const contentSize = body.encryptedContent.ciphertext?.length || 0;
 
@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
     );
     return NextResponse.json(resume, { status: 201 });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error creating resume', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -140,4 +140,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-

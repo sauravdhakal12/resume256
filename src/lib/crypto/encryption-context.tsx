@@ -71,7 +71,7 @@ export function EncryptionProvider({ children, userId }: EncryptionProviderProps
         setHasKey(false);
       }
     } catch {
-      // SECURITY: Don't log error details - user will see UI state
+
       setHasKey(false);
       setEncryptionKey(null);
       setUserPassword(null);

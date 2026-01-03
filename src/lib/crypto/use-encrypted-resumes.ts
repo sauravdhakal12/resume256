@@ -115,7 +115,7 @@ export function useEncryptedResumes() {
               is_encrypted: true,
             } as ResumeListItem;
           } catch {
-            // SECURITY: Don't log error details - user will see UI error message
+
             return {
               ...resume,
               title: '[Decryption Failed]',
@@ -195,7 +195,7 @@ export function useEncryptedResumes() {
         const cryptoKey = await importKeyFromBase64(key);
         await storeResumeKeySecurely(resume.id, cryptoKey, userPassword, userId);
       } catch {
-        // SECURITY: Don't log error details - key storage failure is non-critical
+
         // Resume is still created successfully, key just won't be cached locally
       }
     }
@@ -377,7 +377,7 @@ export function useEncryptedResumes() {
         const cryptoKey = await importKeyFromBase64(key);
         await storeResumeKeySecurely(id, cryptoKey, userPassword, userId);
       } catch {
-        // SECURITY: Don't log error details - key storage failure is non-critical
+
       }
     }
 

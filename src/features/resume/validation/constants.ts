@@ -1,7 +1,7 @@
 /**
  * Validation constants for API input validation
  *
- * SECURITY: These limits prevent DoS attacks and storage exhaustion
+
  */
 
 // Encrypted data size limits

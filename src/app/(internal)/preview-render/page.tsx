@@ -17,7 +17,7 @@ export default function PreviewRenderPage() {
   useEffect(() => {
     // Listen for messages from parent window or opener
     const handleMessage = (event: MessageEvent) => {
-      // SECURITY: Validate origin to prevent malicious sites from sending data
+
       const allowedOrigins = [
         window.location.origin, // Same origin (most common case)
         process.env.NEXT_PUBLIC_APP_URL, // Production URL if different
@@ -42,7 +42,7 @@ export default function PreviewRenderPage() {
     // For iframe: window.parent !== window
     // For popup: window.opener exists
     if (window.parent !== window) {
-      // SECURITY: Send to same origin only, not wildcard
+
       window.parent.postMessage({ type: 'PREVIEW_READY' }, window.location.origin);
     } else if (window.opener) {
       // For popup windows, notify the opener

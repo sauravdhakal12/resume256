@@ -48,7 +48,7 @@ export async function POST(
 
     return NextResponse.json(resume, { status: 201 });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error duplicating resume', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -59,4 +59,3 @@ export async function POST(
     );
   }
 }
-

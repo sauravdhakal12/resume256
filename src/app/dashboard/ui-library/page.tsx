@@ -500,18 +500,8 @@ export default function UIShowcasePage() {
                 </span>
               </h1>
               <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
-                Resume256 UI components and design tokens. A comprehensive showcase of our design system primitives and components.
+                Resume256 UI components and design tokens. A complete showcase of our design system primitives and components.
               </p>
-            </div>
-
-            {/* Quick Links */}
-            <div className="flex gap-2">
-              <a
-                href="/dashboard/color-debug"
-                className="px-4 py-2 bg-brand-primary-hover hover:bg-brand-primary-hover text-white text-sm font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl"
-              >
-                Color Debug
-              </a>
             </div>
           </div>
         </div>

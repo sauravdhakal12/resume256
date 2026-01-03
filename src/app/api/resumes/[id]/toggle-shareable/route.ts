@@ -63,7 +63,7 @@ export async function POST(
       );
     }
 
-    // SECURITY: Validate encrypted data sizes to prevent DoS and storage exhaustion
+
     const titleSize = encryptedTitle.ciphertext?.length || 0;
     const contentSize = encryptedContent.ciphertext?.length || 0;
 
@@ -103,7 +103,7 @@ export async function POST(
       try {
         shareLink = await ResumeDatabase.createShareLink(id, shareLinkLabel || 'Default');
       } catch (shareLinkError) {
-        // SECURITY: Log only non-sensitive metadata
+
         console.error('Error creating share link during toggle', {
           errorType: shareLinkError instanceof Error ? shareLinkError.constructor.name : 'Unknown',
           timestamp: new Date().toISOString(),
@@ -115,7 +115,7 @@ export async function POST(
 
     return NextResponse.json({ resume, shareLink });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error toggling shareable', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),

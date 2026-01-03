@@ -94,7 +94,7 @@ export async function GET(
 
     return NextResponse.json(resume);
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error fetching resume', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),

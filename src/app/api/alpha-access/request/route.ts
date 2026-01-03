@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
 
     if (existingRequest.rows.length > 0) {
       const existing = existingRequest.rows[0];
-      
+
       // If already verified, inform user
       if (existing.verified) {
         return NextResponse.json(
@@ -148,4 +148,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-

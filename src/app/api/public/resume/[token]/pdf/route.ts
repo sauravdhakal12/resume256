@@ -70,10 +70,6 @@ export async function GET(
     const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
     const renderUrl = `${proto}://${host}/pdf-render/${token}${key ? `?key=${encodeURIComponent(key)}` : ''}`;
 
-    // SECURITY: Do not log renderUrl as it may contain encryption key in query parameter
-    // SECURITY: Do not log resume title as it may be encrypted or contain sensitive data
-    // SECURITY: Do not log key presence as it reveals encryption status
-
     // Launch Puppeteer and generate PDF
     // Use chromium binary for serverless environments (Vercel)
     const isProduction = process.env.VERCEL_ENV === 'production';
@@ -121,16 +117,10 @@ export async function GET(
     // Ensure we use screen styles, not print CSS (which may force pagination)
     await page.emulateMediaType('screen');
 
-    // SECURITY: Disabled page logging to prevent sensitive data leakage
-    // page.on('console', (msg) => console.log('PAGE LOG:', msg.text()));
-    // page.on('pageerror', (error) => console.error('PAGE ERROR:', error));
-
     const response = await page.goto(renderUrl, {
       waitUntil: 'networkidle0',
       timeout: 45000,
     });
-
-    // SECURITY: Do not log response status as it may reveal information about encrypted content
 
     if (!response || response.status() !== 200) {
       await browser.close();
@@ -195,9 +185,6 @@ export async function GET(
       return { width, height };
     });
 
-    // SECURITY: Do not log dimensions as they may reveal content structure
-    // console.log('📐 Content dimensions (pixels):', dimensions);
-
     // Generate PDF with exact content dimensions (single page)
     const pdfBuffer = await page.pdf({
       width: `${dimensions.width}px`,
@@ -208,8 +195,6 @@ export async function GET(
     });
 
     await browser.close();
-
-    // SECURITY: Do not log PDF generation success as it may reveal timing information
 
     // Create a Blob for NextResponse body (ensure ArrayBuffer, not SharedArrayBuffer)
     const uint8 = new Uint8Array(pdfBuffer.length);
@@ -228,8 +213,7 @@ export async function GET(
       },
     });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object or stack trace
-    // Temporarily adding more details for debugging production issue
+
     console.error('Error generating PDF', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       errorMessage: error instanceof Error ? error.message : 'Unknown error',

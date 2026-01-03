@@ -72,16 +72,6 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
         </svg>
       ),
     },
-    ...(isFeatureEnabled(Feature.PDF_IMPORT) ? [{
-      name: 'Import PDF',
-      href: '/dashboard/resumes/import',
-      description: 'Import from existing PDF',
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-        </svg>
-      ),
-    }] : []),
     {
       name: 'Import JSON',
       href: '/dashboard/resumes/import-json',
@@ -134,7 +124,7 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
       return;
     }
 
-    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-library'];
+    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/ui-library'];
 
     // Check if optimistic dev page matches current pathname
     if (optimisticDevPage && !devPages.includes(pathname || '')) {
@@ -156,7 +146,7 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
   // Update indicator position - unified across both sections
   useEffect(() => {
     // Check if we're on a developer page
-    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/test-autofill', '/dashboard/ui-library'];
+    const devPages = ['/dashboard/dev', '/dashboard/color-debug', '/dashboard/ui-library'];
     const isOnDevPage = optimisticDevPage || devPages.some(page => pathname === page);
 
     let activeElement: HTMLAnchorElement | null = null;
@@ -452,56 +442,7 @@ export default function DashboardSidebar({ user, hasKey }: DashboardSidebarProps
                   )}
                 </Link>
               )}
-              {isFeatureEnabled(Feature.AUTO_FILL) && (
-                <Link
-                  ref={(el) => { devNavRefs.current[2] = el; }}
-                  href={!hasKey ? '#' : "/dashboard/test-autofill"}
-                  onClick={(e) => {
-                    if (!hasKey) {
-                      e.preventDefault();
-                      return;
-                    }
-                    flushSync(() => {
-                      setOptimisticDevPage('/dashboard/test-autofill');
-                      setOptimisticActiveIndex(-1); // Clear main menu selection
-                    });
-                  }}
-                  className={`
-                  group relative flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-4'} py-3 rounded-xl text-sm font-normal transition-none
-                  ${!hasKey
-                      ? 'opacity-50 cursor-not-allowed'
-                      : (optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
-                        ? 'text-brand-accent-hover dark:text-brand-accent-light scale-[1.02]'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-brand-accent/5 hover:to-brand-quaternary/5 dark:hover:from-brand-accent-hover/20 dark:hover:to-brand-quaternary-hover/20 hover:text-brand-accent-hover dark:hover:text-brand-accent-light hover:scale-[1.01] hover:shadow-md'
-                    }
-                `}
-                  title={!hasKey ? 'Set up encryption key first' : "Test autofill functionality"}
-                >
-                  <span className={`
-                  flex-shrink-0 transition-none
-                  ${isCollapsed ? '' : 'mr-3.5'}
-                  ${(optimisticDevPage ? optimisticDevPage === '/dashboard/test-autofill' : pathname === '/dashboard/test-autofill')
-                      ? 'text-brand-accent-hover dark:text-brand-accent-light scale-110'
-                      : 'text-gray-400 dark:text-gray-500 group-hover:text-brand-accent dark:group-hover:text-brand-accent-light group-hover:scale-105'
-                    }
-                `}>
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  </span>
 
-                  {/* Text content with smooth transition */}
-                  <span className={`
-                  flex-1 font-normal whitespace-nowrap overflow-hidden transition-none
-                  ${isCollapsed
-                      ? 'opacity-0 max-w-0 pointer-events-none'
-                      : 'opacity-100 max-w-[200px]'
-                    }
-                `}>
-                    Autofill Test
-                  </span>
-                </Link>
-              )}
               {isFeatureEnabled(Feature.UI_LIBRARY) && (
                 <Link
                   ref={(el) => { devNavRefs.current[3] = el; }}

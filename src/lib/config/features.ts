@@ -30,9 +30,7 @@ export enum FeatureState {
 export enum Feature {
   PDF_DEMO = 'pdf_demo',
   DEV_PANEL = 'dev_panel',
-  PDF_IMPORT = 'pdf_import',
   COLOR_DEBUG = 'color_debug',
-  AUTO_FILL = 'auto_fill',
   UI_LIBRARY = 'ui_library',
   REQUEST_ACCESS = 'request_access',
   PROFILE_PHOTO = 'profile_photo',
@@ -80,28 +78,12 @@ export const FEATURE_CONFIGS: Record<Feature, FeatureConfig> = {
     envVar: 'NEXT_PUBLIC_FEATURE_DEV_PANEL',
     dependencies: [],
   },
-  [Feature.PDF_IMPORT]: {
-    id: Feature.PDF_IMPORT,
-    name: 'PDF Import',
-    description: 'Import resume data from PDF files',
-    defaultState: FeatureState.DEV,
-    envVar: 'NEXT_PUBLIC_FEATURE_PDF_IMPORT',
-    dependencies: [],
-  },
   [Feature.COLOR_DEBUG]: {
     id: Feature.COLOR_DEBUG,
     name: 'Color Debug Tools',
     description: 'WCAG color contrast validation and debugging',
     defaultState: FeatureState.DEV,
     envVar: 'NEXT_PUBLIC_FEATURE_COLOR_DEBUG',
-    dependencies: [],
-  },
-  [Feature.AUTO_FILL]: {
-    id: Feature.AUTO_FILL,
-    name: 'Auto Fill',
-    description: 'Auto-fill resume form with demo data for testing',
-    defaultState: FeatureState.DEV,
-    envVar: 'NEXT_PUBLIC_FEATURE_AUTO_FILL',
     dependencies: [],
   },
   [Feature.UI_LIBRARY]: {

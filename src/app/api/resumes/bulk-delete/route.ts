@@ -35,7 +35,7 @@ export async function DELETE(request: NextRequest) {
 
   try {
     const ownerId = user.id;
-    
+
     // Delete all resumes and associated share links for this user
     const success = await ResumeDatabase.deleteAllUserData(ownerId);
 
@@ -48,7 +48,7 @@ export async function DELETE(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     console.error('Error deleting all resumes', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',
       timestamp: new Date().toISOString(),
@@ -59,4 +59,3 @@ export async function DELETE(request: NextRequest) {
     );
   }
 }
-

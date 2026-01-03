@@ -177,7 +177,7 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    // SECURITY: Log only non-sensitive metadata, not full error object
+
     // Temporarily adding more details for debugging production issue
     console.error('Error generating demo PDF', {
       errorType: error instanceof Error ? error.constructor.name : 'Unknown',

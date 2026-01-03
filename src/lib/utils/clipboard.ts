@@ -30,7 +30,7 @@ export function copyToClipboard(text: string): boolean {
 
     return successful;
   } catch {
-    // SECURITY: Don't log error - could contain sensitive data being copied
+
     return false;
   }
 }
