@@ -129,7 +129,7 @@ export default function Home() {
                 <li>End-to-End Encryption</li>
                 <li>Multiple Resume Versions</li>
                 <li>Professional Themes</li>
-                <li>PDF Import & Export</li>
+                <li>PDF Export</li>
                 <li>Encrypted Shareable Links</li>
               </ul>
             </div>
