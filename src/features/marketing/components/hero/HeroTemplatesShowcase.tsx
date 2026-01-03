@@ -1,21 +1,9 @@
 "use client";
 
-import React, { useEffect, useState, useRef, useMemo } from "react";
-import { ResumeTheme, ResumeContent } from "@/lib/types";
+import React, { useEffect, useState, useRef } from "react";
+import { ResumeTheme } from "@/lib/types";
 import { getDemoContentForTemplate } from "@/features/resume/data/demo-personas";
-import {
-  ExecutiveTemplate,
-  ProfessionalTemplate,
-  ClassicATSTemplate,
-  SidebarProTemplate,
-  CorporateTemplate,
-  ConsultingTemplate,
-  AcademicTemplate,
-  FAANGSWETemplate,
-  LeadershipFocusedTemplate,
-  SimpleATSTemplate,
-  ImpactTemplate
-} from "@/features/resume/components/templates/definitions";
+import { getTemplateComponent } from '@/features/resume/utils/template-registry';
 
 // Best templates for hero showcase
 const themes: ResumeTheme[] = [
@@ -32,25 +20,11 @@ const themes: ResumeTheme[] = [
   "impact"
 ];
 
-// Template component map (allow animationEnabled prop for all, like /demo)
-const templateComponents: Partial<Record<ResumeTheme, React.ComponentType<{ content: ResumeContent; colorScheme?: string; animationEnabled?: boolean }>>> = {
-  executive: ExecutiveTemplate,
-  professional: ProfessionalTemplate,
-  classicats: ClassicATSTemplate,
-  sidebarpro: SidebarProTemplate,
-  corporate: CorporateTemplate,
-  consulting: ConsultingTemplate,
-  academic: AcademicTemplate,
-  faaangswe: FAANGSWETemplate,
-  leadership: LeadershipFocusedTemplate,
-  simpleats: SimpleATSTemplate,
-  impact: ImpactTemplate,
 
-};
 
 // Memoize TemplatePreview to prevent unnecessary re-renders
 const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
-  const TemplateComponent = templateComponents[theme] || ProfessionalTemplate;
+  const TemplateComponent = getTemplateComponent(theme);
   return (
     <div className="relative overflow-hidden max-w-full">
       {/* Scaled preview canvas - increased height to show more of the template */}
@@ -60,7 +34,7 @@ const TemplatePreview = React.memo(({ theme }: { theme: ResumeTheme }) => {
             {/* Each template renders at its natural width; we scale the whole canvas down */}
             {/* The inner container has a white background to avoid transparency artifacts */}
             <div className="bg-white">
-              <TemplateComponent content={getDemoContentForTemplate(theme)} animationEnabled={false} />
+              {React.createElement(TemplateComponent, { content: getDemoContentForTemplate(theme), animationEnabled: false })}
             </div>
           </div>
         </div>
