@@ -1,11 +1,48 @@
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
-// Initialize Redis client
+// Check if Redis is configured
+const isRedisConfigured =
+  process.env.UPSTASH_REDIS_REST_URL &&
+  process.env.UPSTASH_REDIS_REST_TOKEN;
+
+// Safety check: Redis is REQUIRED in production
+// Only enforce at runtime (VERCEL_ENV=production), not during builds
+if (!isRedisConfigured && process.env.VERCEL_ENV === 'production') {
+  throw new Error(
+    'UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN must be set in production. ' +
+    'Rate limiting is required to prevent API abuse.'
+  );
+}
+
+// Log warning in development if Redis is not configured
+if (!isRedisConfigured) {
+  console.warn(
+    '⚠️  Upstash Redis not configured - using mock rate limiter (allows all requests).\n' +
+    '   This is OK for development, but Redis is REQUIRED for production.\n' +
+    '   Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN to enable rate limiting.'
+  );
+}
+
+// Initialize Redis client only if configured
 // Exported for use in other parts of the application (e.g., session storage)
-export const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+export const redis = isRedisConfigured
+  ? new Redis({
+    url: process.env.UPSTASH_REDIS_REST_URL!,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+  })
+  : null;
+
+// Mock rate limiter for development without Redis
+// Always returns success to allow all requests
+const createMockRateLimit = () => ({
+  limit: async () => ({
+    success: true,
+    limit: 999,
+    remaining: 999,
+    reset: Date.now() + 60000,
+    pending: Promise.resolve(),
+  }),
 });
 
 /**
@@ -29,90 +66,108 @@ export const redis = new Redis({
 
 // Resume CRUD rate limiter: 30 requests per minute
 // Analytics disabled to reduce Redis storage costs
-export const resumeRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(30, '1 m'),
-  analytics: false,
-  prefix: 'ratelimit:resume',
-});
+export const resumeRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1 m'),
+    analytics: false,
+    prefix: 'ratelimit:resume',
+  })
+  : createMockRateLimit();
 
 // PDF generation rate limiter: 5 requests per minute (expensive!)
 // Analytics enabled to monitor abuse patterns
-export const pdfRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(5, '1 m'),
-  analytics: true,
-  prefix: 'ratelimit:pdf',
-});
+export const pdfRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1 m'),
+    analytics: true,
+    prefix: 'ratelimit:pdf',
+  })
+  : createMockRateLimit();
 
 // PDF render API rate limiter: 50 requests per hour
 // Used by /api/pdf-render/[token] for fetching resume data for PDF generation
 // Analytics disabled to reduce Redis storage costs
-export const pdfRenderApiRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(50, '1 h'),
-  analytics: false,
-  prefix: 'ratelimit:pdf-render-api',
-});
+export const pdfRenderApiRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(50, '1 h'),
+    analytics: false,
+    prefix: 'ratelimit:pdf-render-api',
+  })
+  : createMockRateLimit();
 
 // Public API rate limiter: 1000 requests per hour in dev, 100 in production
 // Higher limit in development to avoid hitting rate limits during testing
 // Analytics disabled to reduce Redis storage costs
-export const publicApiRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(
-    process.env.NODE_ENV === 'development' ? 1000 : 500,
-    '1 h'
-  ),
-  analytics: false,
-  prefix: 'ratelimit:public',
-});
+export const publicApiRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(
+      process.env.NODE_ENV === 'development' ? 1000 : 500,
+      '1 h'
+    ),
+    analytics: false,
+    prefix: 'ratelimit:public',
+  })
+  : createMockRateLimit();
 
 // Share link creation rate limiter: 10 per hour
 // Analytics disabled to reduce Redis storage costs
-export const shareLinkRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(10, '1 h'),
-  analytics: false,
-  prefix: 'ratelimit:sharelink',
-});
+export const shareLinkRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1 h'),
+    analytics: false,
+    prefix: 'ratelimit:sharelink',
+  })
+  : createMockRateLimit();
 
 // View tracking rate limiter: 20 requests per minute
 // Analytics disabled to reduce Redis storage costs
-export const viewTrackingRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(20, '1 m'),
-  analytics: false,
-  prefix: 'ratelimit:view',
-});
+export const viewTrackingRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1 m'),
+    analytics: false,
+    prefix: 'ratelimit:view',
+  })
+  : createMockRateLimit();
 
 // AI enhancement rate limiter: 30 requests per hour
 // Analytics disabled to reduce Redis storage costs
-export const aiRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(30, '1 h'),
-  analytics: false,
-  prefix: 'ratelimit:ai',
-});
+export const aiRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1 h'),
+    analytics: false,
+    prefix: 'ratelimit:ai',
+  })
+  : createMockRateLimit();
 
 // Feedback submission rate limiter: 5 per hour
 // Analytics enabled to monitor spam/abuse patterns
-export const feedbackRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(5, '1 h'),
-  analytics: true,
-  prefix: 'ratelimit:feedback',
-});
+export const feedbackRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1 h'),
+    analytics: true,
+    prefix: 'ratelimit:feedback',
+  })
+  : createMockRateLimit();
 
 // Access request rate limiter: 3 per hour per IP
 // Analytics enabled to monitor spam/abuse patterns
 // Stricter than feedback since legitimate users only need to request access once
-export const accessRequestRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(3, '1 h'),
-  analytics: true,
-  prefix: 'ratelimit:access',
-});
+export const accessRequestRateLimit = redis
+  ? new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(3, '1 h'),
+    analytics: true,
+    prefix: 'ratelimit:access',
+  })
+  : createMockRateLimit();
 
 /**
  * Helper function to get client identifier (IP address or user ID)
